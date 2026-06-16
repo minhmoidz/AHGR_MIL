@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/minhtt/Gmmamba_ours/Ours-GMMamba/run_ours.py", line 42, in <module>
+    from utils.createmode import create_model
+  File "/home/minhtt/Gmmamba_ours/GMMamba/GMMamba/utils/createmode.py", line 5, in <module>
+    from models.IMM import IMM_block
+  File "/home/minhtt/Gmmamba_ours/GMMamba/GMMamba/models/IMM.py", line 44, in <module>
+    from mamba.mamba_ssm import SRMamba
+ModuleNotFoundError: No module named 'mamba'

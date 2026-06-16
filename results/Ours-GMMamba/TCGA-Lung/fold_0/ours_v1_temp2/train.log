@@ -1,0 +1,57 @@
+Ours-GMMamba (AHGR) TCGA-Lung fold=0 seed=42
+feature_dim=1536, n_classes=2
+train=387, val=130, test=130
+AHGR: enabled=True, alpha=0.5, beta=0.3, gamma=0.01
+
+[Ours] Epoch 000/100 | val_acc=0.8154 | val_auc=0.9263 | val_f1=0.8652
+[Ours] Epoch 001/100 | val_acc=0.8462 | val_auc=0.9466 | val_f1=0.8611
+[Ours] Epoch 002/100 | val_acc=0.8385 | val_auc=0.9130 | val_f1=0.8800
+[Ours] Epoch 003/100 | val_acc=0.8538 | val_auc=0.9604 | val_f1=0.8690
+[Ours] Epoch 004/100 | val_acc=0.8923 | val_auc=0.9555 | val_f1=0.9167
+[Ours] Epoch 005/100 | val_acc=0.9385 | val_auc=0.9745 | val_f1=0.9487
+[Ours] Epoch 006/100 | val_acc=0.8538 | val_auc=0.9435 | val_f1=0.8671
+[Ours] Epoch 007/100 | val_acc=0.9308 | val_auc=0.9677 | val_f1=0.9441
+[Ours] Epoch 008/100 | val_acc=0.9231 | val_auc=0.9684 | val_f1=0.9359
+[Ours] Epoch 009/100 | val_acc=0.8692 | val_auc=0.9343 | val_f1=0.8994
+[Ours] Epoch 010/100 | val_acc=0.9308 | val_auc=0.9626 | val_f1=0.9448
+[Ours] Epoch 011/100 | val_acc=0.9231 | val_auc=0.9698 | val_f1=0.9342
+[Ours] Epoch 012/100 | val_acc=0.9308 | val_auc=0.9533 | val_f1=0.9419
+[Ours] Epoch 013/100 | val_acc=0.9231 | val_auc=0.9569 | val_f1=0.9333
+[Ours] Epoch 014/100 | val_acc=0.9154 | val_auc=0.9689 | val_f1=0.9299
+[Ours] Epoch 015/100 | val_acc=0.9077 | val_auc=0.9549 | val_f1=0.9241
+[Ours] Epoch 016/100 | val_acc=0.9308 | val_auc=0.9685 | val_f1=0.9427
+[Ours] Epoch 017/100 | val_acc=0.9308 | val_auc=0.9682 | val_f1=0.9412
+[Ours] Epoch 018/100 | val_acc=0.8923 | val_auc=0.9700 | val_f1=0.9054
+[Ours] Epoch 019/100 | val_acc=0.9077 | val_auc=0.9483 | val_f1=0.9211
+[Ours] Epoch 020/100 | val_acc=0.9154 | val_auc=0.9586 | val_f1=0.9299
+[Ours] Epoch 021/100 | val_acc=0.9154 | val_auc=0.9529 | val_f1=0.9308
+[Ours] Epoch 022/100 | val_acc=0.9462 | val_auc=0.9801 | val_f1=0.9548
+[Ours] Epoch 023/100 | val_acc=0.9308 | val_auc=0.9710 | val_f1=0.9427
+[Ours] Epoch 024/100 | val_acc=0.8308 | val_auc=0.8726 | val_f1=0.8706
+[Ours] Epoch 025/100 | val_acc=0.9077 | val_auc=0.9377 | val_f1=0.9259
+[Ours] Epoch 026/100 | val_acc=0.8615 | val_auc=0.9682 | val_f1=0.8750
+[Ours] Epoch 027/100 | val_acc=0.9308 | val_auc=0.9791 | val_f1=0.9404
+[Ours] Epoch 028/100 | val_acc=0.9385 | val_auc=0.9778 | val_f1=0.9481
+[Ours] Epoch 029/100 | val_acc=0.9385 | val_auc=0.9784 | val_f1=0.9487
+[Ours] Epoch 030/100 | val_acc=0.9462 | val_auc=0.9806 | val_f1=0.9554
+[Ours] Epoch 031/100 | val_acc=0.8769 | val_auc=0.9183 | val_f1=0.9070
+[Ours] Epoch 032/100 | val_acc=0.8923 | val_auc=0.9695 | val_f1=0.9091
+[Ours] Epoch 033/100 | val_acc=0.9308 | val_auc=0.9549 | val_f1=0.9427
+[Ours] Epoch 034/100 | val_acc=0.9000 | val_auc=0.9533 | val_f1=0.9172
+[Ours] Epoch 035/100 | val_acc=0.9077 | val_auc=0.9551 | val_f1=0.9231
+[Ours] Epoch 036/100 | val_acc=0.9077 | val_auc=0.9669 | val_f1=0.9221
+[Ours] Epoch 037/100 | val_acc=0.8923 | val_auc=0.9376 | val_f1=0.9079
+[Ours] Epoch 038/100 | val_acc=0.9308 | val_auc=0.9566 | val_f1=0.9419
+[Ours] Epoch 039/100 | val_acc=0.9077 | val_auc=0.9451 | val_f1=0.9250
+[Ours] Epoch 040/100 | val_acc=0.9154 | val_auc=0.9649 | val_f1=0.9325
+[Ours] Epoch 041/100 | val_acc=0.9000 | val_auc=0.9644 | val_f1=0.9202
+[Ours] Epoch 042/100 | val_acc=0.9462 | val_auc=0.9764 | val_f1=0.9571
+[Ours] Epoch 043/100 | val_acc=0.9462 | val_auc=0.9774 | val_f1=0.9565
+[Ours] Epoch 044/100 | val_acc=0.9231 | val_auc=0.9687 | val_f1=0.9367
+[Ours] Epoch 045/100 | val_acc=0.9385 | val_auc=0.9773 | val_f1=0.9512
+[Ours] Epoch 046/100 | val_acc=0.9231 | val_auc=0.9789 | val_f1=0.9383
+[Ours] Epoch 047/100 | val_acc=0.9308 | val_auc=0.9635 | val_f1=0.9441
+[Ours] Epoch 048/100 | val_acc=0.9462 | val_auc=0.9659 | val_f1=0.9560
+[Ours] Epoch 049/100 | val_acc=0.9462 | val_auc=0.9660 | val_f1=0.9560
+[Ours] Epoch 050/100 | val_acc=0.9462 | val_auc=0.9567 | val_f1=0.9560
+[Ours] Epoch 051/100 | val_acc=0.9154 | val_auc=0.9739 | val_f1=0.9290

@@ -1,0 +1,39 @@
+# Core Scientific & Data Processing
+numpy<2.0
+pandas
+scipy
+scikit-learn
+h5py
+tqdm
+pillow
+opencv-python-headless
+matplotlib
+pyyaml
+joblib
+requests
+
+# PyTorch Ecosystem (Cài đặt Torch trước theo CUDA của server nếu cần)
+# torch
+# torchvision
+# torchaudio
+tensorboard
+torchmetrics
+pytorch-lightning
+pytorch-toolbelt
+
+# Deep Learning / Attention / Transformer
+einops
+timm
+nystrom-attention
+transformers==4.40.0
+tokenizers==0.19.1
+
+# Logging & Config
+wandb
+addict
+omegaconf
+redis
+
+# Mamba Ecosystem (Cài đặt theo thứ tự ở file HDSD để tránh lỗi build)
+# causal-conv1d==1.5.3.post1
+# mamba-ssm==2.2.4
