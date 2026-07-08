@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# PyTorch & Models
+*.pth
+*.pt
+*.ckpt
+
+# Project specific results and logs
+results/
+full_benchmark_logs/
+*.log
+
+# Large local data/features
+data/
+data_cache/
+*.h5
+*.hdf5
+*.svs
+*.tif
+*.tiff
+*.ndpi
+
+# Local scratch/cache
+tmp/
+cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+.claude/
+.gemini/

@@ -1,0 +1,38 @@
+{
+  "GMMamba": {
+    "params_M": 6.65,
+    "time_ms": 56.3,
+    "time_std": 3.5,
+    "mem_MiB": 69.0
+  },
+  "Ours (AHGR)": {
+    "params_M": 7.71,
+    "time_ms": 57.1,
+    "time_std": 2.0,
+    "mem_MiB": 72.0
+  },
+  "MambaMIL": {
+    "params_M": 4.49,
+    "time_ms": 3.7,
+    "time_std": 0.5,
+    "mem_MiB": 121.0
+  },
+  "TransMIL": {
+    "params_M": 4.25,
+    "time_ms": 7.2,
+    "time_std": 0.3,
+    "mem_MiB": 165.0
+  },
+  "ACMIL": {
+    "params_M": 0.92,
+    "time_ms": 0.5,
+    "time_std": 0.0,
+    "mem_MiB": 31.0
+  },
+  "IBMIL": {
+    "params_M": 2.37,
+    "time_ms": 0.4,
+    "time_std": 0.0,
+    "mem_MiB": 52.0
+  }
+}
