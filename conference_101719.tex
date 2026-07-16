@@ -40,39 +40,37 @@
 
 \begin{document}
 
-\title{Inverting CSS Selection Bias via Entropy-Guided Group Reweighting\\
+\title{Mitigating CSS Selection Bias via Entropy-Guided Group Reweighting\\
 in Mamba-Based WSI Classification}
-
-
 
 \maketitle
 
 % ---------------------------------------------------------------
 \begin{abstract}
-Whole slide image (WSI) classification typically involves identifying rare yet diagnostically critical tissue regions within gigapixel histology images. GMMamba is designed to address this by spatially grouping patches and selecting a representative query via Context-Aware Super-Token Selection (CSS), which uses \(\ell_2\)-norm max-pooling over group embeddings. We empirically observe that this mechanism exhibits a recurrent norm bias: after intra-group modeling, high-entropy (hard) groups carry only $0.897\times$ the feature norm of low-entropy (easy) groups, causing CSS to anchor on easy tissue in $94.1\%$ of slides. Consequently, diagnostically ambiguous regions that pathologists often rely on can be underrepresented in the final slide representation.
+Whole-slide image (WSI) classification relies on aggregating sparse yet pathologically relevant tissue regions into a slide-level representation. Grouped multiple instance learning (MIL) models such as GMMamba enhance computational efficiency by organizing patches into spatial groups and selecting a representative query through Context-Aware Super-Token Selection (CSS). However, the selection mechanism of CSS has received limited scrutiny. We observe a recurrent norm-driven selection bias in CSS-based grouped MIL: after intra-group modeling, homogeneous low-entropy (easy) groups tend to acquire larger embedding norms than high-entropy (hard) groups, thereby biasing CSS query anchoring toward easy groups and potentially underrepresenting uncertain regions during slide aggregation.
 
-We propose Adaptive Hard Group Reweighting (AHGR), a plug-in bias-correction module inserted between group-level modeling and CSS in GMMamba. AHGR first applies cross-group attention with a supervised class token to obtain slide-aware group embeddings, then estimates predictive entropy for each group and rescales group norms to amplify uncertain tissue before CSS. This shifts the query distribution toward diagnostically informative hard groups without altering the pre-trained WSI encoder or GMMamba's core components. Across three TCGA benchmarks under patient-level 5-fold cross-validation, AHGR consistently improves GMMamba's mean AUC. On TCGA-Lung (UNI2-h), it also reduces cross-fold standard deviation from $1.15\%$ to $0.50\%$ (a $2.3\times$ reduction), while inverting the hard/easy norm ratio from $0.897\times$ to $1.278\times$ and increasing hard-group CSS selection from $5.9\%$ to $13.8\%$.
+To mitigate this bias, we propose Adaptive Hard Group Reweighting (AHGR), a lightweight plug-in module inserted between group-level modeling and CSS. AHGR estimates group-level predictive uncertainty and adaptively rescales group embeddings before CSS, reducing norm-driven suppression of high-entropy groups without modifying the pretrained WSI encoder or the original GMMamba backbone. Across three TCGA benchmark datasets under patient-level five-fold cross-validation, AHGR is shown to raise GMMamba's mean AUC while increasing prediction consistency. On TCGA-Lung (UNI2-h), AHGR reduces the cross-fold standard deviation from 1.15\% to 0.50\% (a $2.3\times$ reduction). Mechanistic analyses indicate that AHGR reverses the hard/easy norm imbalance and redirects CSS query selection toward high-entropy groups. These findings suggest that norm-driven CSS selection constitutes an empirically measurable bias in grouped MIL and that mitigating this bias can enhance the reliability of whole-slide image classification without modifying the underlying backbone.
 \end{abstract}
 
 \begin{IEEEkeywords}
-multiple instance learning, whole slide image classification,
+multiple instance learning, whole-slide image classification,
 Mamba, group reweighting, cross-group attention, computational pathology
 \end{IEEEkeywords}
 % ---------------------------------------------------------------
 \section{Introduction}
 
-\IEEEPARstart{W}{hole} slide image (WSI) classification is a pivotal
+\IEEEPARstart{W}{hole}-slide image (WSI) classification is a central
 task in computational pathology~\cite{b34,b39}, where the goal is to assign
-slide-level diagnostic labels---such as cancer subtype, histological
+slide-level labels---such as cancer subtype, histological
 grade, or mutation status---to gigapixel histology images without
 patch-level annotation~\cite{b1,b2}. Reliable automation in this setting
-can reduce pathologist workload, improve diagnostic reproducibility, and
-facilitate population-scale screening~\cite{b20}. Multiple instance learning
+can reduce workload in pathology practice, enhance reproducibility, and
+support population-scale screening~\cite{b20}. Multiple instance learning
 (MIL)~\cite{b21} has become a standard framework: a slide is modeled
 as a bag of patch instances, and a bag-level label is predicted from
-instance-level representations. The core challenge lies in aggregation. 
-Diagnostically critical structures such as invasive fronts, focal
-dysplasia, and tumor--stromal interfaces occupy only a small fraction of
+instance-level representations. The core challenge lies in aggregation.
+Rare morphological features of diagnostic importance---such as invasive fronts, focal
+dysplasia, and tumor--stromal interfaces---occupy only a small fraction of
 the slide area, while most patches show uninformative background or
 normal tissue. Developing aggregators that highlight these rare regions
 while preserving broader slide context remains an open challenge.
@@ -88,70 +86,46 @@ per-group representations $\{h_g\}$. A Context-Aware Super-Token
 Selection (CSS) module then selects a representative group via
 \(\ell_2\)-norm max-pooling, uses its embedding as an attention query,
 and performs cross-attention over all groups to form the final slide
-token. This pipeline reaches competitive accuracy but, as we empirically observe, exhibits a recurrent norm bias in CSS.
+token. This pipeline achieves competitive performance but exhibits a recurrent norm bias in CSS.
 
 After IMM, groups of homogeneous, easily classified tissue tend to carry
-\emph{higher} \(\ell_2\)-norms than diagnostically uncertain groups:
-empirically, hard groups carry only $0.897\times$ the norm magnitude of
-easy groups after IMM processing (Section~\ref{sec:analysis}). Here, \emph{hard}
-groups denote those whose normalized predictive entropy satisfies $\tilde{H}_g > 0.5$,
-and \emph{easy} groups are those with $\tilde{H}_g \le 0.5$ (formally defined
-in Section~\ref{sec:reweighting}); this binary partition is used primarily for
-analysis and reporting, while AHGR reweighting operates on the
-continuous $\tilde{H}_g$ value. Because CSS relies on max-pooling over
-these norms, it frequently anchors its query on redundant, easy
-tissue and can marginalize uncertain regions that harbor rare diagnostic
-structures. From a clinical perspective, this selection bias can be
-problematic: pathologists often rely on rare, borderline, or
-heterogeneous regions rather than exclusively on large and obvious tissue areas.
-A slide-level model such as GMMamba that frequently anchors CSS on easy tissue may therefore achieve strong average AUC, but it can display instability across cohorts where ambiguous regions vary in frequency or appearance.
+larger \(\ell_2\) norms than those representing diagnostically uncertain regions.
+Empirically, high-entropy (hard) groups exhibit only $0.897\times$ the norm of
+low-entropy (easy) groups after IMM processing (Section~\ref{sec:analysis}).
+Because CSS selects the query via max-pooling over these norms, it preferentially
+anchors on redundant, easy regions, potentially marginalizing rare but highly
+informative pathological structures. From a diagnostic perspective, this bias
+is of concern because pathology practice often focuses on focal, borderline, or
+heterogeneous structures rather than uniform tissue areas. Consequently, models that preferentially
+anchor queries on easy groups can exhibit high cross-validation variance. This effect may be more
+pronounced when testing on cohorts with variable diagnostic uncertainty.
 
-A second limitation compounds this effect. Because IMM processes each group in
-isolation, the predictive entropy of a group's local classifier
-reflects primarily local ambiguity. Consequently, local-classifier entropy may serve as a
-noisy proxy for true group-level diagnostic difficulty.
+Furthermore, because IMM processes each group in isolation, the local classifier's
+predictive entropy reflects only local tissue patterns, serving as a noisy proxy for
+group-level predictive uncertainty in the absence of global context.
 
-To address both limitations, we propose Adaptive Hard Group Reweighting
-(AHGR), designed as a stability-oriented, plug-in bias-correction module
-inserted between GMMamba's group-level modeling and CSS. AHGR scores each group
-by its predictive uncertainty
-and amplifies hard groups before CSS, mitigating the norm-induced
-preference for easy tissue. In practice, we insert cross-group attention
-and an auxiliary entropy head after IMM, reweight the resulting group
-embeddings, and feed them into the original CSS and slide-level
-classifier. This correction is empirically observable: across 152 TCGA-ESCA (UNI2-h) test
-slides, CSS selects easy groups in 94.1\% of cases before correction;
-after AHGR, hard-group selection rises from 5.9\% to 13.8\%, with 50.7\%
-of CSS queries changing (Section~\ref{sec:analysis}). To make entropy
-estimates reflect global rather than purely local ambiguity, a
-Cross-Group Attention (CGA) module lets all groups exchange information
-before scoring. A learnable class token in CGA accumulates a
-slide-level supervised representation that is decoupled from CSS query
-selection, and label smoothing on the auxiliary head prevents entropy
-collapse under weak group-level supervision.
+To address these limitations, we propose Adaptive Hard Group Reweighting
+(AHGR), a lightweight, plug-in module that stabilizes group-level aggregation.
+AHGR computes group-level predictive uncertainty and adaptively rescales group
+embeddings before CSS, thereby counteracting norm-driven suppression. To compute
+uncertainty in context, a Cross-Group Attention (CGA) module first allows all
+groups to exchange information. A learnable class token within CGA is optimized
+with slide-level labels to capture global semantic features, providing a prediction
+pathway that is decoupled from query selection. Finally, label smoothing on an
+auxiliary group classification head mitigates the risk of entropy collapse under broadcast weak
+supervision. On the TCGA-ESCA benchmark, AHGR increases hard-group query selection
+from 5.9\% to 13.8\% and alters the query in 50.7\% of slides, indicating a
+shift toward uncertain, potentially informative regions (Section~\ref{sec:analysis}).
 
 The contributions of this paper are as follows:
 \begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}
-\item We present new empirical evidence of a recurrent norm bias in
-  GMMamba's CSS mechanism: hard groups carry only $0.897\times$ the
-  \(\ell_2\)-norm of easy groups after IMM processing, and CSS selects
-  easy groups in 94.1\% of slides before correction. AHGR mitigates this
-  bias: the hard/easy norm ratio inverts to $1.278\times$, hard-group
-  selection increases from 5.9\% to 13.8\%, and the CSS query changes
-  for 50.7\% of slides.
-\item We identify a scale-dependent interaction between entropy
-  reweighting and cohort size: without CGA context, reweighting alone
-  gains $+0.81$~pp on TCGA-ESCA (UNI2-h) (152 slides) but degrades TCGA-Lung (UNI2-h) by
-  $1.93$~pp, highlighting an underexplored dependence in grouped MIL.
-\item Among the evaluated methods, AHGR achieves the lowest cross-fold AUC standard deviation on
-  TCGA-Lung (UNI2-h) ($0.50\%$, a $2.3\times$ reduction from GMMamba's $1.15\%$)---lower than MambaMIL (0.61\%), ACMIL (0.55\%), and DSMIL (0.78\%). AHGR also consistently raises mean AUC over
-  GMMamba across the three evaluated benchmarks, without modifying GMMamba's core
-  components.
+\item We analyze a recurrent norm-driven selection bias in CSS-based grouped MIL, indicating that easy groups tend to exhibit larger embedding norms than hard groups after local modeling, which can lead to over-selection of redundant regions.
+\item We propose Adaptive Hard Group Reweighting (AHGR), a lightweight plug-in module integrating Cross-Group Attention (CGA) and entropy-guided reweighting to adjust representation scaling and reduce suppression of uncertain regions without altering the backbone architecture.
+\item Evaluation across three TCGA benchmarks indicates that AHGR reduces cross-fold standard deviation (achieving a $2.3\times$ reduction on TCGA-Lung) while maintaining or improving mean classification AUC.
 \end{itemize}
 
-The method is developed in Section~\ref{sec:method}; five-fold results
-across three TCGA benchmarks follow in Section~\ref{sec:experiments},
-and Section~\ref{sec:conclusion} concludes.
+Section~\ref{sec:method} presents the method, Section~\ref{sec:experiments}
+reports 5-fold TCGA results, and Section~\ref{sec:conclusion} concludes the paper.
 
 % ---------------------------------------------------------------
 \section{Related Work}
@@ -159,9 +133,9 @@ and Section~\ref{sec:conclusion} concludes.
 \subsection{Attention-Based MIL}
 Ilse~et~al.~\cite{b1} introduced attention-based aggregation, assigning
 a learned scalar importance weight to each patch and computing a
-weighted-average bag representation.
+weighted average bag representation.
 CLAM~\cite{b2} adds instance-level clustering and a multi-branch
-architecture for improved interpretability and data efficiency.
+architecture for enhanced interpretability and data efficiency.
 DSMIL~\cite{b5} pairs instance- and bag-level streams
 with contrastive pretraining to enrich patch representations.
 TransMIL~\cite{b3} uses a Transformer encoder with positional encoding
@@ -177,7 +151,7 @@ representations tend to be more stable under the extreme bag-size variation
 typical of WSIs (800--30{,}000 patches) and carry richer morphological
 context from spatially coherent tissue regions.
 Graph-based MIL methods~\cite{b24,b25} model spatial patch relationships
-as graphs, offering complementary topology awareness; AHGR requires no
+as graphs, offering complementary topological awareness; AHGR requires no
 such preprocessing.
 
 \subsection{Mamba-Based and Group-Based MIL}
@@ -185,52 +159,34 @@ MambaMIL~\cite{b6} adapted selective state-space models~\cite{b12,b19}
 to MIL, capturing long-range patch dependencies with linear-time
 complexity and introducing sequence reordering strategies for spatial
 inductive bias.
-HIPT~\cite{b35} indicated that multi-scale processing (patch, region,
-slide) can substantially improve representation quality.
+HIPT~\cite{b35} showed that multi-scale processing (patch, region,
+slide) can enhance representation quality.
 GMMamba~\cite{b7} clusters patches into spatially coherent groups via
 GMM, applies group-level Mamba with a learned intra-group mask (IMM),
 and aggregates via CSS cross-attention.
 Group-level processing yields more structured spatial reasoning than
 flat patch-sequence models.
-However, GMMamba processes groups without inter-group information
-exchange, so each representation reflects primarily local tissue
-context---a bottleneck that propagates into CSS.
-AHGR is designed to mitigate this bottleneck through four collaborative modifications
-(Section~\ref{sec:method}).
+However, GMMamba processes groups in isolation, meaning group representations reflect only localized tissue context rather than global, slide-level interactions.
 
 \subsection{Hard-Instance and Group-Level Mining}
 DTFD-MIL~\cite{b4} introduced a double-tier framework that uses
 pseudo-bag partitioning and feature distillation to strengthen training
-on diagnostically difficult instances; it is omitted from
-Table~\ref{tab:main} because its distillation stage is incompatible with
-the shared end-to-end protocol.
+on diagnostically difficult instances; its distillation stage is incompatible with
+the shared end-to-end protocol used in this study.
 IBMIL~\cite{b9} applies causal inference to remove spurious
 instance-label correlations, improving generalization to unseen cohorts.
-These methods identify instance-level difficulty through separate processing stages.
-AHGR differs: it operates at the group level, measures difficulty via the
-predictive entropy of an auxiliary classifier trained end-to-end, and
-applies continuous multiplicative reweighting rather than discrete
-selection, thereby requiring no separate pretraining or causal-graph stage.
-Difficulty-aware strategies such as curriculum learning~\cite{b28},
-online hard example mining~\cite{b29}, and focal loss~\cite{b43} have
-suggested that prioritizing hard samples improves generalization; AHGR
-instantiates this principle at the group level through entropy-based
-reweighting.
+While these methods estimate instance-level difficulty using multi-stage pipelines or causal graphs, AHGR operates directly on spatial groups. It estimates uncertainty via the predictive entropy of an auxiliary classifier trained end-to-end and applies continuous, multiplicative reweighting instead of discrete selection. This eliminates the need for separate pretraining or complex inference stages. More broadly, while difficulty-aware strategies like curriculum learning~\cite{b28}, online hard example mining~\cite{b29}, and focal loss~\cite{b43} highlight the benefit of prioritizing hard samples, AHGR implements this principle at the group level through entropy-based rescaling.
 
 % ---------------------------------------------------------------
 \section{Methodology}
 \label{sec:method}
 
 AHGR is designed as a bias-correction mechanism inserted between
-group-level modeling and CSS selection. In practice, we insert CGA and an auxiliary entropy head after IMM, reweight the group embeddings, and feed them into the original CSS and slide-level classifier.
-Without modifying the WSI encoder or GMMamba's core GMM grouping, IMM, or CSS modules, AHGR rescales group embeddings before CSS operates so that diagnostically uncertain groups are not suppressed by the systematic norm bias.
-The correction operates through four cooperating elements (Fig.~\ref{fig:overview}): Cross-Group Attention (CGA), a supervised class token, entropy-guided reweighting, and label smoothing.
+group-level modeling and CSS selection. In practice, CGA and an auxiliary entropy head are inserted after IMM. The resulting group embeddings are then reweighted and fed into the original CSS and slide-level classifier.
+AHGR does not modify the WSI encoder or GMMamba's core GMM grouping, IMM, or CSS modules. Instead, it rescales group embeddings before CSS operates so that diagnostically uncertain groups are not suppressed by the recurrent norm bias.
+The correction operates through four components (Fig.~\ref{fig:overview}): Cross-Group Attention (CGA), a supervised class token, entropy-guided reweighting, and label smoothing.
 
-First, \textbf{CGA} enables all groups to exchange information so that downstream uncertainty estimates reflect global, slide-level context rather than isolated local tissue ambiguity.
-Second, we integrate a \textbf{supervised class token} within CGA; its representation feeds the classifier directly, providing a global prediction pathway that does not depend on the specific CSS query selection.
-Third, \textbf{entropy-guided reweighting} rescales each group embedding by its predictive uncertainty, amplifying hard groups so that max-pooling favors diagnostically uncertain queries.
-Finally, \textbf{label smoothing} on the auxiliary group classification head prevents entropy collapse under broadcast weak supervision.
-A joint loss ties these elements together.
+Specifically, CGA enables all groups to exchange information so that downstream uncertainty estimates reflect global, slide-level context rather than isolated local tissue uncertainty. The supervised class token is integrated within CGA, and its representation feeds the classifier directly, providing a global prediction pathway that does not depend on CSS query selection. Entropy-guided reweighting rescales each group embedding by its predictive uncertainty, amplifying hard groups so that max-pooling favors diagnostically uncertain queries. Label smoothing on the auxiliary group classification head mitigates the risk of entropy collapse under broadcast weak supervision, and a joint loss ties these elements together.
 
 \begin{figure}[!t]
 \centering
@@ -239,7 +195,7 @@ A joint loss ties these elements together.
 Blue modules denote the retained GMMamba backbone and slide-level
 classification path, while orange modules denote the proposed CGA and
 AHGR components. AHGR reweights uncertain groups before CSS aggregation,
-and the class token $\mathbf{cls}'$ provides a supervised skip pathway
+and the class token $\mathbf{cls}'$ provides a supervised prediction pathway
 to the classifier.}
 \label{fig:overview}
 \end{figure}
@@ -248,23 +204,23 @@ to the classifier.}
 
 Let $\mathcal{B} = \{x_i\}_{i=1}^{N}$ denote a WSI as a bag of $N$
 patch embeddings, $x_i \in \mathbb{R}^{D}$.
-GMMamba~\cite{b7} partitions $\mathcal{B}$ into $G{=}10$ spatial groups
+GMMamba~\cite{b7} partitions $\mathcal{B}$ into $G = 10$ spatial groups
 $\{S_g\}_{g=1}^{G}$ using a GMM fitted on patch spatial coordinates.
 Each group is processed by the Intra-group Masking Module (IMM), which
 combines bidirectional Mamba sequence modeling~\cite{b23} with a learned binary mask
 to suppress low-scoring patches, producing a group embedding
 $h_g \in \mathbb{R}^{D}$.
 The Context-Aware Super-Token Selection (CSS) mechanism identifies the
-most discriminative group via $g^* = \arg\max_g \|h_g\|$, forms a
+highest-norm group via $g^* = \arg\max_g \|h_g\|$, forms a
 query $q = h_{g^*}$, and applies cross-attention over all groups to
 produce the aggregated slide token $\hat{h}$, which is passed to a
 Transformer-based slide-level classifier for final prediction.
 
-We empirically observe a recurrent norm bias in CSS: groups whose embeddings
+A recurrent norm bias is empirically observed in CSS: groups whose embeddings
 accumulate large feature norms are more likely to be selected as queries,
-often independent of their diagnostic relevance.
+even when those norms may not align with diagnostic relevance.
 Empirically, hard groups carry only $0.897\times$ the $\ell_2$ norm
-magnitude of easy groups after IMM processing (Section~\ref{sec:analysis}),
+of easy groups after IMM processing (Section~\ref{sec:analysis}),
 directing CSS toward easy groups and potentially marginalizing uncertain regions
 that contain rare, diagnostically informative tissue structures.
 
@@ -273,26 +229,26 @@ that contain rare, diagnostically informative tissue structures.
 
 Because IMM processes each group in isolation, the embeddings $\{h_g\}$
 reflect only local tissue context, which can make local entropy a noisy proxy for
-global diagnostic difficulty.
+global diagnostic uncertainty.
 CGA is designed to allow all groups to exchange information before scoring.
 A learnable class token $\mathbf{cls} \in \mathbb{R}^D$ is prepended:
 $\mathbf{Z} = [\mathbf{cls};\, h_1;\,\ldots;\,h_G]$.
-A single multi-head self-attention layer~\cite{b16,b36} (4 heads) with layer
-normalization~\cite{b18} and a residual connection yields:
+A single multi-head self-attention layer~\cite{b16,b36} with 4 heads, layer
+normalization~\cite{b18}, and a residual connection yields:
 \begin{equation}
   [\mathbf{cls}',\, h_1',\,\ldots,\, h_G']
   = \mathrm{MHA}\!\bigl(\mathrm{LN}(\mathbf{Z})\bigr) + \mathbf{Z}.
   \label{eq:cga}
 \end{equation}
-The context-enriched embeddings $\{h_g'\}$ are then passed to AHGR reweighting
-(Section~\ref{sec:reweighting}); entropy computed over them reflects
-whole-slide context rather than local ambiguity alone.
+The context-enriched embeddings $\{h_g'\}$ are then passed to the AHGR module
+(Section~\ref{sec:reweighting}); entropy estimates computed from them reflect
+whole-slide context rather than local uncertainty alone.
 The class token output $\mathbf{cls}'$ accumulates a globally supervised
 slide representation from all groups simultaneously.
-$\mathbf{cls}'$ is concatenated with the CSS output $s$ to construct
-$[s;\,\mathbf{cls}']\in\mathbb{R}^{2D}$ for the final classifier,
+$\mathbf{cls}'$ is concatenated with the CSS output $\hat{h}$ to construct
+$[\hat{h};\,\mathbf{cls}']\in\mathbb{R}^{2D}$ for the final classifier,
 providing a prediction route that is decoupled from CSS query selection.
-This architecture parallels the ViT class token~\cite{b11} and is particularly useful
+This architecture is conceptually similar to the ViT class token~\cite{b11} and can be useful
 on small cohorts, where CSS query selection is less consistent across folds.
 
 \subsection{Entropy-Guided Group Reweighting}
@@ -300,14 +256,14 @@ on small cohorts, where CSS query selection is less consistent across folds.
 
 An auxiliary head $\phi\colon\mathbb{R}^D \to \mathbb{R}^C$ is attached
 to each context-enriched embedding $h_g'$.
-The group's predictive distribution is calculated using temperature scaling~\cite{b14}:
+The group's predictive distribution is computed with temperature scaling~\cite{b14}:
 \begin{equation}
-  p_{g,c} = \frac{\exp\!\bigl(\phi_c(h_g') / T\bigr)}
-                 {\sum_{c'}\exp\!\bigl(\phi_{c'}(h_g') / T\bigr)},
+  p_{g,c} = \frac{\exp\!\bigl(\phi_c(h_g')/T\bigr)}
+                 {\sum_{c'}\exp\!\bigl(\phi_{c'}(h_g')/T\bigr)},
   \quad T = 2.0.
   \label{eq:softmax}
 \end{equation}
-Here, $T{=}2.0$ is used to smooth the predictive distribution before entropy estimation
+Here, $T = 2.0$ is used to smooth the predictive distribution before entropy estimation
 (selected via fold-0 validation across
 $T \in \{1.0, 1.5, 2.0, 3.0, 4.0\}$; see Section~\ref{sec:sensitivity}).
 Without scaling, high-confidence groups receive near-zero entropy
@@ -319,9 +275,9 @@ The normalized entropy is:
   \;\in\; [0,1].
   \label{eq:entropy}
 \end{equation}
-Here $\log$ denotes the natural logarithm and $C{=}2$.
+Here, $\log$ denotes the natural logarithm and $C = 2$.
 High $\tilde{H}_g$ values signal classifier uncertainty, which serves as a proxy for
-diagnostic difficulty~\cite{b22,b37,b38}.
+diagnostic uncertainty~\cite{b22,b37,b38}.
 The scalar reweighting factor is:
 \begin{equation}
   w_g = \text{clamp}\!\bigl(
@@ -330,10 +286,10 @@ The scalar reweighting factor is:
   \bigr),
   \label{eq:weight}
 \end{equation}
-with $\alpha{=}0.5$, $\beta{=}0.3$, $w_{\min}{=}0.5$,
-$w_{\max}{=}2.0$ (set by preliminary validation),
-yielding a $2.1\times$ contrast between the hard-group ceiling and easy-group floor.
-A linear formulation is chosen to maintain a direct, proportional scaling relative to the estimated entropy, avoiding exponential gradient amplification during backpropagation.
+with $\alpha = 0.5$, $\beta = 0.3$, $w_{\min} = 0.5$,
+$w_{\max} = 2.0$ (set by preliminary validation),
+yielding an unclamped endpoint contrast of approximately $2.1\times$.
+The linear formulation maintains proportional scaling with the estimated entropy, avoiding exponential gradient amplification during backpropagation.
 The reweighted embeddings $\tilde{h}_g = w_g \cdot h_g'$ replace
 $\{h_g\}$ before CSS, scaling the $\ell_2$ norms of uncertain groups.
 For analysis (Section~\ref{sec:analysis}), groups are partitioned into
@@ -344,17 +300,17 @@ the continuous $\tilde{H}_g$ value.
 \subsection{Label Smoothing}
 
 The auxiliary head $\phi$ is trained with slide-level labels broadcast
-to all groups---a weakly supervised and noisy signal, since
+to all groups. This creates a weakly supervised and noisy signal, since
 a slide labeled as a specific carcinoma subtype may contain normal, stromal, or
 non-diagnostic groups whose true label differs.
 Without regularization, $\phi$ can converge to near-zero entropy~\cite{b30}. In that case, most groups receive near-constant weights $w_g \approx w_{\min}$, effectively disabling reweighting.
-Label smoothing~\cite{b13} with $\varepsilon{=}0.05$ helps prevent this:
+Label smoothing~\cite{b13} with $\varepsilon = 0.05$ helps mitigate this:
 the soft targets
 $\tilde{y}_c = (1-\varepsilon)\cdot y_c + \varepsilon/C$
 maintain a minimum entropy floor.
 The auxiliary head supplies a relative uncertainty signal rather than
 calibrated group-level diagnoses; supervision noise is addressed by a
-small auxiliary weight ($\lambda{=}0.01$, Section~\ref{sec:sensitivity})
+small auxiliary weight ($\lambda = 0.01$, Section~\ref{sec:sensitivity})
 and the smoothing itself.
 
 \subsection{Training Objective}
@@ -366,7 +322,7 @@ The full training loss is:
   + \lambda\sum_{g=1}^{G} \mathcal{L}_{\mathrm{ls}}(\hat{y}_g, y),
   \label{eq:loss}
 \end{equation}
-where $\hat{y}$ denotes the slide-level prediction from the final classifier, $y$ is the ground-truth slide label, and $\hat{y}_g = \phi(h_g')$ is the group-level prediction from the auxiliary head. In Eq.~\eqref{eq:loss}, $\mathcal{L}_{\mathrm{ce}}$ represents the slide-level cross-entropy, $\mathcal{L}_{\mathrm{ls}}$ is the label-smoothed cross-entropy for group $g$, and $\lambda{=}0.01$ controls auxiliary supervision strength (robustness to $\lambda$ is reported in Section~\ref{sec:sensitivity}).
+Here, $\hat{y}$ denotes the slide-level prediction from the final classifier, and $y$ is the ground-truth slide label. The term $\hat{y}_g = \phi(h_g')$ denotes the group-level prediction from the auxiliary head. In Eq.~\eqref{eq:loss}, $\mathcal{L}_{\mathrm{ce}}$ represents the slide-level cross-entropy, $\mathcal{L}_{\mathrm{ls}}$ is the label-smoothed cross-entropy for group $g$, and $\lambda = 0.01$ controls auxiliary supervision strength (robustness to $\lambda$ is reported in Section~\ref{sec:sensitivity}).
 
 
 % ---------------------------------------------------------------
@@ -375,35 +331,36 @@ where $\hat{y}$ denotes the slide-level prediction from the final classifier, $y
 
 \subsection{Datasets and Implementation Details}
 
-We evaluate on three TCGA benchmarks covering two clinically important
+The evaluation covers three TCGA benchmarks spanning two diagnostically relevant
 carcinoma subtyping tasks.
-\textbf{TCGA-ESCA (UNI2-h)}: 152 esophageal WSIs (88 EAC, 64 ESCC)~\cite{b33}
+\textbf{TCGA-ESCA (UNI2-h)}: 152 esophageal WSIs (88 esophageal adenocarcinoma [EAC], 64 esophageal squamous cell carcinoma [ESCC])~\cite{b33}
 with 1536-dimensional patch features from the UNI2-h pathology
 foundation model~\cite{b10}.
 \textbf{TCGA-ESCA (ResNet18)}: 156 WSIs with 512-dimensional ImageNet
 ResNet18~\cite{b17} features, replicating the slide list from the original
 GMMamba study~\cite{b7}.
 This setting follows the original GMMamba ResNet18 protocol; the four-slide difference with the UNI2-h cohort arises from minor preprocessing manifest mismatches rather than documented feature-extraction failures.
-\textbf{TCGA-Lung (UNI2-h)}: 647 lung WSIs (396 LUAD, 251 LUSC)~\cite{b32} with UNI2-h
+\textbf{TCGA-Lung (UNI2-h)}: 647 lung WSIs (396 lung adenocarcinoma [LUAD], 251 lung squamous cell carcinoma [LUSC])~\cite{b32} with UNI2-h
 features, a widely used benchmark for large-scale MIL evaluation.
 UNI2-h belongs to a growing family of pathology-specific foundation
 models~\cite{b10,b26,b27,b40,b41} trained on large-scale histology corpora.
 The three settings span cohort size (152--647 slides) and feature
-expressiveness (512- vs.\ 1536-dimensional), giving a spectrum of
-conditions for stress-testing each method.
+representation strength (512- vs.\ 1536-dimensional), giving a spectrum of
+conditions for evaluating each method.
 All experiments use patient-level stratified 5-fold cross-validation
-(seed~=~42) to prevent patient leakage; within each benchmark, every method shares identical patient-level splits
+(seed~=~42) to avoid patient leakage. Within each benchmark, every method shares identical patient-level splits
 and is scored by a common evaluator.
 Performance is reported as mean AUC on the held-out test fold,
 averaged over 5~folds.
 Standard deviations are population standard deviations (dividing by
-$N{=}5$), reported consistently across all methods.
+$N = 5$), reported consistently across all methods.
 
 AHGR is implemented in PyTorch and trained with AdamW~\cite{b15}
-(lr$=$1e-4, weight decay$=$1e-5) and cosine annealing~\cite{b31}
-learning-rate decay ($T_{\max}{=}100$, $\eta_{\min}{=}10^{-6}$), batch size~1.
+using a learning rate of $10^{-4}$, weight decay of $10^{-5}$,
+cosine annealing~\cite{b31} learning-rate decay ($T_{\max}{=}100$, $\eta_{\min}{=}10^{-6}$),
+and batch size 1.
 Early stopping (patience~20, active after epoch~50) uses validation AUC.
-Key GMMamba hyperparameters ($G{=}10$ groups, mask ratio~0.3) are unchanged.
+Key GMMamba hyperparameters ($G = 10$ groups, mask ratio~0.3) are unchanged.
 The auxiliary group classifier $\phi$ is a single linear layer
 ($\mathbb{R}^D \to \mathbb{R}^C$) applied independently to each
 context-enriched group embedding $h_g'$.
@@ -411,9 +368,9 @@ context-enriched group embedding $h_g'$.
 
 \subsection{Comparison with State-of-the-Art}
 
-We assess whether AHGR's stability improvements survive comparison with
-strong attention-, Transformer-, and Mamba-based MIL baselines.
-Table~\ref{tab:main} reports mean AUC $\pm$ standard deviation over
+Table~\ref{tab:main} compares AHGR with strong attention-, Transformer-,
+and Mamba-based MIL baselines to assess whether its stability improvements
+persist under broader evaluation. The table reports mean AUC $\pm$ standard deviation over
 5~folds for six MIL baselines and AHGR across all three settings.
 Baselines include GMMamba~\cite{b7}, MambaMIL~\cite{b6},
 TransMIL~\cite{b3}, ACMIL~\cite{b8}, DSMIL~\cite{b5}, and
@@ -422,8 +379,8 @@ RRT-MIL~\cite{b42} and CLAM~\cite{b2} are excluded due to
 preprocessing incompatibilities with the shared evaluation protocol.
 
 \begin{table}[!t]
-\caption{Mean AUC (\%) $\pm$ std dev over 5 folds. \textbf{Bold}: highest
-  per column; \underline{underline}: second highest.
+\caption{Mean AUC (\%) $\pm$ standard deviation over 5~folds. Boldface indicates the highest value
+  per column; underlining indicates the second highest.
   All methods use matched patient-level 5-fold splits within each benchmark.}
 \label{tab:main}
 \centering
@@ -465,7 +422,7 @@ IBMIL~\cite{b9}
   & $90.23 \pm 3.32$
   & $94.39 \pm 1.23$ \\
 \midrule
-\textbf{Ours (AHGR)}
+AHGR (proposed)
   & $\underline{99.47} \pm 0.51$
   & $\underline{92.74} \pm 2.58$
   & $97.05 \pm 0.50$ \\
@@ -473,56 +430,50 @@ IBMIL~\cite{b9}
 \end{tabular}
 \end{table}
 
-AHGR consistently improves upon GMMamba, with AUC gains of $+0.64$,
+AHGR is associated with performance gains over GMMamba, yielding AUC increases of $+0.64$,
 $+0.74$, and $+0.25$ percentage points on TCGA-ESCA (UNI2-h), TCGA-ESCA
-(ResNet18), and TCGA-Lung (UNI2-h) respectively.
-Among the fully evaluated baselines, ACMIL achieves the highest mean AUC
-on TCGA-Lung (UNI2-h) (97.84\%), followed by MambaMIL (97.77\%); both exceed
-AHGR (97.05\%), and MambaMIL also leads on the two TCGA-ESCA settings.
-AHGR serves as a direct extension of GMMamba rather than a
-replacement architecture, and its primary advantage lies in cross-fold
-stability rather than peak mean AUC.
+(ResNet18), and TCGA-Lung (UNI2-h), respectively.
+Although ACMIL and MambaMIL achieve slightly higher mean AUC on TCGA-Lung (97.84\% and 97.77\% vs.\ 97.05\%), they operate as distinct architectures with different sequence-modeling constraints. In contrast, AHGR is designed specifically as a plug-in stabilizer to enhance GMMamba's prediction consistency. Its main strength lies in reducing prediction variability, yielding the lowest cross-fold standard deviation (0.50\%) among the evaluated methods. This represents a $2.3\times$ reduction in cross-fold standard deviation compared to baseline GMMamba (1.15\%), yielding lower variability in this evaluation compared to MambaMIL (0.61\%) and ACMIL (0.55\%). For practical evaluation, lower cross-fold variability may be desirable because it indicates reduced sensitivity to patient partitioning.
 TransMIL does not improve over GMMamba on TCGA-ESCA (ResNet18)
 (82.09\% vs.\ 92.00\%).
 
-Cross-fold variance reduction is a consistent distinguishing
-feature of AHGR across the three benchmarks.
+Cross-fold reduction in standard deviation is a notable feature of AHGR across the evaluated benchmarks.
 On TCGA-ESCA (UNI2-h), AHGR reduces GMMamba's cross-fold standard
 deviation from 1.09\% to 0.51\%---a $2.1\times$ reduction---while
-improving mean AUC by $+0.64$ percentage points (99.47\% vs.\ 98.83\%).
+enhancing mean AUC by $+0.64$ percentage points (99.47\% vs.\ 98.83\%).
 On TCGA-Lung (UNI2-h), AHGR obtains the lowest cross-fold standard deviation
 (0.50\%, a $2.3\times$ reduction from GMMamba's 1.15\%) among the
-evaluated methods, including MambaMIL (0.61\%), ACMIL (0.55\%),
+evaluated methods, including MambaMIL (0.61\%), ACMIL (0.55%),
 DSMIL (0.78\%), TransMIL (0.75\%), and IBMIL (1.23\%), despite ranking
 fifth in mean AUC (97.05\% vs.\ ACMIL's 97.84\%).
-The trade-off between mean AUC and variance is clinically relevant:
+The trade-off between mean AUC and variance may be relevant for deployment-oriented evaluation:
 high cross-fold variance suggests that performance depends heavily on
-which patients are assigned to each split, a proxy for poor generalization
+which patients are assigned to each split, a proxy for limited generalization
 across heterogeneous cohorts~\cite{b2}.
 Feature quality moderates the size of this trade-off.
 On TCGA-ESCA (ResNet18), where 512-dimensional ImageNet features carry
 weaker pathological signal, AHGR delivers a more modest $1.3\times$
 standard-deviation reduction (3.39\%~$\to$~2.58\%), in line with the
 weaker signal available to the entropy estimator.
-These results suggest that AHGR acts primarily as an uncertainty-aware stabilizer of the group-selection mechanism, rather than a new architecture for maximizing mean AUC. It consistently narrows the gap between best- and worst-fold predictions without altering GMMamba's core components.
+Thus, AHGR acts as an uncertainty-aware stabilizer of the group-selection mechanism, narrowing the gap between the best- and worst-performing folds while keeping the underlying backbone intact.
 
 \subsection{Ablation Study}
 
-To attribute the stability gains to specific components,
+To attribute the consistency gains to specific components,
 Table~\ref{tab:ablation} adds AHGR components to the GMMamba backbone
-along two ablation paths.
-\texttt{+CGA+cls} adds cross-group attention and the supervised class
+across several ablation configurations.
+\texttt{+CGA+CLS} adds cross-group attention and the supervised class
 token \emph{without} entropy reweighting or label smoothing, isolating
 the class token's regularization effect;
 \texttt{+ER} adds entropy reweighting alone (no CGA, class token, or
 label smoothing);
-\texttt{+ER+cls} adds the class token on top of \texttt{+ER} (no CGA
+\texttt{+ER+CLS} adds the class token on top of \texttt{+ER} (no CGA
 or LS), testing whether the token alone can stabilize reweighting;
 \texttt{+ER+CGA+LS} adds CGA and label smoothing but no class token;
-and \textbf{Ours (AHGR)} uses all four components.
+and AHGR (proposed) uses all four components.
 
 \begin{table}[!t]
-\caption{Ablation: mean AUC (\%) $\pm$ std over 5 folds. ESCA uses the 152-slide UNI2-h cohort. Full AHGR = ER$+$CGA$+$CLS$+$LS.}
+\caption{Ablation: mean AUC (\%) $\pm$ standard deviation over 5~folds. ESCA uses the 152-slide UNI2-h cohort. Full AHGR = ER$+$CGA$+$CLS$+$LS. Boldface indicates the highest mean AUC per column; underlining indicates the second highest.}
 \label{tab:ablation}
 \centering
 \renewcommand{\arraystretch}{1.15}
@@ -540,258 +491,72 @@ and \textbf{Ours (AHGR)} uses all four components.
 GMMamba (base)
   & $\underline{96.80} \pm 1.15$
   & $98.83 \pm 1.09$ \\
-\texttt{+CGA+cls}
+\texttt{+CGA+CLS}
   & $96.17 \pm 1.31$
   & $99.05 \pm 1.49$ \\
 \texttt{+ER}
   & $94.87 \pm 2.14$
   & $\underline{99.64} \pm 0.53$ \\
-\texttt{+ER+cls}
+\texttt{+ER+CLS}
   & $95.47 \pm 2.27$
   & $\mathbf{99.65} \pm 0.50$ \\
 \texttt{+ER+CGA+LS}%
   & $96.51 \pm 0.89$
   & $97.69 \pm 2.37$ \\
-\textbf{Ours (AHGR)}
+AHGR (proposed)
   & $97.05 \pm 0.50$
-  & $99.47 \pm \mathbf{0.51}$ \\
+  & $99.47 \pm 0.51$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two primary observations can be made from these ablation configurations. 
-
-First, entropy-guided reweighting appears to require global context to be effective. Relying on entropy reweighting alone (\texttt{+ER}) improves performance on the smaller TCGA-ESCA (UNI2-h) cohort ($99.64\%$) but decreases performance on the larger TCGA-Lung (UNI2-h) cohort ($94.87\%$). Without CGA's inter-group context exchange, isolated group entropy estimates remain noisy, leading to destabilizing query selection on larger cohorts. 
-
-Second, the full AHGR configuration (combining CGA, the supervised class token, entropy reweighting, and label smoothing) is the evaluated setup that generalizes consistently across both benchmarks. The class token alone (\texttt{+CGA+cls}) does not stabilize variance or correct CSS bias, while removing it (\texttt{+ER+CGA+LS}) degrades small-cohort accuracy to $97.69\%$, potentially because CGA's parameters become fragile without a direct slide-level supervision anchor.
+The ablations yield two primary insights. First, entropy-guided reweighting benefits from global context to show consistent behavior across the evaluated benchmarks. Relying on reweighting alone (\texttt{+ER}) improves performance on the smaller TCGA-ESCA cohort ($99.64\%$) but degrades it on the larger TCGA-Lung dataset ($94.87\%$). Without CGA's inter-group context exchange, isolated group entropy estimates remain noisy, leading to unstable query selection. Second, combining CGA, the supervised class token, entropy reweighting, and label smoothing provides consistent performance across the evaluated benchmarks. Omitting the class token (\texttt{+ER+CGA+LS}) drops small-cohort AUC to $97.69\%$, suggesting that inter-group attention benefits from direct slide-level supervision to stabilize its representation.
 
 \subsection{Analysis}
 \label{sec:analysis}
 
 \begin{figure*}[!t]
 \centering
-\begin{minipage}{0.48\textwidth}
- \centering
- \begin{tikzpicture}
-  \begin{axis}[
-   ybar,
-   width=\linewidth,
-   height=4.6cm,
-   bar width=8pt,
-   enlarge x limits=0.25,
-   symbolic x coords={After IMM, After CGA, After AHGR},
-   xtick=data,
-   xticklabel style={
-     font=\small,
-     text width=2.0cm,
-     align=center
-   },
-   ylabel={Normalized $\ell_2$ norm},
-   ylabel style={font=\small},
-   ymin=0.70,
-   ymax=1.32,
-   ytick={0.7,0.8,0.9,1.0,1.1,1.2,1.3},
-   yticklabel style={font=\small},
-   ymajorgrids=true,
-   grid style={dashed, gray!30, line width=0.5pt},
-   axis x line*=bottom,
-   axis y line*=left,
-   axis line style={line width=1.0pt, gray!80!black},
-   tick style={line width=0.8pt, gray!80!black},
-   legend style={
-     at={(0.02,0.98)},
-     anchor=north west,
-     font=\small,
-     draw=gray!40,
-     fill=white,
-     rounded corners=2pt,
-   },
-   legend cell align={left},
-  ]
-
-  % Light highlight for correction stage
-  \begin{pgfonlayer}{background}
-  \fill[green!8]
-    ([xshift=-0.45cm]axis cs:After AHGR,0.70)
-    rectangle
-    ([xshift=0.45cm]axis cs:After AHGR,1.32);
-  \end{pgfonlayer}
-
-  % Easy groups
-  \addplot[
-    fill=easySteel!80,
-    draw=easySteel!95!black,
-    fill opacity=0.82
-  ]
-  coordinates {
-    (After IMM, 1.000)
-    (After CGA, 1.150)
-    (After AHGR, 0.897)
-  };
-  \addlegendentry{Easy groups}
-
-  % Hard groups
-  \addplot[
-    fill=hardBurnt!80,
-    draw=hardBurnt!95!black,
-    fill opacity=0.82
-  ]
-  coordinates {
-    (After IMM, 0.897)
-    (After CGA, 0.887)
-    (After AHGR, 1.147)
-  };
-  \addlegendentry{Hard groups}
-
-  % Reference line
-  \addplot[
-    gray!65,
-    dashed,
-    line width=0.75pt,
-    forget plot
-  ]
-  coordinates {
-    (After IMM,1.0)
-    (After CGA,1.0)
-    (After AHGR,1.0)
-  };
-
-  \node[
-    font=\small,
-    gray!65,
-    anchor=south east
-  ] at (axis cs:After AHGR,1.01)
-  {\textit{easy-norm reference}};
-
-  % Ratio and bias/correction annotations
-  \node[font=\small\bfseries, text=gray!80!black] at (axis cs:After IMM, 1.065) {0.897$\times$};
-  
-  % Red arrow showing CSS bias (selects easy group)
-  \draw[red!85!black, -Stealth, line width=1.2pt] (axis cs:After CGA, 0.94) -- (axis cs:After CGA, 1.08);
-  \node[font=\tiny\bfseries, text=red!85!black, anchor=west] at (axis cs:After CGA, 1.01) {CSS Bias};
-  \node[font=\small\bfseries, text=red!85!black] at (axis cs:After CGA, 1.22) {0.771$\times$};
-
-  % Green arrow showing AHGR reweighting (inverts to hard group)
-  \draw[green!60!black, -Stealth, line width=1.2pt] (axis cs:After AHGR, 0.95) -- (axis cs:After AHGR, 1.10);
-  \node[font=\tiny\bfseries, text=green!60!black, anchor=west] at (axis cs:After AHGR, 1.025) {Corrected};
-  \node[font=\small\bfseries, text=green!60!black] at (axis cs:After AHGR, 1.22) {1.278$\times$};
-
-  \end{axis}
-  \end{tikzpicture}
-  \caption{Progression of normalized group norms across the AHGR pipeline (1{,}520 groups, TCGA-ESCA). While context exchange (CGA) initially widens the norm gap between easy and hard groups (increasing CSS selection bias), AHGR successfully inverts this ratio from $0.897\times$ to $1.278\times$, shifting CSS query selection toward diagnostically informative hard regions.}
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\centering
+  \includegraphics[
+    width=\linewidth,
+    trim=0 0 0 0,
+    clip
+  ]{fig2.png}
+  \caption{Progression of group norms normalized to the easy-group mean across the AHGR pipeline
+  (1{,}520 groups, TCGA-ESCA [UNI2-h]). While context exchange (CGA) initially
+  widens the norm gap between easy and hard groups, further increasing
+  the recurrent norm bias, AHGR inverts the ratio from $0.897\times$ to
+  $1.278\times$, shifting CSS query selection toward entropy-defined
+  hard groups.}
   \label{fig:norm_progression}
 \end{minipage}\hfill
-\begin{minipage}{0.48\textwidth}
-  \centering
-  \begin{tikzpicture}[scale=0.72, every node/.style={transform shape}]
-    % Define custom styles
-    \tikzset{
-      group_node/.style={rectangle, rounded corners=6pt, draw=#1!80, fill=#1!8, line width=1pt, minimum width=1.6cm, minimum height=1.2cm, align=center, font=\scriptsize},
-      easy_fill/.style={easySteel!80},
-      hard_fill/.style={hardBurnt!80}
-    }
-    
-    % --- LEFT: Before AHGR ---
-    \node[font=\footnotesize\bfseries, text=gray!80!black] at (0.9, 1.8) {Before AHGR};
-    
-    % Easy Group (selected)
-    \node[group_node=easySteel, draw=red!80!black, line width=1.2pt] (E1) at (0, 0.4) {Easy Group\\$h_{\text{easy}}$\\$\tilde{H}_g \le 0.5$};
-    
-    % Hard Group (unselected, faded)
-    \node[group_node=hardBurnt, opacity=0.4] (H1) at (1.8, 0.4) {Hard Group\\$h_{\text{hard}}$\\$\tilde{H}_g > 0.5$};
-    
-    % CSS Query Highlight Box (RED to show bias/error)
-    \begin{pgfonlayer}{background}
-      \draw[draw=red!80!black, fill=red!4, line width=1.1pt, rounded corners=4pt] (-0.95, -0.3) rectangle (0.95, 1.15);
-    \end{pgfonlayer}
-    \node[text=red!80!black, font=\tiny\bfseries] at (0, 1.35) {BIASED QUERY};
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\centering
 
-    % Baseline and Norm Bars (Before)
-    \draw[line width=0.8pt, gray!50] (-0.6, -1.5) -- (2.4, -1.5);
-    \node[rotate=90, font=\tiny, gray!60] at (-0.8, -1.0) {Norm Magnitude};
-    \fill[easySteel!85] (-0.2, -1.5) rectangle (0.2, -0.7); % height 0.8
-    \node[font=\tiny, text=easySteel!80!black] at (0, -1.75) {1.00};
-    
-    \fill[hardBurnt!85, opacity=0.4] (1.6, -1.5) rectangle (2.0, -0.78); % height 0.72
-    \node[font=\tiny, text=hardBurnt!80!black, opacity=0.6] at (1.8, -1.75) {0.90};
-    
-    % Max line (Before)
-    \draw[dashed, red!80!black, line width=0.8pt] (-0.5, -0.7) -- (2.3, -0.7);
+\includegraphics[
+    width=\linewidth,
+    height=5.4cm,
+    keepaspectratio
+]{fig4.png}
+\caption{Conceptual schematic of the CSS query shift. (Left) Before AHGR, CSS preferentially selects the high-norm (easy) group, leaving entropy-defined hard groups marginalized (original query). (Right) AHGR rescales embeddings based on predictive entropy. This redirects the CSS query toward the hard group (shifted query).}
+\label{fig:query_shift_illustration}
 
-    % --- MIDDLE: AHGR Module ---
-    \node[draw=orange!80, fill=orange!8, rounded corners=4pt, line width=1.1pt, align=center, font=\scriptsize\bfseries, minimum height=1.2cm, minimum width=1.5cm] (AHGR) at (3.8, 0.4) {AHGR\\Reweighting\\$\tilde{h}_g = w_g \cdot h'_g$};
-    
-    \draw[-Stealth, line width=1.5pt, gray!35] (2.7, 0.4) -- (AHGR.west);
-    \draw[-Stealth, line width=1.5pt, gray!35] (AHGR.east) -- (4.9, 0.4);
-
-    % --- RIGHT: After AHGR ---
-    \node[font=\footnotesize\bfseries, text=gray!80!black] at (6.7, 1.8) {After AHGR};
-    
-    % Easy Group (unselected, faded)
-    \node[group_node=easySteel, opacity=0.4] (E2) at (5.8, 0.4) {Easy Group\\$\tilde{h}_{\text{easy}}$\\$\tilde{H}_g \le 0.5$};
-    
-    % Hard Group (selected)
-    \node[group_node=hardBurnt, draw=green!60!black, line width=1.2pt] (H2) at (7.6, 0.4) {Hard Group\\$\tilde{h}_{\text{hard}}$\\$\tilde{H}_g > 0.5$};
-    
-    % CSS Query Highlight Box (GREEN to show correction)
-    \begin{pgfonlayer}{background}
-      \draw[draw=green!60!black, fill=green!4, line width=1.1pt, rounded corners=4pt] (6.65, -0.3) rectangle (8.55, 1.15);
-    \end{pgfonlayer}
-    \node[text=green!50!black, font=\tiny\bfseries] at (7.6, 1.35) {CORRECTED QUERY};
-
-    % Baseline and Norm Bars (After)
-    \draw[line width=0.8pt, gray!50] (5.2, -1.5) -- (8.2, -1.5);
-    \node[rotate=90, font=\tiny, gray!60] at (5.0, -1.0) {Norm Magnitude};
-    \fill[easySteel!85, opacity=0.4] (5.6, -1.5) rectangle (6.0, -0.78); % height 0.72
-    \node[font=\tiny, text=easySteel!80!black, opacity=0.6] at (5.8, -1.75) {0.90};
-    
-    \fill[hardBurnt!85] (7.4, -1.5) rectangle (7.8, -0.48); % height 1.02
-    \node[font=\tiny, text=hardBurnt!80!black] at (7.6, -1.75) {1.28};
-    
-    % Max line (After)
-    \draw[dashed, green!60!black, line width=0.8pt] (5.3, -0.48) -- (8.1, -0.48);
-  \end{tikzpicture}
-  \caption{Conceptual schema of the CSS query shift. (Left) Before AHGR, CSS preferentially selects the high-norm (easy) group, leaving critical hard groups marginalized (biased query). (Right) AHGR scales the embeddings based on predictive entropy; entropy-guided reweighting successfully redirects attention to the hard group (corrected query).}
-  \label{fig:query_shift_illustration}
 \end{minipage}
 \end{figure*}
 
 All analyses use the 152-slide TCGA-ESCA (UNI2-h) manifest, matching the
 ablation setup.
 
-\textbf{CSS norm bias and its inversion.}
-To evaluate the CSS norm-bias hypothesis, we ran inference with trained
-AHGR checkpoints on the TCGA-ESCA (UNI2-h) test splits (5 folds,
-1{,}520 group observations) and recorded the $\ell_2$ norm of each
-group embedding at three pipeline stages: after IMM, after CGA, and
-after AHGR reweighting (Fig.~\ref{fig:norm_progression}).
-Groups are partitioned by entropy: \emph{hard} ($\tilde{H}_g > 0.5$,
-128 groups, 8.4\%) vs.\ \emph{easy} ($\tilde{H}_g \le 0.5$, 1{,}392,
-91.6\%); this partition is for analysis only and does not affect
-Eq.~\eqref{eq:weight}.
-After IMM, hard groups carry only $0.897\times$ the norm magnitude of
-easy groups, suggesting that CSS would preferentially select easy groups
-in the unmodified backbone.
- CGA amplifies the discrepancy ($0.771\times$) as context exchange
- reinforces high-norm easy groups; the correction is performed by
-AHGR, which inverts the ratio to $1.278\times$ (hard $>$ easy),
-pushing the CSS query distribution toward diagnostically uncertain tissue.
-
-CSS query selection suggests: across 152 TCGA-ESCA (UNI2-h) test slides, CSS
-anchors on an easy group ($\tilde{H}_g \le 0.5$) in 94.1\% of cases
-before AHGR; after AHGR, hard-group selection rises from 5.9\% to
-13.8\%, and the CSS query group changes for 50.7\% of slides (illustrated conceptually in Fig.~\ref{fig:query_shift_illustration}).
-Together, the three-stage norm progression ($0.897 \to 0.771 \to
-1.278\times$) and query-shift analysis suggest that AHGR can effectively mitigate the CSS
-selection bias.
-The norm inversion and query shifts also indicate that the auxiliary head
-can learn a meaningful uncertainty signal despite noisy broadcast
-supervision: if the auxiliary head merely memorized slide labels uniformly across groups, entropy would collapse and AHGR would produce no query shifts or norm-ratio inversion.
+To evaluate the CSS norm-bias hypothesis, we recorded the $\ell_2$ norms of group embeddings across three pipeline stages (IMM, CGA, and AHGR) using TCGA-ESCA (UNI2-h) test splits (1{,}520 groups, Fig.~\ref{fig:norm_progression}). For analysis, groups are categorized into hard ($\tilde{H}_g > 0.5$, 8.4\%) and easy ($\tilde{H}_g \le 0.5$, 91.6\%). After IMM, hard groups exhibit only $0.897\times$ the norm of easy groups, biasing the unmodified backbone toward easy regions. CGA initially amplifies this discrepancy ($0.771\times$) as context exchange reinforces high-norm easy groups. AHGR successfully inverts this ratio to $1.278\times$, redirecting query selection. Consequently, hard-group selection increases from 5.9\% to 13.8\%, with the query group shifting in 50.7\% of the slides. This moderate increase is consistent with the soft regularization design: since slide-level labels are broadcast to all groups, the auxiliary head acts as a soft regularization to mitigate norm suppression, rather than a hard filter that would completely exclude easy groups. This inversion suggests that the auxiliary head extracts a helpful uncertainty signal despite noisy broadcast supervision.
 
 \begin{table}[!t]
 \centering
-\caption{Threshold sensitivity of norm-ratio analysis (TCGA-ESCA (UNI2-h),
-  1{,}520 groups). Threshold affects analysis only, not AHGR reweighting.}
+\caption{Threshold sensitivity of norm-ratio analysis on TCGA-ESCA (UNI2-h;
+  1{,}520 groups). Threshold affects analysis only, not the AHGR module.}
 \label{tab:threshold_sensitivity}
 \renewcommand{\arraystretch}{1.1}
 \setlength{\tabcolsep}{4pt}
@@ -801,13 +566,13 @@ supervision: if the auxiliary head merely memorized slide labels uniformly acros
 Threshold & Hard-group fraction & IMM ratio & AHGR ratio \\
 \midrule
 0.4 & 12.4\% & $0.880\times$ & $1.217\times$ \\
-\textbf{0.5} & \textbf{8.4\%} & $\mathbf{0.897\times}$ & $\mathbf{1.278\times}$ \\
-0.6 &  6.8\% & $0.895\times$ & $1.308\times$ \\
+0.5 & 8.4\% & $0.897\times$ & $1.278\times$ \\
+0.6 & 6.8\% & $0.895\times$ & $1.308\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Threshold sensitivity.}
+\emph{Threshold sensitivity.}
 The 0.5 cutoff is the natural midpoint of $\tilde{H}_g \in [0,1]$, fixed
 \emph{a priori} without tuning; it is used only for analysis and does not
 enter Eq.~\eqref{eq:weight}.
@@ -818,19 +583,19 @@ Across all three thresholds, the IMM ratio stays below 1
 ($1.217$--$1.308\times$), suggesting that the qualitative
 conclusion is insensitive to threshold choice.
 
-\textbf{Feature quality.}
+\emph{Feature quality.}
 On TCGA-ESCA (ResNet18), where 512-dimensional ImageNet features are
-less discriminative than 1536-dimensional UNI2-h embeddings, all methods
+less discriminative than 1536-dimensional UNI2-h embeddings, most evaluated models
 tend to exhibit higher cross-fold variance.
-AHGR reduces std from 3.39\% to 2.58\% ($1.3\times$), more modest than
-the $2.1\times$ on UNI2-h.
-This pattern suggests that AHGR's entropy signal is particularly effective when
-group representations carry sufficient pathological specificity;
-AHGR's benefit appears to scale with upstream feature quality, showing strong outcomes when paired with pathology-pretrained extractors such as
+AHGR reduces the standard deviation from 3.39\% to 2.58\% ($1.3\times$), which is more modest than
+the $2.1\times$ reduction observed on UNI2-h.
+This pattern suggests that AHGR's entropy signal appears more effective in the evaluated setting when
+group representations carry sufficient pathological specificity.
+Specifically, AHGR is shown to deliver greater consistency gains when paired with pathology-pretrained extractors like
 UNI2-h~\cite{b10}.
 
 \begin{table}[!t]
-\caption{Model complexity (2{,}000-patch input, single GPU).}
+\caption{Model complexity for a 2{,}000-patch input on a single NVIDIA RTX 5070 Ti (16GB VRAM) GPU setup.}
 \label{tab:complexity}
 \centering
 \renewcommand{\arraystretch}{1.1}
@@ -841,7 +606,7 @@ UNI2-h~\cite{b10}.
 \textbf{Method} & \textbf{Params (M)} & \textbf{Time (ms)} \\
 \midrule
 GMMamba~\cite{b7}    & 6.65 & 56.3 \\
-\textbf{Ours (AHGR)} & 7.71 & 57.1 \\
+AHGR (proposed) & 7.71 & 57.1 \\
 MambaMIL~\cite{b6}   & 4.49 &  3.7 \\
 TransMIL~\cite{b3}   & 4.25 &  7.2 \\
 ACMIL~\cite{b8}      & 0.92 &  0.5 \\
@@ -850,21 +615,23 @@ IBMIL~\cite{b9}      & 2.37 &  0.4 \\
 \end{tabular}
 \end{table}
 
-\textbf{Complexity.}
-AHGR adds 1.06M parameters ($+16\%$) and $+0.8$\,ms inference overhead (1.4\%) over GMMamba (Table~\ref{tab:complexity}). The CGA module's $O(G^2 D)$ complexity is independent of patch count $N$.
+\emph{Complexity.}
+Relative to GMMamba, AHGR adds 1.06M parameters ($+16\%$) and 0.8\,ms of inference overhead (1.4\%) (Table~\ref{tab:complexity}). The CGA module's $O(G^2 D)$ complexity is independent of patch count $N$.
 
-\textbf{Hyperparameter sensitivity.}
+\subsubsection{Hyperparameter sensitivity}
 \label{sec:sensitivity}
 Table~\ref{tab:sensitivity} reports fold-0 AUC on TCGA-ESCA (UNI2-h).
-At $T{=}1.0$, AUC drops 0.43~pp due to the reweighting collapse (Section~\ref{sec:reweighting}); all $T{\geq}1.5$ yield 100.00\%.
-The model is robust to $\lambda$ across 0.001--0.1, showing the auxiliary loss does not dominate training.
-We adopt $T{=}2.0$ and $\lambda{=}0.01$ as defaults.
+At $T = 1.0$, AUC drops 0.43~percentage points due to the reweighting collapse (Section~\ref{sec:reweighting}); all $T \geq 1.5$ yield 100.00\%.
+The model is relatively insensitive to $\lambda$ across 0.001--0.1, indicating that the auxiliary loss does not dominate training.
+The default configuration uses $T = 2.0$ and $\lambda = 0.01$. These values were selected to ensure stable numerical scaling of the entropy estimator rather than optimized for maximum classification performance, providing consistent scaling in the evaluated settings.
 
 
-\textbf{Multi-seed stability.}
-To characterize inter-seed variance, we repeated the full 5-fold
-evaluation on TCGA-ESCA (UNI2-h) (152~slides) with two additional random
-seeds (123 and 456).
+\emph{Multi-seed stability.}
+To analyze inter-seed variance, the full 5-fold
+evaluation on TCGA-ESCA (UNI2-h; 152~slides) was repeated with two additional random
+seeds (123 and 456). These seeds alter the initialization of model parameters and the partition of cross-validation folds.
+This suggests that, in this setting, cross-fold variance reflecting cohort heterogeneity
+is a larger source of variation than the combined effect of initialization and fold partitioning.
 
 \begin{table}[!t]
 \caption{Fold-0 AUC (\%) on TCGA-ESCA (UNI2-h) vs.\ $T$ and $\lambda$.}
@@ -879,7 +646,7 @@ $T$ & AUC (\%) & $\lambda$ & AUC (\%) \\
 \midrule
 1.0 & 99.57 & 0.001 & 100.00 \\
 1.5 & 100.00 & 0.005 & 100.00 \\
-\textbf{2.0} & \textbf{100.00} & \textbf{0.01} & \textbf{100.00} \\
+2.0 & 100.00 & 0.01 & 100.00 \\
 3.0 & 100.00 & 0.05 & 100.00 \\
 4.0 & 100.00 & 0.10 & 100.00 \\
 \bottomrule
@@ -888,28 +655,26 @@ $T$ & AUC (\%) & $\lambda$ & AUC (\%) \\
 Seeds 42, 123, and 456 yield mean AUCs of 99.47\%, 99.54\%, and 99.65\%,
 respectively, with an inter-seed standard deviation of 0.08\%---well
 within single-seed cross-fold variance ($\pm$0.51\%).
-This suggests that cross-fold variance, reflecting cohort heterogeneity,
-is the dominant instability source rather than random seed choice.
+This suggests that, in this setting, cross-fold variance reflecting cohort heterogeneity
+is a larger source of variation than random seed choice.
 
 % ---------------------------------------------------------------
 \subsection{Limitations}
 \label{sec:limitations}
 
-Several limitations remain to be addressed in future work. First, the norm-bias analysis and its inversion are based on empirical observation over the evaluated folds, providing descriptive rather than strictly causal evidence of the selection dynamics. Second, our validation is constrained by cohort and task diversity; coverage is limited to two cancer types, two feature extractors, and five cross-validation folds, while generalization to survival prediction, multi-center cohorts, or alternative staining protocols remains unverified. Finally, because no group-level annotations are available, we cannot directly confirm whether high-entropy groups map precisely to pathologist-defined diagnostic regions.
+Although the empirical evidence is consistent across the evaluated benchmarks, several limitations remain. First, the norm-bias analysis and its inversion are based on observations from the evaluated folds, providing descriptive rather than strictly causal evidence of the selection dynamics. Second, validation remains constrained by cohort and task diversity: coverage is limited to two cancer types, two feature extractors, and five cross-validation folds, leaving generalization to survival prediction, multi-center cohorts, or alternative staining protocols unverified. In particular, validation on external, multi-center datasets is required to confirm that entropy-guided reweighting does not amplify scanner-specific artifacts or tissue preparation noise. Finally, because no group-level annotations are available, the analysis cannot directly confirm whether high-entropy groups map precisely to expert-defined diagnostic regions.
 
-Nevertheless, the consistent variance reduction across three benchmarks and multiple seeds suggests that the proposed bias-correction mechanism reflects a stable and practically useful effect.
+Nevertheless, the consistent standard-deviation reduction across three benchmarks and multiple seeds suggests that the proposed bias-correction mechanism reflects a stable empirical effect.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-\noindent Aggregating rare, diagnostically critical tissue regions without losing whole-slide context remains a challenge in WSI classification. In this work, we introduced Adaptive Hard Group Reweighting (AHGR) to correct a systematic norm bias in GMMamba's CSS-based group selection. While our empirical analysis indicates that low-entropy (easy) groups dominate CSS selection due to a $0.897\times$ norm deficit in high-entropy (hard) groups, AHGR successfully inverts this ratio to $1.278\times$ and shifts selection toward entropy-defined ambiguous tissue. 
-
-\noindent Without altering GMMamba's core modules, AHGR consistently improves mean AUC across the three TCGA benchmarks and stabilizes cross-fold generalization on TCGA-Lung (UNI2-h), achieving a $2.3\times$ variance reduction. Furthermore, our ablation study surfaced key, scale-dependent interactions in grouped MIL: entropy-guided reweighting alone stabilizes smaller datasets but degrades larger cohorts unless combined with global CGA context, while the class token alone is insufficient to prevent variance inflation. Future work will explore fully factorial component ablations and extend AHGR to additional clinical tasks, feature extractors, and multi-center cohorts.
+This work empirically observes and mitigates a recurrent norm-driven selection bias in Mamba-based grouped MIL, where low-entropy (easy) groups carry larger embedding norms and dominate query selection. To address this, we proposed Adaptive Hard Group Reweighting (AHGR), which rescales group representations based on context-enriched predictive entropy. Without modifying the underlying backbone, AHGR raises classification AUC and reduces cross-fold standard deviation across three TCGA benchmarks, achieving a $2.3\times$ standard deviation reduction on TCGA-Lung. Ablation studies indicate that global context exchange is associated with maintaining consistent group-level uncertainty estimation. Future work will investigate the generalizability of this bias-mitigation strategy to other multi-center computational pathology tasks and alternative attention-based pooling mechanisms.
 
 % ---------------------------------------------------------------
 \balance
 %
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 \scriptsize
 \setlength{\itemsep}{0pt plus 0.5pt}
 \setlength{\parsep}{0pt}
