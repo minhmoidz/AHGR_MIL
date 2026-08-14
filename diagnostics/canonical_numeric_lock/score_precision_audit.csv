@@ -1,0 +1,4 @@
+score_type,exact_ties,exact_zeros,exact_ones,slide_auroc
+float32_probability,474,0,473,0.9344985875706213
+float64_probability,376,0,351,0.942152924905838
+m_pred_raw_logit,0,0,0,0.9436425965160076

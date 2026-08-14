@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Performance of Candidate E across TCGA Datasets (5-Fold CV)}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Dataset / Setting} & \textbf{Accuracy} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{ECE} & \textbf{NLL} & \textbf{Brier} \\
+\midrule
+TCGA-ESCA (Ours) & 84.80\% & 0.9356 & 0.9593 & 0.0405 & 0.3539 & 0.1049 \\
+TCGA-Lung (Ours) & 90.93\% & 0.9576 & 0.9670 & 0.0310 & 0.2547 & 0.0731 \\
+TCGA-RCC (Ours) & 76.67\% & 0.9242 & 0.8884 & 0.1371 & 0.5303 & 0.2979 \\
+Ablation (-Cal) ESCA & 85.90\% & 0.9468 & 0.9599 & 0.0900 & 0.3344 & 0.1079 \\
+Ablation (-Dis) ESCA & 87.18\% & 0.9404 & 0.9592 & 0.0522 & 0.3530 & 0.0949 \\
+\bottomrule
+\end{tabular}
+\end{table}

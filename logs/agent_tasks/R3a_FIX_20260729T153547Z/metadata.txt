@@ -1,0 +1,5 @@
+started_at=2026-07-29T15:35:47Z
+cwd=/home/minhtt/Gmmamba_ours
+command=python scripts/agent_r3a_legacy_replay.py
+finished_at=2026-07-29T15:35:50Z
+exit_code=0

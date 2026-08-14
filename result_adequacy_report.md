@@ -1,0 +1,1 @@
+research_os/result_adequacy_report.md

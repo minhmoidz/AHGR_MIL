@@ -1,0 +1,12 @@
+{
+  "dataset": "TCGA-RCC_Sample",
+  "fold": 2,
+  "best_val_auroc": 1.0,
+  "test_auroc": NaN,
+  "test_auprc": 0.6666666666666666,
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "test_ece10": 0.18002963562806445,
+  "test_nll": 0.2226439842905271,
+  "test_brier": 0.08707628454929695
+}

@@ -130,7 +130,8 @@ def main():
     val_loader = DataLoader(val_ds, 1, shuffle=False, num_workers=args.num_workers)
     test_loader = DataLoader(test_ds, 1, shuffle=False, num_workers=args.num_workers)
 
-    best_val_auc = -1.0
+    # Standardized selection: joint val_auc + val_f1, gate epoch >= 15
+    best_joint = -1.0
     log_path = os.path.join(args.output_dir, "train.log")
     with open(log_path, "w") as f:
         f.write(f"MambaMIL TCGA-ESCA fold={args.fold} feat_dim={feat_dim}\n")
@@ -154,8 +155,8 @@ def main():
         print(log_line.strip(), flush=True)
         with open(log_path, "a") as f:
             f.write(log_line)
-        if val_auc > best_val_auc:
-            best_val_auc = val_auc
+        if epoch >= 15 and (val_f1 + val_auc) > best_joint:
+            best_joint = val_f1 + val_auc
             torch.save(model.state_dict(), os.path.join(args.output_dir, "best_model.pth"))
 
     print("[MambaMIL] Testing best checkpoint...", flush=True)

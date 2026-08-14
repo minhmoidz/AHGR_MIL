@@ -1,0 +1,5 @@
+started_at=2026-07-29T15:34:10Z
+cwd=/home/minhtt/Gmmamba_ours
+command=pytest CandidateA_Rebuild/tests/test_candidate_a_rebuild_contract.py
+finished_at=2026-07-29T15:34:11Z
+exit_code=0

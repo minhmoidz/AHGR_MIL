@@ -1,0 +1,57 @@
+{
+  "TCGA-ESCA (Ours)": {
+    "accuracy": 0.848,
+    "macro_f1": 0.843141139951126,
+    "ece10_toplabel": 0.04049653511866931,
+    "brier": 0.10493752023682924,
+    "brier_definition": "binary_positive_class",
+    "nll": 0.3538631417845874,
+    "clipped_probability_count": 0,
+    "auroc": 0.9355764214919146,
+    "auprc": 0.9593438753602853
+  },
+  "TCGA-Lung (Ours)": {
+    "accuracy": 0.9092664092664092,
+    "macro_f1": 0.903066932629408,
+    "ece10_toplabel": 0.03104550254434115,
+    "brier": 0.07311450511094825,
+    "brier_definition": "binary_positive_class",
+    "nll": 0.2546773810117385,
+    "clipped_probability_count": 0,
+    "auroc": 0.9576251235933895,
+    "auprc": 0.9669864336582218
+  },
+  "TCGA-RCC (Ours)": {
+    "accuracy": 0.7666666666666667,
+    "macro_f1": 0.7527777777777778,
+    "ece10_toplabel": 0.13709292566666662,
+    "brier": 0.2979461332405089,
+    "brier_definition": "multiclass_class_sum",
+    "nll": 0.5302699948347156,
+    "clipped_probability_count": 0,
+    "auroc": 0.9242100184555427,
+    "auprc": 0.8883772950077296
+  },
+  "Ablation (-Cal) ESCA": {
+    "accuracy": 0.8589743589743589,
+    "macro_f1": 0.854945054945055,
+    "ece10_toplabel": 0.09002905417209825,
+    "brier": 0.10785778740221097,
+    "brier_definition": "binary_positive_class",
+    "nll": 0.33440144407992933,
+    "clipped_probability_count": 0,
+    "auroc": 0.9468013468013468,
+    "auprc": 0.9599324576366706
+  },
+  "Ablation (-Dis) ESCA": {
+    "accuracy": 0.8717948717948718,
+    "macro_f1": 0.8668714797747056,
+    "ece10_toplabel": 0.052171046576847506,
+    "brier": 0.09488991303093786,
+    "brier_definition": "binary_positive_class",
+    "nll": 0.35302529308240366,
+    "clipped_probability_count": 0,
+    "auroc": 0.9404040404040404,
+    "auprc": 0.9592346233943748
+  }
+}

@@ -1,0 +1,16 @@
+dataset,mode,seed,fold,n_slides,n_patients,n_pos,n_neg,degenerate
+TCGA-ESCA,baseline,42,0,31,31,18,13,False
+TCGA-ESCA,baseline,42,1,32,32,18,14,False
+TCGA-ESCA,baseline,42,2,31,31,17,14,False
+TCGA-ESCA,baseline,42,3,31,31,18,13,False
+TCGA-ESCA,baseline,42,4,31,31,19,12,False
+TCGA-ESCA,hier,42,0,31,31,18,13,False
+TCGA-ESCA,hier,42,1,32,32,18,14,False
+TCGA-ESCA,hier,42,2,31,31,17,14,False
+TCGA-ESCA,hier,42,3,31,31,18,13,False
+TCGA-ESCA,hier,42,4,31,31,19,12,False
+TCGA-ESCA,ier,42,0,31,31,18,13,False
+TCGA-ESCA,ier,42,1,32,32,18,14,False
+TCGA-ESCA,ier,42,2,31,31,17,14,False
+TCGA-ESCA,ier,42,3,31,31,18,13,False
+TCGA-ESCA,ier,42,4,31,31,19,12,False

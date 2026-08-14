@@ -1,0 +1,25 @@
+{
+  "artifact_id": "direct-root-lung647-gmmamba-fold4",
+  "checkpoint_path": "/home/minhtt/Gmmamba_ours/results/GMMamba/TCGA-Lung/fold_4/best_model.pth",
+  "checkpoint_sha256": "da956ae1612b94ce990e95e222dc0580879be671c9c2fdf92318b871a0bf8b3b",
+  "env": "gmmamba",
+  "fold": 4,
+  "method": "GMMamba",
+  "protocol_id": "direct-root-lung647",
+  "python_version": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "replay_output_sha256": "db49c688ac9a9efb592761318ff147dcec64c0d695d82706176fb77c793f3b5e",
+  "replay_result": {
+    "label_mismatches": 0,
+    "max_probability_abs_diff": 1.1102230246251565e-16,
+    "mean_probability_abs_diff": 4.677113697414406e-17,
+    "prediction_mismatches": 0,
+    "replay_rows": 129,
+    "saved_rows": 129,
+    "status": "READY"
+  },
+  "saved_test_sha256": "db49c688ac9a9efb592761318ff147dcec64c0d695d82706176fb77c793f3b5e",
+  "split_sha256": "58d315c03aa6ac5a06ba0db84a78719123130821a9263dfb02335e55fc685002",
+  "timestamp": "2026-07-21T21:20:05.832902+00:00",
+  "torch_version": "2.4.0+cu121",
+  "validation_output_sha256": "a03a70933fa07ff2a4b694de9654188fd42bedb9243e51c18c4d1a0c65528556"
+}

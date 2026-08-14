@@ -1,0 +1,2 @@
+method	dataset	protocol_id	n_folds	mean_temperature	min_temperature	max_temperature	pooled_nll_before	pooled_nll_after	pooled_ece10_before	pooled_ece10_after	pooled_brier_before	pooled_brier_after	pooled_auroc	pooled_auprc	pooled_accuracy	pooled_macro_f1
+Ours-GMMamba	TCGA-Lung	direct-root-lung647	5	3.8051304798297187	2.0731961456693484	7.4844068987836705	0.264530933089414	0.3725767805037869	0.0446086286047511	0.16788686182566231	0.06911049230479147	0.10517404921551632	0.9398667954444847	0.9615824219049816	0.9180834621329211	0.9132981883920557

@@ -1,0 +1,12 @@
+{
+  "dataset": "TCGA-Lung",
+  "fold": 3,
+  "best_val_auroc": 0.96175,
+  "test_auroc": 0.9470886075949367,
+  "test_auprc": 0.9717837226856529,
+  "test_accuracy": 0.8837209302325582,
+  "test_macro_f1": 0.873900293255132,
+  "test_ece10": 0.08717260180517683,
+  "test_nll": 0.32703248584165323,
+  "test_brier": 0.0966166534932661
+}

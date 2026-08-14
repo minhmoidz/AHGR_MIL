@@ -1,0 +1,121 @@
+dataset	protocol_id	method_a	method_b	metric	coverage	observed_delta_a_minus_b	ci_low	ci_high	valid_replicates
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	aurc		-0.058784376862	-0.126293722627	-0.00625632752465	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.7	-0.0181818181818	-0.0454545454545	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.8	-0.024	-0.072	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.9	-0.0496453900709	-0.106382978723	-0.0141843971631	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.95	-0.0738255033557	-0.120805369128	-0.0335570469799	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	nll		-0.802347153312	-1.46871644752	-0.331475838303	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	ece10_toplabel		-0.0937780041449	-0.133007886401	-0.0553415629758	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	brier		-0.065720436929	-0.100918074377	-0.0365885264666	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	aurc		-0.0145832698052	-0.0397530701169	0.00661291027681	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.7	0	-0.0363636363636	0.0363636363636	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.8	-0.024	-0.072	0.016	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.9	-0.0567375886525	-0.0992907801418	-0.00709219858156	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.95	-0.0536912751678	-0.10067114094	-0.0134228187919	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	nll		-0.0831672734234	-0.171124744453	0.0137399072451	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	ece10_toplabel		-0.00478809187226	-0.060267083591	0.0228960913045	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	brier		-0.0320271328056	-0.0581601901123	-0.00261767661368	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	aurc		-0.0326978067479	-0.0702583748894	-0.00774555633897	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.7	-0.0181818181818	-0.0454545454545	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.8	-0.032	-0.064	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.9	-0.0283687943262	-0.0567375886525	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.95	-0.0201342281879	-0.0536912751678	0.00671140939597	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	nll		-0.335803892978	-0.630745885892	-0.0963703934581	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	ece10_toplabel		-0.0325933487364	-0.0717321843983	-0.00340903945188	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	brier		-0.0205271469935	-0.050428294298	0.00777205600216	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	aurc		-0.014251830663	-0.0400408887651	0.00576545234227	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.7	-0.00909090909091	-0.0454545454545	0.0272727272727	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.8	-0.008	-0.04	0.024	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.9	-0.0354609929078	-0.0709219858156	0	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.95	-0.0469798657718	-0.0872483221477	-0.0134228187919	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	nll		-0.103299914456	-0.17680539919	-0.016047018544	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	ece10_toplabel		-0.0525955778007	-0.102565502263	-0.00520332279647	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	brier		-0.0346869598769	-0.0565276932525	-0.0098496027673	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	aurc		-0.0365307359202	-0.0968001719819	-0.0014317707145	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.7	-0.0181818181818	-0.0454545454545	0.0181818181818	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.8	-0.032	-0.064	-0.008	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.9	-0.0141843971631	-0.0425531914894	0.0141843971631	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.95	-0.00671140939597	-0.0402684563758	0.0134228187919	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	nll		-0.205399867247	-0.405417381034	-0.0428811379538	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	ece10_toplabel		-0.0395941442213	-0.07299542953	-0.00991275793634	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	brier		-0.0177632401498	-0.0450923333576	0.00591394965108	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	aurc		-0.0473718837827	-0.111252492839	-0.00426792427182	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.7	-0.0363636363636	-0.0818181818182	0.00909090909091	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.8	-0.056	-0.096	-0.008	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.9	-0.063829787234	-0.113475177305	-0.0212765957447	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.95	-0.0805369127517	-0.127516778523	-0.0335570469799	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	nll		-0.286203172548	-0.428742232073	-0.150279842464	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	ece10_toplabel		-0.160003982262	-0.215489684885	-0.0859855347605	2000
+TCGA-ESCA	direct-root-esca156	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	brier		-0.0940102022185	-0.122827180429	-0.0617855573466	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	aurc		0.001483721216	-0.0104507337873	0.0195191167729	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.7	0	-0.0280373831776	0.0280373831776	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.8	0	-0.0245901639344	0.0245901639344	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.9	-0.00729927007299	-0.029197080292	0.014598540146	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.95	-0.0206896551724	-0.0551724137931	0.0137931034483	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	nll		-0.066081693192	-0.122410785039	0.00285892738165	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	ece10_toplabel		-0.0508593774445	-0.0865155975765	-0.0203334052191	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	brier		-0.0200061433586	-0.038454948599	0.000444412579789	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	aurc		0.000637400332032	-0.0106646884704	0.0182263702913	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.7	0	-0.018691588785	0.0280373831776	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.8	-0.00819672131148	-0.0327868852459	0.016393442623	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.9	-0.014598540146	-0.0510948905109	0.014598540146	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.95	-0.0275862068966	-0.0620689655172	0	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	nll		-0.0338779582213	-0.0909554144892	0.0298212132826	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	ece10_toplabel		-0.00439771543655	-0.0429068309119	0.0166705227016	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	brier		-0.0161036868887	-0.0351432278362	0.00283017128782	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	aurc		-0.0202596983233	-0.0457306381783	0.00427925090947	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.7	-0.0280373831776	-0.0747663551402	0.00934579439252	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.8	-0.0409836065574	-0.0737704918033	0	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.9	-0.0583941605839	-0.102189781022	-0.014598540146	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.95	-0.0551724137931	-0.103448275862	-0.0137931034483	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	nll		-0.239900696772	-0.304759782636	-0.163552777637	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	ece10_toplabel		-0.144253094883	-0.185342504053	-0.0946277067143	2000
+TCGA-ESCA-152	direct-root-esca152	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	brier		-0.0745879839875	-0.0965602753875	-0.0508500368887	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	aurc		0.0120362362857	-0.00804353995411	0.0316961308095	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.7	0.0110375275938	-0.00883002207506	0.0309050772627	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.8	0.003861003861	-0.015444015444	0.023166023166	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.9	0.00857632933105	-0.0102915951973	0.0274442538593	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	risk	0.95	0.00325203252033	-0.0146341463415	0.0227642276423	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	nll		-0.328195308475	-0.5596330736	-0.127401675508	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	ece10_toplabel		-0.0164586577603	-0.0362375314094	0.000959656861468	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	GMMamba	brier		0.00135661970312	-0.0148790376606	0.0184083254068	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	aurc		0.023867679761	0.00882780897478	0.0412822657051	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.7	0.0242825607064	0.00883002207506	0.0441501103753	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.8	0.011583011583	-0.003861003861	0.0289575289575	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.9	0.0102915951973	-0.00514579759863	0.0274442538593	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	risk	0.95	0.00650406504065	-0.00979674796748	0.0243902439024	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	nll		0.028053843577	-0.0367537670137	0.0913137193823	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	ece10_toplabel		0.00860521083778	-0.0119782725149	0.0250341904641	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	ACMIL	brier		0.0106207526977	-0.00439816469584	0.0258728852963	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	aurc		0.0247805227633	0.0092629763251	0.0425801297774	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.7	0.0309050772627	0.0154525386313	0.046357615894	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.8	0.019305019305	0.0019305019305	0.0328185328185	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.9	0.0102915951973	-0.00690394511149	0.0240137221269	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	risk	0.95	0.00162601626016	-0.0146341463415	0.0227642276423	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	nll		-0.052163023458	-0.134672357359	0.0290093224488	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	ece10_toplabel		-0.00672034361529	-0.0289815620353	0.00898596889318	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	MambaMIL	brier		0.00578642275253	-0.0108207922841	0.0215744929454	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	aurc		0.0205811856193	0.00587994099388	0.0372147136853	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.7	0.0242825607064	0.00883002207506	0.0441501103753	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.8	0.0135135135135	-0.0019305019305	0.0328185328185	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.9	0.00514579759863	-0.0137221269297	0.0205831903945	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	risk	0.95	-0.00650406504065	-0.0243902439024	0.0130081300813	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	nll		0.0472069592365	-0.0046660744729	0.100530423509	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	ece10_toplabel		0.0268317403434	0.00313799641472	0.0416505744141	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	DSMIL	brier		0.00618429687316	-0.00911966552697	0.0212202829556	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	aurc		-0.00185862506692	-0.0239616374443	0.021590710998	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.7	0.00220750551876	-0.0198675496689	0.0242825607064	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.8	-0.00772200772201	-0.0250965250965	0.0135135135135	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.9	-0.00343053173242	-0.0240137221269	0.0137221269297	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	risk	0.95	-0.00813008130081	-0.0276422764228	0.0113821138211	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	nll		-0.321292701428	-0.483027211461	-0.164868544677	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	ece10_toplabel		-0.0274018351423	-0.050280985277	-0.00622116512021	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	TransMIL	brier		-0.00634402373938	-0.0251881995741	0.0126988450765	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	aurc		-0.0221504874368	-0.0432476560052	-0.00122150360821	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.7	-0.0485651214128	-0.075055187638	-0.0198675496689	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.8	-0.0444015444015	-0.0694980694981	-0.019305019305	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.9	-0.0394511149228	-0.065180102916	-0.0171526586621	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	risk	0.95	-0.0390243902439	-0.0634146341463	-0.0162601626016	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	nll		-0.0962576941774	-0.154594840785	-0.0359602043255	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	ece10_toplabel		-0.0316360415034	-0.0614767033501	-0.00531334692661	2000
+TCGA-Lung	direct-root-lung647	Ours-GMMamba/v_temp2_cga_ls_cls	IBMIL	brier		-0.0337839400277	-0.0519671868845	-0.0157436970648	2000

@@ -1,0 +1,32 @@
+# canonical splits (splits/canonical/TCGA-Lung/*)
+fe49ced81a33a6277314a7aa0ebd3a3a  splits/canonical/TCGA-Lung/fold_0.csv
+6aed76a1c393c684aea377a580a8d91c  splits/canonical/TCGA-Lung/fold_1.csv
+f502b4240609084874ba0483bd19d26e  splits/canonical/TCGA-Lung/fold_2.csv
+94489a3e6e46d9a765e65b1644cf7924  splits/canonical/TCGA-Lung/fold_3.csv
+d45a67d3421844bfee9c79797db73313  splits/canonical/TCGA-Lung/fold_4.csv
+
+# canonical checkpoints (Lung hier/ier/hier_identity best_model.pth)
+b4862ad1abe60452df85effcafe3d180  results/canonical/TCGA-Lung/hier_identity_seed42_fold0/best_model.pth
+9ab8b1cf8757fc2e90e1e9c4c27240b5  results/canonical/TCGA-Lung/hier_identity_seed42_fold1/best_model.pth
+26e300bddc18b772e4d9fcb99e15797a  results/canonical/TCGA-Lung/hier_identity_seed42_fold2/best_model.pth
+624c15c14e1708d318071c432bbee8ad  results/canonical/TCGA-Lung/hier_identity_seed42_fold3/best_model.pth
+d81598bbc401c1e26dee07f750fe8a8c  results/canonical/TCGA-Lung/hier_seed42_fold0/best_model.pth
+40437e42085062389d22e3a37714c513  results/canonical/TCGA-Lung/hier_seed42_fold1/best_model.pth
+70cfab99f286d51cbb58d2c651a2e3fc  results/canonical/TCGA-Lung/hier_seed42_fold2/best_model.pth
+c05941048e4269399722203d83737523  results/canonical/TCGA-Lung/hier_seed42_fold3/best_model.pth
+2c211fa629777c9fde0b7c78b02f4529  results/canonical/TCGA-Lung/hier_seed42_fold4/best_model.pth
+1d8ca184ebaa49b15ef6d6857f067c1e  results/canonical/TCGA-Lung/ier_seed42_fold0/best_model.pth
+23e2b487c07254c75bd1e096dc217e43  results/canonical/TCGA-Lung/ier_seed42_fold1/best_model.pth
+29fdce569c7216b9ed5c5b620ce4b78d  results/canonical/TCGA-Lung/ier_seed42_fold2/best_model.pth
+ee47d8aa3b11ece6e7ac7cd62864ef50  results/canonical/TCGA-Lung/ier_seed42_fold3/best_model.pth
+5cd995d3db76062d4ef25db84aec4f26  results/canonical/TCGA-Lung/ier_seed42_fold4/best_model.pth
+
+# canonical configs (config.yaml + provenance.yaml)
+617b0f143975f911f4640dcaa3c635a2  results/canonical/TCGA-Lung/hier_seed42_fold0/config.yaml
+c69c8a1acae59c227b6e61f58d5c7c32  results/canonical/TCGA-Lung/hier_seed42_fold0/provenance.yaml
+c418c00a74e5c60a0d370bf5bfb5f94e  results/canonical/TCGA-Lung/ier_seed42_fold0/config.yaml
+2887aa8c61c3a16e4dcc0aa28efc929f  results/canonical/TCGA-Lung/hier_identity_seed42_fold0/config.yaml
+
+# common_evaluator + .gitignore
+c5c60a928c9f100b2424bafa7d8a3c1b  common_evaluator.py
+df0840f417101dc5c74d80adffbae5a8  .gitignore

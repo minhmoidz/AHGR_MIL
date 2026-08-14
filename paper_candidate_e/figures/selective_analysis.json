@@ -1,0 +1,382 @@
+{
+  "ESCA_CE": {
+    "pooled_metrics": {
+      "auroc": 0.9363,
+      "brier": 0.0876,
+      "nll": 0.942
+    },
+    "selective_metrics": [
+      {
+        "selector": "max_confidence",
+        "coverage": 0.7,
+        "risk": 0.0642,
+        "aurc": 0.0523
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.8,
+        "risk": 0.0645,
+        "aurc": 0.0523
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.9,
+        "risk": 0.0643,
+        "aurc": 0.0523
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.95,
+        "risk": 0.0811,
+        "aurc": 0.0523
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.7,
+        "risk": 0.1193,
+        "aurc": 0.179
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.8,
+        "risk": 0.1129,
+        "aurc": 0.179
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.9,
+        "risk": 0.1071,
+        "aurc": 0.179
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.95,
+        "risk": 0.1014,
+        "aurc": 0.179
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.7,
+        "risk": 0.0642,
+        "aurc": 0.0477
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.8,
+        "risk": 0.0645,
+        "aurc": 0.0477
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.9,
+        "risk": 0.0643,
+        "aurc": 0.0477
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.95,
+        "risk": 0.0811,
+        "aurc": 0.0477
+      }
+    ],
+    "high_confidence_errors": [
+      {
+        "threshold": 0.9,
+        "n_above": 147,
+        "n_errors": 11,
+        "error_rate": 0.0748
+      },
+      {
+        "threshold": 0.95,
+        "n_above": 147,
+        "n_errors": 11,
+        "error_rate": 0.0748
+      }
+    ]
+  },
+  "ESCA_LS": {
+    "pooled_metrics": {
+      "auroc": 0.9522,
+      "brier": 0.0653,
+      "nll": 0.2569
+    },
+    "selective_metrics": [
+      {
+        "selector": "max_confidence",
+        "coverage": 0.7,
+        "risk": 0.0367,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.8,
+        "risk": 0.0484,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.9,
+        "risk": 0.0571,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.95,
+        "risk": 0.0541,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.7,
+        "risk": 0.0917,
+        "aurc": 0.1556
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.8,
+        "risk": 0.0887,
+        "aurc": 0.1556
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.9,
+        "risk": 0.0786,
+        "aurc": 0.1556
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.95,
+        "risk": 0.0743,
+        "aurc": 0.1556
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.7,
+        "risk": 0.0367,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.8,
+        "risk": 0.0484,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.9,
+        "risk": 0.0571,
+        "aurc": 0.0445
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.95,
+        "risk": 0.0541,
+        "aurc": 0.0445
+      }
+    ],
+    "high_confidence_errors": [
+      {
+        "threshold": 0.9,
+        "n_above": 146,
+        "n_errors": 8,
+        "error_rate": 0.0548
+      },
+      {
+        "threshold": 0.95,
+        "n_above": 131,
+        "n_errors": 7,
+        "error_rate": 0.0534
+      }
+    ]
+  },
+  "Lung_CE": {
+    "pooled_metrics": {
+      "auroc": 0.9416,
+      "brier": 0.0965,
+      "nll": 0.9033
+    },
+    "selective_metrics": [
+      {
+        "selector": "max_confidence",
+        "coverage": 0.7,
+        "risk": 0.042,
+        "aurc": 0.0562
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.8,
+        "risk": 0.0522,
+        "aurc": 0.0562
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.9,
+        "risk": 0.0722,
+        "aurc": 0.0562
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.95,
+        "risk": 0.0847,
+        "aurc": 0.0562
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.7,
+        "risk": 0.1327,
+        "aurc": 0.2177
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.8,
+        "risk": 0.1238,
+        "aurc": 0.2177
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.9,
+        "risk": 0.1151,
+        "aurc": 0.2177
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.95,
+        "risk": 0.1107,
+        "aurc": 0.2177
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.7,
+        "risk": 0.042,
+        "aurc": 0.0433
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.8,
+        "risk": 0.0522,
+        "aurc": 0.0433
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.9,
+        "risk": 0.0722,
+        "aurc": 0.0433
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.95,
+        "risk": 0.0847,
+        "aurc": 0.0433
+      }
+    ],
+    "high_confidence_errors": [
+      {
+        "threshold": 0.9,
+        "n_above": 620,
+        "n_errors": 54,
+        "error_rate": 0.0871
+      },
+      {
+        "threshold": 0.95,
+        "n_above": 612,
+        "n_errors": 51,
+        "error_rate": 0.0833
+      }
+    ]
+  },
+  "Lung_LS": {
+    "pooled_metrics": {
+      "auroc": 0.9451,
+      "brier": 0.0849,
+      "nll": 0.3297
+    },
+    "selective_metrics": [
+      {
+        "selector": "max_confidence",
+        "coverage": 0.7,
+        "risk": 0.0465,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.8,
+        "risk": 0.0503,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.9,
+        "risk": 0.067,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "max_confidence",
+        "coverage": 0.95,
+        "risk": 0.0831,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.7,
+        "risk": 0.1106,
+        "aurc": 0.1838
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.8,
+        "risk": 0.1122,
+        "aurc": 0.1838
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.9,
+        "risk": 0.1014,
+        "aurc": 0.1838
+      },
+      {
+        "selector": "entropy",
+        "coverage": 0.95,
+        "risk": 0.0993,
+        "aurc": 0.1838
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.7,
+        "risk": 0.0465,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.8,
+        "risk": 0.0503,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.9,
+        "risk": 0.067,
+        "aurc": 0.0465
+      },
+      {
+        "selector": "margin",
+        "coverage": 0.95,
+        "risk": 0.0831,
+        "aurc": 0.0465
+      }
+    ],
+    "high_confidence_errors": [
+      {
+        "threshold": 0.9,
+        "n_above": 627,
+        "n_errors": 53,
+        "error_rate": 0.0845
+      },
+      {
+        "threshold": 0.95,
+        "n_above": 612,
+        "n_errors": 51,
+        "error_rate": 0.0833
+      }
+    ]
+  }
+}

@@ -1,0 +1,747 @@
+diff --git a/core_ours.py b/core_ours.py
+index be53381..a7ba592 100644
+--- a/core_ours.py
++++ b/core_ours.py
+@@ -44,6 +44,7 @@ from datetime import datetime
+ import csv
+ import joblib
+ from models.IER_patch import IERPatch
++from models.grace import apply_grace_embedding_routing
+ 
+ 
+ # ──────────────────────────────────────────────────────────────────────────────
+@@ -77,6 +78,40 @@ def _gamma_eff(target_gamma: float, epoch: int, warmup_epochs: int) -> float:
+     return target_gamma
+ 
+ 
++def _grace_lambda_eff(target_lambda: float, epoch: int,
++                      warmup_epochs: int, ramp_epochs: int) -> float:
++    """Return GRACE uncertainty-loss weight for Phase A."""
++    if target_lambda <= 0.0:
++        return 0.0
++    if epoch < warmup_epochs:
++        return 0.0
++    if ramp_epochs <= 0:
++        return target_lambda
++    progress = min(1.0, float(epoch - warmup_epochs + 1) / float(ramp_epochs))
++    return target_lambda * progress
++
++
++def _grace_beta_eff(target_beta: float, epoch: int,
++                    warmup_epochs: int, ramp_epochs: int) -> float:
++    """Return GRACE Phase B routing beta with warm-up and linear ramp."""
++    target_beta = max(0.0, min(1.0, float(target_beta)))
++    if target_beta <= 0.0:
++        return 0.0
++    if epoch < warmup_epochs:
++        return 0.0
++    if ramp_epochs <= 0:
++        return target_beta
++    progress = min(1.0, float(epoch - warmup_epochs + 1) / float(ramp_epochs))
++    return target_beta * progress
++
++
++def _route_with_grace_if_needed(args, h_all, grace_out, beta_eff):
++    """Apply Phase B routing when enabled and return routing diagnostics."""
++    if grace_out is None or getattr(args, 'grace_routing', 'off') != 'on' or beta_eff <= 0.0:
++        return h_all, {}
++    return apply_grace_embedding_routing(h_all, grace_out['group_alpha'], beta_eff)
++
++
+ # ──────────────────────────────────────────────────────────────────────────────
+ # Validation
+ # ──────────────────────────────────────────────────────────────────────────────
+@@ -84,7 +119,7 @@ def _gamma_eff(target_gamma: float, epoch: int, warmup_epochs: int) -> float:
+ @torch.no_grad()
+ def val_function(args, basedmodel, super_token_model, classifymodel, memory,
+                  valid_loader, device, epoch, currenttype='valid',
+-                 ahgr_module=None, ier_patch_module=None):
++                 ahgr_module=None, ier_patch_module=None, grace_module=None):
+ 
+     basedmodel.eval()
+     classifymodel.eval()
+@@ -93,10 +128,19 @@ def val_function(args, basedmodel, super_token_model, classifymodel, memory,
+         ahgr_module.eval()
+     if ier_patch_module is not None:
+         ier_patch_module.eval()
++    if grace_module is not None:
++        grace_module.eval()
+ 
+     use_amp = device.type == 'cuda'
+     use_ier  = (ier_patch_module is not None) and ier_patch_module.enabled
+     use_ahgr = (ahgr_module is not None)      and ahgr_module.enabled
++    use_grace = (grace_module is not None) and getattr(args, 'use_grace', False)
++    grace_beta = _grace_beta_eff(
++        getattr(args, 'grace_beta', 1.0),
++        epoch,
++        getattr(args, 'grace_warmup_epochs', 5),
++        getattr(args, 'grace_beta_ramp_epochs', 5),
++    ) if use_grace and getattr(args, 'grace_routing', 'off') == 'on' else 0.0
+ 
+     valid_error    = 0.
+     val_label_list = []
+@@ -127,6 +171,15 @@ def val_function(args, basedmodel, super_token_model, classifymodel, memory,
+ 
+             h_all = torch.cat(group_embeddings, dim=1)         # [1, G, 512]
+ 
++            if use_grace:
++                with torch.amp.autocast('cuda', enabled=False):
++                    grace_out = grace_module(
++                        h_all.float(),
++                        label,
++                        control=getattr(args, 'grace_control', 'none'),
++                    )
++                h_all, _ = _route_with_grace_if_needed(args, h_all, grace_out, grace_beta)
++
+             if use_ahgr:
+                 h_all = ahgr_module(h_all, return_logits=False)
+ 
+@@ -195,7 +248,7 @@ def save_result(args, epoch, run_type,
+ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+                    epoch, train_loader, device, classify_loss_fn,
+                    optimizer_classify_loss,
+-                   ahgr_module=None, ier_patch_module=None):
++                   ahgr_module=None, ier_patch_module=None, grace_module=None):
+ 
+     basedmodel.train()
+     classifymodel.train()
+@@ -204,6 +257,8 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+         ahgr_module.train()
+     if ier_patch_module is not None:
+         ier_patch_module.train()
++    if grace_module is not None:
++        grace_module.train()
+ 
+     use_amp  = device.type == 'cuda'
+     use_ahgr = (ahgr_module is not None)      and ahgr_module.enabled
+@@ -216,6 +271,22 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+     gamma_patch    = _gamma_eff(target_gamma_p, epoch, warmup_ep)
+     gamma_group    = _gamma_eff(target_gamma_g, epoch, warmup_ep)
+     entropy_weight = getattr(args, 'entropy_reg_weight', 0.0)
++    use_grace = (grace_module is not None) and getattr(args, 'use_grace', False)
++    grace_lambda_unc = _grace_lambda_eff(
++        getattr(args, 'grace_lambda_unc', 0.05),
++        epoch,
++        getattr(args, 'grace_warmup_epochs', 5),
++        getattr(args, 'grace_beta_ramp_epochs', 5),
++    )
++    if getattr(args, 'grace_control', 'none') == 'no_unc_loss':
++        grace_lambda_unc = 0.0
++    grace_beta = _grace_beta_eff(
++        getattr(args, 'grace_beta', 1.0),
++        epoch,
++        getattr(args, 'grace_warmup_epochs', 5),
++        getattr(args, 'grace_beta_ramp_epochs', 5),
++    ) if use_grace and getattr(args, 'grace_routing', 'off') == 'on' else 0.0
++    grace_base_ce_weight = getattr(args, 'grace_base_ce_weight', 0.1) if use_grace else 0.0
+ 
+     # ── grad clipping param list ──────────────────────────────────────
+     all_params = (
+@@ -224,6 +295,7 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+         + list(classifymodel.parameters())
+         + (list(ahgr_module.parameters())      if ahgr_module is not None      else [])
+         + (list(ier_patch_module.parameters()) if ier_patch_module is not None else [])
++        + (list(grace_module.parameters())     if grace_module is not None     else [])
+     )
+ 
+     # ── epoch-level accumulators ──────────────────────────────────────
+@@ -239,6 +311,25 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+     epoch_group_w    = []   # group weight per slide
+     epoch_patch_loss = []   # patch aux loss per slide (for epoch mean)
+     epoch_group_loss = []   # group aux loss per slide (for epoch mean)
++    epoch_grace_stats = {
++        'loss_base': [],
++        'loss_unc': [],
++        'target_mean': [],
++        'target_std': [],
++        'unc_mean': [],
++        'unc_std': [],
++        'alpha_min': [],
++        'alpha_max': [],
++        'alpha_entropy': [],
++        'alpha_effective_groups': [],
++        'nan_count': [],
++        'single_group_skip_count': [],
++        'target_flat_count': [],
++        'routing_scale_min': [],
++        'routing_scale_max': [],
++        'routing_scale_mean': [],
++        'routing_scale_std': [],
++    }
+ 
+     progress_bar = tqdm(train_loader, desc="Training", position=0, leave=True)
+ 
+@@ -274,6 +365,20 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+                 group_embeddings.append(h)
+ 
+             h_all = torch.cat(group_embeddings, dim=1)  # [1, G, 512]
++            h_grace = h_all
++
++            grace_out = None
++            grace_routing_diag = {}
++            if use_grace:
++                with torch.amp.autocast('cuda', enabled=False):
++                    grace_out = grace_module(
++                        h_grace.float(),
++                        label,
++                        control=getattr(args, 'grace_control', 'none'),
++                    )
++                h_all, grace_routing_diag = _route_with_grace_if_needed(
++                    args, h_all, grace_out, grace_beta
++                )
+ 
+             # ── AHGR: reweight group embedding ────────────────────
+             if use_ahgr:
+@@ -334,11 +439,20 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+             else:
+                 patch_loss = torch.tensor(0.0, device=device)
+ 
++            if grace_out is not None:
++                grace_base_loss = grace_out['loss_base']
++                grace_unc_loss = grace_out['loss_unc']
++            else:
++                grace_base_loss = torch.tensor(0.0, device=device)
++                grace_unc_loss = torch.tensor(0.0, device=device)
++
+             total_loss = (
+                 classify_loss
+                 + gamma_group * group_loss
+                 + gamma_patch * patch_loss
+                 + entropy_reg
++                + grace_base_ce_weight * grace_base_loss
++                + grace_lambda_unc * grace_unc_loss
+             )
+ 
+         # ── backward ─────────────────────────────────────────────────
+@@ -349,6 +463,18 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+         # Accumulate aux losses for epoch-mean logging
+         epoch_patch_loss.append(_safe_item(patch_loss))
+         epoch_group_loss.append(_safe_item(group_loss))
++        if grace_out is not None:
++            epoch_grace_stats['loss_base'].append(_safe_item(grace_base_loss))
++            epoch_grace_stats['loss_unc'].append(_safe_item(grace_unc_loss))
++            for key in ('target_mean', 'target_std', 'unc_mean', 'unc_std',
++                        'alpha_min', 'alpha_max', 'alpha_entropy',
++                        'alpha_effective_groups', 'nan_count',
++                        'single_group_skip_count', 'target_flat_count'):
++                epoch_grace_stats[key].append(_safe_item(grace_out[key]))
++            for key in ('routing_scale_min', 'routing_scale_max',
++                        'routing_scale_mean', 'routing_scale_std'):
++                if key in grace_routing_diag:
++                    epoch_grace_stats[key].append(_safe_item(grace_routing_diag[key]))
+ 
+         optimizer_classify_loss.zero_grad()
+         total_loss.backward()
+@@ -374,12 +500,16 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+         if slide_group_ws:
+             epoch_group_w.append(np.mean([_safe_item(w) for w in slide_group_ws]))
+ 
++        grace_desc = ""
++        if grace_out is not None:
++            grace_desc = f" Lb={_safe_item(grace_base_loss):.4f} Lu={_safe_item(grace_unc_loss):.4f}"
+         progress_bar.set_description(
+             f"Ep{epoch} "
+             f"L={classify_loss.item():.4f} "
+             f"Lg={_safe_item(group_loss):.4f} "
+             f"Lp={_safe_item(patch_loss):.4f} "
+             f"γg={gamma_group:.4f} γp={gamma_patch:.4f}"
++            f"{grace_desc}"
+         )
+ 
+         train_bag_Y_prob.append(W_Y_prob.float())
+@@ -424,6 +554,27 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+         ep_log.update(_collect_stats(epoch_group_ent, 'group_entropy'))
+     if epoch_group_w:
+         ep_log.update(_collect_stats(epoch_group_w, 'group_weight'))
++    if use_grace:
++        grace_log = {
++            'loss_base': float(np.mean(epoch_grace_stats['loss_base'])) if epoch_grace_stats['loss_base'] else 0.0,
++            'loss_unc': float(np.mean(epoch_grace_stats['loss_unc'])) if epoch_grace_stats['loss_unc'] else 0.0,
++            'lambda_unc_effective': float(grace_lambda_unc),
++            'beta_effective': float(grace_beta),
++        }
++        for key in ('target_mean', 'target_std', 'unc_mean', 'unc_std',
++                    'alpha_min', 'alpha_max', 'alpha_entropy',
++                    'alpha_effective_groups', 'routing_scale_min',
++                    'routing_scale_max', 'routing_scale_mean',
++                    'routing_scale_std'):
++            vals = epoch_grace_stats[key]
++            grace_log[key] = float(np.mean(vals)) if vals else 0.0
++        for key in ('nan_count', 'single_group_skip_count', 'target_flat_count'):
++            vals = epoch_grace_stats[key]
++            grace_log[key] = float(np.sum(vals)) if vals else 0.0
++        ep_log.update({f'grace_{k}': v for k, v in grace_log.items()})
++        args._last_grace_log = grace_log
++    elif hasattr(args, '_last_grace_log'):
++        args._last_grace_log = None
+ 
+     # Print concise stats line
+     stats_parts = []
+@@ -434,6 +585,18 @@ def train_function(args, basedmodel, super_token_model, classifymodel, memory,
+             stats_parts.append(f"{k.split('_',2)[-1][:6]}={ep_log[k]:.3f}")
+     if stats_parts:
+         print(f"[HIER-stats epoch={epoch}] " + " ".join(stats_parts), flush=True)
++    if use_grace:
++        print(
++            f"[GRACE-stats epoch={epoch}] "
++            f"Lb={args._last_grace_log['loss_base']:.4f} "
++            f"Lu={args._last_grace_log['loss_unc']:.4f} "
++            f"λu={args._last_grace_log['lambda_unc_effective']:.4f} "
++            f"target_std={args._last_grace_log['target_std']:.4f} "
++            f"unc_std={args._last_grace_log['unc_std']:.4f} "
++            f"alpha_H={args._last_grace_log['alpha_entropy']:.4f} "
++            f"nan={args._last_grace_log['nan_count']:.0f}",
++            flush=True,
++        )
+ 
+     print(
+         f'Epoch {epoch}: '
+diff --git a/run_ours.py b/run_ours.py
+index 5f26d17..7759b75 100644
+--- a/run_ours.py
++++ b/run_ours.py
+@@ -41,9 +41,10 @@ if current_dir not in sys.path:
+ from datasets.toloda_datasets import h5file_Dataset
+ from utils.createmode import create_model
+ from utils.utils import make_parse, calculate_metrics_two
+-from core_ours import train_function, val_function
++from core_ours import train_function, val_function, _grace_beta_eff
+ from models.AHGR_module import AHGRModule
+ from models.IER_patch import IERPatch
++from models.grace import GraceLOOJSHead, apply_grace_embedding_routing
+ 
+ 
+ # ──────────────────────────────────────────────────────────────────────────────
+@@ -89,6 +90,20 @@ class ArgsWrapper:
+ # ──────────────────────────────────────────────────────────────────────────────
+ 
+ def run_fold(args):
++    if args.use_grace and args.grace_routing == "on":
++        print("[GRACE] Phase B embedding residual routing enabled.", flush=True)
++    if args.use_grace and args.use_ier_patch and args.patch_aux_gamma > 0:
++        raise ValueError(
++            "GRACE Phase A must not use patch-level CE. "
++            "Use --patch_aux_gamma 0 or omit --use_ier_patch."
++        )
++    if args.use_grace and args.use_ahgr:
++        print(
++            "[GRACE] WARNING: --use_ahgr changes the slide embedding path; "
++            "treat this run as GRACE+AHGR, not pure Phase A.",
++            flush=True,
++        )
++
+     metrics_json_path = os.path.join(args.output_dir, "metrics.json")
+     if os.path.exists(metrics_json_path):
+         print(f"[HIER-MIL] Found existing metrics.json at {metrics_json_path}. Skipping training.", flush=True)
+@@ -152,6 +167,21 @@ def run_fold(args):
+         entropy_reg_weight=args.entropy_reg_weight,
+         # reweight temperature for AHGR (for log_group_entropy_stats compat)
+         reweight_temperature=args.group_tau,
++        # GRACE v1.1 Phase A config
++        use_grace=args.use_grace,
++        grace_mode=args.grace_mode,
++        grace_lambda_unc=args.grace_lambda_unc,
++        grace_tau=args.grace_tau,
++        grace_warmup_epochs=args.grace_warmup_epochs,
++        grace_alpha_floor=args.grace_alpha_floor,
++        grace_base_ce_weight=args.grace_base_ce_weight,
++        grace_control=args.grace_control,
++        grace_routing=args.grace_routing,
++        grace_beta=args.grace_beta,
++        grace_beta_ramp_epochs=args.grace_beta_ramp_epochs,
++        grace_eps=args.grace_eps,
++        grace_log_diagnostics=args.grace_log_diagnostics,
++        grace_export_group_diagnostics=args.grace_export_group_diagnostics,
+         # legacy attrs accessed by create_model / createmode.py compatibility
+         reweight_alpha=args.reweight_alpha,
+         reweight_beta=args.reweight_beta,
+@@ -195,16 +225,34 @@ def run_fold(args):
+         use_random_routing=args.use_random_routing,
+     ).to(device)
+ 
++    grace_module = None
++    if args.use_grace:
++        grace_module = GraceLOOJSHead(
++            embed_dim=512,
++            n_classes=args.n_classes,
++            tau=args.grace_tau,
++            alpha_floor=args.grace_alpha_floor,
++            eps=args.grace_eps,
++        ).to(device)
++
+     print(f"[HIER-MIL] AHGR params: {sum(p.numel() for p in ahgr_module.parameters())}", flush=True)
+     print(f"[HIER-MIL] IER  params: {sum(p.numel() for p in ier_patch_module.parameters())}", flush=True)
++    if grace_module is not None:
++        print(f"[GRACE] params: {sum(p.numel() for p in grace_module.parameters())}", flush=True)
+ 
+-    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing).to(device)
+-    optimizer = torch.optim.AdamW(
++    optimizer_params = (
+         list(basedmodel.parameters())
+         + list(classifymodel.parameters())
+         + list(super_token_model.parameters())
+         + list(ahgr_module.parameters())
+-        + list(ier_patch_module.parameters()),
++        + list(ier_patch_module.parameters())
++    )
++    if grace_module is not None:
++        optimizer_params += list(grace_module.parameters())
++
++    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing).to(device)
++    optimizer = torch.optim.AdamW(
++        optimizer_params,
+         lr=1e-4, weight_decay=1e-5,
+     )
+ 
+@@ -241,7 +289,21 @@ def run_fold(args):
+         logf.write(f"IER={args.use_ier_patch}  AHGR={args.use_ahgr}\n")
+         logf.write(f"gamma_patch={args.patch_aux_gamma}  gamma_group={args.group_aux_gamma}"
+                    f"  warmup={args.aux_warmup_epochs}\n")
+-        logf.write(f"label_smoothing={args.label_smoothing}  swa={use_swa}\n\n")
++        logf.write(f"label_smoothing={args.label_smoothing}  swa={use_swa}\n")
++        logf.write(
++            f"GRACE={args.use_grace} mode={args.grace_mode} control={args.grace_control} "
++            f"routing={args.grace_routing}\n"
++        )
++        if args.use_grace:
++            logf.write(
++                f"grace_lambda_unc={args.grace_lambda_unc} grace_tau={args.grace_tau} "
++                f"grace_warmup_epochs={args.grace_warmup_epochs} "
++                f"grace_alpha_floor={args.grace_alpha_floor} "
++                f"grace_base_ce_weight={args.grace_base_ce_weight} "
++                f"grace_beta={args.grace_beta} "
++                f"grace_beta_ramp_epochs={args.grace_beta_ramp_epochs}\n"
++            )
++        logf.write("\n")
+ 
+     # ── training loop ─────────────────────────────────────────────────
+     for epoch in range(args.epoch):
+@@ -249,11 +311,13 @@ def run_fold(args):
+             inner_args, basedmodel, super_token_model, classifymodel, memory,
+             epoch, train_loader, device, criterion, optimizer,
+             ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
++            grace_module=grace_module,
+         )
+         val_auc, val_acc, val_f1, _, _ = val_function(
+             inner_args, basedmodel, super_token_model, classifymodel, memory,
+             val_loader, device, epoch,
+             ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
++            grace_module=grace_module,
+         )
+ 
+         log_line = (f"[Epoch {epoch:03d}/{args.epoch}] "
+@@ -261,6 +325,28 @@ def run_fold(args):
+         print(log_line.strip(), flush=True)
+         with open(log_path, "a") as logf:
+             logf.write(log_line)
++            grace_log = getattr(inner_args, '_last_grace_log', None)
++            if args.use_grace and grace_log:
++                logf.write(
++                    f"[GRACE epoch {epoch:03d}] "
++                    f"loss_base={grace_log.get('loss_base', 0.0):.4f} "
++                    f"loss_unc={grace_log.get('loss_unc', 0.0):.4f} "
++                    f"lambda_unc_effective={grace_log.get('lambda_unc_effective', 0.0):.4f} "
++                    f"beta_effective={grace_log.get('beta_effective', 0.0):.4f} "
++                    f"target_mean={grace_log.get('target_mean', 0.0):.4f} "
++                    f"target_std={grace_log.get('target_std', 0.0):.4f} "
++                    f"unc_mean={grace_log.get('unc_mean', 0.0):.4f} "
++                    f"unc_std={grace_log.get('unc_std', 0.0):.4f} "
++                    f"alpha_min={grace_log.get('alpha_min', 0.0):.4f} "
++                    f"alpha_max={grace_log.get('alpha_max', 0.0):.4f} "
++                    f"alpha_entropy={grace_log.get('alpha_entropy', 0.0):.4f} "
++                    f"alpha_eff_groups={grace_log.get('alpha_effective_groups', 0.0):.4f} "
++                    f"routing_scale_mean={grace_log.get('routing_scale_mean', 0.0):.4f} "
++                    f"routing_scale_std={grace_log.get('routing_scale_std', 0.0):.4f} "
++                    f"nan_count={grace_log.get('nan_count', 0.0):.0f} "
++                    f"single_group_skip_count={grace_log.get('single_group_skip_count', 0.0):.0f} "
++                    f"target_flat_count={grace_log.get('target_flat_count', 0.0):.0f}\n"
++                )
+ 
+         val_joint = val_auc + val_f1
+         best_val_joint = best_state.get("val_joint", 0.0)
+@@ -270,19 +356,23 @@ def run_fold(args):
+                 inner_args, basedmodel, super_token_model, classifymodel, memory,
+                 test_loader, device, epoch, currenttype="test",
+                 ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
++                grace_module=grace_module,
+             )
+             best_state.update(dict(
+                 epoch=epoch, val_auc=val_auc, val_f1=val_f1, val_joint=val_joint,
+                 test_acc=test_acc, test_auc=test_auc, test_f1=test_f1,
+             ))
+-            torch.save({
++            ckpt_state = {
+                 "basedmodel":        basedmodel.state_dict(),
+                 "super_token_model": super_token_model.state_dict(),
+                 "classifymodel":     classifymodel.state_dict(),
+                 "ahgr_module":       ahgr_module.state_dict(),
+                 "ier_patch_module":  ier_patch_module.state_dict(),
+                 "epoch":             epoch,
+-            }, os.path.join(args.output_dir, "best_model.pth"))
++            }
++            if grace_module is not None:
++                ckpt_state["grace_module"] = grace_module.state_dict()
++            torch.save(ckpt_state, os.path.join(args.output_dir, "best_model.pth"))
+         elif epoch >= 15:
+             counter += 1
+ 
+@@ -297,6 +387,10 @@ def run_fold(args):
+                     'ahgr_module': {k: v.clone() for k, v in ahgr_module.state_dict().items()},
+                     'ier_patch_module': {k: v.clone() for k, v in ier_patch_module.state_dict().items()},
+                 }
++                if grace_module is not None:
++                    swa_state['grace_module'] = {
++                        k: v.clone() for k, v in grace_module.state_dict().items()
++                    }
+                 swa_n = 1
+                 swa_model = True  # flag that SWA has started
+                 # Switch to constant SWA learning rate
+@@ -306,11 +400,14 @@ def run_fold(args):
+             else:
+                 swa_n += 1
+                 # Running average: swa_state = swa_state + (current - swa_state) / n
+-                for model_name, model_obj in [('basedmodel', basedmodel),
+-                                               ('super_token_model', super_token_model),
+-                                               ('classifymodel', classifymodel),
+-                                               ('ahgr_module', ahgr_module),
+-                                               ('ier_patch_module', ier_patch_module)]:
++                swa_models = [('basedmodel', basedmodel),
++                              ('super_token_model', super_token_model),
++                              ('classifymodel', classifymodel),
++                              ('ahgr_module', ahgr_module),
++                              ('ier_patch_module', ier_patch_module)]
++                if grace_module is not None:
++                    swa_models.append(('grace_module', grace_module))
++                for model_name, model_obj in swa_models:
+                     for k, v in model_obj.state_dict().items():
+                         if v.is_floating_point():
+                             swa_state[model_name][k] += (v - swa_state[model_name][k]) / swa_n
+@@ -331,15 +428,20 @@ def run_fold(args):
+         classifymodel.load_state_dict(swa_state['classifymodel'])
+         ahgr_module.load_state_dict(swa_state['ahgr_module'])
+         ier_patch_module.load_state_dict(swa_state['ier_patch_module'])
++        if grace_module is not None and 'grace_module' in swa_state:
++            grace_module.load_state_dict(swa_state['grace_module'])
+         # Save SWA model
+-        torch.save({
++        swa_ckpt = {
+             'basedmodel':        swa_state['basedmodel'],
+             'super_token_model': swa_state['super_token_model'],
+             'classifymodel':     swa_state['classifymodel'],
+             'ahgr_module':       swa_state['ahgr_module'],
+             'ier_patch_module':  swa_state['ier_patch_module'],
+             'epoch':             f'swa_n{swa_n}',
+-        }, os.path.join(args.output_dir, "swa_model.pth"))
++        }
++        if grace_module is not None and 'grace_module' in swa_state:
++            swa_ckpt['grace_module'] = swa_state['grace_module']
++        torch.save(swa_ckpt, os.path.join(args.output_dir, "swa_model.pth"))
+     else:
+         # Reload best checkpoint for final test
+         ckpt_path = os.path.join(args.output_dir, "best_model.pth")
+@@ -351,13 +453,18 @@ def run_fold(args):
+             ahgr_module.load_state_dict(ckpt["ahgr_module"])
+             if "ier_patch_module" in ckpt:
+                 ier_patch_module.load_state_dict(ckpt["ier_patch_module"])
++            if grace_module is not None and "grace_module" in ckpt:
++                grace_module.load_state_dict(ckpt["grace_module"])
+             print(f"[HIER-MIL] Reloaded best ckpt from epoch {ckpt.get('epoch','?')}", flush=True)
+         else:
+             print("[HIER-MIL] WARNING: best_model.pth not found, using last-epoch weights", flush=True)
+ 
+     # ── generate predictions.csv ──────────────────────────────────────
+     print("[HIER-MIL] Testing best checkpoint...", flush=True)
+-    for m in (basedmodel, classifymodel, super_token_model, ahgr_module, ier_patch_module):
++    eval_modules = [basedmodel, classifymodel, super_token_model, ahgr_module, ier_patch_module]
++    if grace_module is not None:
++        eval_modules.append(grace_module)
++    for m in eval_modules:
+         m.eval()
+ 
+     split_df   = pd.read_csv(args.split_csv)
+@@ -393,6 +500,38 @@ def run_fold(args):
+                 group_embeddings.append(h)
+ 
+             h_all = torch.cat(group_embeddings, dim=1)         # [1, G, 512]
++            grace_pred_diag = None
++            grace_beta_eval = 0.0
++            if grace_module is not None and args.use_grace:
++                label_tensor = torch.tensor([int(row["label"])], device=device).long()
++                with torch.amp.autocast('cuda', enabled=False):
++                    grace_out = grace_module(
++                        h_all.float(),
++                        label_tensor,
++                        control=args.grace_control,
++                    )
++                if args.grace_routing == "on":
++                    grace_beta_eval = max(0.0, min(1.0, float(args.grace_beta)))
++                    h_all, routing_diag = apply_grace_embedding_routing(
++                        h_all, grace_out["group_alpha"], grace_beta_eval
++                    )
++                else:
++                    routing_diag = {}
++                grace_pred_diag = {
++                    "grace_beta_effective": grace_beta_eval,
++                    "grace_alpha_entropy": grace_out["alpha_entropy"],
++                    "grace_alpha_max": grace_out["alpha_max"],
++                    "grace_alpha_min": grace_out["alpha_min"],
++                    "grace_alpha_effective_groups": grace_out["alpha_effective_groups"],
++                    "grace_target_mean": grace_out["target_mean"],
++                    "grace_target_std": grace_out["target_std"],
++                    "grace_unc_mean": grace_out["unc_mean"],
++                    "grace_unc_std": grace_out["unc_std"],
++                    "grace_routing_scale_min": routing_diag.get("routing_scale_min", torch.tensor(0.0, device=device)),
++                    "grace_routing_scale_max": routing_diag.get("routing_scale_max", torch.tensor(0.0, device=device)),
++                    "grace_routing_scale_mean": routing_diag.get("routing_scale_mean", torch.tensor(0.0, device=device)),
++                    "grace_routing_scale_std": routing_diag.get("routing_scale_std", torch.tensor(0.0, device=device)),
++                }
+ 
+             if ahgr_module.enabled:
+                 h_all = ahgr_module(h_all, return_logits=False)
+@@ -427,6 +566,11 @@ def run_fold(args):
+             # Save individual probabilities for multi-class support
+             for c in range(args.n_classes):
+                 row_dict[f"prob_{c}"] = float(y_prob[c])
++            if grace_pred_diag is not None:
++                for k, v in grace_pred_diag.items():
++                    row_dict[k] = float(v.detach().cpu().item()) if hasattr(v, 'detach') else float(v)
++                row_dict["grace_control"] = args.grace_control
++                row_dict["grace_routing"] = args.grace_routing
+             pred_rows.append(row_dict)
+ 
+     pred_df  = pd.DataFrame(pred_rows)
+@@ -573,6 +717,37 @@ def main():
+     p.add_argument("--use_random_routing", action="store_true",
+                    help="Abl-6: Replace entropy routing weights with random weights")
+ 
++    # ── GRACE v1.1 Phase A ────────────────────────────────────────────
++    p.add_argument("--use_grace", action="store_true",
++                   help="Enable GRACE v1.1 Phase A training-only reliability loss")
++    p.add_argument("--grace_mode", default="loo_js", choices=["loo_js"],
++                   help="GRACE reliability target mode")
++    p.add_argument("--grace_lambda_unc", type=float, default=0.05,
++                   help="Target λ for GRACE uncertainty loss after warm-up")
++    p.add_argument("--grace_tau", type=float, default=1.0,
++                   help="Temperature for GRACE reliability diagnostics")
++    p.add_argument("--grace_warmup_epochs", type=int, default=5,
++                   help="Epochs with GRACE uncertainty loss held at 0")
++    p.add_argument("--grace_alpha_floor", type=float, default=0.1,
++                   help="Reliability alpha floor mass for diagnostics")
++    p.add_argument("--grace_base_ce_weight", type=float, default=0.1,
++                   help="Weight for GRACE uniform group-logit CE branch")
++    p.add_argument("--grace_control", default="none",
++                   choices=["none", "random_reliability", "reversed_reliability", "uniform", "no_unc_loss"],
++                   help="GRACE control mode")
++    p.add_argument("--grace_routing", default="off", choices=["off", "on"],
++                   help="Enable Phase B embedding residual routing when set to on")
++    p.add_argument("--grace_beta", type=float, default=1.0,
++                   help="Target GRACE Phase B routing strength after warm-up")
++    p.add_argument("--grace_beta_ramp_epochs", type=int, default=5,
++                   help="Ramp epochs for GRACE uncertainty loss after warm-up")
++    p.add_argument("--grace_eps", type=float, default=1e-8,
++                   help="Numerical epsilon for GRACE probability/log normalization")
++    p.add_argument("--grace_log_diagnostics", action="store_true",
++                   help="Log GRACE scalar diagnostics")
++    p.add_argument("--grace_export_group_diagnostics", action="store_true",
++                   help="Reserved for separate group_diagnostics.csv export")
++
+     # ── Legacy args (kept for backward compat with old scripts) ───────
+     p.add_argument("--reweight_alpha",      type=float, default=0.5,  help=argparse.SUPPRESS)
+     p.add_argument("--reweight_beta",       type=float, default=0.3,  help=argparse.SUPPRESS)
+diff --git a/tests/run_p0_verify.py b/tests/run_p0_verify.py
+index f376e90..0c99db0 100644
+--- a/tests/run_p0_verify.py
++++ b/tests/run_p0_verify.py
+@@ -160,7 +160,7 @@ def run_one_epoch(mode_name, args, imm, css, classifier, memory,
+             if use_ahgr:
+                 h, ahgr_aux = ahgr_module(h, return_aux=True)
+                 if ahgr_aux is not None:
+-                    group_logits_list.append(ahgr_aux['logits'])
++                    group_logits_list.append(ahgr_aux['logits'][:, 0, :])
+                     slide_group_ents.append(_safe_item(ahgr_aux['entropy']))
+                     slide_group_ws.append(_safe_item(ahgr_aux['weight']))
+ 
+diff --git a/tests/smoke_test_hier.py b/tests/smoke_test_hier.py
+index 8243d2e..9dd0c13 100644
+--- a/tests/smoke_test_hier.py
++++ b/tests/smoke_test_hier.py
+@@ -26,6 +26,7 @@ import torch.nn.functional as F
+ from models.entropy_routing import MultiClassEntropyHead, EntropyRouting
+ from models.IER_patch import IERPatch
+ from models.AHGR_module import AHGRModule
++from models.grace import GraceLOOJSHead, apply_grace_embedding_routing
+ 
+ PASS  = "✅ PASS"
+ FAIL  = "❌ FAIL"
+@@ -322,6 +323,63 @@ def test_integration_group_loop():
+     return status == PASS
+ 
+ 
++# ─────────────────────────────────────────────────────────────────────────────
++# Test 6 — GRACE Phase A LOO-JS loss
++# ─────────────────────────────────────────────────────────────────────────────
++def test_grace_phase_a():
++    print("\n── Test 6: GRACE Phase A LOO-JS ──")
++    results = []
++
++    for C in (2, 3, 4):
++        grace = GraceLOOJSHead(embed_dim=512, n_classes=C, tau=1.0, alpha_floor=0.1)
++        h = torch.randn(1, 8, 512)
++        label = torch.randint(0, C, (1,))
++        out = grace(h, label)
++
++        ok_shapes = (out['group_logits'].shape == (8, C)
++                     and out['group_probs'].shape == (8, C)
++                     and out['group_unc'].shape == (8,)
++                     and out['group_alpha'].shape == (8,))
++        ok_finite = (torch.isfinite(out['loss_base'])
++                     and torch.isfinite(out['loss_unc'])
++                     and torch.isfinite(out['target']).all()
++                     and torch.isfinite(out['group_alpha']).all())
++        ok_alpha = torch.allclose(out['group_alpha'].sum(), torch.tensor(1.0), atol=1e-5)
++        ok_floor = out['group_alpha'].min().item() >= (0.1 / 8) - 1e-6
++
++        try:
++            loss = 0.1 * out['loss_base'] + 0.05 * out['loss_unc']
++            loss.backward()
++            ok_grad = True
++        except Exception as e:
++            ok_grad = False
++            print(f"  C={C} backward error: {e}")
++
++        routed_zero, diag_zero = apply_grace_embedding_routing(h, out['group_alpha'], beta=0.0)
++        uniform_alpha = torch.full_like(out['group_alpha'], 1.0 / out['group_alpha'].numel())
++        routed_uniform, diag_uniform = apply_grace_embedding_routing(h, uniform_alpha, beta=1.0)
++        routed_learned, diag_learned = apply_grace_embedding_routing(h, out['group_alpha'], beta=1.0)
++        ok_route = (torch.allclose(routed_zero, h, atol=1e-7)
++                    and torch.allclose(routed_uniform, h, atol=1e-6)
++                    and torch.isfinite(routed_learned).all()
++                    and torch.allclose(diag_learned['routing_scale_mean'], torch.tensor(1.0), atol=1e-5)
++                    and torch.isfinite(diag_zero['routing_scale_std'])
++                    and torch.isfinite(diag_uniform['routing_scale_std']))
++
++        status = PASS if all([ok_shapes, ok_finite, ok_alpha, ok_floor, ok_grad, ok_route]) else FAIL
++        print(f"  C={C}: shapes={ok_shapes} finite={ok_finite} "
++              f"alpha_sum={ok_alpha} floor={ok_floor} grad={ok_grad} route={ok_route} → {status}")
++        results.append(status == PASS)
++
++    single = GraceLOOJSHead(embed_dim=512, n_classes=2)
++    out_single = single(torch.randn(1, 1, 512), torch.tensor([1]))
++    ok_single = (out_single['loss_unc'].item() == 0.0
++                 and out_single['single_group_skip_count'] == 1)
++    print(f"  single_group_skip={ok_single} → {PASS if ok_single else FAIL}")
++    results.append(ok_single)
++    return all(results)
++
++
+ # ─────────────────────────────────────────────────────────────────────────────
+ # Runner
+ # ─────────────────────────────────────────────────────────────────────────────
+@@ -337,6 +395,7 @@ if __name__ == "__main__":
+         "3_IERPatch":              test_ier_patch(),
+         "4_AHGRModule":            test_ahgr_module(),
+         "5_Integration":           test_integration_group_loop(),
++        "6_GRACEPhaseA":           test_grace_phase_a(),
+     }
+ 
+     print("\n" + "=" * 60)

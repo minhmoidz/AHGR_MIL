@@ -1,0 +1,27 @@
+run_id: "7b4f6d38-9580-4ab2-88eb-db21fd778bf4"
+start_utc: "2026-08-02T07:40:10Z"
+host: "naver"
+git_root_sha: "3edb5bcbe645239f69add9584bbc43e0b0b71286"
+git_root_dirty: true
+git_meta_sha: "6779549d2c994fd88d973fbb097cd99d9e0817dd"
+git_meta_dirty: true
+conda_env: "gmmamba"
+python_executable: "/opt/anaconda3/envs/gmmamba/bin/python"
+python_version: "Python 3.10.20"
+torch_version: "2.4.0+cu121"
+MAMBA_BACKEND: "native"
+PYTHONPATH: "/home/minhtt/Gmmamba_ours/GMMamba/GMMamba:/home/minhtt/Gmmamba_ours/MambaMIL/MambaMIL:"
+resolved_backbone: "mamba.mamba_ssm.modules.bimamba.BiMamba"
+resolved_bimamba_module_file: "/home/minhtt/Gmmamba_ours/MambaMIL/MambaMIL/mamba/mamba_ssm/modules/bimamba.py"
+mamba_ssm_version: "2.2.2"
+vendor_mamba_package_file: "/opt/anaconda3/envs/gmmamba/lib/python3.10/site-packages/mamba_ssm/__init__.py"
+sha256_IMM_py: "63c96318f3593f30786138ce6ebbd0b858c95e96c27c760684f67a4c96539746"
+sha256_vendored_bimamba_py: "4c39af8c6955d652c33f2ad28e27f4aa04f4bda59a95fdd14553eca1df3cef77"
+gpu_name: "NVIDIA GeForce RTX 4090"
+command: "/bin/bash -lc echo\ baseline_marker_ok"
+model_backbone: "not_applicable_to_bimamba"
+resolved_bimamba_environment: "mamba.mamba_ssm.modules.bimamba.BiMamba"
+end_utc: "2026-08-02T07:40:27Z"
+elapsed_sec: 17
+elapsed_hours: 0.0047
+exit_status: 0

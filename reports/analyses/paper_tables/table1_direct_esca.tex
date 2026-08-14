@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Discrimination and Calibration Comparison on Direct TCGA-ESCA (5-Fold Cross-Validation)}. Models are evaluated out-of-fold using uncalibrated bag probabilities. Ours-GMMamba achieves superior performance across all metrics.}
+\label{tab:direct_esca_metrics}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{Accuracy (\%)} $\uparrow$ & \textbf{AUROC} $\uparrow$ & \textbf{AUPRC} $\uparrow$ & \textbf{ECE10} $\downarrow$ & \textbf{NLL} $\downarrow$ & \textbf{Brier} $\downarrow$ \\
+\midrule
+\textbf{Ours-GMMamba} & \textbf{94.23} & \textbf{0.9749} & \textbf{0.9807} & \textbf{0.0259} & \textbf{0.1946} & \textbf{0.0509} \\
+MambaMIL & 92.31 & 0.9394 & 0.9474 & 0.0585 & 0.5304 & 0.0714 \\
+TransMIL & 91.67 & 0.9530 & 0.9376 & 0.0655 & 0.4000 & 0.0687 \\
+DSMIL & 89.10 & 0.9594 & 0.9650 & 0.0785 & 0.2979 & 0.0856 \\
+ACMIL & 89.10 & 0.9552 & 0.9622 & 0.0307 & 0.2777 & 0.0829 \\
+GMMamba & 86.54 & 0.9342 & 0.9292 & 0.1197 & 0.9969 & 0.1166 \\
+IBMIL & 86.54 & 0.9375 & 0.9569 & 0.1859 & 0.4808 & 0.1449 \\
+\bottomrule
+\end{tabular}
+\end{table}

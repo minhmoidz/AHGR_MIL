@@ -1,0 +1,11 @@
+claim_id,statement,status,evidence
+1,AHGR scalar routing is decision-inert,SURVIVES,Correct Identity AUROC=0.9246 vs Full HIER=0.9299 (delta = -0.0053). Removing AHGR scaling preserves performance.
+2,AHGR scalar routing is decision-critical,INVALIDATED,Proved that AHGR weight removal does NOT collapse model performance once w=0.1 scaling bug is fixed.
+3,AHGR is directionally anti-aligned with supportive contribution,SURVIVES,64.81% of slides exhibit valid Spearman correlation; 82.2% of valid slides show negative correlation (mean rho = -0.4903).
+4,AHGR has meaningful magnitude alignment,REFINED,"Historical document mislabeled directional correlation as magnitude correlation. True unconstrained magnitude correlation Spearman(w, |d|) is mean rho = +0.07."
+5,Structural selection has headroom,SURVIVES,Oracle-SUPPORT top-2 patient AUROC = 0.9670 (+0.0286 headroom over full HIER).
+6,Oracle-SUPPORT is better than random,SURVIVES,Oracle-SUPPORT top-2 AUROC=0.9670 vs random-2 mean AUROC=0.8874.
+7,Oracle-SUPPORT best k is stable,SURVIVES,Optimal oracle subset size is consistently k = 2 across all 5 folds.
+8,CSS ranking is informative,INVALIDATED,Unsupervised CSS feature magnitude selection CSS-top-3 AUROC=0.8795 is below random-3 mean AUROC=0.9021.
+9,Group order materially affects CSS,INVALIDATED,"Proved that SuperToken MHA and ClassMultiMILTransformer have no positional encodings, making logits permutation-invariant (diff <= 1e-5)."
+10,Raw-H structural selection causes downstream distribution shift,SURVIVES,"Raw-H pass-through (no AHGR) alters feature magnitude norms slightly (AUROC=0.9380 vs 0.9384), but remains highly performant."

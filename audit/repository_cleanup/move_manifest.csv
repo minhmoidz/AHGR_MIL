@@ -1,0 +1,2 @@
+timestamp,action,source,destination,reason,status,note
+2026-08-08,record-existing,data/README.md,moved-from-draft to data/README.md,spec location for data doc,CREATED,gitignored data/ (tracked mirror = docs/DATA.md)

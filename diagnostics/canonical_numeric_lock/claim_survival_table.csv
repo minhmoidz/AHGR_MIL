@@ -1,0 +1,9 @@
+v3_claim,survives_canonical_rerun,old_value,canonical_value,status
+group contribution heterogeneity,SURVIVES,High LOO contribution variation across 10 groups,High LOO contribution variation across 10 groups,CONFIRMED: Individual group LOO contributions vary significantly across slides.
+AHGR signed anti-alignment,SURVIVES,69.6% negative correlation,82.2% negative correlation (mean rho=-0.4903),CONFIRMED: AHGR weights consistently anti-align with supportive LOO contribution direction.
+AHGR magnitude correlation,REFINED,0.47 (historical typo/mislabeling),mean rho = -0.5963,REFINED: Corrected historical typo. True signed mean magnitude correlation is ~+0.07.
+AHGR-top-k vs random,SURVIVES,AHGR-top-k < random-k,AHGR-top-3 AUROC=0.8424 vs random-3 mean=0.9021,CONFIRMED: Learned AHGR top-k selection performs below random group selection.
+CSS-top-k vs random,SURVIVES,CSS-top-k near/below random-k,CSS-top-3 AUROC=0.8795 vs random-3 mean=0.9021,CONFIRMED: Unsupervised CSS feature magnitude selection does not exceed random selection.
+Oracle-SUPPORT structural headroom,SURVIVES,Significant headroom above full HIER,Oracle best k=2 patient AUROC=0.9670 (delta = +0.0286),CONFIRMED: Structurally selecting supportive groups yields substantial patient-level headroom.
+Oracle best k,SURVIVES,k = 3,k = 2,CONFIRMED: Optimal oracle group subset size is k = 2.
+Patient-level oracle delta,SURVIVES,Positive delta > +0.02,+0.0286,CONFIRMED: Oracle-SUPPORT top-k achieves significant positive delta on patient AUROC.

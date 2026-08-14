@@ -1,0 +1,40 @@
+original_path	classification	reason	relocation_status
+.pytest_cache	generated_cache	Generated pytest cache; retained only for reversible provenance.	MOVE
+.tmp-paper-page4.png	temporary_artifact	Temporary-named root screenshot; quarantined for provenance review.	MOVE
+README.md	stale_documentation	Stale root project map referring to superseded paths and workflows.	MOVE
+dataset_csv	legacy_rcc_provenance	RCC sample CSV provenance; data and split assets remain protected in place.	MOVE
+download_rcc_sample.py	legacy_rcc_provenance	Legacy RCC sample acquisition helper.	MOVE
+generate_rcc_splits.py	legacy_rcc_provenance	Legacy RCC sample split-generation helper.	MOVE
+research_experiments.py	legacy_helper	Unreferenced historical Candidate E experiment helper.	MOVE
+confirmatory_terminal.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+pipeline_20260726_123253.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+pipeline_20260726_123931.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+pipeline_20260726_124043.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+pipeline_terminal.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+replication_terminal.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+test_inference_terminal.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+tmux_resume.log	historical_terminal_log	Legacy terminal output already duplicated in the legacy archive.	MOVE
+ts_validation.log	historical_terminal_log	Inactive generated terminal output.	MOVE
+train_confirm-esca-fold0-ce-seed43.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_confirm-esca-fold0-ce-seed44.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_confirm-esca-fold1-ls-seed44.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_confirm-esca-fold1-ls-seed45.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_confirm-esca-fold1-ls-seed46-lr1e4.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_44_v2.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_44_v3.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_45_v2.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_45_v3.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_46_lr1e4_v2.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+train_fold1_ls_46_v3.sh	legacy_one_off_wrapper	Ad hoc legacy lower-case Candidate E run wrapper.	MOVE
+results/CandidateE	legacy_nonconfirmatory_result	Legacy Candidate E tree; byte-preserved in the 2026-07-26 nonconfirmatory archive.	MOVE
+results/CandidateE_RCC_Sample	legacy_nonconfirmatory_result	Legacy RCC Sample result tree; byte-preserved in the nonconfirmatory archive.	MOVE
+results/Ablation_CECal	legacy_nonconfirmatory_ablation	Legacy calibration ablation with invalid legacy provenance.	MOVE
+results/Ablation_CEDis	legacy_nonconfirmatory_ablation	Legacy disagreement ablation with invalid legacy provenance.	MOVE
+proc1.log	deferred_active_or_uncertain_log	Excluded: current/fresh run log; do not move without an explicit liveness recheck.	DEFERRED
+proc2.log	deferred_active_log	Excluded: actively written by the Candidate E v2 focal proxy process.	DEFERRED
+results/CandidateE_v2	protected_active_result	Excluded: active Candidate E v2 proxy output and staging directory.	DEFERRED
+results/candidate_e	review_required_referenced_result	Excluded: legacy/governance-conflicted but directly referenced by protected Research OS and helper scripts.	DEFERRED
+data_cache	protected_empty_cache	Excluded: empty but explicitly protected by the Research OS.	DEFERRED
+AGENT_TASKS.md	operational_note	Excluded: current Candidate E operational notes.	DEFERRED
+TODO_AGENT.md	operational_note	Excluded: current Candidate E operational notes.	DEFERRED
+AGENT_PROMPT_TEST_INFERENCE.md	operational_note	Excluded: current Candidate E operational notes.	DEFERRED

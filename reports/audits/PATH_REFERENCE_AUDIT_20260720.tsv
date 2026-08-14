@@ -1,0 +1,124 @@
+file	line	matched_name	text
+README.md	51	run_esca.py	│   └── run_esca.py           ← patched runner (có reload best_model.pth)
+README.md	75	common_evaluator.py	├── common_evaluator.py          ← evaluator chuẩn (dùng chung)
+README.md	78	run_esca.py	└── run_esca.py                  ← GMMamba runner (patched)
+README.md	244	run_esca.py	3. **run_esca.py đã patch** để reload `best_model.pth` — xác nhận bằng `grep load_state_dict /workspace/GMMamba/GMMamba/run_esca.py`
+research_os/experiment_notes.md	4	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	**Objective:** Frozen P6 Lung fold-0 baseline from `GRACE_MIL_Q1_READINESS_AUDIT_V2.md`.
+research_os/project_state.md	70	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	  - GRACE_MIL_Q1_READINESS_AUDIT_V2.md
+research_os/project_state.md	71	GRACE_MIL_RESEARCH_DIRECTION_V1.md	  - GRACE_MIL_RESEARCH_DIRECTION_V1.md
+research_os/project_state.md	230	selective_prediction_summary.tsv	  then generate risk-coverage plots from `selective_prediction_summary.tsv`. Do not
+research_os/experiment-plan.md	16	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	- `GRACE_MIL_Q1_READINESS_AUDIT_V2.md`
+research_os/experiment-plan.md	33	common_evaluator.py	- `common_evaluator.py`
+research_os/experiment-plan.md	67	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	Frozen same-fold P6 Lung baseline from `GRACE_MIL_Q1_READINESS_AUDIT_V2.md`:
+research_os/results.tsv	2	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	BASELINE	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.940433	NaN	0	BASELINE	Frozen P6 Lung fold-0 baseline AUROC from GRACE_MIL_Q1_READINESS_AUDIT_V2.md; same-fold reference only.
+research_os/evidence_ledger.md	6	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	- **Source:** `GRACE_MIL_Q1_READINESS_AUDIT_V2.md`
+research_os/CLEANUP_SUMMARY_20260720.md	105	run_m4_tournament.sh	`run_m4_tournament.sh` was moved to:
+research_os/CLEANUP_SUMMARY_20260720.md	108	run_m4_tournament.sh	scripts/run/deprecated/run_m4_tournament.sh
+ACMIL/ACMIL/run_esca.py	7	run_esca.py	    python run_esca.py \
+reports/analyses/temperature_scaling_analysis.py	34	selective_prediction_summary.tsv	SUMMARY = ROOT / "selective_prediction_summary.tsv"
+reports/analyses/temperature_scaling_analysis.py	35	temperature_scaling_summary.tsv	OUT = ROOT / "temperature_scaling_summary.tsv"
+reports/analyses/temperature_scaling_analysis.py	36	temperature_scaling_report.md	REPORT = ROOT / "temperature_scaling_report.md"
+reports/analyses/temperature_scaling_analysis.py	168	selective_prediction_analysis.py	        raise SystemExit("selective_prediction_summary.tsv missing; run selective_prediction_analysis.py first")
+reports/analyses/temperature_scaling_analysis.py	168	selective_prediction_summary.tsv	        raise SystemExit("selective_prediction_summary.tsv missing; run selective_prediction_analysis.py first")
+reports/analyses/selective_prediction_report.md	12	official_prediction_inventory.tsv	- `official_prediction_inventory.tsv`
+reports/analyses/selective_prediction_report.md	13	selective_prediction_summary.tsv	- `selective_prediction_summary.tsv`
+reports/analyses/selective_prediction_report.md	14	risk_coverage_summary.tsv	- `risk_coverage_summary.tsv`
+reports/analyses/selective_prediction_report.md	15	high_confidence_wrong_summary.tsv	- `high_confidence_wrong_summary.tsv`
+reports/analyses/selective_prediction_report.md	16	calibration_after_abstention.tsv	- `calibration_after_abstention.tsv`
+reports/analyses/selective_prediction_report.md	17	selective_prediction_aggregate.tsv	- `selective_prediction_aggregate.tsv`
+reports/analyses/selective_prediction_report.md	18	selective_prediction_analysis.py	- `selective_prediction_analysis.py`
+reports/analyses/temperature_scaling_report.md	10	temperature_scaling_summary.tsv	Rows written: `temperature_scaling_summary.tsv` with 90 fold-level rows.
+reports/analyses/selective_prediction_analysis.py	32	official_prediction_inventory.tsv	OUT_INVENTORY = ROOT / "official_prediction_inventory.tsv"
+reports/analyses/selective_prediction_analysis.py	33	selective_prediction_summary.tsv	OUT_SUMMARY = ROOT / "selective_prediction_summary.tsv"
+reports/analyses/selective_prediction_analysis.py	34	risk_coverage_summary.tsv	OUT_RISK = ROOT / "risk_coverage_summary.tsv"
+reports/analyses/selective_prediction_analysis.py	35	high_confidence_wrong_summary.tsv	OUT_HCW = ROOT / "high_confidence_wrong_summary.tsv"
+reports/analyses/selective_prediction_analysis.py	36	calibration_after_abstention.tsv	OUT_ABSTAIN = ROOT / "calibration_after_abstention.tsv"
+reports/analyses/selective_prediction_analysis.py	37	selective_prediction_aggregate.tsv	OUT_AGG = ROOT / "selective_prediction_aggregate.tsv"
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	20	DAY1_EVIDENCE_AUDIT_REPORT.md	- `DAY1_EVIDENCE_AUDIT_REPORT.md`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	21	DAY1_EVIDENCE_AUDIT.csv	- `DAY1_EVIDENCE_AUDIT.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	22	DAY1_EVIDENCE_SUMMARY.csv	- `DAY1_EVIDENCE_SUMMARY.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	23	DAY1_CORE_DELTAS.csv	- `DAY1_CORE_DELTAS.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	24	DAY1_PHASE_SUMMARY.csv	- `DAY1_PHASE_SUMMARY.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	25	DAY1_LUNG_PHASE_SUMMARY.csv	- `DAY1_LUNG_PHASE_SUMMARY.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	26	DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	- `DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	27	DAY1_5_SPLIT_LEAKAGE_AUDIT.csv	- `DAY1_5_SPLIT_LEAKAGE_AUDIT.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	28	DAY1_5_CALIBRATION_AUDIT.csv	- `DAY1_5_CALIBRATION_AUDIT.csv`
+reports/audits/OFFICIAL_PRE_GRACE_RESULTS.md	29	DAY1_5_CALIBRATION_SUMMARY.csv	- `DAY1_5_CALIBRATION_SUMMARY.csv`
+reports/audits/SNAPSHOT_2026-07-08.md	13	GRACE_MIL_RESEARCH_DIRECTION_V1.md	  - `GRACE_MIL_RESEARCH_DIRECTION_V1.md`
+reports/audits/SNAPSHOT_2026-07-08.md	40	GRACE_MIL_RESEARCH_DIRECTION_V1.md	The first implementation target is Group Disagreement Reliability Loss, described in `GRACE_MIL_RESEARCH_DIRECTION_V1.md`.
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	10	DAY1_5_SPLIT_LEAKAGE_AUDIT.csv	- `DAY1_5_SPLIT_LEAKAGE_AUDIT.csv`
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	11	DAY1_5_CALIBRATION_AUDIT.csv	- `DAY1_5_CALIBRATION_AUDIT.csv`
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	12	DAY1_5_CALIBRATION_SUMMARY.csv	- `DAY1_5_CALIBRATION_SUMMARY.csv`
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	13	DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	- `DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md`
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	99	DAY1_5_CALIBRATION_SUMMARY.csv	- Direct ESCA152 GMMamba also exists in the calibration audit CSV, but the compact printout focused on Ours. Use `DAY1_5_CALIBRATION_SUMMARY.csv` for all rows.
+reports/audits/DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	259	OFFICIAL_PRE_GRACE_RESULTS.md	> Create `OFFICIAL_PRE_GRACE_RESULTS.md` with a frozen table of the exact rows that will serve as the baseline/stress-test targets for GRACE v1.
+reports/audits/GRACE_MIL_Q1_READINESS_AUDIT_V2.md	5	GRACE_MIL_RESEARCH_DIRECTION_V1.md	Scope: GRACE v1.1 / v1.2 only; replaces the unsafe GRACE v1 plan in `GRACE_MIL_RESEARCH_DIRECTION_V1.md` for the next experimental sprint.
+reports/audits/GRACE_MIL_Q1_READINESS_AUDIT_V2.md	548	OFFICIAL_PRE_GRACE_RESULTS.md	- `OFFICIAL_PRE_GRACE_RESULTS.md`
+reports/audits/GRACE_MIL_Q1_READINESS_AUDIT_V2.md	549	DAY1_EVIDENCE_AUDIT_REPORT.md	- `DAY1_EVIDENCE_AUDIT_REPORT.md`
+reports/audits/GRACE_MIL_Q1_READINESS_AUDIT_V2.md	550	DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	- `DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md`
+reports/audits/comprehensive_benchmark_report.md	368	common_evaluator.py	> 4. **Một bộ đánh giá chung duy nhất** (`common_evaluator.py`) được áp dụng cho tất cả baseline và mô hình đề xuất, đảm bảo công thức tính Accuracy, AUC, F1 hoàn toàn nhất quán.
+reports/audits/comprehensive_benchmark_report.md	389	common_evaluator.py	Mọi kết quả số liệu trong báo cáo này đều được tính toán thông qua một **bộ đánh giá chuẩn hóa duy nhất** (`common_evaluator.py`) áp dụng nhất quán cho tất cả phương pháp:
+reports/audits/comprehensive_benchmark_report.md	410	common_evaluator.py	> Tất cả tệp `metrics.json` của từng fold được lưu trong đường dẫn `results/<METHOD>/<DATASET>/fold_<K>/metrics.json`. Mọi số liệu trong báo cáo đều có thể tái tính bằng cách chạy lại `common_evaluator.py` trên `predictions.csv` tương ứng —
+reports/audits/CAMELYON16_UNI_READINESS_REPORT.md	76	CAMELYON16_UNI_HF_FILE_AUDIT.csv	- `CAMELYON16_UNI_HF_FILE_AUDIT.csv`
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	12	DAY1_EVIDENCE_AUDIT.csv	- `DAY1_EVIDENCE_AUDIT.csv` — row-level metrics paths for selected current result artifacts.
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	13	DAY1_EVIDENCE_SUMMARY.csv	- `DAY1_EVIDENCE_SUMMARY.csv` — aggregate summary for direct `results/GMMamba`, `results/Ours-GMMamba`, diagnosis, and baseline folders.
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	14	DAY1_CORE_DELTAS.csv	- `DAY1_CORE_DELTAS.csv` — fold-wise deltas for direct GMMamba vs Ours-GMMamba comparisons.
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	15	DAY1_PHASE_SUMMARY.csv	- `DAY1_PHASE_SUMMARY.csv` — phase-level summaries for P5 ESCA and P6 RCC.
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	16	DAY1_LUNG_PHASE_SUMMARY.csv	- `DAY1_LUNG_PHASE_SUMMARY.csv` — phase-level summaries for P1/P2/P6 Lung runs.
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	148	DAY1_PHASE_SUMMARY.csv	Important aggregate rows from `DAY1_PHASE_SUMMARY.csv`:
+reports/audits/DAY1_EVIDENCE_AUDIT_REPORT.md	287	OFFICIAL_PRE_GRACE_RESULTS.md	- [ ] Create a frozen `OFFICIAL_PRE_GRACE_RESULTS.md` table with exact path provenance.
+reports/manuscript/PAPER_WRITING_AGENT_PROMPT.md	304	comprehensive_benchmark_report.md	├── comprehensive_benchmark_report.md    ← Full report with all tables
+scripts/run/run_one_baseline_esca.sh	58	run_esca.py	        CMD="python run_esca.py \
+scripts/run/run_one_baseline_esca.sh	72	run_esca.py	        CMD="python run_esca.py \
+scripts/run/run_one_baseline_esca.sh	98	run_esca.py	        CMD="python run_esca.py \
+scripts/run/run_one_baseline_esca.sh	114	run_esca.py	        CMD="python run_esca.py \
+scripts/run/run_one_baseline_esca.sh	163	common_evaluator.py	conda run -n "${CONDA_ENV}" python "${WORKSPACE}/common_evaluator.py" \
+scripts/run/run_esca.py	8	run_esca.py	    python run_esca.py \
+scripts/run/run_one_baseline_lung.sh	47	run_esca.py	        CMD="python run_esca.py \
+scripts/run/run_one_baseline_lung.sh	103	common_evaluator.py	python "${WORKSPACE}/common_evaluator.py" \
+scripts/run/run_gmmamba_dataset.sh	26	run_esca.py	    # but our run_esca.py expects one FEATURE_DIR and joins slide_id + .h5.
+scripts/run/run_gmmamba_dataset.sh	29	run_esca.py	    # I should update run_esca.py to use the 'path' column if it exists.
+scripts/run/run_gmmamba_dataset.sh	59	run_esca.py	python run_esca.py \
+scripts/run/run_gmmamba_dataset.sh	70	common_evaluator.py	python /workspace/common_evaluator.py \
+scripts/maintenance/restructure_project.py	31	GRACE_MIL_Q1_READINESS_AUDIT_V2.md	    "GRACE_MIL_Q1_READINESS_AUDIT_V2.md",
+scripts/maintenance/restructure_project.py	32	GRACE_MIL_RESEARCH_DIRECTION_V1.md	    "GRACE_MIL_RESEARCH_DIRECTION_V1.md",
+scripts/maintenance/restructure_project.py	33	OFFICIAL_PRE_GRACE_RESULTS.md	    "OFFICIAL_PRE_GRACE_RESULTS.md",
+scripts/maintenance/restructure_project.py	34	DAY1_EVIDENCE_AUDIT_REPORT.md	    "DAY1_EVIDENCE_AUDIT_REPORT.md",
+scripts/maintenance/restructure_project.py	35	DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md	    "DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md",
+scripts/maintenance/restructure_project.py	36	SNAPSHOT_2026-07-08.md	    "SNAPSHOT_2026-07-08.md",
+scripts/maintenance/restructure_project.py	37	CAMELYON16_UNI_READINESS_REPORT.md	    "CAMELYON16_UNI_READINESS_REPORT.md",
+scripts/maintenance/restructure_project.py	38	RESNET18_VS_UNI_FAILURE_ANALYSIS.md	    "RESNET18_VS_UNI_FAILURE_ANALYSIS.md",
+scripts/maintenance/restructure_project.py	39	comprehensive_benchmark_report.md	    "comprehensive_benchmark_report.md",
+scripts/maintenance/restructure_project.py	43	DAY1_EVIDENCE_AUDIT.csv	    "DAY1_EVIDENCE_AUDIT.csv",
+scripts/maintenance/restructure_project.py	44	DAY1_EVIDENCE_SUMMARY.csv	    "DAY1_EVIDENCE_SUMMARY.csv",
+scripts/maintenance/restructure_project.py	45	DAY1_CORE_DELTAS.csv	    "DAY1_CORE_DELTAS.csv",
+scripts/maintenance/restructure_project.py	46	DAY1_PHASE_SUMMARY.csv	    "DAY1_PHASE_SUMMARY.csv",
+scripts/maintenance/restructure_project.py	47	DAY1_LUNG_PHASE_SUMMARY.csv	    "DAY1_LUNG_PHASE_SUMMARY.csv",
+scripts/maintenance/restructure_project.py	48	DAY1_5_SPLIT_LEAKAGE_AUDIT.csv	    "DAY1_5_SPLIT_LEAKAGE_AUDIT.csv",
+scripts/maintenance/restructure_project.py	49	DAY1_5_CALIBRATION_AUDIT.csv	    "DAY1_5_CALIBRATION_AUDIT.csv",
+scripts/maintenance/restructure_project.py	50	DAY1_5_CALIBRATION_SUMMARY.csv	    "DAY1_5_CALIBRATION_SUMMARY.csv",
+scripts/maintenance/restructure_project.py	51	CAMELYON16_UNI_HF_FILE_AUDIT.csv	    "CAMELYON16_UNI_HF_FILE_AUDIT.csv",
+scripts/maintenance/restructure_project.py	52	official_prediction_inventory.tsv	    "official_prediction_inventory.tsv",
+scripts/maintenance/restructure_project.py	56	selective_prediction_analysis.py	    "selective_prediction_analysis.py",
+scripts/maintenance/restructure_project.py	57	selective_prediction_report.md	    "selective_prediction_report.md",
+scripts/maintenance/restructure_project.py	58	selective_prediction_summary.tsv	    "selective_prediction_summary.tsv",
+scripts/maintenance/restructure_project.py	59	selective_prediction_aggregate.tsv	    "selective_prediction_aggregate.tsv",
+scripts/maintenance/restructure_project.py	60	risk_coverage_summary.tsv	    "risk_coverage_summary.tsv",
+scripts/maintenance/restructure_project.py	61	high_confidence_wrong_summary.tsv	    "high_confidence_wrong_summary.tsv",
+scripts/maintenance/restructure_project.py	62	calibration_after_abstention.tsv	    "calibration_after_abstention.tsv",
+scripts/maintenance/restructure_project.py	63	temperature_scaling_analysis.py	    "temperature_scaling_analysis.py",
+scripts/maintenance/restructure_project.py	64	temperature_scaling_report.md	    "temperature_scaling_report.md",
+scripts/maintenance/restructure_project.py	65	temperature_scaling_summary.tsv	    "temperature_scaling_summary.tsv",
+scripts/maintenance/restructure_project.py	69	conference_101719.tex	    "conference_101719.tex",
+scripts/maintenance/restructure_project.py	70	conference_101719.pdf	    "conference_101719.pdf",
+scripts/maintenance/restructure_project.py	71	PAPER_WRITING_AGENT_PROMPT.md	    "PAPER_WRITING_AGENT_PROMPT.md",
+scripts/maintenance/restructure_project.py	96	precache_groupings.py	    "precache_groupings.py",
+scripts/maintenance/restructure_project.py	100	common_evaluator.py	    "common_evaluator.py",
+scripts/maintenance/restructure_project.py	101	audit_metrics.py	    "audit_metrics.py",
+scripts/maintenance/restructure_project.py	105	run_esca.py	    "run_esca.py",
+scripts/maintenance/restructure_project.py	136	run_m4_tournament.sh	    moves += [("run_m4_tournament.sh", "scripts/run/deprecated/run_m4_tournament.sh")]
+scripts/audit/common_evaluator.py	8	common_evaluator.py	    python common_evaluator.py \
+scripts/run/deprecated/run_m4_tournament.sh	3	run_m4_tournament.sh	# run_m4_tournament.sh
+TransMIL/TransMIL/run_esca.py	6	run_esca.py	    python run_esca.py \
+GMMamba/GMMamba/run_esca.py	8	run_esca.py	    python run_esca.py \
+MambaMIL/MambaMIL/run_esca.py	6	run_esca.py	    python run_esca.py \

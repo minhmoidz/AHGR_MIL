@@ -1,0 +1,15 @@
+$ tmux list-sessions
+
+candidate-e: 1 windows (created Sun Jul 26 12:40:42 2026)
+candidate-e-confirm: 1 windows (created Sun Jul 26 20:15:00 2026)
+candidate-e-replication: 1 windows (created Sun Jul 26 18:14:33 2026)
+candidate-e-test: 1 windows (created Mon Jul 27 10:09:38 2026)
+grace_m4_reversed_30ep_tmux1: 1 windows (created Sat Jul 18 20:47:41 2026)
+grace_m4_uniform_30ep_tmux1: 1 windows (created Sat Jul 18 20:47:41 2026)
+ls_43: 1 windows (created Mon Jul 27 19:14:06 2026)
+lung-confirm-1785173038: 6 windows (created Tue Jul 28 00:23:58 2026)
+lung-confirmatory-1785172222: 5 windows (created Tue Jul 28 00:10:22 2026)
+proc2_acmil_focal: 1 windows (created Wed Jul 29 19:08:57 2026)
+research-1785172998: 13 windows (created Tue Jul 28 00:23:18 2026)
+train_exp_0: 1 windows (created Mon Jul 27 15:28:56 2026)
+train_exp_1: 1 windows (created Mon Jul 27 15:28:56 2026)

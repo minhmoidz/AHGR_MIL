@@ -1,0 +1,8 @@
+method,total_predictions,unique_slides_predicted,expected_slides,duplicates,missing
+Ours-GMMamba (v_temp2_cga_ls_cls),0,0,156,0,156
+MambaMIL (base),803,803,156,0,0
+TransMIL (base),803,803,156,0,0
+DSMIL (base),955,803,156,152,0
+ACMIL (base),955,803,156,152,0
+GMMamba (base),803,803,156,0,0
+IBMIL (base),955,803,156,152,0

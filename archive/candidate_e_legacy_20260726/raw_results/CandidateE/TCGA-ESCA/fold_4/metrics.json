@@ -1,0 +1,12 @@
+{
+  "dataset": "TCGA-ESCA",
+  "fold": 4,
+  "best_val_auroc": 1.0,
+  "test_auroc": 0.9736842105263157,
+  "test_auprc": 0.9817801404957178,
+  "test_accuracy": 0.9354838709677419,
+  "test_macro_f1": 0.9320175438596491,
+  "test_ece10": 0.08574744962876843,
+  "test_nll": 0.19919736150327108,
+  "test_brier": 0.055016899063044904
+}

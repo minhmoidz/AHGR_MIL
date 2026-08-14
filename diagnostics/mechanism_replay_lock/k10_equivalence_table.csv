@@ -1,0 +1,11 @@
+variant,expected_equivalence,max_logit_diff,status
+native full,Reference,0.0,PASS
+cached-H native AHGR,native full,0.0,PASS
+manual learned-AHGR,native full,0.0,PASS
+weighted-top10 original-order,native full,0.0,PASS
+raw-H all10 original-order,raw-top10 original-order,0.0,PASS
+raw-top10 original-order,raw-H all10 original-order,0.0,PASS
+rank-reordered all10,native full (invariant),1.9073486328125e-06,PASS
+identity-mode,manual w=1.0,0.0,PASS
+manual w=1.0,identity-mode,0.0,PASS
+broken identity (w=0.1),INVALID (scales H by 0.1),13.984862327575684,EXPLAINED_BUG

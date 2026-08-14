@@ -1,0 +1,27 @@
+# Default config for Ours-GMMamba (AHGR-v2)
+# Override any of these via command-line arguments
+
+method: Ours-GMMamba-AHGR
+base_model: GMMamba
+
+# Training
+epoch: 100
+seed: 42
+num_subbags: 10
+mask_ratio: 0.3
+num_workers: 0
+
+# AHGR hyperparameters
+use_hard_group_reweight: true
+reweight_alpha: 0.5        # w_hard = 1 + alpha = 1.5 at max entropy
+reweight_beta: 0.3         # w_easy = 1 - beta  = 0.7 at zero entropy
+reweight_min: 0.5          # clamp lower bound
+reweight_max: 2.0          # clamp upper bound (handles IMM norm gap up to 2.14x)
+reweight_temperature: 1.0  # reduce to 0.5 if std(H_i) < 0.05 consistently
+group_entropy_weight: 0.01 # gamma: auxiliary group loss weight (MUST be > 0)
+
+# Ablation sweep values (use --reweight_alpha etc to override):
+# alpha:   [0.0, 0.3, 0.5, 1.0]
+# beta:    [0.0, 0.2, 0.3, 0.5]
+# gamma:   [0.005, 0.01, 0.05]
+# tau:     [0.5, 1.0]

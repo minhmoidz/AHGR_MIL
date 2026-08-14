@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "SLIDE_AUROC": {
+      "unit": "slide",
+      "score": "m_pred (z1 - z0)",
+      "aggregation": "pooled over all 1043 test slides",
+      "precision": "float64",
+      "threshold": "n/a (rank-based)",
+      "positive_class": 1
+    },
+    "PATIENT_AUROC": {
+      "unit": "patient",
+      "score": "patient_p1",
+      "aggregation": "mean float64 slide p1 per patient over 946 test patients",
+      "precision": "float64",
+      "threshold": "n/a (rank-based)",
+      "positive_class": 1
+    },
+    "SLIDE_ACC": {
+      "unit": "slide",
+      "score": "m_pred",
+      "aggregation": "pooled over slides",
+      "precision": "float64",
+      "threshold": "m_pred >= 0.0 (or p1_f64 >= 0.5)",
+      "positive_class": 1
+    },
+    "PATIENT_ACC": {
+      "unit": "patient",
+      "score": "patient_p1",
+      "aggregation": "mean float64 slide p1 per patient",
+      "precision": "float64",
+      "threshold": "patient_p1 >= 0.5",
+      "positive_class": 1
+    },
+    "PATIENT_AUPRC": {
+      "unit": "patient",
+      "score": "patient_p1",
+      "aggregation": "mean float64 slide p1 per patient",
+      "precision": "float64",
+      "threshold": "n/a",
+      "positive_class": 1
+    },
+    "PATIENT_BRIER": {
+      "unit": "patient",
+      "score": "patient_p1",
+      "aggregation": "mean squared error against binary patient label",
+      "precision": "float64",
+      "threshold": "n/a",
+      "positive_class": 1
+    },
+    "PATIENT_NLL": {
+      "unit": "patient",
+      "score": "patient_p1",
+      "aggregation": "negative log-likelihood (binary cross-entropy)",
+      "precision": "float64",
+      "threshold": "n/a",
+      "positive_class": 1
+    }
+  }
+}

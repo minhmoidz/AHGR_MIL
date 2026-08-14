@@ -80,6 +80,7 @@ def main():
     parser.add_argument("--output_dir", required=True)
     parser.add_argument("--epoch", type=int, default=100)
     parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--label_smoothing", "--ls", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--num_workers", type=int, default=0)
     args = parser.parse_args()
@@ -109,7 +110,7 @@ def main():
     model = model.to(device)
     print(f"[TransMIL] Model created: TransMIL", flush=True)
 
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epoch, 1e-6)
 
@@ -117,7 +118,8 @@ def main():
     val_loader = DataLoader(val_ds, 1, shuffle=False, num_workers=args.num_workers)
     test_loader = DataLoader(test_ds, 1, shuffle=False, num_workers=args.num_workers)
 
-    best_val_auc = -1.0
+    # Standardized selection: joint val_auc + val_f1, gate epoch >= 15
+    best_joint = -1.0
     log_path = os.path.join(args.output_dir, "train.log")
     with open(log_path, "w") as f:
         f.write(f"TransMIL TCGA-ESCA fold={args.fold} feat_dim={feat_dim}\n")
@@ -141,8 +143,8 @@ def main():
         print(log_line.strip(), flush=True)
         with open(log_path, "a") as f:
             f.write(log_line)
-        if val_auc > best_val_auc:
-            best_val_auc = val_auc
+        if epoch >= 15 and (val_f1 + val_auc) > best_joint:
+            best_joint = val_f1 + val_auc
             torch.save(model.state_dict(), os.path.join(args.output_dir, "best_model.pth"))
 
     print("[TransMIL] Testing best checkpoint...", flush=True)

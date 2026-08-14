@@ -1,0 +1,32 @@
+column	description
+exp_id	Stable experiment identifier
+date_start	Run start timestamp
+date_end	Run end timestamp
+status	BASELINE | PASS | FAIL | CRASH | INVALID
+hypothesis_id	Linked hypothesis ID
+dataset	Dataset name
+fold	Fold index or aggregate
+seed	Random seed
+method	Method family
+variant	Variant/config label
+protocol_family	Direct | P1 | P5 | P6 | GRACE | Other
+commit_hash	Root commit hash
+nested_commit_hash	Method/nested repo commit hash
+split_csv	Split file used
+feature_dir	Feature directory used
+output_dir	Run output directory
+accuracy	Accuracy from validated metrics
+auroc	AUROC from validated metrics
+auprc	AUPRC from validated metrics
+macro_f1	Macro-F1 from validated metrics
+ece10	ECE10 from validated metrics
+brier	Brier score from validated metrics
+nll	NLL/log-loss from validated metrics
+primary_metric	Primary gate metric
+primary_metric_value	Primary gate metric value
+baseline_exp_id	Comparator baseline experiment ID
+delta_vs_baseline	Delta for primary metric vs baseline
+gate_status	PASS_GATE | FAIL_GATE | DIAGNOSTIC_ONLY | NOT_EVALUATED
+runtime_s	Runtime seconds
+peak_memory_mb	Peak memory if available
+notes	Short provenance/gate note

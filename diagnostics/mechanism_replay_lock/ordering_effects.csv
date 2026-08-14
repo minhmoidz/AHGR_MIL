@@ -1,0 +1,2 @@
+comparison,max_abs_logit_diff,permutation_invariant,explanation
+ORIGINAL_ORDER vs RANK_ORDER on SuperToken MHA,1.9073486328125e-06,True,"SuperToken MHA cross-attention and Self-Attention have NO positional encodings, making downstream logits permutation-invariant to group index order."

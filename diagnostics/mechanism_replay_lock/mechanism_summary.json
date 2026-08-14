@@ -1,0 +1,11 @@
+{
+  "status": "MECHANISM LOCK PASS",
+  "auc_full": 0.9298939670278582,
+  "auc_raw": 0.9245766727461288,
+  "auc_id": 0.9245766727461288,
+  "auc_id_broken": 0.6801264170511032,
+  "auc_perm": 0.9238815577727713,
+  "auc_rev": 0.9284277438043129,
+  "root_cause_explanation": "Reconstructed identity replay scaling bug (w=0.1 vs w=1.0) resolved.",
+  "verdict": "MECHANISM LOCK PASS"
+}

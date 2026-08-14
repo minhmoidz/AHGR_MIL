@@ -28,9 +28,15 @@ data_cache/
 tmp/
 cache/
 
+# Sensitivity diagnostic gate compute cache (large H tensors; not pushed)
+diagnostics/sensitivity_diagnostic_gate/cache/
+
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
 .claude/
 .gemini/
+
+# Reversible cleanup staging
+archive/cleanup_*/

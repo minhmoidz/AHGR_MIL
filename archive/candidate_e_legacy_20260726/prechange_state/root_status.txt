@@ -1,0 +1,74 @@
+## main
+ D CAMELYON16_UNI_HF_FILE_AUDIT.csv
+ D CAMELYON16_UNI_READINESS_REPORT.md
+ D DAY1_5_CALIBRATION_AUDIT.csv
+ D DAY1_5_CALIBRATION_SUMMARY.csv
+ D DAY1_5_SPLIT_CALIBRATION_AUDIT_REPORT.md
+ D DAY1_5_SPLIT_LEAKAGE_AUDIT.csv
+ D DAY1_CORE_DELTAS.csv
+ D DAY1_EVIDENCE_AUDIT.csv
+ D DAY1_EVIDENCE_AUDIT_REPORT.md
+ D DAY1_EVIDENCE_SUMMARY.csv
+ D DAY1_LUNG_PHASE_SUMMARY.csv
+ D DAY1_PHASE_SUMMARY.csv
+ D GRACE_MIL_Q1_READINESS_AUDIT_V2.md
+ D GRACE_MIL_RESEARCH_DIRECTION_V1.md
+ m Meta_Ours
+ D OFFICIAL_PRE_GRACE_RESULTS.md
+ D PAPER_WRITING_AGENT_PROMPT.md
+ D RESNET18_VS_UNI_FAILURE_ANALYSIS.md
+ D SNAPSHOT_2026-07-08.md
+ D audit_metrics.py
+ D collect_cga_cls_results.sh
+ D collect_er_cls_results.sh
+ D common_evaluator.py
+ D comprehensive_benchmark_report.md
+ D conference_101719.pdf
+ D conference_101719.tex
+ D precache_groupings.py
+ D resume_download.sh
+ D run_cga_cls_ablation.sh
+ D run_cga_cls_controlled.sh
+ D run_cga_cls_lung_parallel.sh
+ D run_cga_cls_parallel.sh
+ D run_er_cls_controlled.sh
+ D run_esca.py
+ D run_esca_156_retrain.sh
+ D run_gmmamba_dataset.sh
+ D run_one_baseline_esca.sh
+ D run_one_baseline_lung.sh
+ D run_ours_after_gmmamba.sh
+ D run_ours_gmmamba_dataset.sh
+ D run_parallel_esca.sh
+?? .tmp-paper-page4.png
+?? archive/
+?? best_result.md
+?? check_progress.py
+?? claim-evidence-table.md
+?? dataset_csv/
+?? decision_log.md
+?? download_rcc_sample.py
+?? evidence_ledger.md
+?? experiment-plan.md
+?? experiment_matrix.md
+?? experiment_notes.md
+?? experiment_plan.md
+?? experiments/runbooks/
+?? failed_runs.md
+?? generate_rcc_splits.py
+?? hypothesis_registry.md
+?? project_state.md
+?? reports/
+?? research_direction.md
+?? research_os/
+?? result_adequacy_report.md
+?? results.tsv
+?? run_ablation_ce_cal.sh
+?? run_ablation_ce_dis.sh
+?? run_candidate_e_full_pipeline.sh
+?? run_candidate_e_lung_only.sh
+?? run_candidate_e_rcc_sample.sh
+?? run_resume_all.sh
+?? scripts/
+?? splits/TCGA-RCC_Sample/
+?? target_result_contract.md

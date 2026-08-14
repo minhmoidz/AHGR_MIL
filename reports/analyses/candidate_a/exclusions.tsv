@@ -1,0 +1,17 @@
+artifact_id	protocol_id	dataset	fold	method	variant	availability	audit_status	reason
+direct-root-esca152-gmmamba-fold0	direct-root-esca152	TCGA-ESCA-152	0	GMMamba	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-gmmamba-fold1	direct-root-esca152	TCGA-ESCA-152	1	GMMamba	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-gmmamba-fold2	direct-root-esca152	TCGA-ESCA-152	2	GMMamba	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-gmmamba-fold3	direct-root-esca152	TCGA-ESCA-152	3	GMMamba	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-gmmamba-fold4	direct-root-esca152	TCGA-ESCA-152	4	GMMamba	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-mambamil-fold0	direct-root-esca152	TCGA-ESCA-152	0	MambaMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-mambamil-fold1	direct-root-esca152	TCGA-ESCA-152	1	MambaMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-mambamil-fold2	direct-root-esca152	TCGA-ESCA-152	2	MambaMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-mambamil-fold3	direct-root-esca152	TCGA-ESCA-152	3	MambaMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-mambamil-fold4	direct-root-esca152	TCGA-ESCA-152	4	MambaMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-transmil-fold0	direct-root-esca152	TCGA-ESCA-152	0	TransMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-transmil-fold1	direct-root-esca152	TCGA-ESCA-152	1	TransMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-transmil-fold2	direct-root-esca152	TCGA-ESCA-152	2	TransMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-transmil-fold3	direct-root-esca152	TCGA-ESCA-152	3	TransMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+direct-root-esca152-transmil-fold4	direct-root-esca152	TCGA-ESCA-152	4	TransMIL	base	unavailable	BLOCKED	missing_predictions_and_local_checkpoints
+p5-root-esca156-smoke-test	p5-root-esca156	TCGA-ESCA	smoke	P5-smoke-test	smoke	available	BLOCKED	non_official_smoke_test

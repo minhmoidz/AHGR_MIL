@@ -1,0 +1,14 @@
+evidence_class: independent_rebuild
+primary_dataset: TCGA-ESCA Direct
+primary_splits: splits/TCGA-ESCA/fold_0.csv ... fold_4.csv
+initial_seed: 42
+primary_architecture: historical v_temp2_cga_ls_cls
+historical_source_commit: 72a5bbfe3e0ebde4742c60e2a3244d31ec015763
+feature_root: data/TCGA-ESCA/features
+initial_compute_scope: source manifest + tests + legacy replay + one validation-only fold-0 smoke
+forbidden_before_later_approval:
+  - five-fold training
+  - external baselines
+  - ablations
+  - test inference
+  - paper claims

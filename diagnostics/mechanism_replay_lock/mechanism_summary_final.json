@@ -1,0 +1,90 @@
+{
+  "status": "MECHANISM LOCK PASS",
+  "canonical_reference": {
+    "slide_auroc": 0.9436425965160076,
+    "patient_auroc": 0.9383895683581877
+  },
+  "interventions": {
+    "full_hier": {
+      "patient_auroc": 0.9383895683581877,
+      "delta": 0.0
+    },
+    "raw_h": {
+      "patient_auroc": 0.9245699674569967,
+      "delta": -0.013819600901190943
+    },
+    "correct_identity": {
+      "patient_auroc": 0.9245699674569967,
+      "delta": -0.013819600901190943
+    },
+    "broken_identity": {
+      "patient_auroc": 0.6801264170511032,
+      "delta": -0.25826315130708444
+    },
+    "permuted_routing": {
+      "patient_auroc": 0.9238793226763939,
+      "delta": -0.01451024568179371
+    },
+    "reversed_routing": {
+      "patient_auroc": 0.9284120981296714,
+      "delta": -0.00997747022851625
+    }
+  },
+  "paired_patient_bootstrap": {
+    "identity_minus_full": {
+      "delta": -0.013552646821013639,
+      "ci_95": [
+        -0.023960543098818555,
+        -0.0034609130977088
+      ]
+    },
+    "permuted_minus_full": {
+      "delta": -0.014187609574954097,
+      "ci_95": [
+        -0.024549951664617455,
+        -0.0039737934992135895
+      ]
+    },
+    "reversed_minus_full": {
+      "delta": -0.009617548251973244,
+      "ci_95": [
+        -0.02052836904528694,
+        0.0013331690380976235
+      ]
+    },
+    "classification": "LIMITED"
+  },
+  "correlation_counts": {
+    "total_slides": 1043,
+    "valid_correlations": 805,
+    "valid_percentage": 77.18120805369128,
+    "constant_selector": 238,
+    "constant_target": 0,
+    "both_constant": 0,
+    "nan_count": 0,
+    "other_count": 0,
+    "sum_check_pass": true
+  },
+  "correlation_metrics": {
+    "rho_direction": {
+      "mean": -0.13865636543590873,
+      "median": -0.16413449679361744,
+      "mean_abs": 0.42037515911800505,
+      "negative_valid_pct": 60.62111801242236,
+      "negative_all_pct": 46.78811121764142
+    },
+    "rho_magnitude": {
+      "mean": 0.060799214635151304,
+      "median": 0.0778498944161523,
+      "mean_abs": 0.31362124504962197
+    },
+    "preferred_wording": "AHGR shows a modest negative directional association with supportive leave-one-group-out contribution."
+  },
+  "loo_agreement": {
+    "sign_agreement_pct": 89.67401725790987,
+    "spearman_agreement": 0.9423326446653157,
+    "top1_agreement_pct": 95.68552253116012,
+    "top2_overlap_pct": 95.78139980824545
+  },
+  "verdict": "MECHANISM LOCK PASS"
+}

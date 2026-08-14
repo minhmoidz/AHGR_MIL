@@ -1,0 +1,2 @@
+method	dataset	protocol_id	n_folds	mean_temperature	min_temperature	max_temperature	pooled_nll_before	pooled_nll_after	pooled_ece10_before	pooled_ece10_after	pooled_brier_before	pooled_brier_after	pooled_auroc	pooled_auprc	pooled_accuracy	pooled_macro_f1
+Ours-GMMamba	TCGA-ESCA	direct-root-esca156	5	4.070362127360766	2.3814118723648647	6.717520211526108	0.19457008652819938	0.3832683648632435	0.02592574335180984	0.22417794202105057	0.050920933559940214	0.1064086178164104	0.9531986531986533	0.9682078278091595	0.9423076923076923	0.9412429378531073

@@ -1,0 +1,16 @@
+seed: 42
+epoch: 100
+num_subbags: 10
+mask_ratio: 0.3
+num_workers: 8
+use_hard_group_reweight: true
+use_contrastive_reweight: false
+use_cross_group_attn: true
+reweight_alpha: 0.5
+reweight_beta: 0.3
+reweight_min: 0.5
+reweight_max: 2.0
+reweight_temperature: 2.0
+group_entropy_weight: 0.01
+label_smoothing: 0.05
+entropy_reg_weight: 0.0

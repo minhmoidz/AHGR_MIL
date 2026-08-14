@@ -1,0 +1,9 @@
+metric,value
+mean(w),0.9999999946281528
+std(w),0.08024627572737153
+min(w),0.5722144842147827
+max(w),1.9230445623397827
+max_min_ratio_mean,1.2665252170078134
+total_slides,1043.0
+valid_correlation_slides,805.0
+constant_selector_slides,238.0

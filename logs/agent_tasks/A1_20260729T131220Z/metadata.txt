@@ -1,0 +1,5 @@
+started_at=2026-07-29T13:12:20Z
+cwd=/home/minhtt/Gmmamba_ours
+command=python scripts/agent_a1_inventory.py
+finished_at=2026-07-29T13:12:23Z
+exit_code=0

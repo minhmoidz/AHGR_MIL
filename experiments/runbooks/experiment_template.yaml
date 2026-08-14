@@ -1,0 +1,137 @@
+# Copy to experiments/registry/EXP-YYYYMMDD-DATASET-FOLD-SEED-METHOD-VARIANT.yaml before running.
+
+exp_id: EXP-YYYYMMDD-DATASET-FOLD-SEED-METHOD-VARIANT
+status: planned
+created_at: YYYY-MM-DDTHH:MM:SS+07:00
+owner: minhtt
+
+hypothesis_id: HYP-TODO
+trc_id: TRC-TODO
+purpose: "TODO: one falsifiable objective for this run"
+experiment_type: exploratory  # exploratory | diagnostic | confirmatory
+stage: smoke  # smoke | proxy_a | proxy_replication | full_confirmatory
+test_authorized: false
+expected_splits: [train, val]
+
+dataset: TODO
+fold: TODO
+seed: TODO
+method: TODO
+variant: TODO
+protocol_family: TODO  # Direct | P1 | P5 | P6 | GRACE | CandidateE_v2 | Other
+
+factor_config:
+  label_smoothing: 0.0
+  lambda_ent: 0.0
+  lambda_margin: 0.0
+  max_confidence_threshold: 0.95
+
+checkpoint_rule:
+  name: validation_nll_with_discrimination_feasibility
+  primary: lowest_val_nll
+  feasibility: "TODO: locked AUROC/AUPRC noninferiority rule"
+  tie_breakers: [lower_brier, higher_auroc, earlier_epoch]
+
+baseline_reference:
+  exp_id: TODO
+  output_dir: TODO
+  metrics_source: TODO
+
+gate:
+  primary_metric: NLL
+  pass_condition: "TODO"
+  fail_condition: "TODO"
+  secondary_metrics: [Brier, AUROC, AUPRC, accuracy, macro_f1, ece10, aurc]
+
+command: |
+  TODO: exact shell command before launch
+
+code:
+  root_commit: TODO
+  root_dirty_allowed: false
+  method_repo: Meta_Ours
+  method_commit: TODO
+  method_dirty_allowed: false
+
+inputs:
+  split_csv: TODO
+  feature_dir: TODO
+  feature_manifest: TODO  # strong per-H5 content hashes, mandatory
+  source_split_sha256: TODO  # hash of protected source split; trainer receives redacted train+val CSV
+  config_source: TODO
+
+outputs:
+  output_dir: TODO
+  expected_files_by_stage:
+    smoke:
+      - config.yaml
+      - train.log
+      - history.tsv
+      - val_predictions.csv
+      - proxy_metrics.json
+      - best.ckpt
+      - last.ckpt
+      - command.txt
+      - environment.json
+      - git_state.txt
+      - manifest.tsv
+      - checksums.sha256
+      - status.json
+    proxy_a:
+      - config.yaml
+      - train.log
+      - history.tsv
+      - val_predictions.csv
+      - proxy_metrics.json
+      - best.ckpt
+      - last.ckpt
+      - command.txt
+      - environment.json
+      - git_state.txt
+      - manifest.tsv
+      - checksums.sha256
+      - status.json
+    proxy_replication:
+      - config.yaml
+      - train.log
+      - history.tsv
+      - val_predictions.csv
+      - proxy_metrics.json
+      - best.ckpt
+      - last.ckpt
+      - command.txt
+      - environment.json
+      - git_state.txt
+      - manifest.tsv
+      - checksums.sha256
+      - status.json
+    full_confirmatory:
+      - config.yaml
+      - train.log
+      - history.tsv
+      - val_predictions.csv
+      - metrics.json
+      - best.ckpt
+      - last.ckpt
+      - command.txt
+      - environment.json
+      - git_state.txt
+      - manifest.tsv
+      - checksums.sha256
+      - status.json
+  expected_test_files_when_authorized:
+    - test_predictions.csv
+    - test_metrics.json
+    - test_access_audit.json
+
+post_run:
+  metrics_validated: false
+  predictions_validated: false
+  results_tsv_updated: false
+  experiment_matrix_updated: false
+  evidence_ledger_updated: false
+  failed_runs_updated_if_needed: false
+  project_state_updated: false
+
+notes: |
+  TODO

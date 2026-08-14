@@ -1,0 +1,25 @@
+{
+  "artifact_id": "direct-root-esca156-gmmamba-fold1",
+  "checkpoint_path": "/home/minhtt/Gmmamba_ours/results/GMMamba/TCGA-ESCA/fold_1/best_model.pth",
+  "checkpoint_sha256": "6ef36b4c7474c2ace1e32f1da72f2f35d6d2f1363ab675d41bef2587e7624c35",
+  "env": "gmmamba",
+  "fold": 1,
+  "method": "GMMamba",
+  "protocol_id": "direct-root-esca156",
+  "python_version": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "replay_output_sha256": "dd631ef8e41fc7cf09d21fa38944fc612ae9228a863f96ead284c0fb613c08d5",
+  "replay_result": {
+    "label_mismatches": 0,
+    "max_probability_abs_diff": 1.1102230246251565e-16,
+    "mean_probability_abs_diff": 1.358302034216996e-17,
+    "prediction_mismatches": 0,
+    "replay_rows": 32,
+    "saved_rows": 32,
+    "status": "READY"
+  },
+  "saved_test_sha256": "dd631ef8e41fc7cf09d21fa38944fc612ae9228a863f96ead284c0fb613c08d5",
+  "split_sha256": "9e376b9e787a49be04febe15df60d4b679bc8f30dbcda1baf4a1f4a6e79c86c1",
+  "timestamp": "2026-07-21T21:13:01.681524+00:00",
+  "torch_version": "2.4.0+cu121",
+  "validation_output_sha256": "578b7b79f49804afb71fcb4abbecbebc662752155673899ccd8703d771c9c529"
+}

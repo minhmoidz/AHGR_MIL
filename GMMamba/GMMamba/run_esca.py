@@ -180,7 +180,7 @@ def run_fold(args):
         with open(log_path, "a") as logf:
             logf.write(log_line)
 
-        if epoch > 5 and val_f1 + val_auc > best_state["val_f1"] + best_state["val_auc"]:
+        if epoch >= 15 and val_f1 + val_auc > best_state["val_f1"] + best_state["val_auc"]:
             counter = 0
             test_auc, test_acc, test_f1, _, _ = val_function(
                 inner_args, basedmodel, super_token_model, classifymodel, memory,

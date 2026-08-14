@@ -1,0 +1,376 @@
+{
+  "execution_environment": {
+    "python_version": "3.13.5",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+    "git_commit": "3edb5bcbe645239f69add9584bbc43e0b0b71286",
+    "numpy_version": "2.1.3",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.6.1",
+    "torch_version": "2.9.1+cu128",
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "cudnn_version": 91002,
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "kmeans_parameters": {
+      "n_clusters": 10,
+      "random_state": 0,
+      "n_init": "auto",
+      "init": "k-means++",
+      "max_iter": 300,
+      "tol": 0.0001,
+      "algorithm": "lloyd"
+    },
+    "execution_scope": "existing-feature loading + grouping + forward inference"
+  },
+  "coordinate_dtype": {
+    "stored_dtype": "int64",
+    "total_slides": 1043,
+    "changed_slides": 498,
+    "changed_fraction": 0.47746883988494726,
+    "max_changed_patches": 2256
+  },
+  "canonical_metrics": {
+    "slide_level": {
+      "auroc": 0.9436425965160076,
+      "auprc": 0.9223264269014916,
+      "acc": 0.909875359539789,
+      "f1": 0.9076620825147348,
+      "brier": 0.08909179845654482,
+      "nll": 2.0917367820428985
+    },
+    "patient_level": {
+      "auroc": 0.9383940385509424,
+      "auprc": 0.9190939155919825,
+      "acc": 0.9059196617336153,
+      "f1": 0.9068062827225131,
+      "brier": 0.09294346956943046,
+      "nll": 2.186610276269341
+    }
+  },
+  "score_precision": [
+    {
+      "score_type": "float32_probability",
+      "exact_ties": 474,
+      "exact_zeros": 0,
+      "exact_ones": 473,
+      "slide_auroc": 0.9344985875706213
+    },
+    {
+      "score_type": "float64_probability",
+      "exact_ties": 376,
+      "exact_zeros": 0,
+      "exact_ones": 351,
+      "slide_auroc": 0.942152924905838
+    },
+    {
+      "score_type": "m_pred_raw_logit",
+      "exact_ties": 0,
+      "exact_zeros": 0,
+      "exact_ones": 0,
+      "slide_auroc": 0.9436425965160076
+    }
+  ],
+  "correlations": {
+    "ahgr_signed": {
+      "n": 676,
+      "mean": -0.490281116259959,
+      "median": -0.7006490497453707,
+      "frac_pos": 0.17751479289940827,
+      "frac_neg": 0.8224852071005917,
+      "frac_gt03": 0.1257396449704142,
+      "frac_lt03": 0.7189349112426036,
+      "frac_gt05": 0.09319526627218935,
+      "frac_lt05": 0.6198224852071006
+    },
+    "css_signed": {
+      "n": 676,
+      "mean": 0.11018468710776402,
+      "median": 0.12727272727272726,
+      "frac_pos": 0.5562130177514792,
+      "frac_neg": 0.4437869822485207,
+      "frac_gt03": 0.41863905325443784,
+      "frac_lt03": 0.27958579881656803,
+      "frac_gt05": 0.2943786982248521,
+      "frac_lt05": 0.17751479289940827
+    },
+    "ahgr_magnitude": {
+      "n": 676,
+      "mean": -0.5962917836003059,
+      "median": -0.7729644196818501
+    }
+  },
+  "interventions": [
+    {
+      "variant": "full_hier",
+      "slide_auroc": 0.9436425965160076,
+      "patient_auroc": 0.9383940385509424,
+      "delta_patient_auroc": 0.0,
+      "ci_2p5": 0.0,
+      "ci_97p5": 0.0
+    },
+    {
+      "variant": "identity",
+      "slide_auroc": 0.6854402071563088,
+      "patient_auroc": 0.6780745985766907,
+      "delta_patient_auroc": -0.2598941137421122,
+      "ci_2p5": -0.2946367671884375,
+      "ci_97p5": -0.2254452798207869
+    },
+    {
+      "variant": "permuted",
+      "slide_auroc": 0.7272797492937852,
+      "patient_auroc": 0.7172245467224546,
+      "delta_patient_auroc": -0.2205082616356201,
+      "ci_2p5": -0.2525757428069964,
+      "ci_97p5": -0.1889517668020889
+    },
+    {
+      "variant": "reversed",
+      "slide_auroc": 0.7269634239642184,
+      "patient_auroc": 0.7180247112255482,
+      "delta_patient_auroc": -0.21967925538704963,
+      "ci_2p5": -0.2519095905069147,
+      "ci_97p5": -0.1879545373799812
+    },
+    {
+      "variant": "strong",
+      "slide_auroc": 0.7316604872881357,
+      "patient_auroc": 0.721203018274148,
+      "delta_patient_auroc": -0.2166474598045507,
+      "ci_2p5": -0.24810543206519958,
+      "ci_97p5": -0.18512961340007583
+    },
+    {
+      "variant": "extreme",
+      "slide_auroc": 0.7142625941619585,
+      "patient_auroc": 0.7034071809176411,
+      "delta_patient_auroc": -0.2346174466515623,
+      "ci_2p5": -0.2676654165410375,
+      "ci_97p5": -0.20189549235344806
+    },
+    {
+      "variant": "AHGR-top-1",
+      "slide_auroc": 0.8220633239171374,
+      "patient_auroc": 0.8227389765046669,
+      "delta_patient_auroc": -0.11594701231247814,
+      "ci_2p5": -0.13984868514726187,
+      "ci_97p5": -0.09205030928147541
+    },
+    {
+      "variant": "CSS-top-1",
+      "slide_auroc": 0.8580582038606401,
+      "patient_auroc": 0.8565783356578336,
+      "delta_patient_auroc": -0.0819778232243762,
+      "ci_2p5": -0.10199919561526923,
+      "ci_97p5": -0.06188060519963687
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-1",
+      "slide_auroc": 0.9647297257532957,
+      "patient_auroc": 0.961592103851518,
+      "delta_patient_auroc": 0.02329784443333417,
+      "ci_2p5": 0.0118107217231555,
+      "ci_97p5": 0.035533466444759396
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-1",
+      "slide_auroc": 0.922397304613936,
+      "patient_auroc": 0.9204618603154168,
+      "delta_patient_auroc": -0.0178289008919322,
+      "ci_2p5": -0.030439071092349924,
+      "ci_97p5": -0.005329642073567584
+    },
+    {
+      "variant": "AHGR-top-2",
+      "slide_auroc": 0.8511284722222222,
+      "patient_auroc": 0.8513303293638023,
+      "delta_patient_auroc": -0.08730809711261384,
+      "ci_2p5": -0.10855066300016243,
+      "ci_97p5": -0.06574196394875281
+    },
+    {
+      "variant": "CSS-top-2",
+      "slide_auroc": 0.8882635946327683,
+      "patient_auroc": 0.8857150520330437,
+      "delta_patient_auroc": -0.05269999798409955,
+      "ci_2p5": -0.06894852202091208,
+      "ci_97p5": -0.03791800952278345
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-2",
+      "slide_auroc": 0.9706516301789078,
+      "patient_auroc": 0.9669920966992097,
+      "delta_patient_auroc": 0.028552614813606922,
+      "ci_2p5": 0.01683952073416888,
+      "ci_97p5": 0.040893875745246264
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-2",
+      "slide_auroc": 0.9257150423728814,
+      "patient_auroc": 0.9238592068089976,
+      "delta_patient_auroc": -0.0143995908158168,
+      "ci_2p5": -0.026240200547325915,
+      "ci_97p5": -0.0021259356107435597
+    },
+    {
+      "variant": "AHGR-top-3",
+      "slide_auroc": 0.8461923258003766,
+      "patient_auroc": 0.8424391159746807,
+      "delta_patient_auroc": -0.09617371964141955,
+      "ci_2p5": -0.11957428239552975,
+      "ci_97p5": -0.07356744327081285
+    },
+    {
+      "variant": "CSS-top-3",
+      "slide_auroc": 0.8838975694444444,
+      "patient_auroc": 0.8795148946822587,
+      "delta_patient_auroc": -0.05882338738984097,
+      "ci_2p5": -0.07725521015157465,
+      "ci_97p5": -0.04105888926136995
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-3",
+      "slide_auroc": 0.9543204154896423,
+      "patient_auroc": 0.9498712584486643,
+      "delta_patient_auroc": 0.01149546747304806,
+      "ci_2p5": -0.0015632080591913122,
+      "ci_97p5": 0.02467747907107967
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-3",
+      "slide_auroc": 0.916718161487759,
+      "patient_auroc": 0.9155088867431963,
+      "delta_patient_auroc": -0.022819368782821186,
+      "ci_2p5": -0.03707559745798492,
+      "ci_97p5": -0.00909650754827016
+    },
+    {
+      "variant": "AHGR-top-5",
+      "slide_auroc": 0.7759018950094163,
+      "patient_auroc": 0.7656903765690375,
+      "delta_patient_auroc": -0.1726813904558196,
+      "ci_2p5": -0.2013146220496057,
+      "ci_97p5": -0.1442955243691483
+    },
+    {
+      "variant": "CSS-top-5",
+      "slide_auroc": 0.7918579331450093,
+      "patient_auroc": 0.7806208203697744,
+      "delta_patient_auroc": -0.15758293694125086,
+      "ci_2p5": -0.1871149375215183,
+      "ci_97p5": -0.1304937210660634
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-5",
+      "slide_auroc": 0.8432571209981168,
+      "patient_auroc": 0.8312949254371849,
+      "delta_patient_auroc": -0.10706956461300268,
+      "ci_2p5": -0.1333280749141522,
+      "ci_97p5": -0.08114880648763505
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-5",
+      "slide_auroc": 0.8254362346986817,
+      "patient_auroc": 0.8138745842720738,
+      "delta_patient_auroc": -0.12434354406369244,
+      "ci_2p5": -0.15124840742388607,
+      "ci_97p5": -0.09869686228254801
+    },
+    {
+      "variant": "AHGR-top-7",
+      "slide_auroc": 0.7365304260828626,
+      "patient_auroc": 0.7257000321853879,
+      "delta_patient_auroc": -0.21237058165872355,
+      "ci_2p5": -0.24452199267452362,
+      "ci_97p5": -0.1805896211433884
+    },
+    {
+      "variant": "CSS-top-7",
+      "slide_auroc": 0.7265956038135594,
+      "patient_auroc": 0.7167730572542288,
+      "delta_patient_auroc": -0.2212460456301755,
+      "ci_2p5": -0.25411249659523105,
+      "ci_97p5": -0.18895506152274621
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-7",
+      "slide_auroc": 0.7595118290960452,
+      "patient_auroc": 0.7480912276937381,
+      "delta_patient_auroc": -0.1899411409752424,
+      "ci_2p5": -0.2215407875647597,
+      "ci_97p5": -0.1589499511294243
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-7",
+      "slide_auroc": 0.7515963394538606,
+      "patient_auroc": 0.7401164038193329,
+      "delta_patient_auroc": -0.19783545643982137,
+      "ci_2p5": -0.2290881867741704,
+      "ci_97p5": -0.16613257467040562
+    },
+    {
+      "variant": "AHGR-top-10",
+      "slide_auroc": 0.7086937970809792,
+      "patient_auroc": 0.7006758931445123,
+      "delta_patient_auroc": -0.23735190892963803,
+      "ci_2p5": -0.27212002015910375,
+      "ci_97p5": -0.2042663433070812
+    },
+    {
+      "variant": "CSS-top-10",
+      "slide_auroc": 0.6854402071563088,
+      "patient_auroc": 0.6780745985766907,
+      "delta_patient_auroc": -0.2598941137421122,
+      "ci_2p5": -0.2946367671884375,
+      "ci_97p5": -0.2254452798207869
+    },
+    {
+      "variant": "Oracle-SUPPORT-top-10",
+      "slide_auroc": 0.6854402071563088,
+      "patient_auroc": 0.6780745985766907,
+      "delta_patient_auroc": -0.2598941137421122,
+      "ci_2p5": -0.2946367671884375,
+      "ci_97p5": -0.2254452798207869
+    },
+    {
+      "variant": "Oracle-INFLUENCE-top-10",
+      "slide_auroc": 0.6854402071563088,
+      "patient_auroc": 0.6780745985766907,
+      "delta_patient_auroc": -0.2598941137421122,
+      "ci_2p5": -0.2946367671884375,
+      "ci_97p5": -0.2254452798207869
+    }
+  ],
+  "random_k": {
+    "random-k-1": {
+      "mean": 0.9123619827986984,
+      "sd": 0.004499097748841242,
+      "percentile_2p5": 0.9052040307728069,
+      "percentile_97p5": 0.9203476468905339
+    },
+    "random-k-2": {
+      "mean": 0.9166485623860101,
+      "sd": 0.0036111379356542025,
+      "percentile_2p5": 0.9096419822622751,
+      "percentile_97p5": 0.922136953295426
+    },
+    "random-k-3": {
+      "mean": 0.9021230062940315,
+      "sd": 0.0035733003469314868,
+      "percentile_2p5": 0.8963943984014591,
+      "percentile_97p5": 0.9090632040553589
+    },
+    "random-k-5": {
+      "mean": 0.7893294263848657,
+      "sd": 0.0024824378520594053,
+      "percentile_2p5": 0.7838338831670422,
+      "percentile_97p5": 0.79309064656868
+    },
+    "random-k-7": {
+      "mean": 0.716600507813897,
+      "sd": 0.0013199256770597965,
+      "percentile_2p5": 0.7147753281121483,
+      "percentile_97p5": 0.7192421682222937
+    }
+  }
+}

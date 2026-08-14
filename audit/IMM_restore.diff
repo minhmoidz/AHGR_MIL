@@ -1,0 +1,45 @@
+--- audit/backup/IMM.py.current	2026-08-02 13:53:01.532655733 +0700
++++ audit/backup/IMM.py.head	2026-08-02 13:38:42.180092725 +0700
+@@ -1,8 +1,5 @@
+ """
+ intra-group masking Mamba (IMM)
+-
+-[AUDIT NOTE] This is a RECONSTRUCTED fallback version, NOT a byte-for-byte snapshot of the original file prior to restoration.
+-The original file was overwritten before backup, so this file serves to document the exact structural error (fallback alias).
+ """
+ import torch
+ import torch.nn as nn
+@@ -39,26 +36,14 @@
+             x = self.act(x)
+             x = self.out_proj(x)
+             return residual + x
+-try:
+-    from mamba_ssm.modules.mamba_simple import Mamba
+-    from mamba_ssm.modules.mamba_simple import Block
+-except ImportError:
+-    from mamba.mamba_ssm.modules.mamba_simple import Mamba
+-    from mamba.mamba_ssm.modules.mamba_simple import Block
+-try:
+-    from mamba_ssm.modules.mamba2 import Mamba2
+-except ImportError:
+-    from mamba.mamba_ssm.modules.mamba2 import Mamba2
+-try:
+-    from mamba_ssm.ops.triton.layernorm import RMSNorm, layer_norm_fn, rms_norm_fn
+-except ImportError:
+-    from mamba.mamba_ssm.ops.triton.layernorm import RMSNorm, layer_norm_fn, rms_norm_fn
+-    RMSNorm.forward = RMSNorm._forward
+ 
+-try:
+-    from mamba_ssm.modules.bimamba import BiMamba
+-except ImportError:
+-    from mamba.mamba_ssm.modules.mamba_simple import Mamba as BiMamba
++    BiMamba = SRMambaFallback
++    Mamba = SRMambaFallback
++    SRMamba = SRMambaFallback
++else:
++    from mamba.mamba_ssm import SRMamba
++    from mamba.mamba_ssm import BiMamba
++    from mamba.mamba_ssm import Mamba
+ 
+ import torch.nn.functional as F
+ 

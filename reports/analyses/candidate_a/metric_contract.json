@@ -1,0 +1,37 @@
+{
+  "aggregate": "primary pooled 5-fold OOF, secondary fold mean + population std",
+  "analysis_class": "EXPLORATORY / DIAGNOSTIC ONLY",
+  "candidate": "Candidate A",
+  "coverages": [
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "manifest_path": "/home/minhtt/Gmmamba_ours/reports/analyses/candidate_a_manifest.yaml",
+  "manifest_sha256": "9f4f0fc1ba8e4caee5dc78f545bf03760bbde5d122c4d96c6e37a7a21498d522",
+  "metrics": {
+    "auprc": "binary positive-class probability; multiclass macro OVR",
+    "aurc": "mean cumulative empirical risk over retained counts 1..n",
+    "auroc": "binary positive-class probability; multiclass macro OVR",
+    "binary_brier": "mean((p1-y)^2)",
+    "ece10_toplabel": "top-label confidence vs correctness with 10 equal-width bins",
+    "multiclass_brier": "mean(sum_c (p_c-y_c)^2)",
+    "nll": "log loss with clipping only for logarithms at 1e-15"
+  },
+  "payload_sha256": "d9c4bb51838ed2c0975e6bc1849be88670c8c3749243c9a35d5d66bcc9dd0325",
+  "probability_contract": {
+    "binary": "canonicalize to [1-p, p] from prob/probability/prob_1 aliases; aliases must agree",
+    "multiclass": "require contiguous prob_0..prob_C-1 without silent renormalization",
+    "prediction_rule": "binary p1>=0.5; multiclass argmax with lowest-index ties"
+  },
+  "selectors": {
+    "binary_selector_equivalence": "reported diagnostically; not treated as independent baselines",
+    "primary": "msp",
+    "secondary": [
+      "margin",
+      "neg_entropy"
+    ]
+  },
+  "status": "exploratory"
+}

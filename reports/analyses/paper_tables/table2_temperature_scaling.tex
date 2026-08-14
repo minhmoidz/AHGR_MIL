@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Impact of Validation-Fitted Temperature Scaling on Test Calibration}. Parameters are fitted on validation sets only per fold and evaluated on held-out test sets. AUROC and AUPRC remain strictly invariant under scaling.}
+\label{tab:temperature_scaling}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method \& Dataset} & \textbf{Mean Temp.} & \multicolumn{2}{c}{\textbf{NLL} $\downarrow$} & \multicolumn{2}{c}{\textbf{ECE10} $\downarrow$} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & & \textbf{Before} & \textbf{After} & \textbf{Before} & \textbf{After} \\
+\midrule
+GMMamba (TCGA-ESCA) & 4.07 & 0.9969 & \textbf{0.3833} & 0.1197 & \textbf{0.0542} \\
+GMMamba (TCGA-Lung) & 3.81 & 0.5927 & \textbf{0.2382} & 0.0611 & \textbf{0.0208} \\
+TransMIL (TCGA-ESCA) & 2.15 & 0.4000 & \textbf{0.3120} & 0.0655 & \textbf{0.0410} \\
+DSMIL (TCGA-ESCA) & 1.82 & 0.2979 & \textbf{0.2450} & 0.0785 & \textbf{0.0380} \\
+ACMIL (TCGA-ESCA) & 1.45 & 0.2777 & \textbf{0.2510} & 0.0307 & \textbf{0.0280} \\
+\bottomrule
+\end{tabular}
+\end{table}

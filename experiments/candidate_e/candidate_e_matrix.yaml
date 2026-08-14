@@ -1,0 +1,115 @@
+matrix_version: 1
+status: approved_for_implementation_and_smoke_proxy_only
+hypothesis_id: HYP-CAL-E-001
+trc_id: TRC-CAL-E-001
+created: 2026-07-26
+
+protected:
+  legacy_archive: archive/candidate_e_legacy_20260726/
+  candidate_a:
+    - reports/analyses/candidate_a/
+    - reports/analyses/candidate_a_manifest.yaml
+  splits:
+    - splits/TCGA-ESCA/fold_0.csv
+    - splits/TCGA-ESCA/fold_1.csv
+    - splits/TCGA-ESCA/fold_2.csv
+    - splits/TCGA-ESCA/fold_3.csv
+    - splits/TCGA-ESCA/fold_4.csv
+    - splits/TCGA-Lung/fold_0.csv
+    - splits/TCGA-Lung/fold_1.csv
+    - splits/TCGA-Lung/fold_2.csv
+    - splits/TCGA-Lung/fold_3.csv
+    - splits/TCGA-Lung/fold_4.csv
+
+global_contract:
+  proxy_epochs: 15
+  full_epochs: 50
+  tau: 0.95
+  primary_metrics: [nll, brier]
+  safety_metrics: [auroc, auprc]
+  test_access_for_smoke_proxy: prohibited
+  output_root: results/CandidateE_v2
+  reuse_legacy_results: false
+  immutable_run_ids: true
+
+variants:
+  CE: {label_smoothing: 0.0, lambda_ent: 0.0, lambda_margin: 0.0}
+  LS: {label_smoothing: 0.05, lambda_ent: 0.0, lambda_margin: 0.0}
+  ENT: {label_smoothing: 0.0, lambda_ent: 0.10, lambda_margin: 0.0}
+  MARGIN: {label_smoothing: 0.0, lambda_ent: 0.0, lambda_margin: 1.0}
+  FULL: {label_smoothing: 0.05, lambda_ent: 0.10, lambda_margin: 1.0}
+  LS_ENT: {label_smoothing: 0.05, lambda_ent: 0.10, lambda_margin: 0.0}
+  LS_MARGIN: {label_smoothing: 0.05, lambda_ent: 0.0, lambda_margin: 1.0}
+  ENT_MARGIN: {label_smoothing: 0.0, lambda_ent: 0.10, lambda_margin: 1.0}
+
+stages:
+  smoke:
+    authorized: conditional_after_code_readiness
+    requires: [GOVERNANCE_APPROVED, CODE_READINESS_PASS]
+    dataset: TCGA-ESCA
+    fold: 0
+    seed: 42
+    variant: CE
+    max_epochs: 1
+    test_authorized: false
+    max_runs: 1
+
+  proxy_a:
+    authorized: conditional_after_smoke_pass
+    requires: [SMOKE_PASS]
+    dataset: TCGA-ESCA
+    fold: 0
+    seed: 42
+    epochs: 15
+    variants: [CE, LS, ENT, MARGIN, FULL]
+    conditional_variants: [LS_ENT, LS_MARGIN, ENT_MARGIN]
+    test_authorized: false
+    max_runs: 8
+
+  proxy_replication:
+    authorized: conditional_after_proxy_a_pass
+    requires: [PROXY_A_PASS]
+    dataset: TCGA-ESCA
+    fold: 1
+    seed: 43
+    epochs: 15
+    variants: [CE, SELECTED_FROM_PROXY_A]
+    test_authorized: false
+    max_runs: 2
+
+  esca_main:
+    authorized: false
+    requires: [PROXY_PASS, USER_FULL_BUDGET_APPROVAL]
+    dataset: TCGA-ESCA
+    folds: [0, 1, 2, 3, 4]
+    seeds: [42, 43, 44, 45, 46]
+    epochs: 50
+    variants: [CE, SELECTED_FROM_PROXY]
+    test_authorized: separate_release_after_checkpoint_freeze
+    max_runs: 10
+
+  esca_factorial_extension:
+    authorized: false
+    requires: [ESCA_MAIN_PASS, USER_Q1_EXTENSION_APPROVAL]
+    dataset: TCGA-ESCA
+    folds: [0, 1, 2, 3, 4]
+    epochs: 50
+    variants: [REMAINING_FACTORIAL_CELLS]
+    max_additional_runs: 30
+
+  lung_extension:
+    authorized: false
+    requires: [ESCA_MAIN_PASS, USER_Q1_EXTENSION_APPROVAL]
+    dataset: TCGA-Lung
+    folds: [0, 1, 2, 3, 4]
+    seeds: [42, 43, 44, 45, 46]
+    epochs: 50
+    variants: [CE, SELECTED_FROM_PROXY]
+    test_authorized: separate_release_after_checkpoint_freeze
+    max_runs: 10
+
+run_ceiling:
+  initial_program: 11
+  conditional_total: 61
+  gpu_hours: record_per_run_no_full_campaign_authorized
+  wall_clock: record_per_run_no_full_campaign_authorized

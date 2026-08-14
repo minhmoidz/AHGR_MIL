@@ -1,0 +1,5 @@
+started_at=2026-07-29T13:19:54Z
+cwd=/home/minhtt/Gmmamba_ours
+command=python scripts/agent_a4_reproducibility.py
+finished_at=2026-07-29T13:19:54Z
+exit_code=0

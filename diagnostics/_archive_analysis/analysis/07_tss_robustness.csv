@@ -1,0 +1,2 @@
+dataset,mode,seed,n_sites,auroc_mean,auroc_std,auroc_worst,auroc_iqr
+TCGA-ESCA,fold,42,3,0.6255835667600375,0.22110931000891643,0.4166666666666667,0.22023809523809523

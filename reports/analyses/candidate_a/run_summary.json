@@ -1,0 +1,21 @@
+{
+  "available_entries": 169,
+  "blocked_entries": 16,
+  "manifest_sha256": "9f4f0fc1ba8e4caee5dc78f545bf03760bbde5d122c4d96c6e37a7a21498d522",
+  "output_hashes": {
+    "artifact_audit.tsv": "88262900f68ec1b35ef9d10f5ea821a9e751733129f722a21bf6c55e29ac2021",
+    "candidate_a_gate_report.md": "9be1f0336522345e59d99360d2cc1cca1737a9a9d792614c152c44ef072a7ebd",
+    "exclusions.tsv": "57a3b865ad791666a6b4ce342f69c5e071094f3e26f3ba53cc457ac9ce0ca431",
+    "fold_metrics.tsv": "01e0369ac1df68786c91e9e2dfef878d00cef911e7a299edbd768cd9a96efd75",
+    "gate_status.json": "b05601e94a07c566c4e39089861f9cecfe307e04909720d3854721daaef8e912",
+    "metric_contract.json": "73c03ebcb3b0fdf5ba10cdf87721fefdefe7b20dceed6c88755c35587713ab69",
+    "paired_bootstrap.tsv": "c24450991b60baef9142448b86f1c7fd977032811f3d70d0232c61815030acef",
+    "pooled_oof_metrics.tsv": "dccc98cc5be8ac9ff25180deecb0d198c000ca380c2535c77ab8369e51d2efae",
+    "protocol_matrix.tsv": "f686ee3b1c528bd06c0e3ce65590c9bddc49891f3a667558d88f41215c0ee3f3",
+    "risk_coverage.tsv": "50e4e65a40d7cd58f4ed015482549f6ffb30392b6142f8cda31280fa2959152a"
+  },
+  "paired_bootstrap_replicates": 2000,
+  "paired_rows": 120,
+  "pooled_rows": 33,
+  "risk_rows": 2028
+}

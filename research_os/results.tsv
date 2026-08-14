@@ -1,0 +1,6 @@
+exp_id	commit_hash	metric_value	peak_memory_mb	runtime_s	status	description
+BASELINE	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.940433	NaN	0	BASELINE	Frozen P6 Lung fold-0 baseline AUROC from GRACE_MIL_Q1_READINESS_AUDIT_V2.md; same-fold reference only.
+EXP-GRACE-REG-M4-LUNG-F0-30EP	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.9146171289028432	NaN	22108	FAIL	Clean GRACE-Reg/no-routing Lung fold0 30ep completed but failed AUROC/AUPRC ranking gate versus frozen P6 baseline.
+EXP-GRACE-UNIFORM-RERUN2-LUNG-F0-30EP	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.9396912611198325	NaN	23144	PASS	Uniform identity-control rerun on current code; near-baseline AUROC, improved AUPRC/threshold/calibration except NLL, stronger than no-routing.
+EXP-GRACE-UNIFORM-PROXY-LUNG-F1-30EP	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.9642647058823529	NaN	25179	FAIL	Uniform identity-control Lung fold1 proxy completed but failed AUPRC and AUROC non-inferiority gate versus P6 fold1 baseline.
+EXP-GRACE-UNIFORM-PROXY-RCC-F0-30EP	3edb5bcbe645239f69add9584bbc43e0b0b71286	0.9795629389927699	NaN	24154	FAIL	Uniform identity-control RCC fold0 proxy completed; improved ECE/NLL but failed AUPRC and worsened accuracy/macro-F1/Brier versus P6 RCC fold0 baseline.

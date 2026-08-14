@@ -1,0 +1,48 @@
+{
+  "artifact_id": "direct-root-lung647-dsmil-fold0",
+  "candidate": "Candidate A",
+  "created_at_utc": "2026-07-21T19:54:47.300073+00:00",
+  "entry": {
+    "checkpoint_path": "/home/minhtt/Gmmamba_ours/results/DSMIL/TCGA-Lung/fold_0/best_model.pth",
+    "config_path": "/home/minhtt/Gmmamba_ours/results/DSMIL/TCGA-Lung/fold_0/config.yaml",
+    "dataset": "TCGA-Lung",
+    "fold": 0,
+    "method": "DSMIL",
+    "protocol_family": "Direct",
+    "protocol_id": "direct-root-lung647",
+    "seed": 42,
+    "split_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_0.csv",
+    "test_prediction_path": "/home/minhtt/Gmmamba_ours/results/DSMIL/TCGA-Lung/fold_0/predictions.csv",
+    "validation_export_path": "/home/minhtt/Gmmamba_ours/reports/analyses/candidate_a/generated_predictions/direct-root-lung647-dsmil-fold0.validation.csv",
+    "variant": "base"
+  },
+  "host": "naver",
+  "input_hashes": {
+    "checkpoint_sha256": "684aac79d2229b7f33d644c52e748629bad2be61b01de1df16f6b505f0e48850",
+    "config_sha256": "32966573c44e31cbe9cece594968f306fd27d9dd791a4b19fc6acc701e92020f",
+    "split_sha256": "594dc8e063bb241e577f08af049d75770de54fe4c65de2393a4cab27e0223231",
+    "test_prediction_sha256": "2966608141bb59d2266dcda839b4ec79fd55ac977b32f0b9868f07c6965a9e6d",
+    "validation_export_sha256": "77d9ccb1e659027d5a34b47b97da0dc5de564a97d3b995c6835963f3500534e0"
+  },
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "replay_result": {
+    "adapter_name": "direct::dsmil::base::dsmil",
+    "checkpoint_path": "/home/minhtt/Gmmamba_ours/results/DSMIL/TCGA-Lung/fold_0/best_model.pth",
+    "checkpoint_selection_note": "best checkpoint is the conservative default",
+    "feature_dim": 1536,
+    "historical_checkpoint_kind": "best",
+    "label_mismatches": 0,
+    "max_probability_abs_diff": 0.0,
+    "mean_probability_abs_diff": 0.0,
+    "prediction_mismatches": 0,
+    "recommended_checkpoint_kind": "best",
+    "recovery_reason": "registered adapter exists but replay must pass before validation export",
+    "recovery_status": "replay_required",
+    "replay_rows": 130,
+    "saved_rows": 130,
+    "status": "READY",
+    "validation_rows": 130
+  },
+  "sidecar_sha256": "05a0480edeba95d743582423893aa44bfb09e89249e8df7ed85663f76a6cc74f"
+}
