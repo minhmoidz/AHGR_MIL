@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-08-15T00:00:00Z",
+  "purpose": "STEP R0 source-freeze manifest: maps every parent-recorded gitlink to a reachable or preserved snapshot, hashes the exact source/config/test files that define the canonical TCGA-Lung HIER-MIL pipeline, and records the checkpoint-source identity status. Offline verifier: scripts/verify_source_freeze.py. This manifest deliberately contains NO dataset paths, feature-bag paths, checkpoint paths, TEST artifacts, or absolute paths.",
+  "parent": {
+    "repository_url": "https://github.com/minhmoidz/AHGR_MIL.git",
+    "branch_pre_repair": "audit/sensitivity-diagnostic-gate",
+    "commit_pre_repair": "84b92d38b71cc43999dc9848e11f7618ab3c4466",
+    "branch_repair": "repair/r0-source-freeze-20260815"
+  },
+  "repositories": [
+    {
+      "path": "Meta_Ours",
+      "url": "https://github.com/minhmoidz/Meta_Ours.git",
+      "recorded_gitlink_sha": "6779549d2c994fd88d973fbb097cd99d9e0817dd",
+      "recorded_branch": "archive/r0-recorded-meta-ours-6779549",
+      "recovered_snapshot_sha": "2fe4f41be38d62447e9681e66ec2eb170c3a2944",
+      "recovered_branch": "repair/r0-source-freeze-20260815",
+      "gitlink_sha": "2fe4f41be38d62447e9681e66ec2eb170c3a2944",
+      "remote_reachability": "reachable",
+      "required": true,
+      "worktree_clean": true,
+      "note": "Historical recorded SHA preserved on archive branch (reachable on authorized remote). Parent gitlink transparently updated to recovered snapshot on repair branch."
+    },
+    {
+      "path": "dsmil-wsi",
+      "url": "https://github.com/binli123/dsmil-wsi.git",
+      "recorded_gitlink_sha": "730d66bb68ff0b4695e7645335a84b042e2fac93",
+      "recorded_branch": "archive/r0-recorded-dsmil-730d66bb",
+      "recovered_snapshot_sha": "15d93bd34389cebe268e9c33b6e9a0ac61e273b8",
+      "recovered_branch": "repair/r0-source-freeze-20260815",
+      "gitlink_sha": "730d66bb68ff0b4695e7645335a84b042e2fac93",
+      "remote_reachability": "BLOCKED",
+      "required": true,
+      "worktree_clean": false,
+      "blocked_reason": "Recorded SHA 730d66bb is local-only; upstream remote github.com/binli123/dsmil-wsi.git does not expose it (origin/master=80465ed5) and no authorized fork under minhmoidz exists. Parent gitlink intentionally kept at recorded SHA (run_esca_uni.py variant required by scripts/run_canonical_lung.sh). Clean-clone resolution of this gitlink requires a human-created fork. Exact commands in R0_SOURCE_FREEZE_REPORT.md.",
+      "note": "Local repair branch preserves the dirty run_esca_uni.py variant (+26/-14) that canonical runner scripts depend on."
+    }
+  ],
+  "source_files": {
+    ".gitmodules": "216c90cb99f8143a68f75c87bc30b5d444622589c292064eacc980c3cd35ea9d",
+    "CANONICAL_PROTOCOL.md": "cd2dcd1fc091f22fdd667f730416e4212d9d0f3e8d32fed7ed7799e5a505f422",
+    "scripts/run_canonical_lung.sh": "5df7284695335117e4ff54cda30ac9a42286e303eadc66a6f8e749c9ce3c4b2b",
+    "scripts/run_fair_all.sh": "7e1bbd9cc5edc9c69cb3636bcd55a0231fd5e112155e6d872c5ba5d103552fdd",
+    "scripts/verify_source_freeze.py": "0eb3f9b7053dd1a388b4be4a479e3c24d4a63146a091e2965a37a44a9b219dd4",
+    "tests/test_source_freeze.py": "f9ca98b09817c43ba93410e8ede6f6eafadefca2003f5458e1a0509e6f5e3897",
+    "configs/canonical/hier_tcga-lung.yaml": "c8286e7438bd7d02ce13bb1ff7683eb4a6389597e2ceb0471839bb02ef3846bd",
+    "configs/canonical/ier_tcga-lung.yaml": "8c0e3eec10fc08a0f6176070c84e6dbfe002055d86f64f259e696d1f9b2909d9",
+    "Meta_Ours/core_ours.py": "169925134f81f9c8d5797266e880fa50fcf10a4f96240c3f5ec308b5c4824b95",
+    "Meta_Ours/models/AHGR_module.py": "69598bfa7681c0bc06eaeb2fff86229b3de82a8b48378a6af611c468282b181a",
+    "Meta_Ours/run_ours.py": "18d486f8d82c41fdc30ba1a7215e95c1cfa290955bb59978e480383edd04f9d2",
+    "Meta_Ours/tests/run_p0_verify.py": "99ed820f71cfb1763aa5af28b2b870751d126b20eb1bd45614d4030dd66e8e38",
+    "Meta_Ours/tests/smoke_test_hier.py": "2fc6b74587ead12794dd90adaf3c776d8fe952967f251f24a836c238073b1fd3",
+    "Meta_Ours/utils/createmode.py": "658a379368852bc45b8fcdf1420e1f8bb6c1dc229506b8f726bcbad8e12fb3bb",
+    "Meta_Ours/models/calibration_loss.py": "199f2d7a33e513277c8b37407df292c4140fbf6db1b81dd0c5c8c67325b84e1d",
+    "Meta_Ours/models/focal_loss.py": "30f4e370e3c9c6b254dfda8ffa5be7481f5245715faa6637e8ad7b90dcf98a69",
+    "Meta_Ours/models/grace.py": "9eebf98a1121c3d00e15fa80cb3ef9f35bf702640eebd03ce55237dfce20219b",
+    "Meta_Ours/predict_candidate_e_fold.py": "a5a5a8201d9cccee1ae1e5db20b081b71aff8a4a34beaa205971867346c04b4b",
+    "Meta_Ours/tests/test_candidate_e_calibration.py": "a837f491cc0a7fb8323863ed6fc68768f870098e992d8ce7355462e3ad2766b5",
+    "Meta_Ours/tests/test_candidate_e_trainer_contract.py": "ffa5ce0e5549585158d72e68b6040b7964d269362375d25f318ed348b06efb11",
+    "Meta_Ours/tests/test_grace_loss.py": "a9812a26437c9fe1c731ddb35dde75dcc28c98d6c4b49dbabe0ed76840f9c86b",
+    "Meta_Ours/train_candidate_e_fold.py": "034351d496b5b62a0507789f74bf9f19f6494b3a0cb657ba974abf956bd7a9f8",
+    "Meta_Ours/utils/canonical_grouping.py": "5dc7a2ea8fac8d4f6b6ec80f4d1e99c7843e0942e8e3171ccd75a05285b3fcf8",
+    "dsmil-wsi/run_esca_uni.py": "0cfd871c28831d8a86ea9fd16f1cb46535eb84342f6172719ff664a57e78ef75"
+  },
+  "canonical_facts": {
+    "dataset": "TCGA-Lung",
+    "slides": 1043,
+    "patients": 946,
+    "folds": 5,
+    "stratification": "patient-stratified",
+    "split_root": "splits/canonical/TCGA-Lung",
+    "split_rows": 5215,
+    "split_checksums": "splits/canonical/TCGA-Lung/CHECKSUMS.md5 (verified OK, 2026-08-15)",
+    "config_hier_sha256": "c8286e7438bd7d02ce13bb1ff7683eb4a6389597e2ceb0471839bb02ef3846bd",
+    "config_ier_sha256": "8c0e3eec10fc08a0f6176070c84e6dbfe002055d86f64f259e696d1f9b2909d9",
+    "protocol_md5": "888d4feabc33a807f2044bae51dfec99",
+    "obsolete_split_warning": "splits/TCGA-Lung (647-slide) is obsolete and must not be used; canonical split is 1043-slide patient-stratified 5-fold."
+  },
+  "checkpoint_source_identity": {
+    "status": "UNVERIFIED",
+    "evidence": "results/canonical/**/provenance.yaml records git_root_sha=3edb5bc, git_meta_sha=6779549, git_meta_dirty=true, but NO diff/config/split hash. git_meta_dirty=true means the recorded checkpoint was produced from a dirty Meta_Ours worktree that cannot be reconstructed byte-for-byte. Cannot upgrade to VERIFIED by inference.",
+    "implication": "Future canonical runs MUST use the frozen repair snapshot 2fe4f41 (clean, recoverable) and record config+split hashes so checkpoint-source identity becomes VERIFIED."
+  },
+  "clean_dirty_requirement": "clean",
+  "excluded_artifacts": [
+    "data/", "data_cache/", "results/", "checkpoints/", "splits/", "features/",
+    "TEST", "test_bags", "predictions", "cache/", "tmp/", "logs/", "diagnostics/"
+  ],
+  "verification_command": "python scripts/verify_source_freeze.py --root .",
+  "blocked_items": [
+    "dsmil-wsi gitlink 730d66bb: remote reachability BLOCKED (no authorized fork; upstream cannot host it)",
+    "Checkpoint-source identity: UNVERIFIED (historical provenance lacks diff hash)"
+  ]
+}
