@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-08-15T00:00:00Z",
+  "step": "R2A — canonical slide-bag loading, coordinate KMeans grouping, subbag shapes, and versioned grouping-cache reuse",
+  "r1_base_commit": "0a73e20f26bdc038ead5f3d00e3a50bdf27e7895",
+  "purpose": "STEP R2A manifest: records the locked canonical grouping contract, the single authoritative grouping module, the exact in-scope source hashes, the versioned NPZ cache identity schema, the test evidence, and the explicit scope boundary. This manifest deliberately contains NO dataset paths, feature-bag paths, checkpoint paths, absolute paths, or TEST artifacts.",
+  "meta_ours_branch": "repair/r2a-input-grouping-cache-20260815",
+  "meta_ours_parent_commit": "2fe4f41be38d62447e9681e66ec2eb170c3a2944",
+  "meta_ours_r2a_commit": "bd094f313680f2b20f6666f390fdd458cb776d50",
+  "scope": {
+    "in_scope_files": [
+      "Meta_Ours/utils/canonical_grouping.py",
+      "Meta_Ours/datasets/canonical_bag.py",
+      "Meta_Ours/datasets/pre_input_data.py",
+      "Meta_Ours/core_ours.py",
+      "Meta_Ours/run_ours.py",
+      "Meta_Ours/tests/test_canonical_grouping.py"
+    ],
+    "out_of_scope_untouched": [
+      "Meta_Ours/train_candidate_e_fold.py",
+      "Meta_Ours/predict_candidate_e_fold.py",
+      "Meta_Ours/utils/generate_heatmaps.py",
+      "Meta_Ours/tests/verify_h5_shapes.py",
+      "Meta_Ours/utils/utils.py",
+      "Meta_Ours/models/*",
+      "splits/*",
+      "dsmil-wsi/*"
+    ],
+    "note": "datasets/pre_input_data.grouping is retained as a thin compatibility adapter delegating to canonical grouping because out-of-scope tools (generate_heatmaps, verify_h5_shapes, train_candidate_e_fold) still import it; noncanonical modes raise UnsupportedGroupingModeError, never NameError."
+  },
+  "locked_grouping_contract": {
+    "canonical_g": 10,
+    "canonical_random_state": 0,
+    "canonical_n_init": "auto",
+    "canonical_feature_dim": 1536,
+    "coordinate_width": 2,
+    "algorithm": "sklearn.cluster.KMeans",
+    "one_slide_per_batch": true,
+    "features_dtype": "float32, converted exactly once at the canonical boundary",
+    "coords_dtype": "int64 at the sklearn fit boundary; never cast to float before KMeans",
+    "batched_input_shape": "[1,N,D] features / [1,N,2] coords",
+    "sklearn_fit_boundary": "KMeans(n_clusters=10, random_state=0, n_init=\"auto\").fit(coords_int64_numpy)",
+    "index_construction": "np.flatnonzero(labels == g) for g in 0..G-1 (no argwhere().squeeze())",
+    "group_order": "0..G-1 stable",
+    "partition_rule": "every patch exactly once; empty groups and invariant violations are rejected, never repaired",
+    "subbag_shape_rule": "every subbag is [1,N_g,D], including N_g=1; never a collapsed view",
+    "n_below_g_rule": "N < G is rejected (InputContractError); min(G, N) is never silently used",
+    "fingerprint": "SHA-256 of the int64 labels assignment (MD5 never used for integrity)"
+  },
+  "cache_contract": {
+    "format": "versioned NPZ, allow_pickle=False; numeric arrays plus UTF-8 JSON metadata as bytes",
+    "schema_version": "r2a-cache-v1",
+    "impl_version": "r2a-canonical-coord-kmeans-v1",
+    "identity_binds": [
+      "cache_schema_version",
+      "grouping_impl_version",
+      "normalized_slide_id",
+      "feature_sha256",
+      "coord_sha256",
+      "feature_shape",
+      "feature_dtype",
+      "coord_shape",
+      "coord_dtype",
+      "groups_num",
+      "random_state",
+      "n_init",
+      "algorithm",
+      "numpy_version",
+      "sklearn_version"
+    ],
+    "reuse_policy": "full identity recompute on every load; stale or corrupt entry fails closed unless rebuild=True",
+    "write_policy": "atomic via tempfile + fsync + os.replace; no partial files left behind",
+    "cache_root_policy": "explicit cache root directory (never the legacy '{data_dir}_{G}.pkl' path); cache disabled when root is None",
+    "legacy_rejection": "legacy *.pkl caches raise LegacyPickleCacheError and are never loaded; stale legacy pkl on disk at a call site fails closed"
+  },
+  "static_bans": {
+    "bare_squeeze": "no bare .squeeze() calls in canonical modules",
+    "argwhere_squeeze": "no np.argwhere(...).squeeze()",
+    "joblib": "no joblib.load / joblib.dump in canonical execution path",
+    "pickle": "no pickle.load / pickle.dump",
+    "iccv_absolute_path": "no /ICCV_GMMamba/ sys.path hack",
+    "legacy_pkl_path": "no '{data_dir}_{G}.pkl' cache path construction",
+    "absolute_data_paths": "no /dataset/, /ICCV_GMMamba/, /home/ in canonical modules"
+  },
+  "source_file_sha256": {
+    "Meta_Ours/utils/canonical_grouping.py": "49558ccc2653503f4a28fbc8a8ff4a00398ec9412534781b6398b79ca6896d9a",
+    "Meta_Ours/datasets/canonical_bag.py": "edba951d15e911fdb5a9d46d90a2a9f75ab7482d03ba14741ffbf2c7db41f4fa",
+    "Meta_Ours/datasets/pre_input_data.py": "5eb8b9a1361b46b6c17e0259260948c5b52d134afc9aa11386330f1ade11e6ef",
+    "Meta_Ours/core_ours.py": "63c203d0d51cfdf7fa93fa99b2c695b5a345afd6d403b4f79416343523fabbff",
+    "Meta_Ours/run_ours.py": "982ccf777e152351e0245f78fef93b1d487cabc273f84ae010d73f370abd2a09",
+    "Meta_Ours/tests/test_canonical_grouping.py": "41c288bd1a74f44356b78005e7c4c55d088b0ff376c85897e6dbe1f19df68c20"
+  },
+  "environment": {
+    "numpy": "2.1.3",
+    "scikit_learn": "1.6.1",
+    "torch": "2.9.1+cu128",
+    "note": "cache identity records numpy_version and sklearn_version so cross-version reuse is impossible without explicit rebuild"
+  },
+  "test_evidence": {
+    "r2a_new_tests": 56,
+    "retained_meta_ours_tests": 66,
+    "total_pass": 122,
+    "command": "cd Meta_Ours && python -m pytest tests/test_canonical_grouping.py tests/test_candidate_e_calibration.py tests/test_candidate_e_trainer_contract.py tests/test_grace_loss.py tests/smoke_test_hier.py -q",
+    "reference_equivalence": "canonical labels equal sklearn KMeans(n_clusters=10, random_state=0, n_init=\"auto\").fit(int64_coords).labels_ on synthetic bags",
+    "known_pre_existing_baseline": "Meta_Ours/tests/run_p0_verify.py fails at baseline with ModuleNotFoundError: No module named 'tests.mock_gmmamba' (tests/ is not a package); out of scope, documented, not fixed in R2A"
+  },
+  "feature_binding": {
+    "status": "UNBOUND_R1_NO_FEATURE_ACCESS",
+    "real_feature_bags_inspected": false,
+    "blocks_training": true,
+    "note": "R2A makes grouping deterministic and reproducible without touching or inspecting any real feature bags"
+  },
+  "checkpoint_source_identity": {
+    "status": "UNVERIFIED",
+    "note": "standing R0 limitation"
+  }
+}

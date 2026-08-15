@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "created_utc": "2026-08-15T00:00:00Z",
-  "purpose": "STEP R0 source-freeze manifest: maps every parent-recorded gitlink to a reachable or preserved snapshot, hashes the exact source/config/test files that define the canonical TCGA-Lung HIER-MIL pipeline, and records the checkpoint-source identity status. Offline verifier: scripts/verify_source_freeze.py. This manifest deliberately contains NO dataset paths, feature-bag paths, checkpoint paths, TEST artifacts, or absolute paths.",
+  "purpose": "STEP R0 source-freeze manifest: maps every parent-recorded gitlink to a reachable or preserved snapshot, hashes the exact source/config/test files that define the canonical TCGA-Lung HIER-MIL pipeline, and records the checkpoint-source identity status. Offline verifier: scripts/verify_source_freeze.py. This manifest deliberately contains NO dataset paths, feature-bag paths, checkpoint paths, TEST artifacts, or absolute paths. R2A (2026-08-15) refreshed Meta_Ours gitlink to bd094f3 (canonical coordinate grouping + versioned NPZ grouping cache) and froze the R2A grouping sources + manifest.",
   "parent": {
     "repository_url": "https://github.com/minhmoidz/AHGR_MIL.git",
     "branch_pre_repair": "audit/sensitivity-diagnostic-gate",
@@ -15,12 +15,12 @@
       "recorded_gitlink_sha": "6779549d2c994fd88d973fbb097cd99d9e0817dd",
       "recorded_branch": "archive/r0-recorded-meta-ours-6779549",
       "recovered_snapshot_sha": "2fe4f41be38d62447e9681e66ec2eb170c3a2944",
-      "recovered_branch": "repair/r0-source-freeze-20260815",
-      "gitlink_sha": "2fe4f41be38d62447e9681e66ec2eb170c3a2944",
+      "recovered_branch": "repair/r2a-input-grouping-cache-20260815",
+      "gitlink_sha": "bd094f313680f2b20f6666f390fdd458cb776d50",
       "remote_reachability": "reachable",
       "required": true,
       "worktree_clean": true,
-      "note": "Historical recorded SHA preserved on archive branch (reachable on authorized remote). Parent gitlink transparently updated to recovered snapshot on repair branch."
+      "note": "Historical recorded SHA preserved on archive branch. Parent gitlink updated to R2A snapshot bd094f3 on repair/r2a-input-grouping-cache-20260815 (canonical grouping + versioned NPZ cache)."
     },
     {
       "path": "dsmil-wsi",
@@ -45,9 +45,9 @@
     "tests/test_source_freeze.py": "fa8457d0c47d458957630c2409afb5fc0650d0858e2de11dc228a1e2294d8ee0",
     "configs/canonical/hier_tcga-lung.yaml": "c8286e7438bd7d02ce13bb1ff7683eb4a6389597e2ceb0471839bb02ef3846bd",
     "configs/canonical/ier_tcga-lung.yaml": "8c0e3eec10fc08a0f6176070c84e6dbfe002055d86f64f259e696d1f9b2909d9",
-    "Meta_Ours/core_ours.py": "169925134f81f9c8d5797266e880fa50fcf10a4f96240c3f5ec308b5c4824b95",
+    "Meta_Ours/core_ours.py": "63c203d0d51cfdf7fa93fa99b2c695b5a345afd6d403b4f79416343523fabbff",
     "Meta_Ours/models/AHGR_module.py": "69598bfa7681c0bc06eaeb2fff86229b3de82a8b48378a6af611c468282b181a",
-    "Meta_Ours/run_ours.py": "18d486f8d82c41fdc30ba1a7215e95c1cfa290955bb59978e480383edd04f9d2",
+    "Meta_Ours/run_ours.py": "982ccf777e152351e0245f78fef93b1d487cabc273f84ae010d73f370abd2a09",
     "Meta_Ours/tests/run_p0_verify.py": "99ed820f71cfb1763aa5af28b2b870751d126b20eb1bd45614d4030dd66e8e38",
     "Meta_Ours/tests/smoke_test_hier.py": "2fc6b74587ead12794dd90adaf3c776d8fe952967f251f24a836c238073b1fd3",
     "Meta_Ours/utils/createmode.py": "658a379368852bc45b8fcdf1420e1f8bb6c1dc229506b8f726bcbad8e12fb3bb",
@@ -59,7 +59,7 @@
     "Meta_Ours/tests/test_candidate_e_trainer_contract.py": "ffa5ce0e5549585158d72e68b6040b7964d269362375d25f318ed348b06efb11",
     "Meta_Ours/tests/test_grace_loss.py": "a9812a26437c9fe1c731ddb35dde75dcc28c98d6c4b49dbabe0ed76840f9c86b",
     "Meta_Ours/train_candidate_e_fold.py": "034351d496b5b62a0507789f74bf9f19f6494b3a0cb657ba974abf956bd7a9f8",
-    "Meta_Ours/utils/canonical_grouping.py": "5dc7a2ea8fac8d4f6b6ec80f4d1e99c7843e0942e8e3171ccd75a05285b3fcf8",
+    "Meta_Ours/utils/canonical_grouping.py": "49558ccc2653503f4a28fbc8a8ff4a00398ec9412534781b6398b79ca6896d9a",
     "dsmil-wsi/run_esca_uni.py": "0cfd871c28831d8a86ea9fd16f1cb46535eb84342f6172719ff664a57e78ef75",
     "contracts/__init__.py": "e257d12b38dd187cfa1d32659660f0e00665ffe0e470a50e291de134de1f6355",
     "contracts/data_contracts.py": "c822f1a7d82ef4e6a914e3742c98a240fbc124fc7a8bc057472c56513ba6cb77",
@@ -68,7 +68,11 @@
     "tests/test_data_contracts.py": "ae1d1580d93d48b70f4ae507f68847746c933df3a14c40de63c0e941e6daacdf",
     "provenance/feature_manifest.schema.json": "9e8528bd6ff70b86ed1a4edf843654bd6fb23ab02b2b24748359bc38c7e1b8c0",
     "provenance/feature_binding_status.json": "6604196b4ec8795239f3fd4c9186b66bd49dbcd4f7ef264e24413279d4d054f9",
-    "provenance/r1_data_contract_manifest.json": "0c8d28413e86817a17e7130768a94f7619aa2ed2812a3601882f792dd0dfb8a3"
+    "provenance/r1_data_contract_manifest.json": "0c8d28413e86817a17e7130768a94f7619aa2ed2812a3601882f792dd0dfb8a3",
+    "Meta_Ours/datasets/canonical_bag.py": "edba951d15e911fdb5a9d46d90a2a9f75ab7482d03ba14741ffbf2c7db41f4fa",
+    "Meta_Ours/datasets/pre_input_data.py": "5eb8b9a1361b46b6c17e0259260948c5b52d134afc9aa11386330f1ade11e6ef",
+    "Meta_Ours/tests/test_canonical_grouping.py": "41c288bd1a74f44356b78005e7c4c55d088b0ff376c85897e6dbe1f19df68c20",
+    "provenance/r2a_grouping_contract_manifest.json": "3b8fec3dd0229537b301e7a939cf14d5608854e92af7605e65e00f9c7959f002"
   },
   "canonical_facts": {
     "dataset": "TCGA-Lung",
@@ -91,10 +95,21 @@
   },
   "clean_dirty_requirement": "clean",
   "excluded_artifacts": [
-    "data/", "data_cache/", "results/", "checkpoints/", "splits/", "features/",
-    "TEST", "test_bags", "predictions", "cache/", "tmp/", "logs/", "diagnostics/"
+    "data/",
+    "data_cache/",
+    "results/",
+    "checkpoints/",
+    "splits/",
+    "features/",
+    "TEST",
+    "test_bags",
+    "predictions",
+    "cache/",
+    "tmp/",
+    "logs/",
+    "diagnostics/"
   ],
-  "verification_command": "python scripts/verify_source_freeze.py --root .",
+  "verification_command": "python scripts/verify_source_freeze.py --root . && cd Meta_Ours && python -m pytest tests/test_canonical_grouping.py tests/test_candidate_e_calibration.py tests/test_candidate_e_trainer_contract.py tests/test_grace_loss.py tests/smoke_test_hier.py -q",
   "blocked_items": [
     "Historical checkpoint-source identity UNVERIFIED (permanent disclosed limitation, not a repairable R0 source blocker)"
   ]
