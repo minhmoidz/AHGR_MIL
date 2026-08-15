@@ -24,26 +24,25 @@
     },
     {
       "path": "dsmil-wsi",
-      "url": "https://github.com/binli123/dsmil-wsi.git",
+      "url": "https://github.com/minhmoidz/dsmil-wsi.git",
       "recorded_gitlink_sha": "730d66bb68ff0b4695e7645335a84b042e2fac93",
       "recorded_branch": "archive/r0-recorded-dsmil-730d66bb",
       "recovered_snapshot_sha": "15d93bd34389cebe268e9c33b6e9a0ac61e273b8",
       "recovered_branch": "repair/r0-source-freeze-20260815",
-      "gitlink_sha": "730d66bb68ff0b4695e7645335a84b042e2fac93",
-      "remote_reachability": "BLOCKED",
+      "gitlink_sha": "15d93bd34389cebe268e9c33b6e9a0ac61e273b8",
+      "remote_reachability": "reachable",
       "required": true,
-      "worktree_clean": false,
-      "blocked_reason": "Recorded SHA 730d66bb is local-only; upstream remote github.com/binli123/dsmil-wsi.git does not expose it (origin/master=80465ed5) and no authorized fork under minhmoidz exists. Parent gitlink intentionally kept at recorded SHA (run_esca_uni.py variant required by scripts/run_canonical_lung.sh). Clean-clone resolution of this gitlink requires a human-created fork. Exact commands in R0_SOURCE_FREEZE_REPORT.md.",
-      "note": "Local repair branch preserves the dirty run_esca_uni.py variant (+26/-14) that canonical runner scripts depend on."
+      "worktree_clean": true,
+      "note": "Authorized fork github.com/minhmoidz/dsmil-wsi created (parent binli123/dsmil-wsi). Historical recorded SHA preserved on archive/r0-recorded-dsmil-730d66bb; recovered clean snapshot on repair/r0-source-freeze-20260815. Parent gitlink transparently updated to recovered snapshot 15d93bd. run_esca_uni.py variant required by scripts/run_canonical_lung.sh is now reachable."
     }
   ],
   "source_files": {
-    ".gitmodules": "216c90cb99f8143a68f75c87bc30b5d444622589c292064eacc980c3cd35ea9d",
+    ".gitmodules": "601b98ae452f8066ba46c73b549b8871ee34957920c0dac62f051f7321b7dd16",
     "CANONICAL_PROTOCOL.md": "cd2dcd1fc091f22fdd667f730416e4212d9d0f3e8d32fed7ed7799e5a505f422",
     "scripts/run_canonical_lung.sh": "5df7284695335117e4ff54cda30ac9a42286e303eadc66a6f8e749c9ce3c4b2b",
     "scripts/run_fair_all.sh": "7e1bbd9cc5edc9c69cb3636bcd55a0231fd5e112155e6d872c5ba5d103552fdd",
-    "scripts/verify_source_freeze.py": "d2d61bb3d7cf79ebb097a57e5e6dac34f84fbe0798832db93c8aa2ec5fdcf827",
-    "tests/test_source_freeze.py": "fc84058cd4852b1b2a6053616d9fbccb668c7b823e200e1bfdbcfaed8bc03a60",
+    "scripts/verify_source_freeze.py": "4298365afc86f32f4e0406db23c8270453390ced6f71fc1bc2f754800407fb30",
+    "tests/test_source_freeze.py": "fa8457d0c47d458957630c2409afb5fc0650d0858e2de11dc228a1e2294d8ee0",
     "configs/canonical/hier_tcga-lung.yaml": "c8286e7438bd7d02ce13bb1ff7683eb4a6389597e2ceb0471839bb02ef3846bd",
     "configs/canonical/ier_tcga-lung.yaml": "8c0e3eec10fc08a0f6176070c84e6dbfe002055d86f64f259e696d1f9b2909d9",
     "Meta_Ours/core_ours.py": "169925134f81f9c8d5797266e880fa50fcf10a4f96240c3f5ec308b5c4824b95",
@@ -80,7 +79,7 @@
   "checkpoint_source_identity": {
     "status": "UNVERIFIED",
     "evidence": "results/canonical/**/provenance.yaml records git_root_sha=3edb5bc, git_meta_sha=6779549, git_meta_dirty=true, but NO diff/config/split hash. git_meta_dirty=true means the recorded checkpoint was produced from a dirty Meta_Ours worktree that cannot be reconstructed byte-for-byte. Cannot upgrade to VERIFIED by inference.",
-    "implication": "Future canonical runs MUST use the frozen repair snapshot 2fe4f41 (clean, recoverable) and record config+split hashes so checkpoint-source identity becomes VERIFIED."
+    "implication": "Old canonical checkpoints cannot be certified byte-for-byte; they remain historical evidence only. Future runs from the clean frozen source (Meta_Ours 2fe4f41, dsmil-wsi 15d93bd) MUST record full config+split+source hashes so checkpoint-source identity becomes VERIFIED. This limitation does not authorize a TEST rerun during code repair."
   },
   "clean_dirty_requirement": "clean",
   "excluded_artifacts": [
@@ -89,7 +88,6 @@
   ],
   "verification_command": "python scripts/verify_source_freeze.py --root .",
   "blocked_items": [
-    "dsmil-wsi gitlink 730d66bb: remote reachability BLOCKED (no authorized fork; upstream cannot host it)",
-    "Checkpoint-source identity: UNVERIFIED (historical provenance lacks diff hash)"
+    "Historical checkpoint-source identity UNVERIFIED (permanent disclosed limitation, not a repairable R0 source blocker)"
   ]
 }

@@ -4,4 +4,5 @@
 	branch = repair/r0-source-freeze-20260815
 [submodule "dsmil-wsi"]
 	path = dsmil-wsi
-	url = https://github.com/binli123/dsmil-wsi.git
+	url = https://github.com/minhmoidz/dsmil-wsi.git
+	branch = repair/r0-source-freeze-20260815

@@ -199,29 +199,48 @@ def verify_manifest(root: Path, manifest: dict) -> list:
         if not exists:
             errors.append(f"{name}: gitlink commit {expected} missing locally")
 
-    # 6. Remote URLs in manifest match configured remote URLs where available.
-    url_ok = True
+        # Locked status enforcement (offline; remote reachability is proven by
+        # the separate clean-clone stage and recorded in the manifest — the
+        # offline verifier only enforces the locked status value, fail-closed).
+        reachability = r.get("remote_reachability")
+        results.append(
+            (reachability == "reachable",
+             f"{name}: manifest remote_reachability locked to {reachability!r}")
+        )
+        if reachability != "reachable":
+            errors.append(
+                f"{name}: manifest remote_reachability is {reachability!r}, "
+                "required 'reachable' (blocked/unknown status is fail-closed)"
+            )
+        man_clean = r.get("worktree_clean")
+        results.append(
+            (man_clean is True,
+             f"{name}: manifest worktree_clean locked to {man_clean!r}")
+        )
+        if man_clean is not True:
+            errors.append(f"{name}: manifest worktree_clean is {man_clean!r}, required True")
+        if r.get("required", True) is not True:
+            errors.append(f"{name}: required must be true for enforced repos")
+
+    # 6. .gitmodules declares the same path and URL as the manifest.
+    gmod_ok = True
     for r in repos:
         subpath = r.get("path")
-        sub_root = root / subpath
         manifest_url = r.get("url")
-        if not manifest_url:
-            url_ok = False
-            continue
-        if not is_git_worktree(sub_root):
-            continue
         proc = subprocess.run(
-            ["git", "-C", str(sub_root), "config", "--get", "remote.origin.url"],
+            ["git", "config", "-f", str(root / ".gitmodules"), "--get",
+             f"submodule.{subpath}.url"],
             capture_output=True, text=True, check=False,
         )
-        if proc.returncode == 0 and proc.stdout.strip():
-            actual_url = proc.stdout.strip()
-            if actual_url != manifest_url:
-                errors.append(
-                    f"{subpath}: configured remote {actual_url} != manifest {manifest_url}"
-                )
-                url_ok = False
-    results.append((url_ok, "configured remote URLs match manifest (where present)"))
+        declared = proc.stdout.strip() if proc.returncode == 0 else ""
+        results.append(
+            (declared == manifest_url,
+             f"{subpath}: .gitmodules url {declared} matches manifest {manifest_url}")
+        )
+        if declared != manifest_url:
+            errors.append(f"{subpath}: .gitmodules url {declared} != manifest url {manifest_url}")
+            gmod_ok = False
+    results.append((gmod_ok, ".gitmodules path/url entries agree with manifest"))
 
     # 7. Excluded artifacts must not be declared as identity evidence.
     excluded_ok = True

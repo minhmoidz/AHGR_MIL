@@ -103,6 +103,8 @@ def make_manifest(root: Path, nested_shas: dict[str, str], files: dict[str, str]
             "url": "https://example.invalid/mirror/%s.git" % name,
             "gitlink_sha": sha,
             "required": True,
+            "remote_reachability": "reachable",
+            "worktree_clean": True,
         }
         for name, sha in nested_shas.items()
     ]
@@ -122,6 +124,14 @@ def make_manifest(root: Path, nested_shas: dict[str, str], files: dict[str, str]
     manifest_dir.mkdir(exist_ok=True)
     mp = manifest_dir / "source_freeze_manifest.json"
     mp.write_text(json.dumps(manifest, indent=2))
+    gm = root / ".gitmodules"
+    gm_lines = []
+    for name, sha in nested_shas.items():
+        gm_lines.append(f"[submodule \"{name}\"]")
+        gm_lines.append(f"\tpath = {name}")
+        gm_lines.append(f"\turl = https://example.invalid/mirror/{name}.git")
+    gm.write_text("\n".join(gm_lines) + "\n")
+    git(root, "add", ".gitmodules")
     git(root, "add", "provenance/source_freeze_manifest.json")
     git(root, "commit", "-q", "-m", "add source-freeze manifest")
     return mp
@@ -293,6 +303,150 @@ def test_verifier_prints_fail_lines_and_summary(tmp_path):
     assert result.returncode != 0
     assert "[FAIL]" in result.stdout
     assert "TOTAL" in result.stdout
+
+
+# --------------------------------------------------------------------------
+# 8b. R0B contracts: locked reachability/clean status, .gitmodules agreement,
+#     recovered gitlink + source-hash consistency
+# --------------------------------------------------------------------------
+
+def write_manifest_with(root: Path, nested_shas: dict[str, str],
+                        overrides: dict[str, dict] | None = None) -> Path:
+    """Write a manifest where per-repo entries can be overridden (e.g. to set a
+    BLOCKED reachability or dirty manifest status) so the verifier must fail."""
+    overrides = overrides or {}
+    repos = []
+    for name, sha in nested_shas.items():
+        entry = {
+            "path": name,
+            "url": "https://example.invalid/mirror/%s.git" % name,
+            "gitlink_sha": sha,
+            "required": True,
+            "remote_reachability": "reachable",
+            "worktree_clean": True,
+        }
+        entry.update(overrides.get(name, {}))
+        repos.append(entry)
+    manifest = {
+        "schema_version": "1.0",
+        "repositories": repos,
+        "source_files": {},
+        "excluded_artifacts": [
+            "data/", "data_cache/", "results/", "checkpoints/", "splits/",
+            "features/", "TEST", "test_bags", "predictions", "cache/", "tmp/",
+            "logs/", "diagnostics/",
+        ],
+        "clean_dirty_requirement": "clean",
+    }
+    md = root / "provenance"
+    md.mkdir(exist_ok=True)
+    mp = md / "source_freeze_manifest.json"
+    mp.write_text(json.dumps(manifest, indent=2))
+    gm = root / ".gitmodules"
+    gm_lines = []
+    for name, sha in nested_shas.items():
+        gm_lines.append(f"[submodule \"{name}\"]")
+        gm_lines.append(f"\tpath = {name}")
+        gm_lines.append(f"\turl = https://example.invalid/mirror/{name}.git")
+    gm.write_text("\n".join(gm_lines) + "\n")
+    git(root, "add", ".gitmodules", "provenance/source_freeze_manifest.json")
+    git(root, "commit", "-q", "-m", "write manifest + gitmodules")
+    return mp
+
+
+def test_required_repo_rejects_blocked_remote_status(tmp_path):
+    parent = make_fixture(tmp_path, {"Meta_Ours": None})
+    actual = actual_gitlinks(parent)
+    write_manifest_with(parent, actual, overrides={
+        "Meta_Ours": {"remote_reachability": "BLOCKED"},
+    })
+    result = run_verifier(str(VERIFIER_PATH), parent)
+    assert result.returncode != 0
+    assert "remote_reachability" in result.stdout
+
+
+def test_required_repo_rejects_manifest_dirty_status(tmp_path):
+    parent = make_fixture(tmp_path, {"Meta_Ours": None})
+    actual = actual_gitlinks(parent)
+    write_manifest_with(parent, actual, overrides={
+        "Meta_Ours": {"worktree_clean": False},
+    })
+    result = run_verifier(str(VERIFIER_PATH), parent)
+    assert result.returncode != 0
+    assert "worktree_clean" in result.stdout
+
+
+def test_gitmodules_url_matches_manifest(tmp_path):
+    parent = make_fixture(tmp_path, {"Meta_Ours": None})
+    actual = actual_gitlinks(parent)
+    write_manifest_with(parent, actual)
+    result = run_verifier(str(VERIFIER_PATH), parent)
+    assert result.returncode == 0
+    assert ".gitmodules url" in result.stdout
+    assert "[PASS]" in result.stdout
+
+
+def test_gitmodules_url_mismatch_is_rejected(tmp_path):
+    parent = make_fixture(tmp_path, {"Meta_Ours": None})
+    actual = actual_gitlinks(parent)
+    write_manifest_with(parent, actual)
+    # tamper with .gitmodules URL so it disagrees with the manifest
+    gm = parent / ".gitmodules"
+    gm.write_text(gm.read_text().replace("example.invalid", "other.invalid"))
+    result = run_verifier(str(VERIFIER_PATH), parent)
+    assert result.returncode != 0
+    assert ".gitmodules url" in result.stdout
+    assert "!=" in result.stdout
+
+
+def test_recovered_dsmil_gitlink_and_source_hash_are_consistent(tmp_path):
+    # Simulates the R0B dsmil-wsi recovery: parent gitlink points at the
+    # recovered snapshot commit, checked-out source matches its blob hash, and
+    # the manifest records gitlink + hash for the same snapshot.
+    parent = make_fixture(tmp_path, {"dsmil-wsi": None})
+    actual = actual_gitlinks(parent)
+    nested = parent / "dsmil-wsi"
+    # recovered snapshot: amend a source file and commit it
+    (nested / "run_esca_uni.py").write_text("recovered source v2\n")
+    git(nested, "add", "run_esca_uni.py")
+    git(nested, "commit", "-q", "-m", "recovered snapshot")
+    recovered = git(nested, "rev-parse", "HEAD")
+    # parent records the recovered snapshot as the new gitlink
+    git(parent, "add", "dsmil-wsi")
+    git(parent, "commit", "-q", "-m", "repoint gitlink at recovered snapshot")
+    actual = actual_gitlinks(parent)
+    assert actual["dsmil-wsi"] == recovered
+    manifest = {
+        "schema_version": "1.0",
+        "repositories": [{
+            "path": "dsmil-wsi",
+            "url": "https://example.invalid/mirror/dsmil-wsi.git",
+            "recorded_gitlink_sha": "0" * 40,
+            "recovered_snapshot_sha": recovered,
+            "gitlink_sha": recovered,
+            "required": True,
+            "remote_reachability": "reachable",
+            "worktree_clean": True,
+        }],
+        "source_files": {"dsmil-wsi/run_esca_uni.py": sha256_of(nested / "run_esca_uni.py")},
+        "excluded_artifacts": [
+            "data/", "data_cache/", "results/", "checkpoints/", "splits/",
+            "features/", "TEST", "test_bags", "predictions", "cache/", "tmp/",
+            "logs/", "diagnostics/",
+        ],
+        "clean_dirty_requirement": "clean",
+    }
+    md = parent / "provenance"
+    md.mkdir(exist_ok=True)
+    (md / "source_freeze_manifest.json").write_text(json.dumps(manifest, indent=2))
+    gm = parent / ".gitmodules"
+    gm.write_text("[submodule \"dsmil-wsi\"]\n\tpath = dsmil-wsi\n\t"
+                  "url = https://example.invalid/mirror/dsmil-wsi.git\n")
+    git(parent, "add", ".gitmodules", "provenance/source_freeze_manifest.json")
+    git(parent, "commit", "-q", "-m", "manifest + gitmodules")
+    result = run_verifier(str(VERIFIER_PATH), parent)
+    assert result.returncode == 0, result.stdout
+    assert f"nested HEAD {recovered}" in result.stdout
 
 
 # --------------------------------------------------------------------------
