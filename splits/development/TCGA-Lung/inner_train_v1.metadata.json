@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-08-15T00:00:00Z",
+  "requires_retraining": true,
+  "compatible_with_existing_checkpoints": false,
+  "scientific_use_status": "NOT_ACTIVE_UNTIL_R5_AND_RETRAINING",
+  "population": "canonical split == 'train' ONLY",
+  "unit": "patient_id",
+  "ratio": {
+    "inner_train": 0.8,
+    "inner_validation": 0.2
+  },
+  "stratification": "patient label",
+  "seed_rule": "20260808 + outer_fold",
+  "source_outer_role": "train",
+  "per_fold": {
+    "0": {
+      "inner_train_patients": 455,
+      "inner_validation_patients": 113,
+      "inner_train_slides": 458,
+      "inner_validation_slides": 113,
+      "per_class": {
+        "0": {
+          "inner_train_patients": 225,
+          "inner_validation_patients": 56
+        },
+        "1": {
+          "inner_train_patients": 230,
+          "inner_validation_patients": 57
+        }
+      }
+    },
+    "1": {
+      "inner_train_patients": 455,
+      "inner_validation_patients": 113,
+      "inner_train_slides": 458,
+      "inner_validation_slides": 113,
+      "per_class": {
+        "0": {
+          "inner_train_patients": 225,
+          "inner_validation_patients": 56
+        },
+        "1": {
+          "inner_train_patients": 230,
+          "inner_validation_patients": 57
+        }
+      }
+    },
+    "2": {
+      "inner_train_patients": 455,
+      "inner_validation_patients": 113,
+      "inner_train_slides": 462,
+      "inner_validation_slides": 114,
+      "per_class": {
+        "0": {
+          "inner_train_patients": 225,
+          "inner_validation_patients": 56
+        },
+        "1": {
+          "inner_train_patients": 230,
+          "inner_validation_patients": 57
+        }
+      }
+    },
+    "3": {
+      "inner_train_patients": 456,
+      "inner_validation_patients": 114,
+      "inner_train_slides": 460,
+      "inner_validation_slides": 117,
+      "per_class": {
+        "0": {
+          "inner_train_patients": 226,
+          "inner_validation_patients": 56
+        },
+        "1": {
+          "inner_train_patients": 230,
+          "inner_validation_patients": 58
+        }
+      }
+    },
+    "4": {
+      "inner_train_patients": 456,
+      "inner_validation_patients": 114,
+      "inner_train_slides": 462,
+      "inner_validation_slides": 115,
+      "per_class": {
+        "0": {
+          "inner_train_patients": 226,
+          "inner_validation_patients": 56
+        },
+        "1": {
+          "inner_train_patients": 230,
+          "inner_validation_patients": 58
+        }
+      }
+    }
+  },
+  "inner_csv_sha256": "d12833d745a9c0933f47cd519d719f9b7b97f8c6672310c4623c677902bb5286",
+  "n_inner_train_patients": 2277,
+  "n_inner_validation_patients": 567,
+  "reason": "existing checkpoints were already trained on the complete canonical TRAIN role; this inner-validation subset is NOT independent for those checkpoints unless the model is retrained on inner TRAIN only."
+}

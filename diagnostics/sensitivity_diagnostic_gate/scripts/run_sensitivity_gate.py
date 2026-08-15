@@ -244,10 +244,37 @@ def selection_metrics(m_sub_all, p1_sub_all, labels, patients):
                 patient_acc=pat_acc, patient_brier=pat_brier, patient_nll=pat_nll)
 
 
+def _strict_inner_role(role, fold, patient):
+    """Strict (fold, patient) -> inner_role lookup. Raises on missing.
+
+    R1: replaced the old `role.get((fold, patient), "TRAIN")` fallback, which
+    silently defaulted any unknown patient to inner TRAIN. A missing mapping is
+    now a hard error; no fallback role is ever returned.
+    """
+    key = (fold, patient)
+    try:
+        return role[key]
+    except KeyError:
+        raise KeyError(
+            f"[sg] missing inner-split role for (fold={fold}, patient={patient}); "
+            "no fallback allowed (R1)"
+        ) from None
+
+
 def main():
     t_start = time.time()
     print(f"[sg] device={DEV} out={OUT}", flush=True)
-    man = pd.read_csv(os.path.join(OUT, "inner_split_manifest.csv"))
+    active_manifest = os.path.join(OUT, "inner_split_manifest.csv")
+    if not os.path.exists(active_manifest):
+        raise SystemExit(
+            "[sg] R1: active inner_split_manifest.csv does not exist. The "
+            "contaminated inner split was retired (R1). The sensitivity gate "
+            "must fail closed until R5 supplies a scientifically compatible "
+            "inner split + checkpoint pair. Archived evidence: "
+            "diagnostics/sensitivity_diagnostic_gate/archive/"
+            "INVALID_inner_split_manifest_pre_R1.csv"
+        )
+    man = pd.read_csv(active_manifest)
     role = {(r.outer_fold, str(r.patient_id)): r.inner_role for r in man.itertuples()}
 
     deco_rows, het_rows, elig_rows = [], [], []
@@ -262,7 +289,7 @@ def main():
         print(f"  outer-train slides for fold {fold}: {len(ot)}", flush=True)
         for _i, r in ot.iterrows():
             sid, pat, label = r["slide_id"], str(r["patient_id"]), int(r["label"])
-            inner_role = role.get((fold, pat), "TRAIN")
+            inner_role = _strict_inner_role(role, fold, pat)
             is_val = inner_role == "VALIDATION"
             rec, cache = slide_stage1(fold, sid, pat, label, modules, DEV, is_val)
             all_full.append(dict(outer_fold=fold, slide_id=sid, patient_id=pat, label=label,
@@ -323,7 +350,7 @@ def main():
         df = pd.read_csv(os.path.join(SPLITS, f"fold_{fold}.csv"))
         ot = df[df["split"].isin(["train", "val"])].reset_index(drop=True)
         ot["outer_fold"] = fold
-        ot["inner_role"] = ot["patient_id"].astype(str).map(lambda p: role.get((fold, p), "TRAIN"))
+        ot["inner_role"] = ot["patient_id"].astype(str).map(lambda p: _strict_inner_role(role, fold, p))
         inner_df = pd.concat([inner_df, ot[ot["inner_role"] == "VALIDATION"]], ignore_index=True)
     print(f"  inner-validation slides: {len(inner_df)}", flush=True)
 
