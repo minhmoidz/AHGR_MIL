@@ -60,7 +60,15 @@
     "Meta_Ours/tests/test_grace_loss.py": "a9812a26437c9fe1c731ddb35dde75dcc28c98d6c4b49dbabe0ed76840f9c86b",
     "Meta_Ours/train_candidate_e_fold.py": "034351d496b5b62a0507789f74bf9f19f6494b3a0cb657ba974abf956bd7a9f8",
     "Meta_Ours/utils/canonical_grouping.py": "5dc7a2ea8fac8d4f6b6ec80f4d1e99c7843e0942e8e3171ccd75a05285b3fcf8",
-    "dsmil-wsi/run_esca_uni.py": "0cfd871c28831d8a86ea9fd16f1cb46535eb84342f6172719ff664a57e78ef75"
+    "dsmil-wsi/run_esca_uni.py": "0cfd871c28831d8a86ea9fd16f1cb46535eb84342f6172719ff664a57e78ef75",
+    "contracts/__init__.py": "e257d12b38dd187cfa1d32659660f0e00665ffe0e470a50e291de134de1f6355",
+    "contracts/data_contracts.py": "c822f1a7d82ef4e6a914e3742c98a240fbc124fc7a8bc057472c56513ba6cb77",
+    "scripts/validate_data_contracts.py": "c21f57863733fe2bb33a59d0b8326dc30a4bb389e1f4a983a217202dd1f4de61",
+    "scripts/build_inner_train_manifest.py": "7fc78680501660717ec7a59d880e11723605b0c0e18a1cac6eca4029d0cbf3e7",
+    "tests/test_data_contracts.py": "ae1d1580d93d48b70f4ae507f68847746c933df3a14c40de63c0e941e6daacdf",
+    "provenance/feature_manifest.schema.json": "9e8528bd6ff70b86ed1a4edf843654bd6fb23ab02b2b24748359bc38c7e1b8c0",
+    "provenance/feature_binding_status.json": "6604196b4ec8795239f3fd4c9186b66bd49dbcd4f7ef264e24413279d4d054f9",
+    "provenance/r1_data_contract_manifest.json": "0c8d28413e86817a17e7130768a94f7619aa2ed2812a3601882f792dd0dfb8a3"
   },
   "canonical_facts": {
     "dataset": "TCGA-Lung",

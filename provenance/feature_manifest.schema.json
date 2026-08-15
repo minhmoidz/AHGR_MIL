@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Feature artifact manifest — future bound feature bags (R1 schema)",
+  "description": "Schema for a future bound feature artifact manifest. Declares the contract a real feature-bag binding MUST satisfy. R1 validates only synthetic/temporary metadata; real feature bags are NOT inspected until an authorized later binding step.",
+  "type": "object",
+  "required": ["artifacts"],
+  "additionalProperties": true,
+  "properties": {
+    "declares_full_registry": {
+      "type": "boolean",
+      "description": "If true, the manifest must cover every canonical slide exactly once."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slide_id",
+          "patient_id",
+          "artifact_relative_path",
+          "artifact_sha256",
+          "artifact_size_bytes",
+          "n_patches",
+          "feature_dim",
+          "feature_dtype",
+          "coord_dtype",
+          "extractor_id",
+          "extractor_version_or_commit"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "slide_id": { "type": "string", "minLength": 1 },
+          "patient_id": { "type": "string", "minLength": 1 },
+          "artifact_relative_path": {
+            "type": "string",
+            "description": "Repository/data-root relative path. NEVER an absolute or machine-specific path.",
+            "pattern": "^(?!/)(?!.*^(?:[A-Za-z]:[\\\\/]))"
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "artifact_size_bytes": { "type": "integer", "minimum": 0 },
+          "n_patches": { "type": "integer", "minimum": 0 },
+          "feature_dim": { "const": 1536 },
+          "feature_dtype": { "const": "float32" },
+          "coord_dtype": { "const": "int64" },
+          "extractor_id": { "type": "string", "minLength": 1 },
+          "extractor_version_or_commit": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

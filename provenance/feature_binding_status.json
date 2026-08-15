@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-08-15T00:00:00Z",
+  "status": "UNBOUND_R1_NO_FEATURE_ACCESS",
+  "real_feature_bags_inspected": false,
+  "blocks_training": true,
+  "completion_step": "R6 or an explicitly authorized metadata-binding step",
+  "explanation": "R1 defines the feature-manifest schema and validator but inspects NO real feature bags. No bag hashes, patch counts, sizes, or paths are invented. A future binding step must enumerate real artifacts and record slide_id, patient_id, artifact_relative_path, artifact_sha256, artifact_size_bytes, n_patches, feature_dim=1536, feature_dtype=float32, coord_dtype=int64, extractor_id, and extractor_version_or_commit. Until that step completes, any training command that depends on bound features MUST remain blocked.",
+  "locked_expectations": {
+    "feature_dim": 1536,
+    "feature_dtype": "float32",
+    "coord_dtype": "int64"
+  },
+  "path_policy": "repository/data-root relative only; absolute or machine-specific paths are rejected"
+}

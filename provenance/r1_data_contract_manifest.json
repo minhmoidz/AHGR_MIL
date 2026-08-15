@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-08-15T00:00:00Z",
+  "step": "R1 — canonical data, split, mapping, and inner-split contracts",
+  "r0_base_commit": "eb778254ce6189297e6d394ef6a4cd2e60f77a3c",
+  "canonical_split_root": "splits/canonical/TCGA-Lung",
+  "locked_global_counts": {
+    "unique_slides": 1043,
+    "unique_patients": 946,
+    "folds": 5,
+    "rows_per_fold": 1043,
+    "total_rows": 5215,
+    "roles": ["train", "val", "test"],
+    "labels": ["0", "1"]
+  },
+  "locked_per_fold": {
+    "0": {"slides": {"train": 571, "val": 257, "test": 215}, "patients": {"train": 568, "val": 188, "test": 190}},
+    "1": {"slides": {"train": 571, "val": 270, "test": 202}, "patients": {"train": 568, "val": 188, "test": 190}},
+    "2": {"slides": {"train": 576, "val": 256, "test": 211}, "patients": {"train": 568, "val": 188, "test": 190}},
+    "3": {"slides": {"train": 577, "val": 261, "test": 205}, "patients": {"train": 570, "val": 188, "test": 188}},
+    "4": {"slides": {"train": 577, "val": 256, "test": 210}, "patients": {"train": 570, "val": 188, "test": 188}}
+  },
+  "cohort_label_contract": {"TCGA-LUAD": "0", "TCGA-LUSC": "1"},
+  "sha256": {
+    "fold_0.csv": "8f625972551c0cb211bff0cfb3069f73b1a7e3f2e919b1d2d839a6b34e66dc45",
+    "fold_1.csv": "bb22cd5ecf6cbc7248f1ff9e100d7646a9ed99296d007c8ab7ace4d247d22020",
+    "fold_2.csv": "0052b635cc45cba61c4e80874b546fc064770bcbe546826866b3b0338efc94a8",
+    "fold_3.csv": "18958b909ef6efe168734fe046933ee31e1c7a95674c6e618327162e227b6841",
+    "fold_4.csv": "f4205a5deeabaf63b5276eee9c7f715cc9e1a66a8c3209636c7fb503d63daef3",
+    "patient_map.csv": "21c3c3bfe722270ed7bcfcfa91a2d22d9fe8abf43108a20d51f70ba7029db36e",
+    "inner_train_v1.csv": "d12833d745a9c0933f47cd519d719f9b7b97f8c6672310c4623c677902bb5286",
+    "inner_train_v1.metadata.json": "cad4757c49318d721abde35c182be10ab4001e22569723cd7cc359849311115a",
+    "feature_manifest.schema.json": "9e8528bd6ff70b86ed1a4edf843654bd6fb23ab02b2b24748359bc38c7e1b8c0",
+    "feature_binding_status.json": "6604196b4ec8795239f3fd4c9186b66bd49dbcd4f7ef264e24413279d4d054f9"
+  },
+  "deprecated_md5_check": {
+    "note": "MD5 verified only to prove canonical fold bytes unchanged; SHA256 is the provenance standard.",
+    "fold_0.csv": "fe49ced81a33a6277314a7aa0ebd3a3a",
+    "fold_1.csv": "6aed76a1c393c684aea377a580a8d91c",
+    "fold_2.csv": "f502b4240609084874ba0483bd19d26e",
+    "fold_3.csv": "94489a3e6e46d9a765e65b1644cf7924",
+    "fold_4.csv": "d45a67d3421844bfee9c79797db73313"
+  },
+  "forbidden_obsolete_split": "splits/TCGA-Lung (647-slide legacy; never used or read for counts)",
+  "strict_lookup_policy": "all lookups total and unique; missing raises explicit error; no .get(key, default), no drop_duplicates hiding, no mean(label) coercion",
+  "retired_invalid_manifest": {
+    "old_path": "diagnostics/sensitivity_diagnostic_gate/inner_split_manifest.csv",
+    "archive_path": "diagnostics/sensitivity_diagnostic_gate/archive/INVALID_inner_split_manifest_pre_R1.csv",
+    "sha256": "85ac62edba7efed2e23e60d940d168a65bbb58518585b3cf038129c3f23207b3",
+    "reason": "inner-validation patients were from original TRAIN (71-80% contamination); spec also contained false global-union guard"
+  },
+  "future_inner_split": {
+    "path": "splits/development/TCGA-Lung/inner_train_v1.csv",
+    "population": "canonical split == 'train' ONLY",
+    "requires_retraining": true,
+    "compatible_with_existing_checkpoints": false,
+    "scientific_use_status": "NOT_ACTIVE_UNTIL_R5_AND_RETRAINING",
+    "ratio": "80% inner TRAIN / 20% inner VALIDATION (patient-level)",
+    "seed_rule": "20260808 + outer_fold"
+  },
+  "feature_binding": {
+    "status": "UNBOUND_R1_NO_FEATURE_ACCESS",
+    "real_feature_bags_inspected": false,
+    "blocks_training": true,
+    "completion_step": "R6 or an explicitly authorized metadata-binding step"
+  },
+  "outer_test_access": {
+    "outer_test_samples_accessed": false,
+    "outer_test_features_accessed": false,
+    "outer_test_predictions_accessed": false,
+    "allowed_static_split_metadata_access": "IDs, roles, labels, row counts and hashes of the committed split registry read solely to prove split invariants"
+  },
+  "verification_commands": [
+    "python scripts/verify_source_freeze.py --root .",
+    "python scripts/validate_data_contracts.py --root .",
+    "python -m pytest tests/test_source_freeze.py tests/test_data_contracts.py -q"
+  ]
+}
