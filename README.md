@@ -1,4 +1,4 @@
-# Inverting CSS Selection Bias via Entropy-Guided Group Reweighting in Mamba-Based WSI Classification
+# Minverting CSS Selection Bias via Entropy-Guided Group Reweighting in Mamba-Based WSI Classification
 
 This repository contains the official implementation, experimental results, and paper draft for **Adaptive Hard Group Reweighting (AHGR)**, an uncertainty-aware stabilization method for Multiple Instance Learning (MIL) in Whole Slide Image (WSI) classification.
 
