@@ -1,1 +1,1 @@
-/home/minhtt/Gmmamba_ours/GMMamba/GMMamba/models/classmodel.py
+../../GMMamba/GMMamba/models/classmodel.py

@@ -1,1 +1,1 @@
-/home/minhtt/Gmmamba_ours/GMMamba/GMMamba/models/IMM.py
+../../GMMamba/GMMamba/models/IMM.py
