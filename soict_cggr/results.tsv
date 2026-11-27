@@ -1,0 +1,5 @@
+exp_id	commit_hash	metric_value	peak_memory_mb	runtime_s	status	description
+EXP-CGGR-SMOKE-F0	uncommitted-cggr	r-phi=0.061	r-ahgr=-0.257	NaN	PASS	Stage 11.5 proxy: LOO labels predictable from frozen content features; AHGR anti-alignment reproduced (-0.257 pooled, -0.200 per-slide mean)
+EXP-CGGR-PROBE-TOPK-F0	uncommitted-cggr	k3-phi=0.9227	k3-oracle=0.9432	k3-entropy=0.8629	k3-random=0.9266	PASS-DIAG	Stage 13 probe: oracle headroom confirmed (+0.025), entropy<random reproduced, phi surrogate beats entropy but NOT random at k=3
+EXP-CGGR-PROBE-TOPK2-F0	uncommitted-cggr	k3-topk=0.9248	k1-topk=0.9138	k2-topk=0.9285	oracle-k3=0.9432	PASS-DIAG	Stage 13: topk-classifier surrogate beats MSE & beats random at k=1,2,7; at k=3 marginally below random (0.9248 vs 0.9266). Oracle ceiling 0.9432 confirmed.
+EXP-CGGR-INTEG-SMOKE-F0	uncommitted-cggr	patient-auc=0.9266	slide-auc=0.9345	NaN	PASS	Stage 11 integration: run_ours.py --router cggr runs end-to-end (3-epoch smoke, last-epoch weights). Lg=0 (CGGR replaces AHGR group aux).

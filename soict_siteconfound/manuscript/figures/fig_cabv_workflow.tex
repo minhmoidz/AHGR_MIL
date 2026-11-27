@@ -1,0 +1,206 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,fit}
+
+% Define publication-quality color palette
+\definecolor{panelborder}{RGB}{203, 213, 225}    % slate-300
+\definecolor{panelbg}{RGB}{248, 250, 252}        % slate-50
+\definecolor{headerblue}{RGB}{30, 58, 138}       % blue-900
+\definecolor{accentblue}{RGB}{37, 99, 235}       % blue-600
+\definecolor{lightbluetint}{RGB}{239, 246, 255}  % blue-50
+
+\definecolor{obsdark}{RGB}{13, 148, 136}         % teal-600
+\definecolor{obsbg}{RGB}{204, 251, 241}          % teal-100
+\definecolor{obsborder}{RGB}{45, 212, 191}       % teal-400
+
+\definecolor{missdark}{RGB}{225, 29, 72}         % rose-600
+\definecolor{missbg}{RGB}{255, 228, 230}         % rose-100
+\definecolor{missborder}{RGB}{251, 113, 133}     % rose-400
+
+\definecolor{certdark}{RGB}{22, 101, 52}         % green-800
+\definecolor{certbg}{RGB}{220, 252, 231}         % green-100
+\definecolor{certborder}{RGB}{74, 222, 128}      % green-400
+
+\definecolor{unresdark}{RGB}{180, 83, 9}         % amber-700
+\definecolor{unresbg}{RGB}{254, 243, 199}        % amber-100
+\definecolor{unresborder}{RGB}{251, 191, 36}     % amber-400
+
+\definecolor{neutraldark}{RGB}{51, 65, 85}       % slate-700
+\definecolor{neutralmid}{RGB}{100, 116, 139}     % slate-500
+\definecolor{neutrallight}{RGB}{241, 245, 249}   % slate-100
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >=Stealth,
+    x=1cm, y=1cm,
+    panel/.style={
+        draw=panelborder,
+        fill=panelbg,
+        rounded corners=4pt,
+        line width=0.7pt
+    },
+    subcard/.style={
+        draw=panelborder,
+        fill=white,
+        rounded corners=3pt,
+        line width=0.5pt
+    },
+    headertitle/.style={
+        font=\sffamily\bfseries\scriptsize,
+        text=headerblue
+    }
+]
+
+% Total dimensions: 12.2cm x 3.35cm
+% Panels:
+% P1: [0.0, 3.95]
+% P2: [4.125, 8.075]
+% P3: [8.25, 12.2]
+% Height: 3.35cm
+
+% =========================================================================
+% PANEL 1: TARGET & SUPPORT AUDIT
+% =========================================================================
+\draw[panel] (0, 0) rectangle (3.95, 3.35);
+\node (t1) [headertitle, anchor=north west] at (0.12, 3.25) {1. Target \& Support Audit};
+
+% Target declaration subcard
+\node (p1_card1) [subcard, anchor=north west, minimum width=3.71cm, inner sep=2.5pt] at (0.12, 2.95) {
+    \begin{minipage}{3.65cm}
+    \centering
+    \textbf{Target:} $Q(s,y)$ on $\mathcal{S} \times \mathcal{Y}$ \quad \textcolor{neutralmid}{\scriptsize(e.g., uniform)}
+    \end{minipage}
+};
+
+% Support matrix + Missing mass side-by-side in bottom area
+% 2D Grid on left: x in [0.12, 1.85]
+\begin{scope}[shift={(0.12, 0.2)}]
+    % Col headers
+    \node[scale=0.75, text=neutraldark, font=\bfseries] at (0.9, 1.5) {$Y_1$};
+    \node[scale=0.75, text=neutraldark, font=\bfseries] at (1.5, 1.5) {$Y_2$};
+    % Row headers
+    \node[scale=0.75, text=neutraldark, font=\bfseries, anchor=east] at (0.55, 1.15) {$S_1$};
+    \node[scale=0.75, text=neutraldark, font=\bfseries, anchor=east] at (0.55, 0.65) {$S_2$};
+
+    % Cells
+    \draw[draw=obsborder, fill=obsbg, rounded corners=1.5pt, line width=0.5pt] (0.65, 0.95) rectangle (1.15, 1.35);
+    \node[text=obsdark, font=\bfseries\tiny] at (0.9, 1.15) {$\mathcal{O}$};
+
+    \draw[draw=missborder, fill=missbg, dashed, rounded corners=1.5pt, line width=0.5pt] (1.25, 0.95) rectangle (1.75, 1.35);
+    \node[text=missdark, font=\bfseries\tiny] at (1.5, 1.15) {?};
+
+    \draw[draw=missborder, fill=missbg, dashed, rounded corners=1.5pt, line width=0.5pt] (0.65, 0.45) rectangle (1.15, 0.85);
+    \node[text=missdark, font=\bfseries\tiny] at (0.9, 0.65) {?};
+
+    \draw[draw=obsborder, fill=obsbg, rounded corners=1.5pt, line width=0.5pt] (1.25, 0.45) rectangle (1.75, 0.85);
+    \node[text=obsdark, font=\bfseries\tiny] at (1.5, 0.65) {$\mathcal{O}$};
+    
+    \node[scale=0.65, text=neutraldark, anchor=north] at (1.2, 0.35) {$\mathcal{S}\times\mathcal{Y}$ support};
+\end{scope}
+
+% Missing mass card on right: x in [2.0, 3.83]
+\node (p1_mass) [draw=missborder, fill=missbg, rounded corners=3pt, line width=0.5pt, anchor=north west, minimum width=1.85cm, inner sep=2.5pt] at (2.0, 2.35) {
+    \begin{minipage}{1.75cm}
+    \centering
+    \textbf{\textcolor{missdark}{Missing Mass}}\\[2pt]
+    $\omega = \sum_{c \notin \mathcal{O}} Q(c)$\\[2pt]
+    \textcolor{missdark}{\tiny$\omega > 0 \implies$ gap}
+    \end{minipage}
+};
+
+% --- ARROW 1 -> 2 ---
+\draw[->, line width=1.1pt, color=accentblue] (3.95, 1.7) -- (4.125, 1.7);
+
+% =========================================================================
+% PANEL 2: IDENTIFICATION BOUNDS
+% =========================================================================
+\draw[panel] (4.125, 0) rectangle (8.075, 3.35);
+\node (t2) [headertitle, anchor=north west] at (4.25, 3.25) {2. Identification Bounds};
+
+% Evaluated Contrast Card
+\node (p2_card1) [subcard, anchor=north west, minimum width=3.71cm, inner sep=2.5pt] at (4.25, 2.95) {
+    \begin{minipage}{3.65cm}
+    \centering
+    \textbf{Observed Contrast:} $\bar{\Delta}_{\mathcal{O}} = \sum_{c \in \mathcal{O}} Q(c)\Delta_c(A, B)$
+    \end{minipage}
+};
+
+% Uncertainty Interval Diagram
+\begin{scope}[shift={(6.1, 1.45)}]
+    % Axis line
+    \draw[->, line width=0.6pt, color=neutraldark] (-1.75, 0) -- (1.75, 0) node[right, scale=0.7] {$\Delta_Q$};
+
+    % Margin Zone [-delta, delta]
+    \fill[color=unresbg, opacity=0.85] (-0.32, -0.32) rectangle (0.32, 0.32);
+    \draw[color=unresborder, line width=0.5pt] (-0.32, -0.32) rectangle (0.32, 0.32);
+
+    % Zero Reference Line
+    \draw[line width=0.5pt, color=neutralmid, dash pattern=on 2pt off 1.5pt] (0, -0.45) -- (0, 0.45);
+    \node[scale=0.68, anchor=north, text=neutraldark, fill=panelbg, inner sep=0.5pt] at (0, -0.45) {$0$};
+    \node[scale=0.62, text=unresdark, anchor=south, font=\bfseries, fill=panelbg, inner sep=0.5pt] at (0, 0.35) {$[-\delta, \delta]$};
+
+    % Envelope Span: [Delta_O - omega, Delta_O + omega]
+    \fill[color=lightbluetint, opacity=0.9] (-0.85, -0.15) rectangle (1.25, 0.15);
+    \draw[color=accentblue, line width=0.7pt] (-0.85, -0.15) rectangle (1.25, 0.15);
+
+    % Left & Right Brackets
+    \draw[line width=1.1pt, color=accentblue] (-0.85, -0.22) -- (-0.85, 0.22);
+    \draw[line width=1.1pt, color=accentblue] (1.25, -0.22) -- (1.25, 0.22);
+    
+    % Observed Contrast Point
+    \fill[color=headerblue] (0.3, 0) circle (1.8pt);
+    \node[scale=0.68, text=headerblue, anchor=south, font=\bfseries] at (0.3, 0.16) {$\bar{\Delta}_{\mathcal{O}}$};
+
+    % Bound Coordinates
+    \node[scale=0.65, text=accentblue, anchor=north] at (-0.85, -0.24) {$\bar{\Delta}_{\mathcal{O}}-\omega$};
+    \node[scale=0.65, text=accentblue, anchor=north] at (1.25, -0.24) {$\bar{\Delta}_{\mathcal{O}}+\omega$};
+\end{scope}
+
+% Envelope Formula Box
+\node (p2_card2) [subcard, anchor=south west, minimum width=3.71cm, inner sep=2.5pt] at (4.25, 0.15) {
+    \begin{minipage}{3.65cm}
+    \centering
+    \textbf{Identification Envelope (Width $2\omega$):} $\bigl[\bar{\Delta}_{\mathcal{O}} - \omega, \; \bar{\Delta}_{\mathcal{O}} + \omega\bigr]$
+    \end{minipage}
+};
+
+% --- ARROW 2 -> 3 ---
+\draw[->, line width=1.1pt, color=accentblue] (8.075, 1.7) -- (8.25, 1.7);
+
+% =========================================================================
+% PANEL 3: DECISION & EVIDENCE ACQUISITION
+% =========================================================================
+\draw[panel] (8.25, 0) rectangle (12.2, 3.35);
+\node (t3) [headertitle, anchor=north west] at (8.37, 3.25) {3. Decision \& Acquisition};
+
+% Outcome 1: Certified Winner
+\node (p3_card1) [draw=certborder, fill=certbg, rounded corners=3pt, line width=0.5pt, anchor=north west, minimum width=3.71cm, inner sep=2.5pt] at (8.37, 2.95) {
+    \begin{minipage}{3.65cm}
+    \textbf{\textcolor{certdark}{$\blacktriangleright$ Support-Certified:}} $\bar{\Delta}_{\mathcal{O}} - \omega > \delta \implies \mathbf{A \succ B}$
+    \end{minipage}
+};
+
+% Outcome 2: Unresolved
+\node (p3_card2) [draw=unresborder, fill=unresbg, rounded corners=3pt, line width=0.5pt, anchor=north west, minimum width=3.71cm, inner sep=2.5pt] at (8.37, 2.25) {
+    \begin{minipage}{3.65cm}
+    \textbf{\textcolor{unresdark}{$\boldsymbol{?}$ \textsc{Unresolved}:}} Envelope overlaps $[-\delta, \delta]$
+    \end{minipage}
+};
+
+% Outcome 3: Active Slide Reveal
+\node (p3_card3) [draw=accentblue, fill=lightbluetint, rounded corners=3pt, line width=0.6pt, anchor=north west, minimum width=3.71cm, inner sep=2.5pt] at (8.37, 1.45) {
+    \begin{minipage}{3.65cm}
+    \centering
+    \textbf{\textcolor{headerblue}{Active Slide Reveal (Budget $b$)}}\\[1.5pt]
+    \textcolor{neutraldark}{\scriptsize Reveal additional slides $\to$ shrink $W_b$}\\[1.5pt]
+    \textcolor{accentblue}{\scriptsize Update evidence $\to$ tighten envelope $[\widehat\Delta_b \pm W_b]$}
+    \end{minipage}
+};
+
+% Arrow from Unresolved to Active Reveal
+\draw[->, line width=0.8pt, color=unresdark] (10.225, 1.85) -- (10.225, 1.45);
+
+\end{tikzpicture}
+\end{document}

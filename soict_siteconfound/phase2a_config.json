@@ -1,0 +1,450 @@
+{
+ "protocol_id": "phase2a-missing-support-v2.2",
+ "supersedes": [
+  {
+   "protocol_id": "phase2a-missing-support-v1",
+   "sha256": "31c1a5793fae0348bf0973885ce70033b390e56c089e6cc46062cd5ebf095539"
+  },
+  {
+   "protocol_id": "phase2a-missing-support-v2",
+   "sha256": "2214815bfd35d64a41d14ee55e3571913e720d5dc39994c5221c55c495cbc6cf"
+  },
+  {
+   "protocol_id": "phase2a-missing-support-v2.1",
+   "sha256": "3d508743bdd2ee7b51924b9a457d8a4fff49873f292916bc6c01a67ed07d6216"
+  }
+ ],
+ "amendment": "v2.2 adds ONE numerical convention that v2.1 left underspecified: how a decision rule behaves when its statistic sits exactly ON its threshold. Both rules were declared with strict inequality, so an exact tie abstains; in IEEE double the envelope form and the standardized form of the SAME comparison can fall on opposite sides of a tie by one ulp, which the profiling run of 2026-09-13 hit 30 times out of 26064 comparisons (all at L2 n_per_cell=25, where the estimate lattice and delta+omega coincide exactly). The data-generating process, the cell set F, the seeds, the masks, the target, delta, the metrics and the objectives are UNCHANGED from v2.1. See PHASE2A_PROTOCOL.md section 12.",
+ "frozen_on": "2026-09-13",
+ "status": "PRE-REGISTERED -- NOT RUN",
+ "status_note": "This field describes the state of the DESIGN at freeze time and does not change when the grid is executed; execution is logged in results/phase2a/run_history.json, which records the config hash it ran under.",
+ "rationale": "For a FIXED omega the support-aware rule is exactly standardization at t_omega = (delta+omega)/(1-omega); that is an algebraic identity to be verified by decision equality, not an empirical finding. The scientific question lives where omega VARIES across the comparisons in one reported set, because there the rule uses a per-comparison adaptive threshold that no single fixed threshold reproduces.",
+ "decision_margin_delta": 0.01,
+ "delta_is_frozen": true,
+ "delta_note": "Identical to Phase 1. Re-tuning delta after seeing results invalidates this protocol.",
+ "dgp": {
+  "generator": "soict_siteconfound.simulate_protocol_bias.generate",
+  "n_sites": 8,
+  "n_per_site_train": 100,
+  "n_per_site_eval": 100,
+  "biology_strength": 1.0,
+  "site_strength": 2.0,
+  "rho_grid": [
+   0.0,
+   0.4,
+   0.8
+  ],
+  "cells": "site x label, |T| = 16",
+  "feature_law": "x_bio | (s,y) ~ N(biology_strength*(2y-1)*e1, 2*I_4); the site block is a deterministic one-hot of height site_strength",
+  "observational_cell_law": "P_obs(s,y) = (1/8) * p_{s,y}, with P(y=1|s) = (1+rho)/2 if s is odd else (1-rho)/2",
+  "observational_cell_law_note": "This is the pooled reference distribution. It is analytic, not estimated from the evaluation sample."
+ },
+ "layers": {
+  "L1_analytic_oracle": {
+   "purpose": "Isolate missing support. No evaluation sampling error.",
+   "cell_accuracies": "closed form: P(pred=1 | s,y) = Phi(m/sd), m = w_bio[0]*biology_strength*(2y-1) + w_site[s]*site_strength + b0, sd = sqrt(2)*||w_bio||",
+   "degenerate_case": "If ||w_bio|| == 0 the score is deterministic: predict 1 iff m > 0, predict 0 if m <= 0 (sklearn binary convention), so the cell accuracy is 0 or 1 with no Gaussian smoothing. The implementation must branch on sd == 0 rather than divide.",
+   "tie_convention": "decision_function > 0 predicts class 1; an exact zero predicts class 0, matching sklearn's binary predict.",
+   "validation_artifact": "phase2a_oracle_check.py -> results/phase2a/oracle_validation.json",
+   "containment_claim": "L1 reports DETERMINISTIC containment: with the true contrast known exactly, the envelope either contains it or does not. This is a validity check on the bound, not a probability statement and not a coverage guarantee.",
+   "n_seeds": 200,
+   "pooled_weights": "P_obs from observational_cell_law, renormalized over the observed cells after masking"
+  },
+  "L2_finite_evaluation": {
+   "purpose": "Show how evaluation sampling error moves the L1 conclusions.",
+   "n_per_cell_grid": [
+    25,
+    100,
+    400
+   ],
+   "sampling_design": "equal n per cell (a balanced design), NOT a draw from the observational distribution",
+   "pooled_weights": "P_obs(c) importance weights renormalized over observed cells; a raw mean over the equal-n sample is NOT the observational pooled quantity and must not be reported as 'pooled'",
+   "estimator": "plug-in cell means substituted into the same envelope",
+   "coverage_claim": "No PROBABILISTIC coverage guarantee is attached to the plug-in envelope, and it will not be called a confidence set. Frequency-of-containment across seeds may be reported as a descriptive diagnostic, explicitly labelled as such. Coverage guarantees remain with the Clopper-Pearson module under its own assumptions.",
+   "n_seeds": 100
+  }
+ },
+ "predictor_pairs": [
+  {
+   "id": "identical",
+   "mechanism": "the same fit used twice",
+   "A": "full_features",
+   "B": "full_features (same fit)",
+   "true_gap": "0 identically",
+   "role": "any declaration by any rule, including ours, is an error"
+  },
+  {
+   "id": "refit_pair",
+   "mechanism": "same model refit on a nonparametric bootstrap resample of the training rows",
+   "A": "full_features",
+   "B": "full_features refit",
+   "true_gap": "NOT assumed small; the realised distribution of true gaps is reported",
+   "role": "named by mechanism, not by the regime it is hoped to produce"
+  },
+  {
+   "id": "bio_vs_site",
+   "mechanism": "feature subset",
+   "A": "full_features (site-exploiting)",
+   "B": "biological features only",
+   "true_gap": "sign depends on rho; reported, not assumed",
+   "role": "the Phase-1 pair"
+  },
+  {
+   "id": "regularization_pair",
+   "mechanism": "same features, C = 1.0 vs C = 0.01",
+   "A": "full_features C=1.0",
+   "B": "full_features C=0.01",
+   "true_gap": "NOT assumed large or even positive; the realised distribution is reported",
+   "role": "named by mechanism"
+  },
+  {
+   "id": "constructed_gap_pair",
+   "mechanism": "B is A with its prediction inverted on a fixed declared cell set F",
+   "F": [
+    "site-0_0",
+    "site-0_1",
+    "site-1_0",
+    "site-1_1"
+   ],
+   "F_mass_under_primary_target": 0.25,
+   "true_gap": "Delta = sum_{c in F} Q(c) * (2*acc_A(c) - 1) = 0.25 * (2*mean_acc_A_on_F - 1), known EXACTLY for each trained predictor through the analytic oracle. Because Q(F) = 4/16, clearing delta = 0.01 requires the mean accuracy of A on F to exceed 0.52, NOT merely 0.5.",
+   "true_gap_is_not_guaranteed": "The pilot found positive-margin cases on the profiling seeds (see pilot_history), but it is NOT assumed that every confirmatory seed clears delta. The realised per-seed gap is computed and reported; comparisons are not filtered on it.",
+   "implementability": "F contains both labels at site 0 and at site 1, so B is a function of (x, site) alone: invert A's prediction on every example whose site is 0 or 1. No access to the true label is needed at prediction time.",
+   "frozen": "F, the hyperparameters and the seeds are frozen as of v2 and are not adjusted to enlarge the gap.",
+   "role": "the pair designed to carry a large signal, defined from the DGP and fixed in advance, so that 'abstain everywhere' cannot look costless"
+  }
+ ],
+ "predictor_pair_rules": {
+  "no_tuning_to_regime": "No resampling scheme or hyperparameter is adjusted until a pair reaches an expected regime. Pairs are named by mechanism; regimes are an outcome to be reported.",
+  "report_true_gap_distribution": true
+ },
+ "masking": {
+  "families_reported_separately": true,
+  "target_is_fixed_before_masking": true,
+  "random_k": {
+   "k_grid": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "draws_per_condition": 50,
+   "rng_stream": "masks"
+  },
+  "stress_extreme": {
+   "rule": "remove the k cells with the largest |cell contrast|",
+   "k_grid": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tie_handling": "ties in |contrast| broken by ascending cell id (site index, then label); deterministic, never random"
+  },
+  "stress_adverse_sign": {
+   "rule": "remove the k cells whose removal moves the standardized estimate furthest towards the wrong sign",
+   "k_grid": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "tie_handling": "ascending cell id"
+  },
+  "structural": {
+   "rule": "remove one label column from a declared block of sites",
+   "blocks": [
+    {
+     "sites": [
+      0,
+      1
+     ],
+     "label": 1
+    },
+    {
+     "sites": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "label": 1
+    }
+   ],
+   "note": "blocks and labels are fixed here, not chosen per seed"
+  },
+  "heterogeneous_omega": {
+   "purpose": "the only condition where an omega-adaptive threshold can differ from EVERY fixed threshold",
+   "composition": "one reported comparison set = 12 comparisons: 4 with a random_k mask at k=1 (omega = 1/16), 4 at k=2 (omega = 2/16), 4 at k=4 (omega = 4/16)",
+   "comparison_weights": "uniform over the 12 comparisons",
+   "predictor_pairs_used": [
+    "bio_vs_site",
+    "refit_pair",
+    "constructed_gap_pair"
+   ],
+   "rng_stream": "masks"
+  }
+ },
+ "targets": {
+  "primary": {
+   "id": "uniform_cells",
+   "definition": "Q(c) = 1/16, fixed before masking and never recomputed"
+  },
+  "secondary": {
+   "id": "site_marginal_label_uniform",
+   "status": "IDENTITY CHECK ONLY, not a scientific condition",
+   "reason": "the design has equal n per site and labels uniform within site under the standardized target, so a site marginal computed BEFORE masking equals 1/16 per cell; computing it AFTER masking would make the target depend on the mask and would stop isolating missing support",
+   "use": "assert equality with the primary target in the pre-masking case; report nothing further"
+  }
+ },
+ "numerical_conventions": {
+  "decision_tie_rule": "Every rule declares with STRICT inequality; a statistic exactly on its threshold abstains. This holds for the envelope form (lower bound > delta) and for the standardized form (|Delta_O/(1-omega)| > t) alike, so that their algebraic identity at t_omega also holds in floating point.",
+  "tie_tolerance": 1e-12,
+  "tie_tolerance_justification": "A decision is made only if the statistic exceeds its threshold by more than 1e-12. The coarsest achievable spacing of the estimate lattice is 1/(16*n_per_cell), i.e. 1.5625e-4 at the largest n_per_cell and 2.5e-3 at the smallest, so the tolerance can only ever fire on an exact tie and never on a genuine margin.",
+  "tie_direction_is_conservative": "Ties abstain rather than decide, which lowers the resolution rate of every rule including the adaptive one; it cannot manufacture an advantage for the support-aware rule.",
+  "discovered": "2026-09-13, profiling smoke run, before any confirmatory run"
+ },
+ "rules": [
+  {
+   "id": "pooled",
+   "declares_iff": "|pooled difference| > delta",
+   "weights": "P_obs renormalized over observed cells"
+  },
+  {
+   "id": "standardized_delta",
+   "declares_iff": "|Delta_O/(1-omega)| > delta"
+  },
+  {
+   "id": "standardized_curve",
+   "declares_iff": "|Delta_O/(1-omega)| > t",
+   "t_grid": "0.00 to 0.50 step 0.01, PLUS the exact t_omega = (delta+omega)/(1-omega) values realised in the condition, PLUS t = 0",
+   "always_abstain_point": "t = +infinity is included explicitly as an endpoint of the family"
+  },
+  {
+   "id": "standardized_best_in_family",
+   "declares_iff": "|Delta_O/(1-omega)| > t*",
+   "t_star": "the fixed t minimising the declared objective, chosen with knowledge of the results",
+   "objective_primary": "expected regret at c = 0.5 (author decision, 2026-09-13)",
+   "objective_secondary": "minimum margin-violation rate subject to resolution rate >= 0.5, reported as a secondary analysis",
+   "secondary_infeasible_rule": "If no threshold in the family satisfies resolution rate >= 0.5 on a condition, the secondary selection is reported as INFEASIBLE/NA. The constraint is never relaxed to manufacture a selection.",
+   "hindsight_disclosure": "t* is selected in hindsight on the evaluation data of the run. It is not the result of a policy deployable without a calibration step, and it is labelled as such wherever it appears.",
+   "scope_note": "optimal only WITHIN the fixed-threshold family and only for the declared objective. It is not an upper bound over all policies and will not be described as one."
+  },
+  {
+   "id": "support_aware",
+   "declares_iff": "L > delta or U < -delta",
+   "equivalent_to": "standardized at t_omega = (delta+omega)/(1-omega) FOR A FIXED omega",
+   "adaptive_note": "when omega varies across comparisons the threshold varies with it, so the rule is not a point on any single fixed-threshold curve"
+  },
+  {
+   "id": "always_abstain",
+   "declares_iff": "never",
+   "role": "resolution floor and abstention-cost ceiling; also the t -> infinity endpoint of the fixed-threshold family"
+  },
+  {
+   "id": "marginal_subtraction",
+   "declares_iff": "difference of per-model marginal envelopes clears delta",
+   "role": "algebraic control: with the SAME target and the SAME support it is identical to the paired envelope, because both depend only on the per-cell mean differences. Pairing changes the VARIANCE of the estimate, not the envelope. A discrepancy indicates a target/support mismatch or a bug."
+  }
+ ],
+ "hypotheses": {
+  "H1_fixed_omega_is_a_verification_not_a_finding": {
+   "statement": "When omega is constant across the comparisons in a set, support_aware and standardized at the exact t_omega produce IDENTICAL decisions.",
+   "test": "exact decision equality, comparison by comparison",
+   "not_tested_by": "bootstrap confidence intervals; an algebraic identity is not established or refuted by a CI",
+   "if_it_fails": "an implementation bug or an estimand mismatch, to be fixed and logged -- NOT reported as a scientific result"
+  },
+  "H2_heterogeneous_omega_is_the_experiment": {
+   "statement": "When omega varies across comparisons, the omega-adaptive threshold occupies an operating point in the (resolution rate, margin-violation rate) plane. Whether that point coincides with a fixed threshold's, differs from all of them, or is dominated is the open question -- it is not asserted here.",
+   "test": "compare the adaptive rule's operating point with the frontier traced by the fixed-threshold family over the SAME comparisons, and classify it into exactly one of the four categories in metrics.operating_point_classification",
+   "uncertainty": "seed-level cluster bootstrap on the DIFFERENCE in metrics between the adaptive rule and each fixed-threshold rule, not on the algebraic identity"
+  }
+ },
+ "metrics": {
+  "resolution_rate": "share of comparisons where a rule declares an ordering",
+  "margin_violation_rate_given_decided": "PRIMARY error metric. A declaration of A > B is a violation if Delta_true <= delta; a declaration of B > A is a violation if Delta_true >= -delta. This includes wrong-sign declarations and right-sign-but-insufficient-margin declarations.",
+  "sign_error_rate_given_decided": "the subset of violations whose declared ordering contradicts the sign of Delta_true",
+  "right_sign_insufficient_margin_rate_given_decided": "the remaining subset: correct sign, |Delta_true| <= delta",
+  "unconditional_variants": "each of the three rates is ALSO reported with all comparisons in the denominator, so that a rule which never declares still has a defined value",
+  "na_rule": "For a replicate in which a rule declares nothing, every '| decided' metric is NA, not 0. NA replicates are counted and reported alongside the rate; they are never silently dropped.",
+  "bootstrap_na_rule": "The cluster bootstrap resamples seeds; within a resample, '| decided' metrics are computed over the declaring replicates only, and the number of contributing replicates is reported with every interval. If fewer than 20 of the 200 seeds declare, the '| decided' interval is reported as NA and only the unconditional metric is interpreted.",
+  "envelope_containment_L1": "deterministic containment of the exactly known true contrast; a validity check on the bound",
+  "containment_frequency_L2": "descriptive frequency of containment across seeds; explicitly NOT a coverage guarantee",
+  "regret": "Acc(best) - Acc(chosen); abstention charged at c * |Delta_true|",
+  "abstention_cost_grid": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "abstention_cost_headline": 0.5,
+  "abstention_cost_note": "c = 0.5 * |Delta_true| is the expected regret of choosing at random between the two models. It is NOT a model of the operational cost of deferring a decision, and will not be presented as one. c = 0 and c = 1 are sensitivity bounds; c = 0 is never the headline, because free abstention makes always_abstain optimal by construction.",
+  "primary_outcome": "the (resolution rate, margin-violation rate) operating points: the fixed-threshold frontier, with the omega-adaptive rule shown as its own point, per condition",
+  "operating_point_classification": {
+   "coincides": "the adaptive point equals the operating point of some fixed threshold in the family (same resolution rate AND same margin-violation rate)",
+   "non_dominated_and_distinct": "not dominated by any fixed threshold AND different from every fixed-threshold operating point",
+   "dominated": "some fixed threshold is at least as good on both metrics and strictly better on one",
+   "strict_improvement": "no worse than every fixed threshold on both declared metrics and strictly better than all of them on at least one",
+   "non_dominated_is_not_unreachable": "A point lying exactly ON the fixed-threshold frontier is also non-dominated. 'Non-dominated' is therefore NEVER rewritten as 'reaches a point the fixed-threshold family cannot reach'; that stronger statement requires the non_dominated_and_distinct or strict_improvement category."
+  },
+  "primary_reporting_rule": "The headline is the resolution / margin-violation trade-off, with regret reported alongside it. No conclusion is drawn from the scalar regret alone.",
+  "fsr_alone_is_not_a_criterion": true
+ },
+ "replication": {
+  "independent_unit": "seed = (dataset replicate, training run)",
+  "masks_are_design_variation": true,
+  "aggregation": "average over masks within a seed, then compute uncertainty across seeds",
+  "uncertainty": {
+   "method": "seed-level cluster bootstrap",
+   "n_resamples": 2000,
+   "level": 0.95
+  },
+  "forbidden": "treating mask x target x seed cells as independent cohorts",
+  "analysis_seeds": {
+   "L1": "0..199",
+   "L2": "0..99"
+  },
+  "profiling_seeds": {
+   "range": "9000..9019",
+   "use": "runtime, memory, implementation errors AND the scientific feasibility of constructed_gap_pair (whether the constructed gap clears delta at all). The earlier description of this pilot as technical-ONLY was inaccurate and is corrected here.",
+   "feasibility_results_seen": "see pilot_history",
+   "forbidden_use": "selecting or amending the protocol on the basis of FSR, regret or any decision-rule metric; no rule is evaluated on these seeds",
+   "excluded_from_confirmatory": true
+  },
+  "rng_streams": {
+   "construction": "numpy SeedSequence(entropy=20260913, spawn_key=(stream_index,)) spawned per seed",
+   "stream_index": {
+    "training": 0,
+    "training_resample": 1,
+    "evaluation": 2,
+    "masks": 3,
+    "bootstrap": 4
+   },
+   "rule": "streams are independent; no stream is reused across roles"
+  }
+ },
+ "implementation": {
+  "classifier": {
+   "estimator": "sklearn.linear_model.LogisticRegression",
+   "solver": "lbfgs",
+   "C": 1.0,
+   "max_iter": 2000,
+   "fit_intercept": true,
+   "penalty": "l2",
+   "class_weight": null
+  },
+  "preprocessing": "none; raw features exactly as emitted by the generator (no scaling, no centering)",
+  "training_resample": "nonparametric bootstrap of training rows with replacement, n = n_train, drawn from the training_resample stream",
+  "software": {
+   "python": "/opt/anaconda3/bin/python",
+   "pinned_versions_recorded_at_run_time": true
+  },
+  "determinism": "PYTHONHASHSEED=0; no use of the salted builtin hash() for any grouping"
+ },
+ "compute": {
+  "step_1_profiling": {
+   "seeds": "9000..9019",
+   "measures": [
+    "wall-clock per condition",
+    "peak memory",
+    "implementation errors",
+    "feasibility of the constructed gap"
+   ],
+   "budget_cpu_hours": 1,
+   "decision_scope": "cost estimation and feasibility; NOT the selection or amendment of any rule, threshold, metric or condition"
+  },
+  "step_2_confirmatory": {
+   "max_workers": 4,
+   "budget_cpu_hours": 8,
+   "hardware": "local CPU only",
+   "forbidden": "GPU or paid cloud"
+  },
+  "total_planned_cpu_hours": 9,
+  "accounting_rule": "Profiling already executed counts against the 1 CPU-hour cap where a log exists. Work for which no measurement exists is recorded as NOT MEASURED; it is never converted into an estimate presented as a verified number.",
+  "overrun_rule": "If the estimated or realised cost exceeds the budget, STOP and return to the authors. Conditions are not cut unilaterally.",
+  "run_once_means": "one confirmatory analysis at this config hash. Resuming, re-running for reproducibility, and fixing technical bugs are allowed and logged in a run history; changing the design after seeing results is not."
+ },
+ "pilot_history": {
+  "purpose": "an accurate record of what was already looked at before the confirmatory run, so that the exploratory/confirmatory boundary can be audited rather than asserted",
+  "events": [
+   {
+    "when": "2026-09-13, before any gap was computed",
+    "what": "v2 froze the DGP, the cell set F, the inversion mechanism, the hyperparameters, the seeds, the masks, the target and delta (config sha256 2214815bfd35d64a41d14ee55e3571913e720d5dc39994c5221c55c495cbc6cf). F was declared BEFORE any feasibility number existed."
+   },
+   {
+    "when": "2026-09-13, after v2 was written",
+    "what": "constructed_gap_pair true gaps were computed on the ANALYSIS seeds 0..19 through the L1 oracle",
+    "seen": {
+     "rho=0.0": {
+      "mean": 0.1282,
+      "min": 0.1249,
+      "max": 0.1299
+     },
+     "rho=0.4": {
+      "mean": 0.1131,
+      "min": 0.1019,
+      "max": 0.1232
+     },
+     "rho=0.8": {
+      "mean": 0.0514,
+      "min": 0.0251,
+      "max": 0.0718
+     },
+     "share_of_seeds_with_gap_leq_delta": 0.0
+    },
+    "assessment": "This was a peek at confirmatory seeds and it broke the exploratory/confirmatory separation. It is disclosed here rather than removed from the record.",
+    "consequence": "none: F, the hyperparameters, the seeds, the masks, the target, delta and the objectives were not changed after it"
+   },
+   {
+    "when": "2026-09-13, immediately after",
+    "what": "the same feasibility check was re-run on the PROFILING seeds 9000..9019 and recorded as an artifact",
+    "artifact": "results/phase2a/oracle_validation.json (constructed_gap_pair_feasibility)",
+    "seen": "per-rho min/mean/max, overall min gap 0.020481 across the 60 profiling fits",
+    "consequence": "none: no element of the design was changed after it; only documentation changed, and in v2.1 the incorrect 'guaranteed > delta' wording was removed"
+   },
+   {
+    "when": "2026-09-13, profiling smoke run on 2 profiling seeds (9000, 9001), before any confirmatory run",
+    "what": "the driver was executed end to end to measure cost and to exercise the H1 decision-equality check",
+    "seen": {
+     "h1_comparisons": 26064,
+     "h1_mismatches": 30,
+     "diagnosis": "all 30 are exact ties: observed_sum landed one ulp above delta+omega while the standardized statistic rounded to exactly t_omega; 26 in random_k, 3 in heterogeneous_omega, 1 in structural, all at L2 n_per_cell=25",
+     "cost": "190.7 s wall, 189.6 s process CPU, 597.5 MB max RSS for 2 L1 seeds and 2 L2 seeds per n_per_cell"
+    },
+    "assessment": "an implementation-level finding about floating point, not an outcome metric: no resolution rate, violation rate or regret was inspected",
+    "consequence": "v2.2 declares the tie convention and the code applies it to both rule forms; the DGP, F, seeds, masks, target, delta, metrics and objectives were not changed"
+   }
+  ],
+  "still_unseen_at_freeze_time": "No decision rule has been evaluated on any seed, analysis or profiling. No resolution rate, margin-violation rate, sign-error rate, containment frequency or regret exists for any rule under this protocol.",
+  "residual_limitation": "The true-gap statistic of constructed_gap_pair on analysis seeds 0..19 is no longer unseen. The seeds are kept unchanged by author instruction; the gap is an analytic function of the trained predictor rather than an outcome metric, but the peek is a real weakening of the pre-registration for that one quantity and is reported as such.",
+  "forward_rule": "No element of the design is adjusted on the basis of confirmatory results."
+ },
+ "interpretation_declared_in_advance": {
+  "primary_question": "How much does knowing the missing target mass constrain a ranking decision, and how much decision capacity does that cost?",
+  "H1_outcome": "Decision equality at the exact t_omega is expected and is reported as a verification line, not as evidence for the method.",
+  "H2_dominated": "Report: the omega-adaptive threshold is dominated by a fixed threshold on these conditions; knowing omega did not buy an operating point worth having.",
+  "H2_coincides": "Report: the adaptive operating point is one a fixed threshold also reaches; knowing omega selected that point without tuning, but it bought no point otherwise unavailable.",
+  "H2_non_dominated_and_distinct": "Report: the adaptive point is not dominated and differs from every fixed-threshold operating point; state the resolution-rate cost that comes with it. Do NOT upgrade this to a claim of strict improvement.",
+  "H2_strict_improvement": "Report only if the adaptive point is no worse on both declared metrics and strictly better on at least one, against the hindsight-chosen family.",
+  "H2_dominating": "Report, and state plainly that the fixed-threshold comparison used a hindsight-chosen t*, so the comparison is already generous to the baseline.",
+  "if_no_condition_separates": "Report: support-awareness confers no error-rate advantage beyond the choice of an operating point; its contribution is that omega selects that point WITHOUT tuning on the evaluation data. This is an acceptable headline.",
+  "identical_pair_check": "For predictor_pairs.identical, any rule with a nonzero declaration rate is reported as a failure of that rule, including ours.",
+  "constructed_gap_reporting": "For constructed_gap_pair, report the unresolved rate among the comparisons whose oracle gap exceeds delta. That is the cost in lost decision capacity, and it is NOT by itself evidence that a rule is over-conservative: if the information on the observed support is compatible with both orderings, abstaining is the correct behaviour even though the oracle knows which model is better.",
+  "avoidable_conservatism_rule": "Conservatism is called AVOIDABLE only when a valid tighter bound, under the SAME observed information and the SAME assumptions, resolves that comparison -- and the bound is exhibited. Otherwise the unresolved comparison is reported as the price of the information available, not as a defect of the rule.",
+  "null_result_publication_rule": "Every condition in this config is reported. No condition is dropped, no condition is added after unblinding, delta is not re-tuned, masks are not re-selected. If the outcome is null, Section 5.1 keeps its present framing and the null is stated in the contribution sentence.",
+  "stopping_rule": "One confirmatory analysis at this config hash; any design change produces a new config, a new hash, and both are reported."
+ },
+ "non_goals": [
+  "No foundation encoder is added at this step.",
+  "No new dataset, no MIL retraining, no change to the frozen predictions of Phase 1.",
+  "No equivalence claim: UNRESOLVED stays a failure to resolve, not evidence of sameness.",
+  "No probabilistic coverage statement is attached to any plug-in envelope.",
+  "No claim that the proposed rule beats a baseline is assumed by the design."
+ ],
+ "page_budget": {
+  "target": "Phase-2A results replace the focus of Section 5.1; the rho sweep becomes a sanity check with the full grid kept as an artifact",
+  "current_5_1_size_chars": 4204,
+  "current_5_1_table": "tables/tab_simulation_comparison.tex",
+  "plan": "new missing-support results take at most the current 5.1 budget plus its one table",
+  "forbidden": "adding pages and then compressing the rest of the paper again"
+ }
+}

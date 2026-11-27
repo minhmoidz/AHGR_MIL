@@ -1,0 +1,41 @@
+W0 environment snapshot — captured 2026-09-05T09:48:15Z (UTC), Asia/Ho_Chi_Minh 2026-09-05 16:48.
+
+Host
+----
+CPU cores (nproc): 56
+RAM: 125Gi total, 97Gi free at capture time
+GPU: nvidia-smi succeeded (driver 575.51.03, CUDA 12.9). At least one NVIDIA GPU is present and
+  the driver responds in this session, contradicting the plan's assumption that nvidia-smi is
+  unreachable. Device name/VRAM must still be re-checked immediately before any GPU experiment
+  (E5.5) since availability can change and this snapshot only ran `nvidia-smi | head -5`.
+
+Python / libraries actually importable in this environment
+------------------------------------------------------------
+python3: 3.13.5
+numpy: 2.1.3
+pandas: 2.2.3
+scipy: 1.15.3
+scikit-learn: 1.6.1
+h5py: importable (used by test_siteconfound.py)
+
+Not yet verified in this pass: torch/CUDA toolchain availability for train_named_mil.py / ABMIL
+(E5.5). Must be checked with a smoke import + smoke .cuda() call before committing to any GPU run;
+do not assume availability from nvidia-smi alone.
+
+Repository state
+----------------
+Working directory: /mnt/data/minhtt/Gmmamba_ours (git repo)
+HEAD: 055cbd8e2fa1271a34dd437e5f88c5107b956725 (2026-08-15T15:08:13+07:00)
+Branch: repair/r2a1-cache-contract-closeout-20260815
+soict_siteconfound/ is entirely untracked (`git ls-files soict_siteconfound` returns 0 files;
+`git status --porcelain` shows `?? soict_siteconfound/`). No prior git history exists for any file
+under this directory — pre-revision hashes in `pre_revision_sha256.txt` are the only baseline.
+Other tracked files in the repo have unrelated uncommitted modifications (GMMamba/, diagnostics/,
+research_os/project_state.md, etc.) that are out of scope for this work and were left untouched.
+
+Constraints enforced this session
+----------------------------------
+- No `git add -A`, no `git checkout/reset/clean` run.
+- No canonical splits/checkpoints/predictions under Meta_Ours/, splits/canonical/ modified.
+- All new revision artifacts written under soict_siteconfound/revision_v3/ and
+  soict_siteconfound/results/revision_v3/.

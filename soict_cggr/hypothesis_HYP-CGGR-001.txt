@@ -1,0 +1,29 @@
+# HYP-CGGR-001 — Hypothesis text for Dialectical Validation
+
+**Statement:**
+For hierarchical Mamba-based WSI-MIL (GMMamba backbone), replacing the
+entropy-statistic group router (AHGR) with a learned MLP φ(z_g) that predicts
+each group's leave-one-out marginal contribution δ_g = |l(x) − l(x₋g)| from
+uncertainty-free content features (mean/max/std of frozen instance embeddings,
+causal separation) will (a) flip the router's anti-alignment with group
+importance from ρ ≈ −0.255 (measured for AHGR, 69.6% slides negative) to
+positive, and (b) improve mean slide AUROC (5-fold, patient-stratified) over
+the entropy router on TCGA-NSCLC, approaching the oracle top-k ceiling
+(≈ +0.02 AUROC), with the label-permutation negative control returning AUROC
+to baseline.
+
+**Primary metric:** slide AUROC, 5-fold mean ± std.
+**Minimum meaningful delta:** ≥ +0.5 pp over AHGR baseline.
+**Datasets:** TCGA-NSCLC primary; TCGA-RCC, CAMELYON16 replication.
+**Load-bearing variable:** s_g = φ(z_g).
+**Negative control:** label-permuted δ_g → AUROC returns to baseline.
+**Positive control:** oracle δ_g → ≈ +0.02 AUROC.
+**Secondary controls:** entropy-input φ (must not beat baseline → isolates
+causal separation); random-k floor.
+
+**Context (from the user's own routing-oracle audit v3):**
+AHGR weight vs leave-one-out group margin: Spearman ρ = −0.255 (95% CI
+[−0.29, −0.22]), negative on 69.6% of slides, consistent across all 5 folds.
+Oracle-support top-3 subset: AUROC 0.9534 vs full 0.9325. AHGR-top-k: 0.887
+vs random-k 0.920 (entropy ordering worse than random). CSS affinity less
+anti-aligned (−0.10).

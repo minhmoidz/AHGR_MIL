@@ -1,0 +1,20 @@
+{
+  "experiment": "E5.1 known-truth simulation: pooled vs. cell-standardized estimator vs. CABV envelope vs. oracle",
+  "frozen_before_run_utc": "2026-09-05T23:10:00Z",
+  "status_when_frozen": "PILOT -- not yet run at this configuration; reported as pilot per plan Sect 9 E5.1 ('coarse pilot 10 seeds de kiem logic/runtime, khong chon headline')",
+  "generator": "soict_siteconfound.simulate_protocol_bias.generate (reused unmodified)",
+  "grid": {
+    "rho": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "biology_strength": [0.25, 0.75, 1.5],
+    "site_strength": [0.5, 1.5, 3.0]
+  },
+  "run_tag": "pilot",
+  "n_seeds": 10,
+  "seed_range": "0..9 (range(10), same convention as simulate_protocol_bias.py)",
+  "n_per_site": 100,
+  "n_sites": 8,
+  "model": "sklearn.linear_model.LogisticRegression(C=1.0, max_iter=2000, solver='lbfgs')",
+  "new_estimator_this_pass": "direct cell-standardization: mean over (site,label) cells observed in the finite 'observed' sample, weighted UNIFORMLY (matching the standardized target's own weighting), of that cell's empirical accuracy; cells absent from 'observed' are handled via bounds_engine's GENERIC [0,1] envelope (not silently dropped, not imputed as 0)",
+  "acceptance_note": "This is declared BEFORE running the pilot at n_seeds=10. If runtime/logic check out, a larger seed count may be run in the SAME session as a separate, later-declared configuration -- not backdated to this file.",
+  "honesty_note": "This is a pilot per the plan's own instruction, not a headline result. Report exactly as pilot-sized (n=10 seeds) if not scaled up in this session."
+}

@@ -1,0 +1,170 @@
+\section{What Can the Benchmark Support?}
+\label{sec:theory}
+
+\subsection{Target and available evidence}
+
+Let $S$ be the declared site, $Y$ the diagnostic label, $X$ the evaluated
+input, and $c=(s,y)$ a site--label cell. Before examining rankings, the
+evaluator specifies nonnegative $Q(c)$ summing to one over a finite target
+universe $\mathcal T$. Thus $Q$ defines the performance question, not
+performance invariance across sites.
+
+Population support and empirical support are different. Denote them by
+$\mathcal O_P=\{c:P_{SY}(c)>0\}$ and $\mathcal O_n=\{c:n_c>0\}$,
+respectively. A cell that is empty in a finite sample need not have zero
+probability in the population. The empirical envelopes below condition on
+$\mathcal O_n$ and the observed cell means; population claims need additional
+sampling assumptions. The notation $\mathcal O$ refers to whichever support set is relevant
+to the analysis.
+
+A completion $K\in\mathcal C$ specifies a distribution $K_c$ for the evaluated
+input $X$ in every target cell, while agreeing with the reference on
+$\mathcal O$. For a fixed predictor $f$ and a bounded additive utility
+$u_f(x,y)\in[0,1]$, define
+\begin{equation}
+ \theta_Q(f;K)=\sum_{c\in\mathcal T}Q(c)
+       \int u_f(x,y_c)\,dK_c(x), \qquad
+ \omega=\sum_{c\notin\mathcal O}Q(c).
+ \label{eq:target}
+\end{equation}
+Here, $\omega$ is the total target weight assigned to unsupported cells. It
+depends on the declared target, the site resolution, and the support definition.
+Accuracy uses $u_f=\mathbb I\{f(x)=y\}$; the same form also covers balanced or
+class-weighted accuracy, sensitivity, and specificity through the choice of
+$Q$. A bounded per-example loss can be rescaled to a utility in $[0,1]$.
+
+\subsection{Support-only bounds}
+
+\begin{proposition}[Single-model outer bound]
+\label{prop:support}
+Let $L_f=\sum_{c\in\mathcal O}Q(c)\,\mathbb E_K[u_f\mid c]$ be the
+contribution from supported cells. For any bounded utility $u_f\in[0,1]$
+and any valid completion $K\in\mathcal C$,
+\begin{equation}
+ \theta_Q(f;K)\in[L_f,L_f+\omega].
+\end{equation}
+This interval is sharp only when $\mathcal C$ permits the required endpoint
+utilities in all positive-weight missing cells.
+\end{proposition}
+\begin{proof}
+Every missing-cell mean lies in $[0,1]$, and the corresponding target
+weights sum to $\omega$. Their weighted contribution therefore lies in
+$[0,\omega]$. Reaching an endpoint requires every positive-weight missing
+cell to attain the corresponding endpoint utility under one valid completion.
+\qed
+\end{proof}
+
+\begin{corollary}[Known site-only rule]
+\label{prop:site-only}
+For a fixed rule $g(s)$ that depends only on site, target accuracy is
+$\sum_{s,y}Q(s,y)\mathbb I\{g(s)=y\}$ and is therefore known from $Q$ and
+$g$ alone. If the target gives all $J$ labels equal weight within each site,
+so that $Q(y\mid s)=1/J$, the accuracy is $1/J$ regardless of empirical
+cell support.
+\end{corollary}
+
+This example shows why predictor structure matters: it can tighten the generic
+bound. Repartitioning the data, however, cannot create observations in cells
+that are absent from the registry.
+
+Now consider fixed predictors $A$ and $B$ evaluated on the same units. Let
+$d_c=\mathbb E_K[u_A-u_B\mid c]$ be their mean utility difference in cell
+$c$, and let $\Delta_{\mathcal O}=\sum_{c\in\mathcal O}Q(c)d_c$ be the
+supported contribution.
+\begin{theorem}[Pairwise outer envelope]
+\label{thm:pairwise}
+Every common completion $K\in\mathcal C$ satisfies
+\begin{equation}
+ \Delta_Q(A,B;K)\in
+ [\Delta_{\mathcal O}-\omega,\;\Delta_{\mathcal O}+\omega].
+ \label{eq:pairwise_bound}
+\end{equation}
+The envelope has width $2\omega$. Its upper endpoint is attained exactly when
+one valid common completion has $d_c=1$ in every positive-weight missing
+cell. The lower endpoint analogously requires $d_c=-1$ in every such cell.
+\end{theorem}
+\begin{proof}
+Decompose the target difference as
+$\Delta_Q=\Delta_{\mathcal O}+\sum_{c\notin\mathcal O}Q(c)d_c$.
+Because each contrast satisfies $d_c\in[-1,1]$, the missing contribution lies
+in $[-\omega,\omega]$. Equality requires every positive-weight term to attain
+the corresponding endpoint. \qed
+\end{proof}
+
+\begin{corollary}[Sharpness under product attainability]
+\label{cor:pairwise_sharpness}
+If every vector in $[-1,1]^{|\mathcal T\setminus\mathcal O|}$ can be
+jointly realized as $(d_c)_{c\notin\mathcal O}$ by a common completion
+$K\in\mathcal C$, then the identified set is exactly
+$[\Delta_{\mathcal O}-\omega,\Delta_{\mathcal O}+\omega]$.
+\end{corollary}
+\begin{proof}
+Joint attainability and $Q(c)\geq0$ give the Minkowski-sum range
+$\sum_{c\notin\mathcal O}Q(c)[-1,1]=[-\omega,\omega]$. Adding
+$\Delta_{\mathcal O}$ proves the claim. \qed
+\end{proof}
+This condition is deliberately strong. Predictor structure or constraints
+linking missing cells can make the identified set strictly smaller.
+
+\begin{proposition}[Cell-wise constrained envelope]
+\label{prop:cellwise_envelope}
+Suppose $-1\leq\ell_c\leq d_c(K)\leq u_c\leq1$ for every valid common
+$K\in\mathcal C$ and each $c\notin\mathcal O$. Then
+$\Delta_Q(A,B;K)\in\left[
+\Delta_{\mathcal O}+\sum_{c\notin\mathcal O}Q(c)\ell_c,\;
+\Delta_{\mathcal O}+\sum_{c\notin\mathcal O}Q(c)u_c\right]$.
+Theorem~\ref{thm:pairwise} is the case $\ell_c=-1$, $u_c=1$ throughout.
+\end{proposition}
+\begin{proof}
+Weight by $Q(c)\geq0$, sum over $c\notin\mathcal O$, and add $\Delta_{\mathcal O}$. \qed
+\end{proof}
+This result separates the benchmark-support problem from optional structural
+information. CABV remains assumption-light when it uses $[-1,1]$. Tighter
+cell-wise constraints must be externally justified, stated, and defended;
+they cannot be inferred from observed-support reweighting alone.
+Corollary~\ref{prop:site-only} illustrates the same principle: known predictor
+structure can identify contributions that the generic envelope leaves
+unrestricted.
+
+The theory covers bounded additive targets, but not non-additive AUROC.
+
+\subsection{From envelopes to decisions}
+\label{sec:pairwise_theory}
+
+For empirical units, let $D_i=u_A(x_i,y_i)-u_B(x_i,y_i)$; observed cell means
+$\bar D_c$ give $\widehat\Delta_{\mathcal O}=\sum_{c\in\mathcal O_n}Q(c)\bar D_c$ and
+\begin{equation}
+ I_{\rm plug}=[\widehat\Delta_{\mathcal O}-\omega,
+               \widehat\Delta_{\mathcal O}+\omega]
+ \label{eq:plugin}
+\end{equation}
+This support-only plug-in envelope conditions on empirical cell means, not
+population confidence. At margin $\delta\geq0$, CABV certifies $A$ over $B$ if
+$\inf I_{\rm plug}>\delta$, $B$ over $A$ if $\sup I_{\rm plug}< -\delta$, and
+otherwise returns \textsc{Unresolved}; its descriptive slack is
+\begin{equation}
+ \gamma = |\widehat\Delta_{\mathcal O}| - \omega - \delta.
+ \label{eq:slack}
+\end{equation}
+Positive $\gamma$ clears the margin; otherwise $-\gamma$ is boundary distance,
+not an acquisition budget, since new outcomes shift the center. Standardizing
+by $\widehat\Delta_{\mathcal O}/(1-\omega)$ for $\omega<1$ changes the target
+to the observed cells.
+
+For fixed predictors and binary correctness, assume independent Bernoulli units
+within observed cells and let $[L_{M,c},U_{M,c}]$ be Clopper--Pearson intervals.
+Bonferroni miscoverage $\alpha/(2|\mathcal O_n|)$ for one pair yields
+\begin{equation}
+ \left[\sum_{c\in\mathcal O_n}Q(c)(L_{A,c}-U_{B,c})-\omega,\;
+       \sum_{c\in\mathcal O_n}Q(c)(U_{A,c}-L_{B,c})+\omega\right].
+ \label{eq:confidence}
+\end{equation}
+The union bound gives coverage at least $1-\alpha$ without independence of paired
+outcomes. For $M$ models, use miscoverage $\alpha/(M|\mathcal O_n|)$ per interval.
+This does not establish causal transportability; paired-difference intervals
+may tighten sampling-aware envelopes.
+
+For multiple models, nodes without incoming certified-comparison edges are
+non-dominated. Five-fold audits use $\sum_k\pi_k\theta_Q(f_k)$ and
+$\bar\omega=\sum_k\pi_k\omega_k$, with $\pi_k=n_k/N$, on one fixed target.
+Shared training data preclude an independent-unit guarantee for TCGA envelopes.

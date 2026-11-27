@@ -1,0 +1,273 @@
+\section{Positioning Relative to Adjacent Evaluation Approaches}
+
+\input{tables/tab_prior_art.tex}
+
+\section{Completion Models and Mathematical Details}
+
+\subsection{Identification and Attainable Bounds}
+
+Let $u_f(x,y)\in[0,1]$ be a bounded additive utility. Correctness,
+$u_f=\mathbb I\{f(x)=y\}$, is the primary case. Let $\mathcal N=\{c\notin\mathcal O:Q(c)>0\}$, and hold the reference conditional distributions fixed on $\mathcal O$. For a completion $K\in\mathcal C$, write $a_f(c;K)=\int u_f(x,y_c)dK_c(x)$. Then
+\[
+ \theta_Q(f;K)=L_f+\sum_{c\in\mathcal N}Q(c)a_f(c;K),
+ \qquad L_f=\sum_{c\in\mathcal O}Q(c)a_f(c).
+\]
+The first term is fixed. The functional is point-identified exactly when the second term is constant across completions. If $\mathcal N$ is empty, it vanishes. Otherwise, bounding each missing-cell mean utility by $[0,1]$ gives the valid outer interval $[L_f,L_f+\omega]$.
+
+For a restricted completion class, let $A_c$ be the attainable set of missing-cell utilities, $a_c=\inf A_c$ and $b_c=\sup A_c$. The interval
+\[
+ [L_f+\sum_cQ(c)a_c,\;L_f+\sum_cQ(c)b_c]
+\]
+is an outer bound. If cell completions are variation-independent, the infimum and supremum separate over cells, giving width $\sum_cQ(c)(b_c-a_c)$. To identify this \emph{closed interval} with the attainable set itself, one additionally needs each $A_c$ to be an interval containing its endpoints. Without endpoint attainment, the statement applies to the closure when the attainable sets are intervals. Variation independence alone does not guarantee connectedness.
+
+Nor does allowing arbitrary feature distributions imply $A_c=[0,1]$ for every fixed predictor. A predictor must be capable of both endpoint utilities in that cell. For the accuracy special case and a site-only rule $g(s)$, correctness is constant within each $(s,y)$, giving
+\[
+ \operatorname{Acc}_Q(g)=\sum_s Q(s)\sum_yQ(y\mid s)\mathbb I\{g(s)=y\}.
+\]
+Under $Q(y\mid s)=1/J$ this equals $1/J$. This proof includes unseen training sites provided the rule specifies a fixed output for them.
+
+\subsection{Pairwise Envelope and Its Interpretation}
+
+For two predictors sharing the same completion, define
+$d_c(K)=\int(u_A-u_B)dK_c$. Since $d_c(K)\in[-1,1]$,
+\[
+ \left|\Delta_Q(K)-\Delta_{\mathcal O}\right|
+ =\left|\sum_{c\in\mathcal N}Q(c)d_c(K)\right|\leq\sum_{c\in\mathcal N}Q(c)=\omega.
+\]
+Equality at the upper endpoint requires $d_c(K)=1$ for every positive-weight missing cell, and equality at the lower endpoint requires $d_c(K)=-1$ throughout. These may require different completions, but each completion must be common to the two predictors. Fixed-predictor constraints can prevent either endpoint from being attained.
+
+A generic envelope may cross zero even when a tighter analysis determines the ordering. It establishes failure of this envelope to certify an ordering. For a known site-only comparator with target accuracy $1/J$, subtracting $1/J$ from a single-model envelope gives a valid, often tighter comparison. If a bound lies wholly above margin $\delta$, every admissible completion represented by that bound favors $A$ by more than $\delta$. This is the justification for the support-only decision rule, conditional on the reference means.
+
+\subsection{Sampling and Multiple Comparisons}
+
+For a fixed pair and observed sample support $\mathcal O_n$, assume that, conditional on fitted predictors and cell sample counts, correctness observations are independent Bernoulli trials with a common success probability within each cell. Assign miscoverage $\alpha/(2|\mathcal O_n|)$ to each of the two-sided Clopper--Pearson intervals for two models in every observed cell. Bonferroni's inequality bounds the probability that any of the $2|\mathcal O_n|$ intervals fails by $\alpha$. On their joint coverage event,
+\[
+ L_{A,c}-U_{B,c}\leq d_c\leq U_{A,c}-L_{B,c}.
+\]
+Weight these inequalities by $Q(c)$ and add $[-\omega,\omega]$ for the unobserved contribution. This gives the confidence-aware envelope in the main paper. No independence between $A$ and $B$ on a shared patient is assumed. For a graph of $M$ models, a shared family with miscoverage $\alpha/(M|\mathcal O_n|)$ per model--cell interval covers all pairwise differences simultaneously.
+
+This guarantee is separate from the empirical-reference analysis. An empty sample cell does not imply zero population probability. Missing cells remain bounded even if their population conditional laws exist. Cross-validation predictions with shared training data do not automatically satisfy the stated independence assumptions; the TCGA envelopes are accordingly descriptive support certificates.
+
+\subsection{Finite-Reference Slide Reveal}
+
+Let $a_{f,c,j}\in[0,1]$ be a slide's mean patch correctness in cell $c$. In a fixed reference containing $N_c$ slides per cell, the target is
+\[
+ \theta_f=\sum_c\frac{Q(c)}{N_c}\sum_{j=1}^{N_c}a_{f,c,j}.
+\]
+For revealed set $R_c(b)$, retain the known terms and bound each unrevealed term by $[0,1]$. The resulting outer width is
+$W_b=\sum_cQ(c)(1-|R_c(b)|/N_c)$. A slide containing patches from multiple cells contributes to each relevant cell when revealed. Patch-weighted sensitivity instead uses reference and revealed patch counts. These finite-reference bounds need no independence of patches within slides. They do not imply coverage for an unseen population. A generic pairwise outer width under the same revealed set is $2W_b$, whereas the acquisition figure reports the single-model width $W_b$.
+
+\section{Robustness Envelopes: ABMIL and Brier Utility}
+
+\subsection{ABMIL Architecture-Level Robustness Check}
+As an architecture-level robustness check, we evaluate Gated Attention MIL (ABMIL~\cite{ilse2018abmil}) on the exact same 5 patient-disjoint folds and frozen 1,536-dimensional UNI2-h features. Table~\ref{tab:supp_abmil} reports the resulting pairwise support envelopes under uniform raw-TSS and institution-level targets. Because the missing target mass $\bar\omega$ is 0.628 (raw TSS) and 0.383 (institution), and observed contrasts satisfy $|\widehat\Delta_{\mathcal O}| \le 0.03$, all pairwise envelopes contain zero and all comparisons remain unresolved.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{ABMIL architecture-level robustness check: pairwise support envelopes on TCGA-Lung across uniform raw-TSS ($\bar\omega=0.628$) and institution ($\bar\omega=0.383$) targets ($\delta=0.01$). All envelopes contain zero, leaving all comparisons unresolved.}
+\label{tab:supp_abmil}
+\begin{tabular}{lllrcr}
+\toprule
+Target & Resolution & Pair & $\bar\omega$ & Observed Contrast & Support Envelope \\
+\midrule
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & ABMIL vs MIL-A & 0.628 & $+0.005$ & $[-0.623, 0.633]$ \\
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & ABMIL vs MIL-B & 0.628 & $+0.004$ & $[-0.624, 0.632]$ \\
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & ABMIL vs Mean-Logistic & 0.628 & $+0.014$ & $[-0.614, 0.642]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & ABMIL vs MIL-A & 0.383 & $+0.008$ & $[-0.375, 0.391]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & ABMIL vs MIL-B & 0.383 & $+0.006$ & $[-0.377, 0.389]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & ABMIL vs Mean-Logistic & 0.383 & $+0.023$ & $[-0.360, 0.406]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Brier Utility Pairwise Envelopes}
+Table~\ref{tab:supp_brier} reports the complete bounded-additive utility envelopes under Brier utility $u_f = 1 - (p_f - y)^2 \in [0,1]$ for the primary predictors on TCGA-Lung (derived from \texttt{bounded\_utility\_sensitivity.csv}). All envelopes contain zero under both raw-TSS and institution targets.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Brier-utility pairwise support envelopes on TCGA-Lung ($u_f = 1 - (p_f - y)^2 \in [0,1]$, margin $\delta=0.01$). Missing target mass $\bar\omega$ is fold-mixture weighted. All support envelopes contain zero, leaving all comparisons unresolved.}
+\label{tab:supp_brier}
+\begin{tabular}{llllrcr}
+\toprule
+Target & Resolution & Model A & Model B & $\bar\omega$ & $\widehat\Delta_{\mathcal O}$ & Support Envelope \\
+\midrule
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & MIL-A & MIL-B & 0.628 & -0.0015 & $[-0.629, 0.626]$ \\
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & MIL-A & Mean-Logistic & 0.628 & +0.0023 & $[-0.626, 0.630]$ \\
+$Q_{\mathrm{unif}}$, raw TSS & raw TSS & MIL-B & Mean-Logistic & 0.628 & +0.0039 & $[-0.624, 0.632]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & MIL-A & MIL-B & 0.383 & -0.0026 & $[-0.385, 0.380]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & MIL-A & Mean-Logistic & 0.383 & +0.0039 & $[-0.379, 0.387]$ \\
+$Q_{\mathrm{unif}}$, institution & institution & MIL-B & Mean-Logistic & 0.383 & +0.0065 & $[-0.376, 0.389]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Simulation Protocols}
+
+\subsection{Confounding Grid}
+
+The first grid uses eight sites, 100 training patients and 100 evaluation patients per site, and 50 seeds for each of six confounding levels. Biological features have a label-dependent Gaussian signal; site features are a scaled one-hot encoding. Logistic regression is fitted either on the biological block or on both blocks. A separate balanced Monte Carlo sample of 16,000 patients estimates target accuracy. Its reported contrast standard-error diagnostic is approximately 0.0048--0.0052 across the grid, so near-zero gaps need cautious interpretation. The diagnostic in the original run uses marginal variance terms and is not an exact paired standard error.
+
+All methods declare only when their comparison exceeds the same margin 0.01. A reversal means a declared ordering opposite to the Monte Carlo reference, with all trials in the denominator. It is distinct from a correct-sign declaration that fails the practical margin. Selection regret is the reference best accuracy minus selected accuracy; abstention is assigned half the absolute reference gap. Two trials at $\rho=0.9$ have one empty evaluation cell, although every cell has positive probability in the generating population.
+
+\subsection{Heterogeneous-Support Confirmatory Grid}
+
+The frozen protocol is \texttt{phase2a-missing-support-v2.2}. The primary target assigns $1/16$ to each of eight-site--two-label cells, and $\delta=0.01$. Nine oracle blocks combine $\rho\in\{0,0.4,0.8\}$ with three predictor pairs; each uses 200 seeds, 0--199. The 27 finite-evaluation blocks additionally cross $n_c\in\{25,100,400\}$, using 100 seeds, 0--99. Oracle cell probabilities are computed analytically. Finite evaluation uses equal cell counts; observational pooled estimates use the declared observational weights rather than the unweighted mean of this balanced sample.
+
+The three primary pairs are: (i) a full-feature predictor versus a biological-feature predictor; (ii) a full-feature predictor versus a refit on a bootstrap training sample; and (iii) a predictor versus the same rule with its prediction inverted at sites 0 and 1. The third rule uses site identity, not the true label, at prediction time. Additional identical-predictor and regularization controls are included in the broader protocol, but not in the 36-block primary summary.
+
+Within each seed, the heterogeneous-support family comprises 12 equally weighted comparisons: four random masks of one cell, four of two cells, and four of four cells. Hence $\omega$ takes values $1/16$, $2/16$ and $4/16$. The fixed-threshold family includes thresholds from 0 to 0.50 in steps of 0.01, the exact support-dependent thresholds, and an always-abstain endpoint. A declared numerical tolerance of $10^{-12}$ treats threshold ties conservatively.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Artifact-derived macro-averages over heterogeneous-support blocks. Resolution uses all comparisons. Abstention is conditional on an oracle gap above $\delta$ and averaged over blocks with a defined value (eight per row); containment and violations use all nine blocks per row. Violations use all comparisons, not only decisions.}
+\label{tab:supp_sim}
+\begin{tabular}{lrrrrrr}
+\toprule
+Layer & Blocks & Seeds & Containment & Resolve (\%) & Abstain (\%) & Violate (\%)\\
+\midrule
+\rawinput{tables/tab_final_phase2a.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Oracle containment is deterministic under exact means. Finite plug-in containment is an empirical frequency and can be below one even when no decision violations occur. Conditional error rates are undefined when no decision is made. The primary regret comparison uses abstention cost $0.5|\Delta_{\rm true}|$. A fixed threshold chosen in hindsight has lower regret in all 36 blocks; it is an evaluation-data-selected benchmark, not a calibrated deployment policy. The support-aware rule has no strict improvement over the tested family. The four non-dominated-and-distinct operating points in the original analysis do not establish superiority beyond that realized grid.
+
+\section{Exploratory Paired-Decision Replay}
+
+\paragraph{Proof of the width-optimal reveal order.}
+Revealing slide $j$ reduces width by the fixed amount $w_j$. If a selected
+slide has lower weight than an unselected slide, exchanging them cannot
+increase the remaining width. Selecting the largest weights therefore
+minimizes the width at every budget and any nonnegative weighted sum of those
+widths.
+
+This extension reuses the saved E8 selection trajectories for the primary uniform center--label target, all 427 original masks, the original 30 seeds and a ten-slide horizon. The four original policies are unchanged. A fifth, mass-greedy policy selects hidden slides by decreasing target weight, using each original seed to randomize ties. The margin remains 0.01. This additional analysis was designed after inspecting the original audit results and is explicitly exploratory, not preregistered. Its primary outcome is certification by budget ten; secondary outcomes are first-certification budget, certification before all hidden outcomes are exposed, and width area.
+
+Phikon and ResNet-50 predictions are joined one-to-one on slide and patch identifiers. Label, center and correctness consistency are checked before aggregation. If $a_{A,c,j}$ and $a_{B,c,j}$ are the two models' mean patch correctness values for slide $j$ in cell $c$, set
+\[
+ d_j=\sum_{c:j\in c}\frac{Q(c)}{N_c}(a_{A,c,j}-a_{B,c,j}),
+ \qquad w_j=\sum_{c:j\in c}\frac{Q(c)}{N_c}.
+\]
+Then $|d_j|\leq w_j$. Given revealed set $R_b$, the paired envelope is
+$[\sum_{j\in R_b}d_j-\sum_{j\notin R_b}w_j,\;\sum_{j\in R_b}d_j+\sum_{j\notin R_b}w_j]$.
+Revealing one slide raises the lower bound by $d_j+w_j\geq0$ and lowers the upper bound by $w_j-d_j\geq0$. Containment is therefore preserved at every budget, including a stopping budget chosen when the first certificate appears. This is a deterministic finite-reference statement, without an independence assumption or a population coverage claim.
+
+The original selectors receive no Phikon outcomes, and the added selector receives only slide IDs and weights. Outcomes are used solely by the evaluator after selection. Saved traces are checked for duplicate reveals, membership in the initially hidden pool and exact reproduction of the original width curves. Mass-greedy's width is verified against every original trajectory at every budget. All 64,050 replay trajectories give nested bounds containing the fixed reference contrast; no margin-invalid certificate occurs. These are implementation checks of the bounds, rather than independent evidence of generalization.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Paired-replay results, all mask--seed comparisons per group. Cert.: certification by ten additional slides. First: mean first-certification budget among successful runs only. Cens.: percentage still unresolved at ten, never imputed as a success at ten. Early: percentage of all runs certified while reference mass remains unrevealed. Means among successes should not be compared without the censoring column.}
+\label{tab:supp_decision}
+\begin{tabular}{rlrrrrr}
+\toprule
+$k$ & Policy & Runs & Cert. (\%) & First & Cens. (\%) & Early (\%)\\
+\midrule
+\rawinput{tables/tab_supp_decision.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_final_acquisition.pdf}
+\caption{Certified fraction versus slides revealed for five-cell masks, at
+fixed $Q$ and $\delta=0.01$, over the same 252 masks and 30 seeds.
+Always-abstain stays at zero.}
+\label{fig:supp_budget_curves}
+\end{figure}
+
+There are 300, 1,350, 3,600 and 7,560 trajectories per policy for $k=1,2,3,5$, respectively. Rates describe this fixed collection and do not treat overlapping masks or seeds as independent cohorts. The greedy proof concerns equal costs and fixed reference weights. It establishes optimal width contraction, not optimal certification time, expected clinical utility or performance under an unknown deployment distribution.
+
+\section{Models, Data and Provenance}
+
+\subsection{Post-Hoc Target and Utility Sensitivity}
+
+The target sensitivity reuses the three frozen patient-level OOF prediction
+files for MIL-A, MIL-B and Mean-Logistic. It performs no retraining or model
+selection. Besides the main-text targets, it evaluates
+$Q_\alpha=(1-\alpha)Q_{\rm obs}+\alpha Q_{\rm unif}$ for
+$\alpha\in\{0.25,0.50,0.75\}$. All targets use the same two-label universe,
+patient-count fold weights and margin $\delta=0.01$. Across all seven targets,
+zero of three generic pairs is support-certified and the non-dominated set is
+\{MIL-A, MIL-B, Mean-Logistic\}. Fold-mixture missing mass is 0.052 for
+$Q_{\rm obs}$; 0.196, 0.340 and 0.484 along the $Q_\alpha$ family; 0.526 for
+the site-marginal, label-balanced target; 0.628 for uniform raw TSS; and 0.383
+for uniform institution groups. These are post-hoc sensitivity results, not
+evidence that any target matches deployment.
+
+We also replace correctness by Brier utility
+$u_f=1-(p_f-y)^2\in[0,1]$. Under uniform raw-TSS and institution targets,
+respectively, the MIL-A--MIL-B envelopes are $[-0.629481,0.626396]$ and
+$[-0.385480,0.380363]$; zero of three pairs is certified under either target.
+This is a bounded-additive application of the same envelope. It neither covers
+AUROC nor shows that conclusions are invariant to metric choice.
+
+\noindent\textbf{TCGA-Lung.} The canonical split contains 468 LUAD and 478 LUSC patients, totaling 946 patients and 1,043 slides. Each patient appears in exactly one test fold. Patient predictions average slide probabilities and use threshold 0.5. Both deep MIL variants use seed 42, frozen 1,536-dimensional features from the released UNI2-h checkpoint (\texttt{MahmoodLab/UNI2-h}, ViT-H/14-reg8: patch size 14, embedding dimension 1,536, 24 attention heads, 8 register tokens; Hugging Face repository \url{https://huggingface.co/MahmoodLab/UNI2-h}), a 512-dimensional projection, two bidirectional Mamba blocks, and a transformer classification head. Features were pre-extracted from non-overlapping 224$\times$224 patches at 20$\times$ magnification (0.5~$\mu$m/px) with frozen model weights. MIL-A enables patch and group entropy reweighting; MIL-B retains only patch reweighting. MIL-A's recorded group parameters are $\alpha=0.5$, $\beta=0.3$, weight limits $[0.5,2.0]$, temperature 1.0 and auxiliary weight 0.1.
+
+The saved configurations specify a maximum of 100 epochs. Current training source specifies AdamW with learning rate $10^{-4}$, weight decay $10^{-5}$, cosine scheduling and patience 20, with an additional stopping gate after epoch 50. Checkpoint selection in that source uses validation AUROC plus F1 after the selection-start epoch. These source-inspected details are not a verified reconstruction of the exact training executable: the recorded training-time hash of the instance-encoder file does not match either the current file or the referenced historical source, and no independent checkpoint hash is available beyond the official model card release. We therefore audit frozen predictions and do not claim exact training reproduction or independent verification of feature-extractor identity.
+
+\noindent\textbf{Baselines and site probe.} Mean-Logistic uses mean slide features, a training-only StandardScaler and logistic regression with $C=1$, balanced class weights and a 3,000-iteration limit. Its slide probabilities are aggregated to patients. The site-only baseline learns the training TSS majority label and uses the training-majority fallback when a test code is unseen. A separate within-subtype probe predicts TSS on eligible subsets: 15 sites/392 patients for LUAD and 16 sites/405 patients for LUSC. Mean balanced accuracy is 0.9154 and 0.9006, with 100 permutation replicates and reported permutation resolution $1/101\approx0.0099$. This probe is distinct from the disease-subtyping baseline.
+
+\section{Patho-Bench 95-Split Audit Breakdown}
+\label{sec:supp_pathobench}
+
+Table~\ref{tab:supp_pathobench} provides the audit classification across all 95 task splits and 33 datasets from the audited Patho-Bench release (\texttt{MahmoodLab/Patho-Bench}, commit \texttt{60fde3a}\allowbreak\texttt{9138b2fb}\allowbreak\texttt{27a163ed}\allowbreak\texttt{6f3e2cf0}\allowbreak\texttt{ef7e8f387}). Split-level records with file paths, sample/task columns, barcode match rates and candidate status are stored in \texttt{results/}\allowbreak\texttt{revision\_v3/}\allowbreak\texttt{pathobench\_audit\_v2.csv} in the project reproducibility archive.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Audit classification of all 95 task splits across 33 datasets in Patho-Bench. No split directly supplies verified acquisition-site metadata.}
+\label{tab:supp_pathobench}
+\begin{tabular}{lrr}
+\toprule
+Audit Status & Splits & Percentage (\%) \\
+\midrule
+\texttt{EXPLICIT\_FIELD} (direct acquisition site/center column) & 0 & 0.0 \\
+\texttt{DERIVABLE\_ID} (verifiable barcode or slide ID specification) & 0 & 0.0 \\
+\texttt{JOINABLE\_PUBLIC\_METADATA\_CANDIDATE\_UNVERIFIED} & 47 & 49.5 \\
+\texttt{UNRESOLVED\_WITHIN\_AUDIT\_SCOPE} & 48 & 50.5 \\
+\midrule
+Total & 95 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Certification-Frontier Provenance}
+Figure~1 in the main paper is reconstructed only from frozen artifacts. The
+TCGA coordinates use fold-mixture missing mass and the corresponding observed
+contribution; they are not registry missing masses. For every row,
+$\gamma=|\widehat\Delta_{\mathcal O}|-\omega-0.01$.
+\begin{table}[t]
+\centering\scriptsize
+\caption{Coordinates used in the certification-frontier figure. PathoROB mask
+labels identify the first frozen mask at each displayed size.}
+\label{tab:supp_frontier_provenance}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrl}
+\toprule
+Point & $\omega$ & $|\widehat\Delta_{\mathcal O}|$ & $\gamma$ & Frozen source\\
+\midrule
+TCGA raw TSS & 0.627938 & 0.001290 & $-0.636648$ & target sensitivity\\
+TCGA institution & 0.382922 & 0.002140 & $-0.390782$ & target sensitivity\\
+PathoROB complete & 0 & 0.053373 & 0.043373 & mask audit\\
+PathoROB $k=1$ & 0.1 & 0.052626 & $-0.057374$ & mask audit\\
+PathoROB $k=2$ & 0.2 & 0.007374 & $-0.202626$ & mask audit\\
+PathoROB $k=3$ & 0.3 & 0.007871 & $-0.302129$ & mask audit\\
+PathoROB $k=5$ & 0.5 & 0.006778 & $-0.503222$ & mask audit\\
+\bottomrule
+\end{tabular}
+\end{table}
+The exact-precision sources are
+\url{results/revision_target_q/pairwise_target_sensitivity.csv} and
+\url{results/pilot_camelyon_mask_audit.csv}. The plotting script
+\url{soict_siteconfound/make_frontier_figure.py} verifies the arithmetic before
+generating the vector PDF and PNG preview.
+
+\section{Artifact Reproduction}
+
+The accompanying reproduction archive supplies frozen aggregate inputs, compact paired-replay inputs, the final display generator, protocol configurations and checksums. From the extracted archive, install the listed dependencies and run:
+\begin{verbatim}
+python soict_siteconfound/decision_extension.py
+python soict_siteconfound/target_q_pairwise_sensitivity.py
+python soict_siteconfound/finalize_submission.py
+\end{verbatim}
+These commands replay the paired bounds and rebuild the result displays. Compact replay inputs contain slide weights, paired outcome contributions, initial masks and saved selection orders. They are sufficient to verify the decision arithmetic without raw images or patch-level predictions. The remaining registry/TCGA tables are supplied as frozen audit outputs. The archive supports verification of these summaries; it does not retrain encoders or regenerate their predictions. Input SHA-256 hashes appear in the manifests. The separate Overleaf archive contains the sources and assets needed to compile the paper and supplement.

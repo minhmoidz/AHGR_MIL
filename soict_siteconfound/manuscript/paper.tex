@@ -1,0 +1,47 @@
+% SOICT 2026 submission -- Springer CCIS / LNCS format (llncs.cls).
+% Venue rules: maximum 12 pages excluding references, single-blind,
+% no page numbers in the submitted PDF.
+\documentclass[runningheads,a4paper]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{color}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+\def\UrlBreaks{\do\/\do\-\do\_\do\.\do\=\do\?\do\&}
+
+% Table bodies are generated from frozen result artifacts.
+\makeatletter
+\newcommand{\rawinput}[1]{\@@input #1 }
+\makeatother
+
+% Breakable tokens used by long software and artifact identifiers.
+\newcommand{\bk}{-\allowbreak}
+\newcommand{\ub}{\_\allowbreak}
+\providecommand{\doi}[1]{\url{doi:#1}}
+
+\begin{document}
+
+\title{Support-Aware Model Comparison in Multi-Site Pathology Benchmarks}
+\titlerunning{Support-Aware Model Comparison in Pathology}
+
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous Author(s)}
+\institute{Anonymous institution}
+
+\pagestyle{empty}
+\maketitle
+
+\input{abstract_revised.tex}
+\input{body_final.tex}
+
+\end{document}

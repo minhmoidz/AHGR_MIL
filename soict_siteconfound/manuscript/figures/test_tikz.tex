@@ -1,0 +1,50 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,fit}
+
+% Color palette
+\definecolor{primary}{RGB}{30, 58, 138}       % Deep Blue
+\definecolor{primarylight}{RGB}{239, 246, 255}
+\definecolor{secondary}{RGB}{15, 118, 110}    % Teal
+\definecolor{secondarylight}{RGB}{240, 253, 250}
+\definecolor{accentwarm}{RGB}{180, 83, 9}      % Amber / Warning
+\definecolor{accentwarmlight}{RGB}{254, 243, 199}
+\definecolor{missingred}{RGB}{185, 28, 28}     % Crimson for missing
+\definecolor{missingredlight}{RGB}{254, 242, 242}
+\definecolor{certifiedgreen}{RGB}{22, 101, 52} % Forest Green for certified
+\definecolor{certifiedgreenlight}{RGB}{240, 253, 244}
+\definecolor{neutralgray}{RGB}{75, 85, 99}
+\definecolor{neutralgraylight}{RGB}{243, 244, 246}
+\definecolor{bordergray}{RGB}{209, 213, 219}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Stealth,
+    node distance=0.8cm,
+    stage/.style={
+        draw=bordergray,
+        rounded corners=6pt,
+        inner sep=6pt,
+        fill=white,
+        drop shadow={opacity=0.08, shadow xshift=1pt, shadow yshift=-1pt}
+    },
+    card/.style={
+        draw=bordergray,
+        rounded corners=4pt,
+        fill=white,
+        inner sep=4pt
+    },
+    stagetitle/.style={
+        font=\bfseries\footnotesize,
+        anchor=north west,
+        inner sep=0pt
+    }
+]
+
+% Test node
+\node[draw, rounded corners] (test) {TikZ is working};
+
+\end{tikzpicture}
+\end{document}

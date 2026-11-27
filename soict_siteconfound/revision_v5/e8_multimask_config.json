@@ -1,0 +1,47 @@
+{
+  "schema_version": "cabv-e8-multimask-v5.0",
+  "status": "FROZEN_BEFORE_SMOKE",
+  "input_predictions": "soict_siteconfound/results/revision_v4_round4/external_predictions.parquet",
+  "input_role": "frozen reference predictions; correctness is evaluator-only after policy selection",
+  "unit": "slide for the primary estimand; patch for the declared sensitivity estimand",
+  "cell_universe": "all observed center x biological-label cells in the frozen reference partition",
+  "targets": {
+    "primary_uniform_center_label": "equal mass on every center x label cell",
+    "secondary_reference_center_marginal_label_uniform": "reference slide center marginal times equal label mass within each center; a benchmark-sensitivity target, not a deployment population"
+  },
+  "within_cell_weightings": [
+    "slide_equal_primary",
+    "patch_weighted_sensitivity"
+  ],
+  "mask_families": [
+    {"masked_cell_count": 1, "selection": "enumerate_all"},
+    {"masked_cell_count": 2, "selection": "enumerate_all"},
+    {"masked_cell_count": 3, "selection": "enumerate_all_if_smoke_runtime_allows"},
+    {"masked_cell_count": 5, "selection": "enumerate_all_if_smoke_runtime_allows"}
+  ],
+  "mask_order": "lexicographic combinations of metadata-derived cell identifiers",
+  "policies": [
+    "uniform_groups",
+    "uniform_cells",
+    "missing_cell_prioritized",
+    "target_weighted"
+  ],
+  "policy_version": "revision_v4.budgeted_audit.BudgetedAuditor, unchanged",
+  "policy_seeds": [20260961, 20260962, 20260963, 20260964, 20260965, 20260966, 20260967, 20260968, 20260969, 20260970, 20260971, 20260972, 20260973, 20260974, 20260975, 20260976, 20260977, 20260978, 20260979, 20260980, 20260981, 20260982, 20260983, 20260984, 20260985, 20260986, 20260987, 20260988, 20260989, 20260990],
+  "cost_per_slide": 1.0,
+  "plotting_horizon_slides": 10,
+  "primary_metric": "finite_reference_width, slide-equal within cell, recomputed with the shared finite-reference engine",
+  "diagnostic_metrics": [
+    "empirical_missing_cell_mass",
+    "support_completion",
+    "actual_budget_spent",
+    "pool_exhausted"
+  ],
+  "secondary_metrics": [
+    "finite_reference_width, patch-weighted within cell",
+    "AUWBC normalized by plotting_horizon_slides",
+    "first budget at widths <= 0.50, 0.25, 0.10, 0.00"
+  ],
+  "censoring_rule": "A non-achievement remains censored; it is never assigned the horizon as an achieved budget.",
+  "retrospective_disclosure": "The target family, policy list, seed count, two-cell baseline design, and the 10-slide horizon were informed by revision_v4 results. This v5 expansion is prospective from this frozen file onward and is not described as preregistered."
+}

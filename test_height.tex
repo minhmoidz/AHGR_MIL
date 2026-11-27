@@ -1,0 +1,12 @@
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage{booktabs}
+\usepackage{array}
+\begin{document}
+\newsavebox{\mybox}
+\savebox{\mybox}{%
+\begin{minipage}{12.2cm}
+\input{tables/tab_prior_art.tex}
+\end{minipage}%
+}
+\typeout{TABLE1 HEIGHT: \the\ht\mybox, DEPTH: \the\dp\mybox}
+\end{document}

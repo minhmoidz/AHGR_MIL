@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Comparison of benchmark-validation and distribution-shift evaluation approaches. Target $Q$ denotes discrete site--label weights, and $\omega$ denotes unsupported target mass.}
+\label{tab:prior_art}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{>{\raggedright\arraybackslash\hspace{0pt}}p{2.50cm}>{\raggedright\arraybackslash\hspace{0pt}}p{1.60cm}>{\raggedright\arraybackslash\hspace{0pt}}p{1.80cm}>{\raggedright\arraybackslash\hspace{0pt}}p{2.10cm}>{\raggedright\arraybackslash\hspace{0pt}}p{2.30cm}>{\raggedright\arraybackslash\hspace{0pt}}p{1.05cm}}
+\toprule
+Approach & Target specification & Missing-support treatment & Main output & Extra assumptions / models & Acquisition \\
+\midrule
+Overlap / positivity diagnostics~\cite{damour2021overlap,petersen2012positivity} & Observed support / design-specific & Diagnose violations & Support diagnostic & Varies; no target-domain model req. & No \\
+Observed-support renormalization / standardiz. & Observed cells & Drops unsupported mass & Point estimate under changed target & None beyond estimator & No \\
+Partial transportability~\cite{bareinboim2016fusion,jalaldoust2024partial} & Target domain & Bounds under structural assumptions & Target-functional bounds & Causal / structural transport model & No \\
+ODD~\cite{mishra2025odd} & Target sample & Overlap-aware shift error & Target-performance bound / estimate & Domain classifier & No \\
+CABV & Declared site--label $Q$ & Propagates $\omega$ & Pairwise envelope + Certified/\allowbreak Unresolved & No causal transport or learned overlap model & Fixed-ref.\ reveal \\
+\bottomrule
+\end{tabular}
+\end{table}

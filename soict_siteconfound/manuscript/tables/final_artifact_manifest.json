@@ -1,0 +1,23 @@
+{
+  "scope": "artifact reproduction; no retraining or new experiment",
+  "inputs_sha256": {
+    "extended_experiments_results.json": "4ae3763e82195e4ec9ebda7a06d3427b620667b1a84c4b8fa75f2427c7a6d319",
+    "phase2a/confirm_aggregated.csv.gz": "6b21ed75180d91c7bd1c5b78779bd83402aacb2a281e14caa71d00853270f114",
+    "phase2a/confirm_report.json": "5c039a7297c22f94e0831a82511d10b2f3606694526e23e0cd314e7c70e7d1f4",
+    "pilot_camelyon_mask_audit.csv": "07fb8e178811b294944acab2157fd7a3a62e29185de63efc6893b7ae1614fc9e",
+    "revision_v5/e8_final_verified/figure_data.csv": "386b23629c7673b6c77bcb9edc8263598efe4f9edc713ccebf757f3f5e5170c0",
+    "revision_v5/e8_final_verified/aggregate_summary.csv": "ae94ce8e2d2c376c190c288596d9c4ed530f5f3b555e64ab81a3447067ce3861",
+    "revision_v6/e8_policy_tie_summary.json": "6861f43a9d7247cef79765e7d03783da9964dbf844ccfacf3ff1f58b65a24cb3",
+    "revision_v6/oof_estimand.json": "c2700217f3ac3e260ca727e8694a188a09ac886b9ff3712f6415124638f7aa1a",
+    "decision_extension/summary.csv": "3e5bfe067cdeb65c66205755fe8f6d37635b5a0f8e1300511d866df1db5f8f89",
+    "decision_extension/curves.csv": "e3ef06f096fe644b72503381d0adc73367797ed7ccc2a600b5b87fcf288dffd7",
+    "decision_extension/verification.json": "dc205978f95884c6e304abeae1ca2bfecb2f9960059d9517989eec77b10e04b6"
+  },
+  "checks": {
+    "phase_blocks": 36,
+    "masks": 427,
+    "cabv_mask_decisions": 0,
+    "phase_abstention_macro": 0.8433463541666668,
+    "finite_containment_macro": 0.9969135802469137
+  }
+}

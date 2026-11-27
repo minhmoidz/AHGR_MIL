@@ -1,0 +1,364 @@
+\section{Introduction}
+
+Patient-level separation keeps all slides from one patient in one data
+partition. It is a standard safeguard in pathology evaluation~\cite{kapoor2023leakage,lu2021clam,shao2021transmil}. This prevents direct patient overlap, but it does not ensure that the test set contains every site--diagnosis combination needed for a model comparison. Histology images and foundation-model representations can encode acquisition-site signatures~\cite{dehkharghanian2023biased,howard2021site,komen2024batch}. If site and diagnosis are associated, a model may exploit these signatures as shortcuts~\cite{geirhos2020shortcut,zech2018variable}.
+
+This leads to a question that should be answered before ranking models: \emph{does the benchmark contain the evidence required by the intended comparison?} Pooled accuracy describes the patient mixture that happened to be observed. An evaluator may instead want to give equal weight to every site and diagnosis. These are different performance targets. If a target includes site--label combinations that are absent from the benchmark, reweighting the observed examples cannot reveal model performance in those missing cells without additional assumptions.
+
+Consider a simple benchmark with two sites and two labels. Site~1 contains only label~1, while site~2 contains only label~2. Suppose the target gives weight $0.25$ to each of the four possible combinations. The two missing combinations then account for half of the target, so the unsupported target mass is $\omega=0.50$. If model $A$ is ten percentage points more accurate than $B$ in both observed cells, those cells contribute only $0.05$ to the target-wide difference. The unknown missing-cell contribution can range from $-0.50$ to $0.50$, producing the outer envelope $[-0.45,0.55]$. Because this interval crosses zero, the benchmark cannot certify which model is better under the declared target. Whether the endpoints are attainable depends on the predictors and on the allowed missing-cell distributions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/fig_certification_frontier.pdf}
+\caption{Certification frontier at $\delta=0.01$: points above $|\widehat\Delta_{\mathcal O}|=\omega+\delta$ are certified; those on or below are unresolved. $\gamma$ is vertical slack; TCGA points use fold-mixture quantities.}
+\label{fig:certification_frontier}
+\end{figure}
+
+\emph{Coverage-Aware Benchmark Validation} (CABV) is a pre-ranking check for an explicit site--label target $Q$. CABV builds on classical positivity and partial-identification bounds~\cite{damour2021overlap,imbensmanski2004,manski2005partial,petersen2012positivity}. It first audits which target cells are represented, then propagates the unsupported target mass $\omega$ into an interval for each pairwise performance difference. A comparison is \textsc{Certified} only when the whole interval clears a chosen margin; otherwise it is \textsc{Unresolved}. CABV is neither new partial-identification theory nor a causal adjustment procedure. Missing-support uncertainty concerns absent target cells, whereas sampling uncertainty concerns estimation within observed cells.
+
+The contribution is an operational protocol rather than new identification theory. CABV turns a declared target and support audit into a reproducible pairwise decision rule. Its behavior is examined through simulations, registry audits, related model checks, and a controlled finite reference. These sources show how pooled rankings can answer a different question and quantify how often support-only bounds abstain, but they are not independent replications. For unresolved finite-reference comparisons, the same framework connects missing support to evidence acquisition; under equal slide costs, the prescribed reveal order minimizes envelope width at every budget.
+
+\section{Related Work}
+\noindent\textbf{Site effects in pathology.} Histology can carry site-specific signatures that encode acquisition provenance and affect measured accuracy, and foundation-model representations do not necessarily remove these signatures~\cite{dehkharghanian2023biased,howard2021site,komen2024batch}. Work on distribution shift includes foundation-model adaptation, domain-generalization surveys, and controlled site--label studies~\cite{huang2025flex,jahanifar2025domain,komen2026pathorob,zamanitajeddin2024benchmarking}. CABV asks an earlier question: before interpreting a performance gap as model robustness, does the benchmark contain the site--label evidence required by the chosen target?
+
+\noindent\textbf{Validation and benchmark design.} Keeping each patient in one partition prevents an important form of leakage~\cite{kapoor2023leakage,lu2021clam,shao2021transmil}. Internal--external validation measures performance across clusters~\cite{steyerberg2016validation}, while benchmark toolkits improve evaluation consistency~\cite{zhang2025pathobench}. None of these practices creates observations for a missing site--label cell. Conversely, incomplete support under one target does not invalidate every metric; the target and the interpretation must be reported together.
+
+\noindent\textbf{Partial identification and overlap.} Overlap determines which comparisons observational data can support, while transporting results between populations requires assumptions about how those populations are related~\cite{damour2021overlap,petersen2012positivity,bareinboim2016fusion,pearl2014transportability}. When evidence does not identify one value, partial-identification methods report a set of compatible values; related ideas also appear in weak supervision~\cite{imbensmanski2004,manski2005partial,polo2024weak}. For distribution shift, Jalaldoust et al.~\cite{jalaldoust2024partial} bound classifier performance under structural causal assumptions, whereas Mishra and Liu~\cite{mishra2025odd} use overlap-aware disagreement and a domain classifier to estimate target performance. CABV has a narrower operational goal. Given an evaluator-declared discrete site--label target, it propagates unsupported target mass into a pairwise ranking envelope and either certifies the ordering or abstains. It requires neither a causal transport model nor a learned density estimator. Coverage alone describes the dataset; the envelope shows whether missing support can change the requested model decision.
+
+
+% \FloatBarrier
+\input{theory_final.tex}
+
+\section{The CABV Audit}
+\label{sec:cabv}
+\iffalse
+The metadata stage takes patient, sample, label and site identifiers, optional
+folds, and target $Q$. Without pixels or model weights, it checks patient and
+train--test site overlap, within-site label contrast, and target support.
+Diagnostics include occupancy at 1, 2, 5 and 10 patients per cell, normalized
+label information $1-H(Y\mid S)/H(Y)$, and site-only performance. Causal
+validity remains unassessed.
+
+Target declaration precedes ranking. Common cases are (i) a deployment-informed
+target given external prevalence or design requirements; (ii) registry-preserving
+$Q_{\rm obs}$ for the observed population mixture; and (iii) site- or
+label-balanced diagnostic stress targets. CABV audits support for the declared
+target; it does not choose the scientifically correct one. Absent an
+application-specific target, uniform mass over declared sites and labels is a
+diagnostic reference, not a clinical prevalence or deployment claim. Every
+result reports site resolution and target weights. Prediction outcomes are
+paired on the same units, envelopes use that target, and~\eqref{eq:plugin}
+returns support-certified comparisons or \textsc{Unresolved}. Known predictor
+structure, such as a site-only lookup, can tighten the generic envelope.
+
+\section{Controlled Simulations}
+\fi
+CABV requires patient, sample, label, and site identifiers, optional fold assignments, and the declared target $Q$; it needs neither image pixels nor model weights. The audit reports train--test site overlap, whether labels can be compared within sites, which target cells are supported, cell occupancy at 1, 2, 5, and 10 patients, normalized label information $1-H(Y\mid S)/H(Y)$, and site-only performance. These are benchmark diagnostics; causal validity is not assessed.
+
+The target must be declared before models are ranked. Three useful choices are a deployment-informed target based on external prevalence or design requirements, the registry-preserving mixture $Q_{\rm obs}$, and a site- or label-balanced diagnostic stress target. CABV audits the chosen target; it does not determine the scientifically correct target or infer deployment prevalence. When no application-specific target is available, a uniform target is reported only as a diagnostic reference. Each result states the site resolution and target weights, pairs predictions on the same units, and uses~\eqref{eq:plugin} to return a \textsc{Certified} or \textsc{Unresolved} comparison. Known predictor structure can tighten the generic envelope.
+
+\section{Controlled Simulations}
+\label{sec:knowntruth}
+The evidence progresses from controlled target mismatch to realistic metadata, frozen predictions, a complete finite reference and evidence acquisition.
+
+\subsection{Confounding Can Change the Reported Winner}
+
+The simulation compares logistic predictors using biological features alone or biological and site features together. Training and evaluation each contain 800 patients across eight sites. The confounding parameter $\rho$ sets $P(Y=s\bmod2\mid S=s)=(1+\rho)/2$, with $\rho\in\{0,0.2,0.4,0.6,0.8,0.9\}$ and 50 seeds per value. A separate balanced sample of 16,000 patients provides a Monte Carlo reference. All decision rules use margin $\delta=0.01$; abstention incurs half the reference accuracy gap as selection regret.
+
+Table~\ref{tab:simulation} reports the full grid.
+
+\begin{table}[!b]
+\centering
+\caption{Simulation results, 50 trials per row. Reversal rates use all trials as denominator and compare a declared winner with the Monte Carlo reference. Std.: observed-support standardization; res.: percentage of CABV decisions. Regret charges abstention half the reference gap.}
+\label{tab:simulation}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$\rho$ & Mean $\omega$ & \multicolumn{2}{c}{Reversals (\%)} & CABV res. & \multicolumn{2}{c}{Regret}\\
+ & & Pooled & Std. & (\%) & Pooled & CABV\\
+\midrule
+\rawinput{tables/tab_final_simulation.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\rho\geq0.4$, pooled comparisons favor the wrong predictor in every trial relative to the balanced reference. Standardization removes these reversals in this setting. This is primarily a target-mismatch example: 298 of the 300 evaluation samples contain all 16 cells. Two trials at $\rho=0.9$ omit one cell, giving $\omega=0.0625$. On complete-support trials, the generic support-only and standardized rules coincide. At low confounding, the balanced-reference gaps are small and the Monte Carlo reference is noisy; the observed 2--4\% reversal rates should not be interpreted as a failure of the support theorem.
+
+% \FloatBarrier
+\subsection{Missing Support: Reliability and Decision Cost}
+\label{sec:phase2a}
+A second simulation isolates missing support from evaluation noise. The frozen design has nine analytic-oracle blocks (200 training seeds each) and 27 finite-sample blocks (100 seeds each), crossing three confounding levels with three predictor pairs; finite samples use $n_c\in\{25,100,400\}$ observations per cell. Within each block, comparisons vary missing mass. The pairs represent a full-feature versus biological-only predictor, a predictor versus its bootstrap refit, and a predictor versus site-dependent prediction inversion.
+
+The support-only rule makes no observed sign or margin violations in these heterogeneous-support blocks. Oracle containment is 1.000 by construction, verifying the bound's implementation. Finite-sample plug-in containment is 0.9969, a descriptive frequency rather than a coverage guarantee. Observed zero decision violations therefore do not imply universal finite-sample safety.
+
+The method pays for this protection by abstaining often. Across the 32 blocks where the metric is defined, it abstains on 84.3\% of comparisons whose oracle gap exceeds $\delta$; the oracle and finite-evaluation rates are 85.0\% and 84.1\%. A fixed threshold selected in hindsight has lower expected regret in all 36 blocks, and the adaptive rule never strictly improves on the tested threshold family. Because that threshold uses evaluation outcomes, it is not a deployable baseline. The result nevertheless exposes the trade-off: protection against unsupported superiority can forgo useful decisions.
+
+% \FloatBarrier
+\section{Registry Audits}
+\label{sec:audits}
+
+The registry audit next asks whether released pathology metadata have incomplete declared site--label support. This stage examines structure, not model performance.
+
+\subsection{Patient Separation and Site--Label Support}
+
+The audit covers two tasks from The Cancer Genome Atlas (TCGA): lung adenocarcinoma (LUAD) versus lung squamous cell carcinoma (LUSC), with 946 patients and 1,043 slides, and a three-way kidney task covering chromophobe (KICH), clear-cell (KIRC), and papillary (KIRP) carcinoma, with 894 patients and 924 slides~\cite{grossman2016gdc,weinstein2013tcga}. The audited five-fold protocols have no train--test patient overlap. However, all 68 lung and 55 kidney raw Tissue Source Site (TSS) codes are label-pure: each code occurs with only one diagnosis. Coverage under a uniform raw-TSS--label target is therefore 0.500 for lung and 0.333 for kidney, with normalized label information 1.000 in both tasks. At the same time, 62.8\%--83.9\% of lung test slides have TSS codes that also occur in training. Patient separation can therefore coexist with substantial site overlap even when no diagnosis can be compared within a site.
+
+Table~\ref{tab:certificate} includes external metadata audits. The matched DANTA-MIL lung split~\cite{dantarepo} has the same raw-code support limitation; this is a protocol check on the same registry, not independent cohort replication. Several PathoROB designs have complete support under their declared targets~\cite{komen2026pathorob}. CABV can therefore distinguish complete from incomplete designs, rather than rejecting multi-site evaluation categorically.
+
+In the audited Patho-Bench release~\cite{zhang2025pathobench,pathobenchhf}, none of 95 task splits across 33 datasets directly supplies the acquisition-site field needed for this audit. Public metadata may be joinable for 47 splits but remain unverified; the other 48 are unresolved within the present audit scope. This statement concerns the released split files, not whether site information exists elsewhere. Split-level records are retained in the project archive.
+
+\begin{table}[!htb]
+\caption{Metadata certificates under uniform targets. ``Contr.'' counts domains with observed label contrast; ``Cov.'' is empirical cell coverage. $N$ follows the stated observation unit.}
+\label{tab:certificate}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrrrrrrl}
+\toprule
+Design & Unit & $N$ & Sites & Labels & Cov. & $\omega$ & Contr. & Support\\
+\midrule
+\rawinput{tables/tab_certificate.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \FloatBarrier
+\subsection{The Result Depends on Site Resolution}
+\label{sec:resolution}
+Raw Tissue Source Site (TSS) codes are administrative collection identifiers, not verified physical acquisition sites. For lung, the 68 raw codes map to 41 normalized institution-name groups from the Genomic Data Commons (GDC). Table~\ref{tab:target_sensitivity} reports a post-hoc analysis of the same three frozen predictors using out-of-fold (OOF) predictions; no model is retrained. $Q_{\rm obs}$ preserves the registry mixture, $Q_{\rm sw}$ preserves its site marginal but balances the labels, and $Q_{0.5}=0.5Q_{\rm obs}+0.5Q_{\rm unif}$. None of these targets is claimed to represent deployment.
+
+\begin{table}[!htb]
+\caption{Post-hoc target sensitivity from frozen patient out-of-fold (OOF) predictions. MIL-A--MIL-B is shown for compactness; the other two pairwise comparisons are also unresolved, leaving all three models non-dominated in every row. Folds are weighted by patient count.}
+\label{tab:target_sensitivity}
+\centering\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Target & Registry $\omega$ & OOF $\bar\omega$ & MIL-A--MIL-B envelope\\
+\midrule
+$Q_{\rm obs}$, raw TSS & 0.000 & 0.052 & $[-0.051, 0.053]$\\
+$Q_{0.5}$, raw TSS & 0.250 & 0.340 & $[-0.340, 0.340]$\\
+$Q_{\rm sw}$, raw TSS & 0.500 & 0.526 & $[-0.525, 0.526]$\\
+Uniform, raw TSS & 0.500 & 0.628 & $[-0.629, 0.627]$\\
+Uniform, institution & 0.171 & 0.383 & $[-0.385, 0.381]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under $Q_{\mathrm{obs}}$, the complete registry has zero unsupported target
+mass by construction, although individual OOF folds can still omit
+registry-supported cells. Along
+$Q_\lambda=(1-\lambda)Q_{\mathrm{obs}}+\lambda Q_{\mathrm{unif}}$,
+$\lambda\in[0,1]$, every pairwise envelope contains zero at both raw-TSS and
+institution resolutions. Thus, the unresolved result is not tied to one
+isolated target choice. This sensitivity analysis tests fragility; it does not
+select a preferred target. Coarsening changes the estimand rather than creating
+evidence for the original cells, and institution names do not verify scanner
+or laboratory identity.
+
+In a metadata stress test, 40\% random site relabeling raised lung coverage at occupancy one from 0.500 to 0.975, while coverage at occupancy five remained 0.495. Multiple thresholds expose this tested artifact but do not guarantee correct metadata.
+
+% \FloatBarrier
+\section{Model Comparisons and Additional Evidence}
+\label{sec:casestudy}
+The empirical analyses next connect metadata gaps to frozen model contrasts, a masked finite reference, and additional revealed outcomes.
+
+\subsection{Four Audited Predictors on TCGA-Lung}
+The audit uses frozen predictions from two variants of a shared Mamba-based multiple-instance learning (MIL)
+architecture using January-2025 UNI2-h (\texttt{MahmoodLab/UNI2-h};
+ViT-H/14-reg8) and its 1,536-dimensional embeddings; the model card links this
+release to the original UNI study~\cite{chen2024uni,mahmoodlab2025uni2h}. MIL-A combines
+patch entropy and adaptive group reweighting, whereas MIL-B disables the group
+component. Their shared backbone and training pipeline make them related
+ablations, not independent model families.
+
+Mean-Logistic predicts subtype from mean-pooled slide features, while a
+TSS-only lookup uses the training-site majority label and a training-majority
+fallback for unseen codes. All four predictors use the same five
+patient-disjoint folds; slide probabilities are averaged per patient. This is
+a support audit, not a broad ranking of MIL architectures, and independent
+cohorts and evaluation pipelines remain necessary for validation.
+
+Individual test folds omit extra cells, raising missing mass from the registry
+value 0.500 to 0.628. The generic MIL-A--MIL-B envelope is
+$[-0.629,0.627]$. For MIL-A versus the site-only lookup,
+Corollary~\ref{prop:site-only} tightens it to
+$[0.337543-0.5,0.965481-0.5]=[-0.162457,0.465481]$; the same applies to the
+other lookup comparisons. At $\delta=0.01$, none of the six pairs is certified,
+so all four predictors remain non-dominated. MIL-A's pooled advantage over the
+lookup (0.023) does not establish superiority under this target. All pairs stay
+unresolved for $\delta\in\{0,0.005,0.01,0.02,0.05\}$.
+
+A bounded-additive Brier utility, $u_f=1-(p_f-y)^2\in[0,1]$, also leaves all
+three primary comparisons unresolved. MIL-A versus MIL-B gives
+$[-0.629,0.626]$ under raw TSS and $[-0.385,0.380]$ after institution grouping.
+This frozen-artifact check does not establish metric invariance; AUROC lies
+outside the present additive theory.
+
+Gated Attention MIL (ABMIL~\cite{ilse2018abmil}), evaluated on the same folds and UNI2-h features, provides an architecture-level robustness check. Across ABMIL, MIL-A, MIL-B, and Mean-Logistic, all six pairwise envelopes contain zero under both targets; for example, ABMIL versus MIL-A yields $[-0.623, 0.633]$ under raw TSS and $[-0.375, 0.391]$ under institution-level grouping.
+
+MIL-A is evaluated on 713 patients from TSS codes seen in training and 233 from unseen codes; its accuracy falls from 0.937 to 0.811, although mean maximum confidence remains high (0.997 for MIL-A and 0.995 for MIL-B). A patient-grouped linear probe on frozen mean-pooled UNI2-h embeddings predicts TSS within each subtype with balanced accuracy 0.915 for LUAD and 0.901 for LUSC (sites with at least 10 patients; chance 0.067 and 0.063). This shows that site information is decodable and associated with performance, not that either model causally uses a site shortcut. The seen/unseen gap is treated descriptively because the evaluated cluster bootstrap achieved only 0.933 coverage at a nominal 0.95.
+
+\begin{table}[!htb]
+\caption{Patient-level TCGA-Lung results. Seen/unseen refers to raw TSS presence in training. The OOF envelope fixes observed cell means and averages fold-specific bounds; it is not a population confidence interval. The lookup is evaluated exactly under the uniform target.}
+\label{tab:consequence}
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Predictor & Pooled acc. & Seen & Unseen & OOF envelope & $\bar\omega$\\
+\midrule
+\rawinput{tables/tab_consequence.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A Masked Reference with a Known Ordering}
+\label{sec:external_eval}
+
+The PathoROB-Camelyon audit compares Phikon~\cite{filiot2023phikon} with
+ImageNet ResNet-50 on a frozen reference of 5,459 identical patches from 28
+slides, five centers, and two labels. This differs from the 68-slide metadata
+design in Table~\ref{tab:certificate}. For model $M$, correctness is averaged
+within each slide, $a_{Mj}=n_j^{-1}\sum_{i\in j}\mathbb I\{\widehat
+y_{Mi}=y_i\}$, and then compute
+\begin{equation}
+ \operatorname{Acc}^{\rm slide}_Q(M)=
+ \sum_c \frac{Q(c)}{N_c}\sum_{j\in c}a_{Mj},
+ \label{eq:slide_estimand}
+\end{equation}
+where $N_c$ is the number of reference slides in cell $c$. With uniform
+$Q(c)=0.1$, complete-reference accuracy is 0.964 for Phikon and 0.911 for
+ResNet-50, a gap of 0.053. This is a slide-equal finite-reference estimand, not
+a population ground truth. Patch-weighted accuracy coincides here because all
+slides within a cell contribute the same number of patches; it is not used for
+the primary ordering.
+
+The masking protocol hides all outcomes in $k\in\{1,2,3,5\}$ cells, giving 10, 45, 120, and 252
+masks, while holding the target and slide-equal unit in~\eqref{eq:slide_estimand}
+fixed. Pooled comparison averages the remaining patches. Observed-support
+standardization renormalizes $Q$ over the remaining slide-equal cell means and
+therefore changes the target. CABV instead bounds each missing contribution
+and retains $\delta=0.01$.
+
+\begin{table}[H]
+\caption{Masked comparison under uniform center--label $Q$. Dec./rev.: masks
+declaring/reversing the complete-reference winner; CABV makes no declarations.}
+\label{tab:masking}
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.82}
+\begin{tabular}{rrrrrrr}
+\toprule
+$k$ & Masks & $\omega$ & \multicolumn{2}{c}{Pooled (\%)} & \multicolumn{2}{c}{Standardized (\%)}\\
+ & & & Dec. & Rev. & Dec. & Rev.\\
+\midrule
+\rawinput{tables/tab_final_masking.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 427 support-only envelopes cross zero; even one missing cell blocks
+certification. With five cells hidden, observed-support standardization reverses
+the complete-reference ordering in 53/252 masks (21.0\%), while CABV abstains.
+The complete-reference value 0.053 certifies Phikon. Thus unresolved means
+insufficient evidence, not equivalence; this is neither an independent
+replication nor a utility comparison.
+
+\subsection{From Additional Evidence to a Certified Decision}
+\iffalse
+
+Using the same fixed reference, the acquisition replay covers 427 masks, 30 seeds,
+and ten slides. The estimand remains~\eqref{eq:slide_estimand}, tracking the
+0.053 contrast in Section~\ref{sec:external_eval}; paired patches are revealed together.
+
+At each budget, mass-greedy reveals the greatest remaining target-weight slide,
+minimizing unrevealed width under equal costs; revealed outcomes determine when
+certification occurs. The analysis retains $\delta=0.01$ and nested finite-reference
+envelopes.
+
+Across 64,050 trajectories, mass-greedy lowers five-cell AUWBC from 0.2847 to
+0.2486 and certifies 18.8\% within ten slides, versus 13.2\% for missing-first.
+By budget ten, all one- and two-cell masks and about 96\% of three-cell masks
+are certified; 81.2\% of five-cell comparisons remain unresolved. Reused masks
+and seeds are not independent replications, and clinical costs may be unequal.
+
+\vspace{-18pt}
+\vspace{-18pt}
+\section{Discussion and Limitations}
+\fi
+The acquisition replay uses 427 masks with 30 seeds and up to ten slide reveals, retaining the
+finite-reference 0.053 contrast in Section~\ref{sec:external_eval}. If $m_c(b)$
+of $N_c$ cell-$c$ slides are revealed, slide $j$ has
+$w_j=Q(c_j)/N_{c_j}$ and width
+\vspace{-4pt}
+\begin{equation}
+W_b=\sum_c Q(c)\left(1-\frac{m_c(b)}{N_c}\right)
+=\sum_{j\ \mathrm{unrevealed}}w_j .
+\label{eq:reveal_width}
+\end{equation}
+\vspace{-5pt}
+\begin{proposition}[Width-optimal reveal order at equal slide cost]
+\label{prop:width_optimal}
+For a fixed finite reference with slide utility in $[0,1]$, one declared cell
+per slide, and equal reveal cost, descending $w_j$ minimizes $W_b$ at every
+budget and the area under the width--budget curve over any fixed horizon.
+\end{proposition}
+\vspace{-3pt}
+\begin{proof}
+Each reveal reduces width by $w_j$. Exchanging a selected slide with a
+higher-weight unselected one cannot increase width; repeating proves both
+claims. \qed
+\end{proof}
+\vspace{-4pt}
+Width optimality need not yield earliest certification because outcomes move
+the envelope center.
+
+Mass-greedy follows this order; all frozen policies use $\delta=0.01$ with
+nested envelopes. Area under the width--budget curve (AUWBC) summarizes width.
+\vspace{-6pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_final_acquisition.pdf}
+\caption{Five-cell slide-reveal replay at $\delta=0.01$ (252 masks, 30 shared
+seeds). Exact AUWBC (budget-ten $k=3/k=5$ rates) in legend order:
+0.2486 (96.6/18.8\%), 0.2847 (95.9/13.2\%), 0.2898 (96.3/14.7\%),
+0.3110 (96.3/13.5\%), and 0.3192 (95.9/11.1\%). Across 64,050 trajectories,
+81.2\% of five-cell comparisons remain unresolved; masks and seeds are not
+independent, and clinical costs may be unequal.}
+\label{fig:acquisition}
+\end{figure}
+\vspace{-10pt}
+
+\vspace{-8pt}
+\paragraph{Discussion and limitations.}
+\iffalse
+CABV separates the target $Q$, its unsupported mass $\omega$, and the observed
+contribution available to certify a pairwise margin. \textsc{Unresolved} means
+that support cannot determine the requested comparison, not that the models
+are equivalent. Sampling uncertainty in observed-cell means remains separate.
+
+
+CABV separates dataset coverage from pairwise support for declared $Q$; a
+certificate requires $|\widehat\Delta_{\mathcal O}|>\omega+\delta$. Sensitivity
+and reveal analyses show dependence on target and added evidence.
+
+Limits remain: administrative proxies neither isolate causal shortcuts nor
+verify scanner sites; targets are not deployment prevalences. Theory covers
+bounded additive functionals (not AUROC); plug-in envelopes condition on observed
+means; shared-fold training precludes independent-unit inference. The archive
+reproduces frozen artifacts, not foundation-model training. Deployment targets,
+non-additive metrics, and unequal acquisition costs remain open.
+
+\paragraph{Conclusion.}
+\fi
+\textsc{Unresolved} means insufficient support, not equivalence; sampling
+uncertainty is separate. Site proxies establish neither causal shortcuts nor
+scanner identity, targets need not represent deployment, and theory excludes
+AUROC. Independent validation and unequal costs remain open.
+
+\noindent\textit{Conclusion.} Patient separation alone does not ensure site--label
+support. CABV makes this limitation explicit before model ranking. \quad\textbf{Disclosure of Interests.} No competing interests.
+
+% Springer LNCS entry formatting, alphabetically sorted by author.
+\bibliographystyle{splncs04}
+\bibliography{references}

@@ -1,0 +1,20 @@
+{
+  "experiment": "E5.1 known-truth simulation: pooled vs. cell-standardized estimator vs. CABV envelope vs. oracle -- FINAL configuration",
+  "frozen_before_run_utc": "2026-09-06T00:05:00Z",
+  "status_when_frozen": "FINAL -- pilot (e51_config.json, n_seeds=10) validated logic/runtime and surfaced a structural degenerate-tie phenomenon at low biology_strength (both the point estimate and the balanced oracle target can land exactly at 0.5 when the classifier learns no real signal); this final run uses more seeds for a stable estimate of the same grid, unchanged estimator/generator/target definition.",
+  "generator": "soict_siteconfound.simulate_protocol_bias.generate (reused unmodified)",
+  "grid": {
+    "rho": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "biology_strength": [0.25, 0.75, 1.5],
+    "site_strength": [0.5, 1.5, 3.0]
+  },
+  "run_tag": "final",
+  "n_seeds": 50,
+  "seed_range": "0..49 (range(50))",
+  "n_per_site": 100,
+  "n_sites": 8,
+  "model": "sklearn.linear_model.LogisticRegression(C=1.0, max_iter=2000, solver='lbfgs')",
+  "estimator": "direct cell-standardization via bounds_engine.predictor_aware_accuracy_bounds (GENERIC): point estimate when support is complete (is_exact_support_complete=True), envelope [lower,upper] otherwise; envelope_midpoint_heuristic reported separately and only used for the single 'abs_error_estimator_vs_oracle' headline column when not exact.",
+  "monte_carlo_se_method": "per (biology_strength, site_strength) grid cell across the 50 seeds (the genuine i.i.d. replicate unit), combined into a grid-mean SE via the law-of-total-variance formula for an equally-weighted mean of independent cell means -- NOT computed by pooling all (seeds x grid points) rows as if they were one i.i.d. sample.",
+  "honesty_note": "This is the FINAL declared configuration for this pass; not re-run again after seeing its own results within this session."
+}

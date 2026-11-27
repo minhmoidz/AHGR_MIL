@@ -1,0 +1,103 @@
+\section{Theoretical Framework: Support and Sampling Uncertainty}
+\label{sec:theory}
+
+\subsection{Intuition and Problem Formulation}
+Recall the 2$\times$2 running example from Sect.~1: when diagnostic classes correlate with collection sites, patient-disjoint splits leave certain site--label combinations unobserved. To evaluate models meaningfully across sites, an investigator specifies an evaluation target distribution $Q$. We formalize this by distinguishing two complementary layers of uncertainty:
+\begin{itemize}
+    \item \textbf{Layer 1 (Support Uncertainty):} Stemming from target mass assigned to unobserved site--label cells ($\omega$). This is an identification deficit; repartitioning the existing registry, or collecting additional samples only from already-observed site--label cells, cannot resolve this support deficit. Resolving it requires observations from target-charged missing cells or a scientifically justified change of target.
+    \item \textbf{Layer 2 (Sampling Uncertainty):} Stemming from finite sample sizes ($n_c$) in observed cells. This reflects empirical estimation noise and contracts at rate $\mathcal{O}(n_c^{-1/2})$.
+\end{itemize}
+
+Each patient carries label $Y\in\mathcal Y$, declared domain proxy $S\in\mathcal S$ (e.g., a TCGA TSS code), and representation $X$. Let $P_{SY}$ and conditional kernels $K^P_{s,y}$ on cells with $P_{SY}(s,y)>0$ denote the observed population law. An evaluation target $Q$ is an investigator-declared distribution over $\mathcal T\subseteq\mathcal S\times\mathcal Y$.
+
+\noindent\textbf{Role of Target Distribution $Q$.} We emphasize that $Q$ is a scientific evaluation query chosen by the evaluator, not the ``true'' data distribution. For example, a uniform target across all site--label pairs evaluates whether performance is invariant across hospital sources. When $Q$ assigns mass to a cell $(s,y)$ where $P_{SY}(s,y)=0$, the observed distribution provides no conditional distribution of $X$. We therefore define an extension collection $K=\{K_{s,y}: (s,y)\in\mathcal T\}$, constrained to match $K^P_{s,y}$ on observed cells and belonging to a completion class $\mathcal C(P)$ on unobserved cells. For predictor $f$ and loss $\ell\in[0,1]$, target risk is
+\begin{equation}
+ R_Q(f;K)=\sum_{(s,y)\in\mathcal T}Q(s,y) \int \ell(f(x),y)\,dK_{s,y}(x). \label{eq:target}
+\end{equation}
+Accuracy corresponds to $\ell(f(x),y)=\mathbb I\{f(x)=y\}$. Let $\mathcal O=\{c\in\mathcal S\times\mathcal Y: P_{SY}(c)>0\}$ denote observed cells, and $\mathcal N=\{c\in\mathcal T\setminus\mathcal O: Q(c)>0\}$ denote unobserved cells charged by target $Q$. The missing target mass is defined as:
+\begin{equation}
+ \omega = \sum_{c \in \mathcal N} Q(c) = \sum_{c \notin \mathcal O} Q(c). \label{eq:omega_def}
+\end{equation}
+
+\subsection{Single-Model Identification Bounds}
+
+Let $r_f(c;K)=\int\ell(f(x),y_c)\,dK_c(x)$ denote the cell risk, with $A_c=\{r_f(c;K):K\in\mathcal C(P)\}$, $a_c=\inf A_c$, and $b_c=\sup A_c$.
+
+\begin{proposition}[Identification under a completion model]
+\label{prop:support}
+\emph{(i)} If $\mathcal N=\emptyset$ ($Q$ charges only observed cells), $R_Q(f;K)$ is point-identified.
+\emph{(ii)} In general, $R_Q(f;K)$ is identified if and only if the missing-cell contribution $K\mapsto\sum_{c\in\mathcal N}Q(c)\,r_f(c;K)$ is constant across all valid completions $\mathcal C(P)$.
+\emph{(iii)} If completions are variation-independent across $\mathcal N$ and some $c^\star\in\mathcal N$ has $a_{c^\star}<b_{c^\star}$, then $R_Q(f;K)$ is non-identified with identified interval width $\sum_{c\in\mathcal N}Q(c)(b_c-a_c)$.
+\label{prop:necessity}
+\end{proposition}
+\begin{proof}[Sketch; full proof in Supplementary Material]
+Splitting~\eqref{eq:target} at $\mathcal N$ yields $R_Q(f;K)=L+\sum_{c\in\mathcal N}Q(c)r_f(c;K)$, where $L=\sum_{c\in\mathcal O}Q(c)r_f(c;K^P)$ is fixed by empirical data. Identification requires constancy of the missing sum. \qed
+\end{proof}
+
+\noindent\textbf{Takeaway:} Unless unobserved cells contribute a constant expected risk across completions, target performance cannot be uniquely determined from observed data.
+
+\begin{corollary}[Single-model worst-case bounds]
+\label{cor:bound}
+For unrestricted classification accuracy $\ell\in[0,1]$, every valid completion satisfies $\mathrm{Acc}_Q(f;K) \in [L, L + \omega]$, where $L = \sum_{c \in \mathcal O} Q(c) \mathrm{Acc}_c(f)$. This interval has width exactly $\omega$.
+\end{corollary}
+
+\begin{corollary}[Exactness of site-only lookup rules]
+\label{prop:site-only}
+Let $f(x)=g(s)$ depend only on declared site $s$, with $g$ fixed in advance. For every completion $K$, $\mathrm{Acc}_Q(f) = \sum_{(s,y)} Q(s,y) \mathbb I\{g(s)=y\}$ holds with zero uncertainty width. Under a uniform target over $K$ classes, $\mathrm{Acc}_Q(g) = 1/K$.
+\end{corollary}
+
+\begin{corollary}[Invariance under sample repartitioning]
+\label{cor:split}
+Patient-disjoint splitting divides patients but preserves structural zeros in site--label space. No repartitioning scheme can identify an estimand that lacks empirical support.
+\end{corollary}
+
+\subsection{Pairwise Comparative Bounds and Decision Protocol}
+\label{sec:pairwise_theory}
+
+For two fixed predictors $A$ and $B$, comparative evaluation focuses on the target contrast $\Delta_Q(A,B;K)=\mathrm{Acc}_Q(A;K)-\mathrm{Acc}_Q(B;K)$. On observed units $i\in\mathcal O$, paired difference indicators are $D_i=\mathbb I\{A(x_i)=y_i\}-\mathbb I\{B(x_i)=y_i\}\in\{-1,0,1\}$. We distinguish:
+(1) Population cell contrast $\delta_c = \mathbb E[D \mid c]$, with population observed contrast $\Delta_{\mathcal O} = \sum_{c\in\mathcal O}Q(c)\delta_c$; and
+(2) Sample plug-in statistic $\bar D_c = n_c^{-1}\sum_{i\in c}D_i$, with plug-in observed contrast $\bar\Delta_{\mathcal O} = \sum_{c\in\mathcal O}Q(c)\bar D_c$.
+
+\begin{theorem}[Pairwise identification envelope]
+\label{thm:pairwise}
+Fix predictors $A$ and $B$. For every completion $K\in\mathcal C(P)$,
+\begin{equation}
+ \Delta_Q(A, B; K) \in [\Delta_{\mathcal O} - \omega,\ \Delta_{\mathcal O} + \omega], \quad \text{where } \omega = \sum_{c \notin \mathcal O} Q(c). \label{eq:pairwise_bound}
+\end{equation}
+The envelope has width $2\omega$. Both endpoints are attained (endpoint sharpness) if and only if the achievable off-support difference set $\mathcal S$ contains a point with $\delta_c=+1$ for all $c\in\mathcal N$ and a point with $\delta_c=-1$ for all $c\in\mathcal N$.
+\end{theorem}
+\begin{proof}[Sketch; full proof in Supplementary Material]
+By linearity, $\Delta_Q(A,B;K)$ equals $\Delta_{\mathcal O}+\sum_{c\notin\mathcal O}Q(c)\delta_c(K)$. Since $|\delta_c(K)|\le1$, the summation lies in $[-\omega, +\omega]$, establishing width $2\omega$. Attaining $\Delta_{\mathcal O}+\omega$ requires $\delta_c(K)=+1$ on all $c\in\mathcal N$, and symmetrically $-1$ for the lower bound. \qed
+\end{proof}
+
+\noindent\textbf{Takeaway:} The pairwise envelope has width $2\omega$---twice the single-model width $\omega$---because one model can achieve perfect accuracy while the other collapses on the unobserved cells under completion class $\mathcal C(P)$.
+
+\noindent\textbf{Decision Rules: Support-Only vs.~Confidence-Aware.} Given a practical superiority margin $\delta \ge 0$, we distinguish two operational decision rules:
+
+\noindent(a)~\textbf{Support-Only Rule (Plug-in Envelope):} Evaluates $[\bar\Delta_{\mathcal O} - \omega, \bar\Delta_{\mathcal O} + \omega]$ on the observed sample. Declare $A \succ_{\mathrm{supp}} B$ if $\bar\Delta_{\mathcal O} - \omega > \delta$; declare $B \succ_{\mathrm{supp}} A$ if $\bar\Delta_{\mathcal O} + \omega < -\delta$; else \textsc{Unresolved}. This provides a support-identifiability certificate under observed data; it must not be interpreted as statistical confirmation, as it does not account for sampling noise.
+
+\noindent(b)~\textbf{Confidence-Aware Rule (Simultaneous Set):} Under independent evaluation units within each observed cell, let $[L_{M,c}, U_{M,c}]$ denote a two-sided Clopper--Pearson interval for model $M\in\{A,B\}$ on cell $c$ with per-interval miscoverage $\alpha/(2|\mathcal O|)$, corresponding to confidence level $1 - \alpha/(2|\mathcal O|)$. Across the $2|\mathcal O|$ marginal intervals (two models on each of the $|\mathcal O|$ observed cells), the Bonferroni inequality guarantees simultaneous coverage of at least $1-\alpha$. This requires only that evaluation units are sampled independently within each cell; it does not require correctness outcomes of $A$ and $B$ on the same patient to be independent. The interval for model contrast $\delta_c = \mathrm{Acc}_c(A)-\mathrm{Acc}_c(B)$ is constructed conservatively as $[L_{A,c}-U_{B,c},\, U_{A,c}-L_{B,c}]$. Aggregating over observed cells yields simultaneous bounds $\Delta_{\mathcal O}^{\mathrm{lo}} = \sum_{c\in\mathcal O} Q(c)(L_{A,c}-U_{B,c})$ and $\Delta_{\mathcal O}^{\mathrm{hi}} = \sum_{c\in\mathcal O} Q(c)(U_{A,c}-L_{B,c})$, with joint confidence set $[\Delta_{\mathcal O}^{\mathrm{lo}}-\omega,\, \Delta_{\mathcal O}^{\mathrm{hi}}+\omega]$. The confidence-aware rule evaluates these exact endpoints: declare $A \succ_{\mathrm{conf}} B$ if $\Delta_{\mathcal O}^{\mathrm{lo}}-\omega > \delta$; declare $B \succ_{\mathrm{conf}} A$ if $\Delta_{\mathcal O}^{\mathrm{hi}}+\omega < -\delta$; else \textsc{Unresolved}.
+
+For model set $\mathcal M$, directed edges $M_i \to M_j \iff M_i \succ M_j$ define a dominance graph. The benchmark outputs the non-dominated set $\mathcal M^* = \{M_i : \mathrm{in\text{-}degree}(M_i) = 0\}$. In cross-validation with inter-fold dependencies (such as out-of-fold TCGA), independent sampling fails, so we report only the support-identifiability certificate.
+
+\noindent\textbf{Cross-Validation Estimand.} In five-fold cross-validation, models $(A_k, B_k)$ are evaluated on test folds $k$ with fold weights $\pi_k = n_k / N$. The fold-aggregated estimand is $\Delta = \sum_k \pi_k \Delta_{Q,k}(A_k, B_k)$. Because each test fold omits cells observed in others, the fold-aggregated missing mass is $\sum_k \pi_k \omega_k = 0.628$, whereas pooled registry missing mass is $0.500$. These reflect distinct scientific queries and must not be conflated.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{p{0.95\linewidth}}
+\toprule
+\textbf{Protocol 1: Support-Aware Model Evaluation} \\
+\midrule
+\textbf{Input:} Patient records $(i, s_i, y_i)$, predictions $A(x_i), B(x_i)$, target $Q$, margin $\delta \ge 0$. \\
+1. \textbf{Support Audit:} Compute observed support $\mathcal O = \{(s,y) : n_{s,y} > 0\}$ and missing mass $\omega = \sum_{c \notin \mathcal O} Q(c)$. \\
+2. \textbf{Layer 1 Envelope:} For each unit $i \in c$, compute paired difference indicator $D_i = \mathbb I\{A(x_i)=y_i\} - \mathbb I\{B(x_i)=y_i\}$. Compute cell sample mean $\bar D_c = n_c^{-1} \sum_{i \in c} D_i$, plug-in contrast $\bar\Delta_{\mathcal O} = \sum_{c \in \mathcal O} Q(c) \bar D_c$, and identification envelope $[\bar\Delta_{\mathcal O} - \omega, \bar\Delta_{\mathcal O} + \omega]$. \\
+3. \textbf{Layer 2 Confidence (Optional):} Under unit independence, combine cell Bernoulli bounds to form simultaneous sampling interval $[\Delta_{\mathcal O}^{\mathrm{lo}} - \omega, \Delta_{\mathcal O}^{\mathrm{hi}} + \omega]$. \\
+4. \textbf{Decision Rule:} \\
+\quad (a) \emph{Support-Only:} If $\bar\Delta_{\mathcal O} - \omega > \delta \implies A \succ_{\mathrm{supp}} B$; if $\bar\Delta_{\mathcal O} + \omega < -\delta \implies B \succ_{\mathrm{supp}} A$; else \textsc{Unresolved}. \\
+\quad (b) \emph{Confidence-Aware:} If $\Delta_{\mathcal O}^{\mathrm{lo}} - \omega > \delta \implies A \succ_{\mathrm{conf}} B$; if $\Delta_{\mathcal O}^{\mathrm{hi}} + \omega < -\delta \implies B \succ_{\mathrm{conf}} A$; else \textsc{Unresolved}. \\
+5. \textbf{Dominance Graph:} Build directed graph over candidate set $\mathcal M$; return non-dominated set $\mathcal M^*$. \\
+\bottomrule
+\end{tabular}
+\label{prot:cabv}
+\end{table}

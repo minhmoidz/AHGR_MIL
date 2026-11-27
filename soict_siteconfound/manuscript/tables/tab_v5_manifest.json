@@ -1,0 +1,13 @@
+{
+  "schema_version": "cabv-v5-paper-tables-1.0",
+  "inputs": {
+    "/mnt/data/minhtt/Gmmamba_ours/soict_siteconfound/results/revision_v4_round4/external_predictions.parquet": "927ebaa7bcbf7a95af071db3cd68f413631551d040839bde262476f67c351018",
+    "/mnt/data/minhtt/Gmmamba_ours/soict_siteconfound/results/revision_v5/w2_phikon/final_verified/external_predictions.parquet": "f3888879fab3383a6aa108eb19af299db19be95bc94cd4bacb11fc7304242eeb",
+    "/mnt/data/minhtt/Gmmamba_ours/soict_siteconfound/results/revision_v5/e8_final_verified/aggregate_summary.csv": "ae94ce8e2d2c376c190c288596d9c4ed530f5f3b555e64ab81a3447067ce3861",
+    "/mnt/data/minhtt/Gmmamba_ours/soict_siteconfound/results/revision_v5/e8_final_verified/mask_family.csv": "cb1889a19540942779e87e2acb4de90a6091c348cec5f2c27a99c400526530ec"
+  },
+  "outputs": {
+    "tab_v5_encoders.tex": "9b88407326fec71b1e0446f3ce45d8fc2b969035cbb617667991461de5df26f0",
+    "tab_v5_audit.tex": "dee84e7e5a30a687fbf154b8f2ab079c694496714f118d17d4ccc7124353b4f9"
+  }
+}

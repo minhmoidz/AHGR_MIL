@@ -1,0 +1,44 @@
+{
+  "schema_version": "cabv-external-encoder-v5.0",
+  "status": "AMENDED_BEFORE_PHIKON_DOWNLOAD_AND_SMOKE",
+  "encoder": {
+    "repository": "owkin/phikon",
+    "revision": "057cc0295895c2df3dd7681a89680da6015cbefe",
+    "weights_file": "model.safetensors",
+    "weights_sha256_from_official_lfs_manifest": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+    "license": "Owkin non-commercial license (academic/non-commercial use only)",
+    "role": "one pathology-pretrained representation sensitivity experiment; no SOTA or superiority objective"
+  },
+  "dataset": {
+    "parquet": "soict_siteconfound/cache/pathorob_camelyon/train-00000-of-00001.parquet",
+    "dataset_sha256": "ba6a65b97c0c4d98d4da4f303d0060c7e877ee103508b1b0d8b1950e4d79d098",
+    "sample_id": "explicit (slide_id, patch_id)",
+    "split_manifest": "soict_siteconfound/results/revision_v4_round4/external_split_manifest.csv",
+    "label_universe": "five medical centers x two biological labels"
+  },
+  "preprocessing": "official AutoImageProcessor at the pinned revision; no user-selected normalization or augmentation",
+  "feature_extraction": {
+    "device": "cpu",
+    "batch_size": 8,
+    "smoke_samples": 32,
+    "full_extraction_requires": ["successful smoke", "validated explicit IDs, labels and order", "estimated runtime and disk within remaining budget"],
+    "no_finetuning": true
+  },
+  "linear_head": {
+    "type": "LogisticRegression",
+    "C": 1.0,
+    "max_iter": 500,
+    "random_state": 42,
+    "fit_split": "train only",
+    "validation_use": "report only; it cannot select C, threshold, encoder, preprocessing, or reference protocol",
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "frozen_reference_split": "unchanged revision_v4 split",
+    "primary_target": "uniform center x label; slide-equal within cell",
+    "secondary_target": "reference slide center marginal x label-uniform; patch-weighted sensitivity also reported",
+    "mask_family": "unchanged metadata-only v5 E8 family; do not recast deterministic width curves as encoder evidence"
+  },
+  "amendment": "Hibou-B was selected initially on official-code/Apache feasibility, but a public metadata query followed by an attempted weight download returned GatedRepoError 401. No terms were accepted and no token was used. Phikon is the one fallback selected before any external accuracy is inspected because its pinned model repository is non-gated, has official feature-extraction documentation, a pinned safetensors hash, and a published non-commercial research license.",
+  "stop_rule": "Do not run full extraction if the measured CPU estimate would conflict with W1 verification, clean reproduction, or the 13 September science freeze. A gated model or a model requiring unaccepted terms is deferred rather than accessed."
+}

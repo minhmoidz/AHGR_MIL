@@ -1,0 +1,21 @@
+{
+  "experiment": "E5.1 known-truth simulation: pooled vs. cell-standardized estimator vs. CABV envelope vs. oracle -- EFFECTIVE CONFIGURATION (revision_v4)",
+  "version": "v4.0",
+  "historical_frozen_config": "soict_siteconfound/revision_v3/e51_final_config.json",
+  "historical_frozen_timestamp_utc": "2026-09-06T00:05:00Z",
+  "effective_status": "CORRECTED_SE_PIPELINE_SYNCHRONIZED",
+  "generator": "soict_siteconfound.simulate_protocol_bias.generate",
+  "grid": {
+    "rho": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "biology_strength": [0.25, 0.75, 1.5],
+    "site_strength": [0.5, 1.5, 3.0]
+  },
+  "n_seeds": 50,
+  "seed_range": "0..49",
+  "n_per_site": 100,
+  "n_sites": 8,
+  "model": "sklearn.linear_model.LogisticRegression(C=1.0, max_iter=2000, solver='lbfgs')",
+  "estimator": "direct cell-standardization via bounds_engine.predictor_aware_accuracy_bounds",
+  "monte_carlo_se_method": "seed_first_se: average outcome across the 9 grid cells within each seed to obtain independent seed-level means, then SE = SD(seed_means, ddof=1) / sqrt(n_seeds). Implemented in e51_recompute_monte_carlo_se.py",
+  "artifact_output": "results/revision_v3/simulation_v3/monte_carlo_se_final_seed_first_CORRECTED.csv"
+}

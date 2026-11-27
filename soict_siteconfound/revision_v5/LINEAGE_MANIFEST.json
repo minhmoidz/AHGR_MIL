@@ -1,0 +1,19 @@
+{
+  "schema_version": "cabv-v5-lineage-1.0",
+  "git_commit": "055cbd8e2fa1271a34dd437e5f88c5107b956725",
+  "worktree_dirty": true,
+  "sha256": {
+    "soict_siteconfound/revision_v5/e8_multimask_config.json": "a1fa405355cbb9376aef60b8edea27ca58f2090f069fabaf5b1d771164558ace",
+    "soict_siteconfound/revision_v5/run_e8_multimask.py": "a510deeddc08603ab99323b52593d0ff8eccce5a8d487113f03066deb12ec458",
+    "soict_siteconfound/revision_v5/aggregate_e8_chunks.py": "5307825f98e75a41e394e66a9feaf9da23003606ff85db47ba4215fc812d21a2",
+    "soict_siteconfound/revision_v5/phikon_config.json": "6b373ecda0bc6858fb6e8271b583ee14238390af88023c7aa55f61d8b031cda6",
+    "soict_siteconfound/revision_v5/extract_phikon_features.py": "7a6c72ce3a785c4d1669adc42ce2cd72f3eed2e014ccea619d440fd543934516",
+    "soict_siteconfound/revision_v5/run_phikon_external.py": "21d3c0ece30745eb5ff1871b64973d9264f294c05c2aae467fb2c10bf8bb51d3",
+    "soict_siteconfound/results/revision_v5/e8_final_verified/aggregate_manifest.json": "34aea081056789395fc5239f1930873676ca0293205ff25bd63cd8d51a83179a",
+    "soict_siteconfound/results/revision_v5/w2_phikon/final_verified/run_manifest.json": "8d8a4d79428bfbaaf67e17e4ef035282fc1d59dc8dd0cc1767b8e37db148122e",
+    "soict_siteconfound/results/revision_v5/w2_phikon/final_repro_20260911/run_manifest.json": "8d8a4d79428bfbaaf67e17e4ef035282fc1d59dc8dd0cc1767b8e37db148122e",
+    "soict_siteconfound/revision_v5/paper.tex": "cd9a0db5cb576af5a6f33389db5348b6262ea9db54037eaae513c5ff31eaf8fd",
+    "soict_siteconfound/revision_v5/paper.pdf": "a53031e3692c50dc60fd8a81af9aa60eb7b01fa16c76abdfabebf84610918a1b"
+  },
+  "note": "Dirty state is recorded because this shared workspace contains unrelated work; the listed paths are the v5 lineage inputs and outputs."
+}

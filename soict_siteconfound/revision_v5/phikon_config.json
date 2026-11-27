@@ -1,0 +1,28 @@
+{
+  "schema_version": "cabv-external-encoder-v5.0",
+  "status": "FROZEN_BEFORE_PHIKON_DOWNLOAD_AND_SMOKE",
+  "encoder": {
+    "repository": "owkin/phikon",
+    "revision": "057cc0295895c2df3dd7681a89680da6015cbefe",
+    "weights_file": "model.safetensors",
+    "weights_sha256_from_official_lfs_manifest": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+    "license": "Owkin non-commercial license (academic/non-commercial use only)"
+  },
+  "dataset_and_split": {
+    "parquet": "soict_siteconfound/cache/pathorob_camelyon/train-00000-of-00001.parquet",
+    "dataset_sha256": "ba6a65b97c0c4d98d4da4f303d0060c7e877ee103508b1b0d8b1950e4d79d098",
+    "explicit_sample_id": "(slide_id, patch_id)",
+    "split_manifest": "soict_siteconfound/results/revision_v4_round4/external_split_manifest.csv",
+    "label_universe": "five medical centers x biological label {0,1}"
+  },
+  "preprocessing": "official AutoImageProcessor from the pinned local checkpoint; no augmentation or finetuning",
+  "extraction": {"device": "cpu", "batch_size": 8, "smoke_samples": 32},
+  "head": {"type": "LogisticRegression", "C": 1.0, "max_iter": 500, "random_state": 42, "fit": "train only", "threshold": 0.5},
+  "evaluation": {
+    "primary": "uniform center x label, slide-equal within-cell accuracy",
+    "secondary": "reference slide center marginal x label-uniform; patch-weighted within-cell sensitivity",
+    "mask_family": "the frozen v5 E8 metadata-only family; widths are reported as masking properties, not as independent encoder evidence"
+  },
+  "selection_note": "The initial Hibou-B feasibility attempt failed with GatedRepoError 401 before any performance was observed; no token or terms were used. Phikon was selected before performance inspection because its repository was non-gated in the official metadata query, the pinned official checkpoint/hash and preprocessing were available, and its non-commercial license was inspectable.",
+  "stop_rule": "Do not start another encoder or external dataset after this selection. Do not accept gated terms or use credentials. Stop before full extraction only if it would prevent W1 verification, clean reproduction, or the science freeze."
+}

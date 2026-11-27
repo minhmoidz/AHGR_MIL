@@ -1,0 +1,187 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{kapoor2023leakage}
+Kapoor, S., Narayanan, A.: Leakage and the reproducibility crisis in
+  machine-learning-based science. Patterns  \textbf{4}(9),  100804 (2023).
+  \doi{10.1016/j.patter.2023.100804}
+
+\bibitem{lu2021clam}
+Lu, M.Y., Williamson, D.F.K., Chen, T.Y., Chen, R.J., Barbieri, M., Mahmood,
+  F.: Data-efficient and weakly supervised computational pathology on
+  whole-slide images. Nature Biomedical Engineering  \textbf{5}(6),  555--570
+  (2021). \doi{10.1038/s41551-020-00682-w}
+
+\bibitem{shao2021transmil}
+Shao, Z., Bian, H., Chen, Y., Wang, Y., Zhang, J., Ji, X., Zhang, Y.:
+  {TransMIL}: Transformer based correlated multiple instance learning for whole
+  slide image classification. In: Advances in Neural Information Processing
+  Systems 34 (NeurIPS 2021). pp. 2136--2147 (2021)
+
+\bibitem{dehkharghanian2023biased}
+Dehkharghanian, T., Bidgoli, A.A., Riasatian, A., Mazaheri, P., Campbell,
+  C.J.V., Pantanowitz, L., Tizhoosh, H.R., Rahnamayan, S.: Biased data, biased
+  {AI}: deep networks predict the acquisition site of {TCGA} images. Diagnostic
+  Pathology  \textbf{18}(1), ~67 (2023). \doi{10.1186/s13000-023-01355-3}
+
+\bibitem{howard2021site}
+Howard, F.M., Dolezal, J., Kochanny, S., Schulte, J., Chen, H., Heij, L., Huo,
+  D., Nanda, R., Olopade, O.I., Kather, J.N., Cipriani, N., Grossman, R.L.,
+  Pearson, A.T.: The impact of site-specific digital histology signatures on
+  deep learning model accuracy and bias. Nature Communications  \textbf{12}(1),
+  ~4423 (2021). \doi{10.1038/s41467-021-24698-1}
+
+\bibitem{komen2024batch}
+K{\"o}men, J., Marienwald, H., Dippel, J., Hense, J.: Do histopathological
+  foundation models eliminate batch effects? a comparative study (2024),
+  \url{https://arxiv.org/abs/2411.05489}, arXiv:2411.05489
+
+\bibitem{geirhos2020shortcut}
+Geirhos, R., Jacobsen, J.H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M.,
+  Wichmann, F.A.: Shortcut learning in deep neural networks. Nature Machine
+  Intelligence  \textbf{2}(11),  665--673 (2020).
+  \doi{10.1038/s42256-020-00257-z}
+
+\bibitem{zech2018variable}
+Zech, J.R., Badgeley, M.A., Liu, M., Costa, A.B., Titano, J.J., Oermann, E.K.:
+  Variable generalization performance of a deep learning model to detect
+  pneumonia in chest radiographs: A cross-sectional study. PLOS Medicine
+  \textbf{15}(11),  e1002683 (2018). \doi{10.1371/journal.pmed.1002683}
+
+\bibitem{damour2021overlap}
+D'Amour, A., Ding, P., Feller, A., Lei, L., Sekhon, J.: Overlap in
+  observational studies with high-dimensional covariates. Journal of
+  Econometrics  \textbf{221}(2),  644--654 (2021).
+  \doi{10.1016/j.jeconom.2019.10.014}
+
+\bibitem{imbensmanski2004}
+Imbens, G.W., Manski, C.F.: Confidence intervals for partially identified
+  parameters. Econometrica  \textbf{72}(6),  1845--1857 (2004).
+  \doi{10.1111/j.1468-0262.2004.00555.x}
+
+\bibitem{manski2005partial}
+Manski, C.F.: Partial identification with missing data: concepts and findings.
+  International Journal of Approximate Reasoning  \textbf{39}(2-3),  151--165
+  (2005). \doi{10.1016/j.ijar.2004.10.006}
+
+\bibitem{petersen2012positivity}
+Petersen, M.L., Porter, K.E., Gruber, S., Wang, Y., van~der Laan, M.J.:
+  Diagnosing and responding to violations in the positivity assumption.
+  Statistical Methods in Medical Research  \textbf{21}(1),  31--54 (2012).
+  \doi{10.1177/0962280210386207}
+
+\bibitem{huang2025flex}
+Huang, Y., Zhao, W., Zhang, Z., Chen, Y., Fu, Y., Wu, F., Jiang, Y., Liang, L.,
+  Wang, S., Yu, L.: Knowledge-guided adaptation of pathology foundation models
+  effectively improves cross-domain generalization and demographic fairness.
+  Nature Communications  \textbf{16}(1),  11485 (2025).
+  \doi{10.1038/s41467-025-66300-y}
+
+\bibitem{jahanifar2025domain}
+Jahanifar, M., Raza, M., Xu, K., Vuong, T.T.L., Jewsbury, R., Shephard, A.,
+  Zamanitajeddin, N., Kwak, J.T., Raza, S.E.A., Minhas, F., Rajpoot, N.: Domain
+  generalization in computational pathology: Survey and guidelines. ACM
+  Computing Surveys  \textbf{57}(11), ~285 (2025). \doi{10.1145/3724391}
+
+\bibitem{komen2026pathorob}
+K{\"o}men, J., de~Jong, E.D., Hense, J., Marienwald, H., Dippel, J., Naumann,
+  P., Marcus, E., Ruff, L., Alber, M., Teuwen, J., Klauschen, F., M{\"u}ller,
+  K.R.: Towards robust foundation models for digital pathology. Nature
+  Communications  \textbf{17}(1), ~5218 (2026).
+  \doi{10.1038/s41467-026-73923-2}
+
+\bibitem{zamanitajeddin2024benchmarking}
+Zamanitajeddin, N., Jahanifar, M., Xu, K., Siraj, F., Rajpoot, N.: Benchmarking
+  domain generalization algorithms in computational pathology. arXiv preprint
+  arXiv:2409.17063  (2024)
+
+\bibitem{steyerberg2016validation}
+Steyerberg, E.W., Harrell, F.E.: Prediction models need appropriate internal,
+  internal--external, and external validation. Journal of Clinical Epidemiology
+   \textbf{69},  245--247 (2016). \doi{10.1016/j.jclinepi.2015.04.005}
+
+\bibitem{zhang2025pathobench}
+Zhang, A., Jaume, G., Vaidya, A., Ding, T., Mahmood, F.: Accelerating data
+  processing and benchmarking of {AI} models for pathology (2025),
+  \url{https://arxiv.org/abs/2502.06750}, arXiv:2502.06750
+
+\bibitem{bareinboim2016fusion}
+Bareinboim, E., Pearl, J.: Causal inference and the data-fusion problem.
+  Proceedings of the National Academy of Sciences  \textbf{113}(27),
+  7345--7352 (2016). \doi{10.1073/pnas.1510507113}
+
+\bibitem{pearl2014transportability}
+Pearl, J., Bareinboim, E.: External validity: From do-calculus to
+  transportability across populations. Statistical Science  \textbf{29}(4),
+  579--595 (2014). \doi{10.1214/14-STS486}
+
+\bibitem{polo2024weak}
+Polo, F.M., Maity, S., Yurochkin, M., Banerjee, M., Sun, Y.: Weak supervision
+  performance evaluation via partial identification. In: Advances in Neural
+  Information Processing Systems 37. pp. 135704--135740 (2024).
+  \doi{10.52202/079017-4309}
+
+\bibitem{jalaldoust2024partial}
+Jalaldoust, K., Bellot, A., Bareinboim, E.: Partial transportability for domain
+  generalization. In: Advances in Neural Information Processing Systems.
+  vol.~37, pp. 83794--83823 (2024). \doi{10.52202/079017-4376}
+
+\bibitem{mishra2025odd}
+Mishra, A., Liu, A.: {ODD}: Overlap-aware estimation of model performance under
+  distribution shift. In: Proceedings of the 41st Conference on Uncertainty in
+  Artificial Intelligence. Proceedings of Machine Learning Research, vol.~286,
+  pp. 3031--3047 (2025),
+  \url{https://proceedings.mlr.press/v286/mishra25a.html}
+
+\bibitem{grossman2016gdc}
+Grossman, R.L., Heath, A.P., Ferretti, V., Varmus, H.E., Lowy, D.R., Kibbe,
+  W.A., Staudt, L.M.: Toward a shared vision for cancer genomic data. New
+  England Journal of Medicine  \textbf{375}(12),  1109--1112 (2016).
+  \doi{10.1056/NEJMp1607591}
+
+\bibitem{weinstein2013tcga}
+{The Cancer Genome Atlas Research Network}, Weinstein, J.N., Collisson, E.A.,
+  Mills, G.B., Shaw, K.R.M., Ozenberger, B.A., Ellrott, K., Shmulevich, I.,
+  Sander, C., Stuart, J.M.: The cancer genome atlas pan-cancer analysis
+  project. Nature Genetics  \textbf{45}(10),  1113--1120 (2013).
+  \doi{10.1038/ng.2764}
+
+\bibitem{dantarepo}
+Kinajus: {DANTA-MIL}: Released cross-validation folds for {TCGA-NSCLC}
+  subtyping. GitHub repository, commit
+  \texttt{d3cf44df27937e6581c574337142f3e8e40a82f9} (2026),
+  \url{https://github.com/Kinajus/DANTA-MIL}, accessed September 2026
+
+\bibitem{pathobenchhf}
+{Mahmood Lab}: {Patho-Bench}: released task splits. Hugging Face dataset,
+  commit \texttt{60fde3a9138b2fb27a163ed6f3e2cf0ef7e8f387} (2025),
+  \url{https://huggingface.co/datasets/MahmoodLab/Patho-Bench}, accessed
+  September 2026
+
+\bibitem{chen2024uni}
+Chen, R.J., Ding, T., Lu, M.Y., Williamson, D.F.K., Jaume, G., Song, A.H.,
+  Chen, B., Zhang, A., Shao, D., Shaban, M., Williams, M., Oldenburg, L.,
+  Weishaupt, L.L., Wang, J.J., Vaidya, A., Le, L.P., Gerber, G., Sahai, S.,
+  Williams, W., Mahmood, F.: Towards a general-purpose foundation model for
+  computational pathology. Nature Medicine  \textbf{30}(3),  850--862 (2024).
+  \doi{10.1038/s41591-024-02857-3}
+
+\bibitem{mahmoodlab2025uni2h}
+{Mahmood Lab}: {UNI2-h}. Hugging Face model checkpoint/model card (2025),
+  \url{https://huggingface.co/MahmoodLab/UNI2-h}, accessed September 2026
+
+\bibitem{ilse2018abmil}
+Ilse, M., Tomczak, J.M., Welling, M.: Attention-based deep multiple instance
+  learning. In: Proceedings of the 35th International Conference on Machine
+  Learning. Proceedings of Machine Learning Research, vol.~80, pp. 2127--2136
+  (2018), \url{https://proceedings.mlr.press/v80/ilse18a.html}
+
+\bibitem{filiot2023phikon}
+Filiot, A., Ghermi, R., Olivier, A., Jacob, P., Fidon, L., Mac~Kain, A.,
+  Saillard, C., Schiratti, J.B.: Scaling self-supervised learning for
+  histopathology with masked image modeling. medRxiv 2023.07.21.23292757
+  (2023). \doi{10.1101/2023.07.21.23292757}
+
+\end{thebibliography}
