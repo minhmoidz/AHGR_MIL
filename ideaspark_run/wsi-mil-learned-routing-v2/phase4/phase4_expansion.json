@@ -1,0 +1,1898 @@
+{
+  "title": "Jointly-Optimized Differentiable Group Selection for Hierarchical Mamba MIL",
+  "title_zh": "面向分层 Mamba MIL 的联合优化可微分组选择（JODGS）",
+  "method_name": "Jointly-Optimized Differentiable Group Selection (JODGS)",
+  "hook": "A group's marginal importance is not a property of the group but of the joint surviving set: the user's entropy router is anti-aligned with true group importance (rho=-0.257) and a separately-trained surrogate fails (rho~0.079), yet an oracle that removes groups jointly recovers +0.025 AUROC. We show this headroom is reachable by making group selection end-to-end differentiable through the survivor-conditioned CSS aggregation itself, so the selection signal is read from the joint surviving-set configuration rather than from isolated per-group content statistics.",
+  "abstract_draft": "A slide-level multiple instance learning (MIL) classifier must decide which evidence groups to route to its aggregation; in hierarchical group-based MIL this is a set-selection problem, because a group's marginal contribution is a function of the joint configuration of the surviving groups. Routers that score groups from isolated content statistics inherit a structural information bottleneck: GCE-MIL (arXiv 2026-05) couples selection to a fixed submodular coverage prior, and Learnable Token Sparsification (arXiv 2026-06) scores tokens independently, so the joint dependence that the CSS aggregator's re-normalization over survivors encodes never reaches the selector. We propose jointly-optimized differentiable group selection: the selection score is the leave-soft-out marginal of the survivor-conditioned CSS aggregation, computed in one pass by a closed-form identity, and an exact-budget differentiable top-k (Fast LapSum) lets the task gradient flow through the selection into the aggregation, co-optimizing selection and classifier with no separate predictor. If the mechanism works, the within-slide Spearman rho between the learned score and the oracle leave-one-out marginal flips from the measured anti-aligned rho=-0.257 (entropy) and near-zero rho~0.079 (surrogate) to strongly positive, and slide-level AUROC at k=3 rises above the random-k level (0.9266) toward the oracle upper bound (0.9432). The expected outcome is a joint router that recovers the measured +0.025 AUROC headroom and generalizes the jointness to any re-normalizing aggregation.",
+  "motivation": {
+    "problem_framing": "In hierarchical group-based MIL, aggregation is not a sum over independent units: the CSS cross-group aggregator re-normalizes its per-group weights over the current survivor set, so removing one group re-distributes its mass among the survivors and shifts the slide representation. A group's marginal contribution is therefore a property of the joint configuration of the remaining groups, `delta_g = f(S \\ {g})`, not a label attached to the group's own content. This structural property defines a problem class — learned selection and routing inside re-normalizing aggregators — of which the user's hierarchical Mamba MIL on WSI is the primary instance. Phase 1 states the bottleneck: routers scoring from isolated content statistics inherit an information bottleneck, because the joint signal lives in the survivor-conditioned re-normalization that per-group statistics never see. The empirical stakes in the anchor setting are already measured: the user's entropy router is anti-aligned with oracle group importance (within-slide Spearman rho=-0.257, negative on 69.6% of slides), a separately-trained surrogate on frozen per-group stats is near-uninformative (rho~0.079), yet an oracle that removes groups jointly lifts slide-level AUROC by +0.025 (0.9432 vs random-k 0.9266). The closest adjacent works stop at the same wall from different sides: GCE-MIL (semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a) makes selection trainable but pins it to a fixed submodular noisy-OR coverage prior over frozen semantic anchors; Learnable Token Sparsification (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74) makes top-k differentiable but scores each token independently. Neither reads the interaction from the learned aggregation's own re-normalization. The constructive framing we adopt is to treat group selection as continuous optimization of a survivor-conditioned set function, where the set function is not hand-designed but is the aggregation's own leave-soft-out marginal under re-normalization. Because that marginal admits a closed-form identity in one forward pass, selection can be made end-to-end differentiable and jointly optimized with the classifier — turning the oracle's joint dependence into a learnable, gradient-reachable quantity rather than a frozen prior or an offline counterfactual.",
+    "why_now": "The gap is solvable now for three converging reasons. First, the operator machinery matured: Fast LapSum (arxiv:2608.06912v1, arXiv 2026-08) provides an exact-budget differentiable top-k at million scale, removing the temperature-fragility and gradient-conflict costs of earlier relaxations, and the closed-form leave-soft-out identity removes the G-separate-forwards cost that previously made joint marginals unaffordable at group scale. Second, the closest recent neighbors independently converged on the survivor-conditioning intuition but stopped short: Stepwise Token Selection conditions each decision on the previously selected set, but autoregressively and at token level; HFS argues that set-level selection is inherently interaction-dependent, yet encodes the jointness as a separately-parameterized query-conditioned set objective; DeCo-MIL (arxiv:2608.14719v1, 2026-08) computes group-level counterfactual marginals but with a frozen judge. None derives the marginal from the learned re-normalizing aggregation in one pass, which is exactly what the structural identity provides. Third, the user's own leave-one-out oracle audit supplies a direct, per-slide diagnostic (within-slide Spearman rho) that converts surrogate fidelity from an unverifiable claim into a falsifiable alignment measurement, so the jointness claim can be tested immediately on the existing 5-fold setup.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+        "venue_year": "arXiv 2026-05",
+        "what_they_did": "GCE-MIL couples a trainable continuous selector to a fixed submodular noisy-OR coverage utility over frozen semantic anchors, recovering faithful evidence through marginal-guided repair.",
+        "what_they_did_not_do": "It never reads the selection signal from the true learned aggregation conditioned on the surviving set, so the interaction defining evidence value remains a frozen prior rather than the classifier's own re-normalization.",
+        "structural_reason_they_stopped": "Missing mechanism: no readout connects the selection score to the learned aggregation's survivor-conditioned marginal, so joint dependence of the classifier never enters the selection."
+      },
+      {
+        "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "Learnable Token Sparsification makes Soft Top-K differentiable via a VP noise gate and denoiser to sparsify gigapixel whole-slide tokens for efficient reasoning.",
+        "what_they_did_not_do": "Its Scorer scores each token independently, so no cross-unit interaction enters the score and the joint signal is discarded before the operator can act on it.",
+        "structural_reason_they_stopped": "Missing assumption-relaxation: the per-unit scoring premise is inherited unexamined, and once units are scored in isolation no downstream differentiable operator can recover the joint signal."
+      },
+      {
+        "paper_id": "arxiv:2608.14719v1",
+        "venue_year": "arXiv 2026-08",
+        "what_they_did": "DeCo-MIL computes group-level counterfactual marginal contributions by replacing a morphology anchor with a matched normal prototype under a frozen judge, targeting nested long-tail bias in WSI analysis.",
+        "what_they_did_not_do": "Its counterfactual signal is offline and frozen, so the selection does not co-adapt with the classifier through gradient flow inside the forward graph.",
+        "structural_reason_they_stopped": "Missing mechanism: no differentiable marginal is computed under the current soft survivor set, so the counterfactual judge is detached from the task loss and from the aggregation's re-normalization."
+      }
+    ],
+    "what_changes_when_gap_closes": "When the gap closes, joint dependence stops being a reason routers fail and becomes a closed-form readout available to any re-normalizing aggregator: hierarchical Mamba MIL routers can co-adapt with the classifier so that the surviving set and the aggregation are solutions of the same optimization. Concretely, GCE-MIL's faithful-evidence objective becomes reachable without a frozen coverage prior, since the selection signal is the learned aggregation's own marginal; and BagShift's deployment concern — that group selection alters the evidence a fixed MIL sees — becomes trainable rather than a post-hoc measurement, because selection is now part of the forward graph."
+  },
+  "core_claim": "A group's selection score should be the leave-soft-out marginal of the survivor-conditioned CSS aggregation itself — a joint function of which groups survive — and optimizing an exact-budget differentiable top-k jointly with the classifier recovers the oracle headroom that per-content-statistics routers structurally miss.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "The leave-soft-out marginal `s_g(pi)` of the survivor-conditioned CSS aggregation is a faithful differentiable surrogate of the oracle leave-one-out marginal under the current survivor set, with fidelity measurable as the within-slide Spearman rho between the score and oracle marginals.",
+      "supports_which_aspect": "Closes the joint-dependence gap directly: it provides the score that per-content-statistics routers cannot, i.e. the quantity `delta_g = f(S \\ {g})` that the Phase-1 bottleneck identifies as structurally invisible to isolated per-group stats."
+    },
+    {
+      "id": "c2",
+      "statement": "Because the score is read from the aggregation's own re-normalization, the task gradient flows from the loss through the differentiable top-k into the aggregation, so selection and classifier are jointly optimized with no separate predictor.",
+      "supports_which_aspect": "Instantiates the relax-discrete-search-to-continuous move (C22) as gradient flow through the selection itself, unlike a frozen prior or an offline counterfactual judge."
+    },
+    {
+      "id": "c3",
+      "statement": "The self-referential refinement (fixed point over the survivor set, starting from all groups active) makes the score reflect the actual survivors, so the mechanism is a structural encoding of the CSS re-normalize-over-survivors property rather than a separately-parameterized set objective.",
+      "supports_which_aspect": "Carries the structural-prior companion: the joint dependence is hard-wired into the aggregation's re-normalization, distinguishing the mechanism from HFS-style generic set-level objectives and from autoregressive survivor conditioning."
+    },
+    {
+      "id": "c4",
+      "statement": "At group scale (tens to hundreds of groups), the exact-budget differentiable top-k and the one-pass closed-form marginal are computationally negligible, making joint selection affordable on a single RTX 4090.",
+      "supports_which_aspect": "Makes the joint mechanism implementable: the closed-form identity removes the G-separate-forwards cost that would otherwise make survivor-conditioned scoring intractable."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "E1",
+      "linked_step_id": "S2",
+      "latex": "\\mu(\\pi) \\;=\\; \\frac{\\sum_{g}\\,\\pi_g\\, w_g(\\pi)\\, h_g}{\\sum_{g}\\,\\pi_g\\, w_g(\\pi)}",
+      "description": "Survivor-conditioned CSS aggregation mean: the cross-group mean of group representations re-normalized over the soft survivor set pi, where `w_g(pi)` is the aggregation's per-group weight re-normalized over current survivors.",
+      "description_zh": "存活者条件下的 CSS 聚合均值：将各组表示按当前软存活集 pi 重新归一化后的跨组加权平均，其中 `w_g(pi)` 为在 当前存活者上重新归一化的逐组权重。"
+    },
+    {
+      "id": "E2",
+      "linked_step_id": "S3",
+      "latex": "s_g(\\pi) \\;=\\; \\frac{\\pi_g\\, w_g(\\pi)\\,\\left\\|\\,h_g - \\mu(\\pi)\\,\\right\\|_2}{S(\\pi) - \\pi_g\\, w_g(\\pi)}\\,,\\qquad S(\\pi) = \\sum_{g'}\\,\\pi_{g'}\\, w_{g'}(\\pi)",
+      "description": "Leave-soft-out marginal score: the closed-form identity expressing the marginal contribution of group g as its distance to the survivor-conditioned mean, rescaled by its soft weight share, so `s_g` depends on which other groups survive (through the survivor-conditioned mean and total soft weight) while computed in one pass.",
+      "description_zh": "留出软边际得分：用封闭恒等式把组 g 的边际贡献表示为其到存活者条件均值的距离、再按软权重份额缩放，因而 `s_g` 依赖哪些其他组存活（通过存活者条件均值与总软权重体现），但只需一次前向即可算出。"
+    },
+    {
+      "id": "E3",
+      "linked_step_id": "S4",
+      "latex": "\\pi' \\;=\\; \\mathrm{TopK}_{\\tau}\\!\\left(\\,s(\\pi)\\,;\\; k \\right)",
+      "description": "Differentiable exact-budget top-k (Fast LapSum) over the marginal score vector, returning a soft mask in [0,1]^G that preserves the exact budget k under temperature tau; used as the continuous relaxation of the discrete survivor-subset search.",
+      "description_zh": "精确预算的可微 top-k 运算（Fast LapSum）：对边际得分向量作用，返回 [0,1]^G 的软掩码并在温度 tau 下保持精确 预算 k，作为离散存活子集搜索的连续松弛。"
+    },
+    {
+      "id": "E4",
+      "linked_step_id": "S5",
+      "latex": "\\pi_{t+1} \\;=\\; \\mathrm{TopK}_{\\tau}\\!\\left(\\,s(\\pi_t)\\,;\\; k \\right),\\qquad \\pi_0 = \\mathbf{1}",
+      "description": "Survivor-set refinement fixed point: starting from all groups active, re-select and re-score so the marginal reflects the actual survivors; the map is a monotone contraction because a dropped group has score zero and cannot re-enter.",
+      "description_zh": "存活者集合的迭代不动点：从全部组活跃出发，反复选择并重新打分，使边际真正反映当前存活者；由于被丢弃组的 得分为零且无法重新进入，该映射是单调收缩。"
+    },
+    {
+      "id": "E5",
+      "linked_step_id": "S6",
+      "latex": "\\mathcal{L} \\;=\\; \\mathrm{CE}\\!\\left(\\,C\\big(A(\\pi_T)\\big),\\, y \\right)\\;+\\; \\lambda_b\\, \\max\\!\\Big(0,\\; \\textstyle\\sum_g \\pi_{T,g} - k\\Big)^2",
+      "description": "Joint training loss: cross-entropy on the survivor-aggregated slide representation plus a budget term that is identically zero under exact-budget top-k and acts as a safety net for non-exact-budget fallbacks; the gradient flows from the loss through the top-k, through the score, into the aggregation weights.",
+      "description_zh": "联合训练损失：对存活者聚合后的滑片表示做交叉熵，加上一个预算项（在精确预算 top-k 下恒为零，仅作非精确预算 回退时的安全网）；梯度从损失流经 top-k、得分，进入聚合权重。"
+    },
+    {
+      "id": "E6",
+      "linked_step_id": "S8",
+      "latex": "\\rho \\;=\\; \\mathrm{corr}\\!\\left(\\,\\{s_g(\\pi_T)\\}_{g}\\,,\\; \\{\\delta_g\\}_{g}\\right),\\qquad \\delta_g = \\phi\\big(A(S)\\big) - \\phi\\big(A(S\\setminus\\{g\\})\\big)",
+      "description": "Alignment metric: the within-slide Spearman rho between the learned leave-soft-out score and the oracle leave-one-out logit marginal delta_g on the aggregated slide prediction phi; the load-bearing falsification measurement.",
+      "description_zh": "对齐指标：学习得到的留出软边际得分与 oracle 留一外 logit 边际 delta_g 之间的滑片内 Spearman 秩相关；这是承载可证伪性判定的核心测量。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "Input is a slide's patches, passed through the frozen instance encoder and frozen group-Mamba to produce the group representations H, which are cached and reused everywhere. Starting from all groups active, the pipeline repeatedly: (i) builds the differentiable survivor-conditioned CSS aggregation `A(pi)` with re-normalization over the soft survivors, (ii) computes the leave-soft-out marginal score `s(pi)` in one pass via the closed-form identity, and (iii) applies an exact-budget differentiable top-k (Fast LapSum) to produce the next soft survivor mask, iterating r=2 times to a fixed point. The survivors are aggregated into the slide representation, a classifier consumes it, and the task gradient flows from the loss through the top-k and the score into the aggregation weights — jointly optimizing selection and classifier. At inference the same refinement runs with hard top-k, yielding the 5-fold slide-level AUROC, and the oracle audit plus falsification interventions measure the score-to-oracle alignment.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Freeze the encoder and cache group representations",
+        "what_changes": "Freeze the instance encoder and group-Mamba; per slide extract the cached group representations `H = {h_g in R^512}` and initialize the trainable CSS per-group weight layer `w(pi)`.",
+        "why_this_step": "Grounds the selection operator on a fixed, reusable representation space so the differentiable selection operator is the only moving part, isolating the mechanism from representation drift.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Slide patches (frozen encoder)",
+        "output": "Cached per-slide group representations H and trainable weights w(pi)"
+      },
+      {
+        "step_id": "S2",
+        "title": "Build the survivor-conditioned CSS aggregation",
+        "what_changes": "Implement the differentiable aggregation `mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi)`, re-normalizing weights over the soft survivors; this is the structural encoding of the CSS re-normalize-over-survivors property.",
+        "why_this_step": "Makes the aggregation a function of the joint survivor configuration, which is the exact property the Phase-1 bottleneck identifies as invisible to per-unit scoring.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "H, soft survivor mask pi",
+        "output": "Survivor-conditioned mean `mu(pi) in R^d` and re-normalized weights `w(pi) in R^G`"
+      },
+      {
+        "step_id": "S3",
+        "title": "Derive the leave-soft-out marginal score in one pass",
+        "what_changes": "Compute `s_g = ||mu(pi) - mu(pi_{-g})||_2` through the closed-form identity `s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g)` with `S = sum_g pi_g w_g`, avoiding G separate forward passes.",
+        "why_this_step": "Produces the load-bearing variable of the whole claim — the joint-dependence score — at a cost that makes survivor-conditioned scoring affordable, removing the missing-measurement reason prior work stopped.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "`w(pi)`, `mu(pi)`, H",
+        "output": "Marginal score vector `s in R^G`"
+      },
+      {
+        "step_id": "S4",
+        "title": "Select via an exact-budget differentiable top-k",
+        "what_changes": "Apply `pi' = TopK_tau(s(pi))` with Fast LapSum (fallback DFTopK or Gumbel-Softmax), budget k and temperature tau, relaxing the discrete survivor-subset search into a differentiable mask.",
+        "why_this_step": "Instantiates the relax-discrete-search-to-continuous move (C22): gradient flow through an exact-budget operator replaces the greedy or prior-fixed choice that characterized the closest neighbors.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Score vector s, budget k, temperature tau",
+        "output": "Soft survivor mask `pi' in [0,1]^G`"
+      },
+      {
+        "step_id": "S5",
+        "title": "Refine the survivor set to a fixed point",
+        "what_changes": "Iterate steps S2-S4 for r=2 refinements starting from `pi_0 = 1` (all groups active) so the score reflects the actual survivors; dropped groups have zero score and cannot re-enter (monotone contraction).",
+        "why_this_step": "Makes the score self-referential — a function of the selection it produces — which is the structural distinction of survivor-conditioning versus fixed priors or independently scored units.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Soft mask pi_t from the previous iteration",
+        "output": "Refined soft survivor mask pi_T"
+      },
+      {
+        "step_id": "S6",
+        "title": "Jointly optimize through the selection",
+        "what_changes": "Aggregate the survivors `a = A(pi_T)`, classify via C(a), and minimize `L = CE(C(A(pi_T)), y) + lambda_budget * max(0, sum_g pi_T,g - k)^2`; backpropagate through the top-k, through s, into the aggregation and classifier weights.",
+        "why_this_step": "Closes the loop that prior work left open: the task gradient flows through the selection itself, so the chosen groups, the aggregated representation, and the predicted logit are solutions of one optimization with no separate predictor.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "H, slide label y",
+        "output": "Updated aggregation and classifier parameters"
+      },
+      {
+        "step_id": "S7",
+        "title": "Infer with hard top-k over survivors",
+        "what_changes": "Run the same r=2 refinement with hard top-k (tau to 0), deterministically picking the k largest scores (ties by group index), then aggregate and classify; no extra forward passes.",
+        "why_this_step": "Keeps training and inference consistent (the fixed point is shared), so the training-time jointness is what is measured at evaluation.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "H (per slide)",
+        "output": "Slide-level prediction; 5-fold AUROC for the joint router"
+      },
+      {
+        "step_id": "S8",
+        "title": "Audit with oracle leave-one-out marginals",
+        "what_changes": "Compute per-slide oracle leave-one-group-out logit marginals `delta_g = phi(A(S)) - phi(A(S \\ {g}))` on the trained classifier, plus the within-slide Spearman rho between `s_g` and the oracle marginals.",
+        "why_this_step": "Supplies the direct alignment measurement that converts the surrogate-fidelity premise (P2) from an unverifiable claim into a falsifiable per-slide quantity.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Trained model, H per slide",
+        "output": "Per-slide oracle marginals and within-slide Spearman rho"
+      },
+      {
+        "step_id": "S9",
+        "title": "Run falsification interventions on the score",
+        "what_changes": "On the frozen trained model, intervene on the score source: randomize `s_g` within each slide (negative control), replace `s_g` with the true oracle marginals (positive control), and route by a per-unit content-statistic top-k (isolation baseline), reporting AUROC for each.",
+        "why_this_step": "Turns the jointness claim into a mechanism distinguisher: if the learned score's alignment is load-bearing, randomizing it collapses AUROC toward the random-k/per-unit region while the oracle-replace control bounds the recoverable headroom near the measured upper bound.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Frozen trained model, each score source",
+        "output": "Control AUROC values and rho under intervention"
+      }
+    ],
+    "design_reasoning_echo": "The design rests on a short premise ledger rather than a mechanism stack. The central structural choice is that the score is self-referential: the leave-soft-out marginal `s_g(pi)` depends on the survivor set it produces, because the CSS aggregation re-normalizes over the current soft survivors — which is precisely why per-unit scoring (the failed surrogate, rho~0.079) and fixed-prior selection (GCE-MIL) both miss the joint signal, and why a separately-trained LOO-marginal predictor is structurally disallowed (it re-opens the per-group information bottleneck). The pipeline keeps the aggregation as the single central object: a one-pass closed-form identity makes the marginal affordable, an exact-budget differentiable top-k makes the relaxation stable at group scale, and r=2 refinement guarantees a monotone fixed point that training and inference share. The honest caveat, preserved in the falsification design, is that `s_g` is an unsigned feature-space marginal targeting the magnitude of the signed logit marginal, so surrogate fidelity is an empirical bet (premise P2), not a constructed guarantee — the within-slide Spearman rho makes that bet measurable."
+  },
+  "plain_motivation_en": "The setting is multiple instance learning (MIL) on whole-slide images (WSI) — digital pathology's standard framing, where one slide is one 'bag' made of many smaller patches and the slide-level label is the only supervision. We use a hierarchical version: patches are first grouped into units called groups, and a cross-group aggregator combines the groups' representations into the final slide prediction. The crucial point is that this combination is not a plain average over independent pieces. The aggregator (called the CSS aggregator, the model's cross-group aggregation step) re-normalizes its per-group weights over the current set of surviving groups, so removing one group redistributes that group's weight among the survivors and shifts the whole slide representation. Consequently, a group's marginal importance — how much removing it changes the prediction — is a property of the joint configuration of the groups that remain, not a fixed label attached to the group's own content.\n\nThis matters because any router that scores groups from their isolated content statistics cannot see this joint signal. The consequences are already measured in our setting: an entropy-based router is anti-aligned with the groups an oracle would keep — within-slide Spearman ρ = -0.257, negative on 69.6% of slides; a separately trained surrogate that only sees frozen per-group statistics is nearly uninformative (ρ ≈ 0.079); and yet an oracle that removes groups jointly raises slide-level AUROC (area under the receiver operating characteristic curve) by +0.025, from 0.9266 with random-k selection to 0.9432. Real headroom exists, but it lives in a signal that isolated per-group statistics never contain.\n\nThe closest prior work stops just short of this. GCE-MIL makes selection trainable but pins it to a fixed submodular coverage prior over frozen anchors; Learnable Token Sparsification makes top-k differentiable but scores each token independently; DeCo-MIL computes group-level counterfactual marginals but with a frozen judge. None of them reads the selection signal from the learned aggregator's own re-normalization over survivors.\n\nThe gap is closable now for three converging reasons. First, the operator machinery has matured: Fast LapSum provides an exact-budget differentiable top-k at million scale, and a closed-form leave-soft-out identity computes a group's marginal in one forward pass instead of one forward pass per group. Second, recent neighbors independently converged on the survivor-conditioning intuition — Stepwise Token Selection conditions on previously selected units, HFS argues that set-level selection is inherently interaction-dependent yet encodes it as a separately-parameterized query-conditioned set objective, DeCo-MIL computes group-level marginals — but all stop short of deriving the marginal from the learned aggregation in one pass. Third, the leave-one-out oracle audit supplies a direct, per-slide diagnostic (within-slide Spearman ρ) that turns surrogate fidelity from an unverifiable claim into a falsifiable measurement.\n\nThe constructive move is to treat group selection as continuous optimization of a survivor-conditioned set function, where the set function is not hand-designed but is the aggregator's own leave-soft-out marginal. Because that marginal has a closed form, selection becomes end-to-end differentiable and is optimized jointly with the classifier: the task gradient flows from the loss through the selection into the aggregation, with no separate predictor. When the gap closes, joint dependence stops being a reason routers fail and becomes a closed-form readout available to any re-normalizing aggregator — GCE-MIL's faithful-evidence objective becomes reachable without a frozen coverage prior, and BagShift's deployment concern (that group selection changes the evidence a fixed MIL sees) becomes something that is trained rather than measured afterwards.",
+  "plain_motivation_zh": "我们要处理的设置是数字病理中的多实例学习（MIL，Multiple Instance Learning）在全切片图像（WSI，whole-slide image）上的应用：一张切片被视为一个由许多小块（patch）组成的'包'，而训练时只有切片级的标签可用。我们使用分层版本：先把小块聚成若干单元，称为组，再用一个跨组聚合器把各组的表示合并成最终的切片预测。关键之处在于，这个合并并不是对独立单元的简单平均。聚合器（称为 CSS 聚合器，即模型的跨组聚合步骤）会把每组权重在'当前存活组'上重新归一化，所以一旦删掉一个组，它的权重会被重新分配给剩下的组，整张切片的表示也随之改变。因此，一个组的边际重要性——删掉它对预测的影响有多大——取决于'剩下哪些组'这一联合配置，而不是该组自身内容的固有属性。\n\n这一点之所以重要，是因为任何只根据单个组的内容统计来打分的路由器（router）都看不到这种联合信号。后果在我们这套设置里已经被实测出来：基于熵（entropy）的路由器与 oracle（留一法）想保留的组反相关——滑片内 Spearman ρ = -0.257，69.6% 的滑片上为负；一个只使用冻结逐组统计、单独训练的替代模型几乎无信息量（ρ ≈ 0.079）；而联合删除组的 oracle 可以把滑片级 AUROC（受试者工作特征曲线下面积）提升 +0.025，从随机选 k 组的 0.9266 升到 0.9432。确实存在可拿回的收益（headroom），但它藏在孤立的逐组统计永远看不到的信号里。\n\n最接近的前人工作都在这一堵墙前停住：GCE-MIL 让选择可训练，却把它固定在一个基于冻结锚点的子模覆盖先验（submodular coverage prior）上；Learnable Token Sparsification 让 top-k 可微，却逐 token 独立打分；DeCo-MIL 计算组级反事实边际，却使用冻结的评判器（judge）。没有一篇从学习到的聚合器'对存活者的重新归一化'中读取选择信号。\n\n现在这个缺口之所以可以补上，有三个原因汇聚。第一，算子工具已经成熟：Fast LapSum 提供百万规模下精确预算的可微 top-k，而一个封闭的'留出软（leave-soft-out）'恒等式让我们一次前向就能算出一个组的边际，而不是每组都要单独一次前向。第二，最近的邻居们从不同方向收敛到'存活者条件化'这一直觉——Stepwise Token Selection 会依据先前选中的单元做条件化，HFS 主张集合级选择本质上依赖单元间的相互作用、却把它编码成单独参数化的查询条件化集合目标，DeCo-MIL 计算组级边际——但它们都止步于从学习到的聚合中一步导出边际。第三，留一法 oracle 审计提供了直接的、逐滑片的诊断（滑片内 Spearman ρ），把'替代模型有多准'从无法验证的说法变成可证伪的测量。\n\n我们的构造性做法是把组选择当作对'存活者条件化集合函数'的连续优化，而这个集合函数不是手工设计的，正是聚合器自身的留出软边际。由于该边际有封闭形式，选择可以端到端可微，并与分类器联合优化：任务梯度从损失流出，穿过选择算子，进入聚合器——不需要单独的预测器。当这一缺口闭合时，联合依赖不再是路由器失败的原因，而变成任何重新归一化聚合器都可直接读出的量：GCE-MIL 的'忠实证据'目标无需冻结的先验即可达成；BagShift 提出的部署问题——组选择会改变固定 MIL 所见到的证据——也从事后的测量变成了可以被训练的东西。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Freeze the patch-level (instance) encoder and the group-level Mamba model. For each slide, extract the group representations `H = {h_g in R^512}` once and cache them; initialize the trainable per-group weight layer `w(pi)` of the CSS aggregator.",
+      "why_this_makes_sense": "It fixes the representation space so the differentiable selection operator is the only thing that moves during training, isolating the new mechanism from representation drift and making the operator reusable across experiments."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Build the survivor-conditioned CSS aggregation. For the current soft survivor mask pi, compute the weighted mean mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi), where the per-group weights `w_g(pi)` are re-normalized over the currently surviving groups.",
+      "why_this_makes_sense": "It makes the aggregation a function of the joint survivor configuration — exactly the property that per-unit scoring cannot see, which is the gap the method targets."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "Compute each group's leave-soft-out marginal score `s_g` in one forward pass using the closed-form identity `s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g)` with `S = sum_g pi_g w_g`; this reproduces the distance-based marginal without running one forward pass per removed group.",
+      "why_this_makes_sense": "It produces the load-bearing variable of the whole claim — a score that depends on which other groups survive — at a cost that makes survivor-conditioned scoring affordable."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Apply an exact-budget differentiable top-k, `pi' = TopK_tau(s(pi))`, implemented with Fast LapSum (DFTopK or Gumbel-Softmax as fallbacks) under budget k and temperature tau, turning the discrete search over which k groups survive into a differentiable soft mask.",
+      "why_this_makes_sense": "It converts the discrete selection into a continuous operation so gradients can flow through the choice, replacing the greedy or fixed-prior selection used by the closest prior work."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Repeat steps S2-S4 for r=2 refinements, starting from pi_0 = 1 (all groups active). The refinement is a monotone contraction: a group dropped to zero score cannot re-enter.",
+      "why_this_makes_sense": "It makes the score self-referential — the score depends on the survivor set it produces — which is what distinguishes survivor-conditioning from fixed priors or independently scored units."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Aggregate the survivors into the slide representation a = A(pi_T), pass it through the classifier C, and minimize the loss L = CE(C(A(pi_T)), y) + lambda_b * max(0, sum_g pi_{T,g} - k)^2. Backpropagate from the loss through the top-k and the score into the aggregation and classifier weights.",
+      "why_this_makes_sense": "It closes the loop earlier work left open: the task gradient flows through the selection itself, so the chosen groups, the aggregated representation, and the prediction are optimized together with no separate predictor."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "At inference, run the same r=2 refinement but with hard top-k (temperature tau to 0), deterministically keeping the k largest scores (ties broken by group index), then aggregate and classify — no extra forward passes.",
+      "why_this_makes_sense": "It keeps training and inference consistent — both share the same fixed point — so the jointness seen in training is what is actually measured at evaluation."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "On the trained model, compute per-slide oracle leave-one-group-out logit marginals delta_g = phi(A(S)) - phi(A(S\\{g})) and the within-slide Spearman rho between the learned scores `s_g` and these oracle marginals.",
+      "why_this_makes_sense": "It supplies a direct alignment measurement that turns the premise that the score is a faithful surrogate from an unverifiable claim into a falsifiable, per-slide quantity."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "On the frozen trained model, intervene on the score source: randomize `s_g` within each slide (negative control), replace `s_g` with the true oracle marginals (positive control), and route by a per-group content-statistic top-k (isolation baseline); report AUROC for each.",
+      "why_this_makes_sense": "It turns the jointness claim into a mechanism test: if the learned score's alignment is load-bearing, randomizing it should collapse AUROC toward the random/per-unit region, while the oracle-replace control bounds the recoverable headroom near the measured upper bound."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "冻结 patch 级（实例）编码器和组级 Mamba 模型。对每张滑片，一次性提取并缓存组表示 `H = {h_g in R^512}`；初始化 CSS 聚合器中可训练的逐组权重层 `w(pi)`。",
+      "why_this_makes_sense": "固定表示空间，使可微选择算子成为训练中唯一变化的部分，从而把新机制与表示漂移隔离开，也让算子可以跨实验复用。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "构建存活者条件化的 CSS 聚合。对当前软存活掩码 pi，计算加权均值 mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi)，其中逐组权重 `w_g(pi)` 在当前存活组上重新归一化。",
+      "why_this_makes_sense": "让聚合成为'哪些组存活'这一联合配置的函数——这正是逐单元打分永远看不到的性质，也是本方法要补上的缺口。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "用封闭恒等式一次前向算出每个组的留出软边际得分 `s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g)`，其中 `S = sum_g pi_g w_g`；这等价于基于距离的边际，但不需要为每个被删的组单独跑一次前向。",
+      "why_this_makes_sense": "它产生了整个主张的承重变量——一个依赖'哪些其他组存活'的得分——而且代价低到让存活者条件化打分变得可行。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "用精确预算的可微 top-k 做选择：`pi' = TopK_tau(s(pi))`，用 Fast LapSum 实现（备选 DFTopK 或 Gumbel-Softmax），预算为 k、温度为 tau，把'保留哪 k 个组'这个离散搜索松弛成可微的软掩码。",
+      "why_this_makes_sense": "把离散选择变成连续操作，使梯度可以穿过选择本身流动，替代最接近的前人工作中贪心或固定先验式的选择。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "从 pi_0 = 1（所有组都活跃）出发，把步骤 S2-S4 迭代 r=2 轮。该迭代是单调收缩：一个被丢弃、得分为零的组无法重新进入。",
+      "why_this_makes_sense": "让得分自指——得分取决于它所产生的存活集——这正是存活者条件化区别于固定先验或独立打分单元之处。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "把存活者聚合为滑片表示 a = A(pi_T)，送入分类器 C，最小化损失 L = CE(C(A(pi_T)), y) + lambda_b * max(0, sum_g pi_{T,g} - k)^2。从损失出发，穿过 top-k、穿过得分，把梯度回传到聚合器和分类器的权重。",
+      "why_this_makes_sense": "它关闭了前作留下的环：任务梯度穿过选择本身流动，因此被选中的组、聚合后的表示和预测结果是同一个优化过程的解，不需要单独的预测器。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "推理时跑同样的 r=2 迭代，但用硬 top-k（温度 tau 趋于 0），确定性地保留得分最大的 k 个组（并列按组索引打破），然后聚合并分类——不需要额外前向。",
+      "why_this_makes_sense": "让训练和推理一致——两者共享同一个不动点——因此训练时的联合性正是评估时实际测到的东西。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "在训练好的模型上，计算逐滑片的 oracle 留一组外 logit 边际 delta_g = phi(A(S)) - phi(A(S\\{g}))，以及学习得分 `s_g` 与这些 oracle 边际之间的滑片内 Spearman rho。",
+      "why_this_makes_sense": "它提供了直接的对齐测量，把'得分是忠实替代'这一前提从无法验证的说法变成可证伪的逐滑片数量。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "在冻结的训练好的模型上干预得分来源：在每张滑片内随机化 `s_g`（负对照），用真实 oracle 边际替换 `s_g`（正对照），并用逐组内容统计的 top-k 路由（隔离基线）；报告各自的 AUROC。",
+      "why_this_makes_sense": "把联合性主张变成机制检验：如果学习得分的对齐是承重的，随机化它应使 AUROC 回落到随机/逐单元区间，而 oracle 替换的正对照把可拿回的收益上界定在实测上界附近。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "Background",
+      "purpose_oneline": "Pre-existing setup the contribution is built on: the frozen instance encoder and group-Mamba that produce cached per-slide group representations `H`, plus initialization of the trainable per-group weight layer `w(pi)`.",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "purpose_oneline": "The contribution's core score: the survivor-conditioned CSS aggregation and the one-pass closed-form leave-soft-out marginal `s_g` that makes the score depend on which groups survive.",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "purpose_oneline": "The selection operator: an exact-budget differentiable top-k (Fast LapSum, with DFTopK/Gumbel-Softmax fallbacks) and r=2 fixed-point refinement that makes the score self-referential.",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "purpose_oneline": "Training and inference: jointly optimizing selection and classifier by gradient flow through the top-k and score, then evaluating with hard top-k at inference on the shared fixed point.",
+      "step_ids": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "module_id": "M4_validation",
+      "purpose_oneline": "Validation apparatus: the oracle leave-one-out audit measuring score-to-oracle alignment (within-slide Spearman rho) and the score-source intervention controls (randomize / oracle-replace / isolation baseline).",
+      "step_ids": [
+        "S8",
+        "S9"
+      ]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "Background",
+      "purpose_oneline": "贡献所依托的既有设置：冻结的实例编码器与组级 Mamba 产生并缓存逐滑片组表示 `H`，以及初始化可训练的逐组权重层 `w(pi)`。",
+      "step_ids": [
+        "S1"
+      ]
+    },
+    {
+      "module_id": "M1",
+      "purpose_oneline": "贡献的核心得分：存活者条件化的 CSS 聚合，以及用封闭恒等式一次前向算出的留出软边际 `s_g`，使得分依赖于'哪些组存活'。",
+      "step_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "module_id": "M2",
+      "purpose_oneline": "选择算子：精确预算的可微 top-k（Fast LapSum，备选 DFTopK/Gumbel-Softmax），以及 r=2 迭代到自指不动点的细化。",
+      "step_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "purpose_oneline": "训练与推理：通过梯度流穿过 top-k 与得分来联合优化选择与分类器；推理时在共享不动点上用硬 top-k 评估。",
+      "step_ids": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "module_id": "M4_validation",
+      "purpose_oneline": "验证装置：oracle 留一法审计，测量得分与 oracle 的对齐（滑片内 Spearman rho），以及对得分来源的干预对照（随机化 / oracle 替换 / 隔离基线）。",
+      "step_ids": [
+        "S8",
+        "S9"
+      ]
+    }
+  ],
+  "falsification_prediction": "The minimal experiment runs on the user's GMMamba setup (5-fold, slide-level, single RTX 4090): train with the differentiable joint selection operator (Fast LapSum top-k over leave-soft-out marginals, k=3) and on the same folds train (i) a per-unit differentiable top-k over isolated content stats and (ii) the AHGR entropy router, comparing slide-level AUROC. If the candidate works, the within-slide Spearman rho between router score and oracle LOO-marginal flips from the user-measured anti-aligned rho=-0.257 (entropy) and near-zero rho~0.079 (surrogate) to strongly positive, and slide-level AUROC at k=3 rises above the user-measured random-k level (0.9266) toward the user-measured oracle LOO upper bound (0.9432). The load-bearing variable is the leave-soft-out marginal score s_g(pi): the single quantity whose joint-dependence carries the mechanism claim. Negative control: randomize s_g within each slide (permute the scores) and re-run — the predicted effect is that downstream slide-level AUROC falls back toward the random-k/per-unit region (measured 0.9266 / surrogate-retrain 0.871), i.e. the control's predicted effect is the downstream task metric, not the score's own alignment (anti-tautology guard: 'intervene on X -> X becomes 0' only tests a definition). Oracle-replace positive control: feed the oracle LOO marginals as s_g (full-observation oracle) — it must bound the headroom near the measured 0.9432, converting the falsifier into a constructive identification of the recoverable gap.",
+  "compute_budget": "~5-9 GPU-days on the user's single RTX 4090 (24GB-class): 5-fold GMMamba re-training with the joint selection operator (0.8-1.5 GPU-day per fold), plus the one-time oracle audit and control runs (~1 GPU-day); no paid-API dollars. Calibration: method on a small benchmark, 5-40 GPU-days -> comfortable, comfortably inside the user's ~2-week window.",
+  "almost_prior_paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "almost_prior_venue_year": "arXiv 2026-05",
+  "what_step_was_missed": "GCE-MIL couples the selector to a fixed submodular noisy-OR coverage prior over frozen anchors and never reads the selection signal from the true learned aggregation conditioned on the surviving set; the missing step is defining the score as the differentiable leave-soft-out marginal of the survivor-conditioned aggregation and letting the task gradient flow from the loss through the selection into the aggregation — the property that makes selection joint and jointly-optimized rather than prior-fixed.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "feasible",
+      "rationale": "GPU line ≈ 9 vs 150 GPU-day (6%) → feasible. Overall (worse line) → feasible."
+    },
+    "data": {
+      "verdict": "feasible",
+      "rationale": "The required data is the user's WSI benchmark on the existing GMMamba 5-fold slide-level setup (already in hand); a public substitute such as CAMELYON16 is available if an external reproducibility release is needed."
+    },
+    "theoretical": {
+      "verdict": "feasible",
+      "rationale": "The only theoretical ingredient is the one-pass closed-form leave-soft-out identity, an elementary derivation; the load-bearing premise P2 (marginal fidelity) is an empirical falsification target, so no unproven theorem is a prerequisite."
+    },
+    "engineering": {
+      "verdict": "feasible",
+      "rationale": "The differentiable top-k exists (Fast LapSum exact-budget; DFTopK/Gumbel fallback) and the closed-form marginal is a few tensor operations on the existing CSS aggregation, so the binding cost is wiring the operator into the user's GMMamba pipeline on a single RTX 4090."
+    },
+    "falsification": {
+      "verdict": "feasible",
+      "rationale": "The negative control (randomize `s_g` per slide), positive control (oracle-replace `s_g`), and per-unit isolation baseline all run on the frozen trained model with the existing oracle machinery, and the within-slide rho is directly computable per slide."
+    },
+    "overall": "feasible"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+      "venue_year": "arXiv 2026-05",
+      "delta": "GCE-MIL couples a trainable continuous selector to a FIXED submodular noisy-OR coverage utility over frozen semantic anchors (recovery by marginal-guided repair), so the interaction defining evidence value is a frozen prior; we derive the selection signal as the leave-soft-out marginal of the survivor-conditioned CSS aggregation itself, so the interaction is the learned classifier's own re-normalization and the selection is jointly optimized via gradient flow through the aggregation."
+    },
+    {
+      "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+      "venue_year": "arXiv 2026-06",
+      "delta": "Learnable Token Sparsification makes Soft Top-K differentiable (VP noise gate + denoiser) but its Scorer scores each token INDEPENDENTLY, so no cross-unit interaction enters the score; we make the score a function of the joint surviving set (each group's marginal under re-normalization over the current survivors) at GROUP level in a hierarchical Mamba MIL, which is exactly the regime where the CSS re-normalization makes jointness load-bearing."
+    },
+    {
+      "paper_id": "arxiv:2608.14719v1",
+      "venue_year": "arXiv 2026-08",
+      "delta": "DeCo-MIL computes group-level counterfactual marginal contributions by replacing a morphology anchor with a matched normal prototype using a frozen judge, so the counterfactual signal is offline and frozen; we compute the marginal ONLINE inside the differentiable forward graph (leave-soft-out, gradient flows through the selection into the aggregation), so the selection co-adapts with the classifier instead of being fixed by a frozen counterfactual judge."
+    },
+    {
+      "paper_id": "semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+      "venue_year": "",
+      "delta": "HFS proposes a holistic query-aware set-quality objective that makes selection a differentiable function of the joint frame configuration, but the score is conditioned on an SLM query vector in the video domain and the jointness is encoded as a generic separately-parameterized set-level differentiable objective; we derive the selection signal as the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation itself (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share), so the jointness is a structural property of the aggregation's re-normalization over survivors at group level in hierarchical Mamba MIL rather than a separately parameterized set-quality objective."
+    },
+    {
+      "paper_id": "semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75",
+      "venue_year": "",
+      "delta": "Stepwise Token Selection conditions each selection decision on previously selected tokens, creating a sequential survivor-dependence analogous to our group-level survivor-conditioning, but the conditioning is autoregressive (each decision sees the selected set so far) and operates at token level in a transformer requiring sequential forward passes; we compute the marginal in closed form from the survivor-conditioned CSS aggregation in one forward pass (no sequential decisions, no separate per-group forwards), and the conditioning is at group level in the hierarchical Mamba MIL regime where the CSS re-normalization makes jointness load-bearing."
+    },
+    {
+      "paper_id": "semanticscholar:747098e079efd3a40426ea170968c0b52ed66837",
+      "venue_year": "",
+      "delta": "GroupFS discovers and selects groups jointly via a learnable group assignment and differentiable selection, but the jointness is in the discovery-clustering step (which groups emerge) rather than in the selection mechanism itself, which scores each group from its isolated content statistics; we make the selection score itself a function of the joint surviving set by deriving it from the survivor-conditioned CSS aggregation, so the group interaction is encoded in the marginal via the closed-form leave-soft-out identity rather than only in the upstream grouping."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d (collision_hits). HFS: Holistic Query-Aware Frame Selection explicitly argues that 'key frame selection is essentially a set-level optimization problem: the quality of the selected subset depends on the interactions among frames, rather than the score of any single frame' and then ships an end-to-end trainable, task-adaptive framework with an explicit differentiable set-quality objective — i.e., it already demonstrates, in the video domain, exactly the candidate's two headline claims: per-unit scoring is insufficient, and the selection must be a differentiable function of the joint configuration jointly optimized with the downstream task. The candidate's jointness + joint-optimization claim is therefore subsumed at the generic level; what remains standing is only the specific score construction — the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share) — and its deployment at group level in hierarchical Mamba MIL. Same-family reinforcement comes from Stepwise Token Selection (semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75, which conditions each selection decision on previously selected units — a survivor-conditioning analogue), GroupFS (semanticscholar:747098e079efd3a40426ea170968c0b52ed66837, group-level joint discovery + selection), and the alias channel (Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection, arxiv:2210.11033v1, 2022; PrunePert perturbed top-k pruning), confirming that 'differentiable subset selection' is a mature lineage — a reviewer who knows HFS will not find the jointness hook surprising and will ask what the survivor-conditioned CSS score adds beyond a set-level differentiable objective.",
+      "severity": "non_blocking",
+      "response": "The defense anchors in the candidate's `differentiation_from_lit` delta against HFS: the contribution is not the generic claim that jointness matters, but the specific score construction — the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share), which is a structural property of the aggregation's re-normalization rather than a separately-parameterized set-level objective as in HFS. The Phase 3.2 `verdict_rationale` already re-anchored the contribution on exactly this closed-form marginal, so HFS subsumes the generic jointness-and-joint-optimization hook but not the derived identity nor its group-level deployment in hierarchical Mamba MIL.",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): The retrieved pool covered the differentiable-subset-selection lineage (neural submodular, perturbed top-k, greedy submodular family) but did not surface the older amortized per-instance feature-selection family, nor differentiable marginal-contribution (leave-one-out / Shapley-value-style) attribution used as a selector. Before investing, run a scoop-check on: 'amortized instance-wise differentiable feature/variable selection jointly optimized with a classifier (L2X/INVASE lineage, per-instance gating)' and 'differentiable leave-one-out / marginal-contribution scoring as a learned subset selector' — two vocabulary families the candidate's leave-soft-out score could be described as. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "A scoop-check on the named families (amortized instance-wise differentiable feature selection, and differentiable leave-one-out / marginal-contribution scoring as a learned subset selector) must establish that none computes the selection score as the closed-form leave-soft-out marginal of the learned re-normalizing aggregation itself — self-referential, with the task gradient flowing through the top-k into the aggregation at group level in hierarchical Mamba MIL; this specific delta, not generic per-instance gating, is what the candidate's novelty rests on, and the check has not yet been run.",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 1 (C22 (Relax Discrete Search to Continuous)): Single-run results on toy-scale benchmarks let reviewers dismiss genuine gains as unverified — multi-seed, at-scale validation is the price of entry at a top venue.; Failing to position against the closest amortization, transfer, and compression neighbors leaves the practical advantage unproven, which is fatal even when the core idea is novel.",
+      "severity": "non_blocking",
+      "response": "The multi-fold, per-slide i.i.d. oracle audit in the candidate's `falsification_prediction` provides the at-scale validation price of entry (all five folds on the user's benchmark, not a toy-scale single run), and `differentiation_from_lit` positions against the closest amortization (per-unit scoring), transfer (query-conditioned), and compression (top-k sparsification) neighbors. The response to the borderline reject-check is that the mechanism's load-bearing quantity, the leave-soft-out marginal `s_g`, is measured directly via oracle alignment rather than inferred from downstream gains alone.",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 41,
+    "pattern_distribution": [
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 12,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 7,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 7,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 5,
+        "share": 0.12,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 4,
+        "share": 0.1,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 4,
+        "share": 0.1,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 3,
+        "share": 0.07,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 2,
+        "share": 0.05,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C22 (Relax Discrete Search to Continuous)",
+        "saturation_in_domain": "mid_frequency"
+      }
+    ],
+    "position_note": "The candidate instantiates the domain's most-used pattern (relax_discrete_search_to_continuous, 12/41 papers, 0.29 share, mid-frequency band), grounding it in the CSS re-normalization's structural identity at group level, whereas the same-band relaxations it sits beside relax per-token or per-frame selection without a survivor-conditioned marginal."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 52,
+      "n_phase0_on_topic": 42,
+      "n_phase0_outside_taxonomy": 10,
+      "n_phase3_collision": 170
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "openalex:W4404427871",
+            "title": "A moment-based pooling approach in convolutional neural networks for breast cancer histopathology image classification",
+            "venue_year": "Neural Computing and Applications 2024",
+            "bottleneck_targeted": "Pooling operators in CNNs for histopathology classification"
+          },
+          {
+            "paper_id": "openalex:W4406887898",
+            "title": "Km-Unet Kan Mamba Unet for Medical Image Segmentation",
+            "venue_year": "SSRN Electronic Journal 2025",
+            "bottleneck_targeted": "Medical image segmentation efficiency/quality"
+          },
+          {
+            "paper_id": "openalex:W4406497480",
+            "title": "D-Net: Dynamic Large Kernel with Dynamic Feature Fusion for Volumetric Medical Image Segmentation",
+            "venue_year": "SSRN Electronic Journal 2025",
+            "bottleneck_targeted": "Volumetric medical image segmentation"
+          },
+          {
+            "paper_id": "openalex:W4406321370",
+            "title": "Focus Your Attention: Multiple Instance Learning With Attention Modification for Whole Slide Pathological Image Classification",
+            "venue_year": "IEEE Transactions on Circuits and Systems for Video Technology 2025",
+            "bottleneck_targeted": "Weak supervision + imbalanced instance distribution cause inaccurate attention localization"
+          },
+          {
+            "paper_id": "openalex:W7104031300",
+            "title": "SSR-Mam2MIL: Spatial sequence reordering Mamba2 based multiple instance learning for computational pathology",
+            "venue_year": "Biomedical Signal Processing and Control 2025",
+            "bottleneck_targeted": "Long-sequence MIL aggregation in computational pathology"
+          },
+          {
+            "paper_id": "arxiv:2603.15774v1",
+            "title": "Domain Adaptation Without the Compute Burden for Efficient Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Pre-trained extractors lack task-specificity; in-domain pre-training is computationally expensive"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "pattern_name": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e1c4c02e22b2bb21cfe100667c3969a05e5fa6fe",
+            "title": "How Effective Can Dropout Be in Multiple Instance Learning ?",
+            "venue_year": "International Conference on Machine Learning 2025",
+            "bottleneck_targeted": "Two-stage MIL suffers noisy backbone features + weak supervision; standard dropout unexplored"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "pattern_name": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.12100v1",
+            "title": "PC-MIL: Decoupling Feature Resolution from Supervision Scale in Whole-Slide Learning",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Slide-level MIL underconstrained; supervision scale mismatches clinical mm-scale reasoning"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, controlled_diagnostic_design, relax_discrete_search_to_continuous",
+        "pattern_name": "assumption_audit_and_pivot, controlled_diagnostic_design, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+            "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "Attention-as-evidence assumption conflates classification with evidence selection; continuous attention scores disagree with discrete subsets at inference"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, relax_discrete_search_to_continuous",
+        "pattern_name": "assumption_audit_and_pivot, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.20044v1",
+            "title": "End-to-end Early Classification of Time Series in Non-Stationary Environments",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "ECTS assumes stationarity and separable classification/triggering designs; poor drift adaptation"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "pattern_name": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.15970v1",
+            "title": "BagShift: Measuring How Patch Selection Changes the Evidence Seen by Whole-Slide MIL",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Patch count specifies computation, not evidence; deployment selectors alter evidence seen by fixed MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "pattern_name": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.09953v1",
+            "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Slide-level labels hide annotator disagreement; non-expert difficulty varies per slide"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.22066v1",
+            "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Exhaustive foundation-model inference on every tile is wasteful; attention concentrates on few regions"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.26809v1",
+            "title": "Dictionary-based Pathology Mining with Hard-instance-assisted Classifier Debiasing for Genetic Biomarker Prediction from WSIs",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Pathology-aware representation hard to build; many biomarker-irrelevant instances cause overfit"
+          },
+          {
+            "paper_id": "arxiv:2606.15554v2",
+            "title": "RaLMPH: Reliability-aware Learning for Multi-Pathologist Harmonization in Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Single gold-label assumption conflicts with inter-pathologist variability; global reliability estimates ill-suited to MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "pattern_name": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.14719v1",
+            "title": "DeCo-MIL: Debiased Counterfactual Reasoning for Long-Tailed Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Nested dual long-tail (inter-slide + intra-slide) biases MIL toward head classes"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, decompose_and_delegate, structural_prior_encoding",
+        "pattern_name": "heterogeneous_decomposition, decompose_and_delegate, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.07298v1",
+            "title": "Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Unconstrained softmax routing collapses MoE to near-single-pathway; imbalanced expert utilization"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.11607v1",
+            "title": "Topology-Aware Query Selection for Surgical Instrument Instance Segmentation",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Foreground masks may form incorrect instance sets; final selection is relational, variable-cardinality"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, relax_discrete_search_to_continuous",
+        "pattern_name": "reframe_as_solvable_object, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.07433v2",
+            "title": "Data Agent: Learning to Select Data via End-to-End Dynamic Optimization",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Data selection relies on handcrafted/static importance metrics; hard to scale across paradigms"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, structural_prior_encoding",
+        "pattern_name": "reframe_as_solvable_object, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.31100v1",
+            "title": "TaxoMIL: Taxonomy-Constrained Learning for Hierarchical Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Flat classification contradicts hierarchical coarse-to-fine clinical reasoning; VLM text generation hallucinates taxonomy"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "pattern_name": "Relax Discrete Search to Continuous",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a70ce7dde563051a11893e4a5f96a773e5ba297e",
+            "title": "Learning tree-based models with gradient descent",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Decision tree learning is combinatorial/non-differentiable; greedy CART gives locally optimal suboptimal structures"
+          },
+          {
+            "paper_id": "openalex:W4415311629",
+            "title": "One-Shot Neural Architecture Search with Network Similarity Directed Initialization for Pathological Image Classification",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Direct application of CV models to pathology neglects domain traits; one-shot NAS instability"
+          },
+          {
+            "paper_id": "arxiv:2608.06912v1",
+            "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Hard top-k blocks gradients; existing soft relaxations costly at million scale or break exact k mass"
+          },
+          {
+            "paper_id": "arxiv:2608.16689v1",
+            "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Instance-wise feature selection suffers information leakage and non-differentiability"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, architectural_operator_substitution",
+        "pattern_name": "relax_discrete_search_to_continuous, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47",
+            "title": "Differentiable Fast Top-K Selection for Large-Scale Recommendation",
+            "venue_year": "arXiv 2025-10",
+            "bottleneck_targeted": "Top-K operator non-differentiable; differentiable sorting-based relaxations introduce gradient conflicts and O(n log n) cost"
+          },
+          {
+            "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+            "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Excessive visual tokens in gigapixel WSIs; spatial downsampling/heuristic pruning discards scattered diagnostic evidence"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, assumption_audit_and_pivot",
+        "pattern_name": "relax_discrete_search_to_continuous, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.06676v1",
+            "title": "LKV: End-to-End Learning of Head-wise Budgets and Token Selection for LLM KV Cache Eviction",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "KV cache compression limited by heuristics for budgeting and selection"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, decompose_and_delegate",
+        "pattern_name": "relax_discrete_search_to_continuous, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:6c1096e0a179076dc1317bfb4506a277b30c5ef0",
+            "title": "TSPO: Temporal Sampling Policy Optimization for Long-form Video Language Understanding",
+            "venue_year": "AAAI Conference on Artificial Intelligence 2025",
+            "bottleneck_targeted": "Sparse frame sampling for Video-MLLMs is unsupervised and non-differentiable"
+          },
+          {
+            "paper_id": "arxiv:2606.31413v2",
+            "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Soft weighted composition of frozen LoRA experts changes unit-scale additive updates; soft mixtures concentrate mass on one expert"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "openalex:W4412722182",
+            "title": "Using Variational Autoencoders for Out of Distribution Detection in Histological Multiple Instance Learning",
+            "venue_year": "IEEE Access 2025",
+            "bottleneck_targeted": "MIL deployment requires detecting unseen tissues/artifacts (OOD)"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, decompose_and_delegate",
+        "pattern_name": "self_supervised_signal_engineering, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.06864v1",
+            "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "High-resolution patch extraction/encoding is costly; low-mag global cues missed"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "openalex:W4403780638",
+            "title": "SAM-MIL: A Spatial Contextual Aware Multiple Instance Learning Approach for Whole Slide Image Classification",
+            "venue_year": "arXiv 2024-10",
+            "bottleneck_targeted": "MIL aggregates independent local patches, losing global spatial context; class imbalance"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, architectural_operator_substitution",
+        "pattern_name": "structural_prior_encoding, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.14757v1",
+            "title": "KHiM-Mamba: Injecting Pathology Knowledge into Mamba via Hidden-State Modulation for Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Vision-driven SSM state misallocates updates over long WSI trajectories; dilutes diagnostic cues"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, targeted_self_supervised_objective",
+        "pattern_name": "structural_prior_encoding, targeted_self_supervised_objective",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.20386v1",
+            "title": "Jigsaw Regularization in Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "MIL treats patches as exchangeable, discarding spatial/topological structure"
+          }
+        ]
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective, self_supervised_signal_engineering",
+        "pattern_name": "targeted_self_supervised_objective, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4406880716",
+            "title": "Efficient Self-Supervised Grading of Prostate Cancer Pathology",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "ISUP grading needs patch-level Gleason features from slide-level labels; stain variability"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "openalex:W4405887088",
+            "title": "Aligning knowledge concepts to whole slide images for precise histopathology image analysis",
+            "venue_year": "npj Digital Medicine 2024",
+            "bottleneck_targeted": "MIL learns only from training data, ignoring human expert histopathologic knowledge concepts"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, adapt_via_conditioning",
+        "pattern_name": "unify_into_shared_representation, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "openalex:W4403795263",
+            "title": "Interpretable Vision-Language Survival Analysis with Ordinal Inductive Bias for Computational Pathology",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "Survival analysis from WSIs limited by coarse patient-level labels, scarce data, standard MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, heterogeneous_decomposition",
+        "pattern_name": "unify_into_shared_representation, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "openalex:W4414360603",
+            "title": "Multimodal Cancer Survival Analysis via Hypergraph Learning with Cross-Modality Rebalance",
+            "venue_year": "arXiv 2025-09",
+            "bottleneck_targeted": "MIL aggregation loses contextual/hierarchical detail; pathology-genomics modality imbalance"
+          },
+          {
+            "paper_id": "openalex:W4413280192",
+            "title": "A survival prediction network based on multi-scale hypergraph enhancement and cross-modal refinement",
+            "venue_year": "Journal of King Saud University - Computer and Information Sciences 2025",
+            "bottleneck_targeted": "Joint modeling of pathology + multi-omics with modality conflicts and redundancy"
+          },
+          {
+            "paper_id": "openalex:W7106783149",
+            "title": "Together, Then Apart: Balancing Alignment and Distinctiveness for Multimodal Survival Analysis",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Strong cross-modal alignment removes modality-specific evidence critical for survival"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, self_supervised_signal_engineering",
+        "pattern_name": "unify_into_shared_representation, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W7131732013",
+            "title": "Mixed Magnification Aggregation for Generalizable Region-Level Representations in Computational Pathology",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "Foundation models trained only at 20x miss multi-resolution features; 224px crops yield huge tile counts"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, structural_prior_encoding",
+        "pattern_name": "unify_into_shared_representation, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416045943",
+            "title": "Few-Shot Learning from Gigapixel Images via Hierarchical Vision-Language Alignment and Modeling",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "Few-shot VLM-MIL lacks cross-scale intra-modality modeling and per-scale V-T alignment"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "semanticscholar:d4f70b270c70ce0288afe9f09380c6db0dc6e108",
+        "title": "Optimizing Field-of-View for Type-1 Retinopathy of Prematurity via Multiple Instance Learning",
+        "venue_year": "Translational Vision Science & Technology 2026",
+        "bottleneck_targeted": "Clinical screening time/cost for type-1 ROP; which FOV combinations work under MIL"
+      },
+      {
+        "paper_id": "openalex:W4404303192",
+        "title": "Lymph Node Metastasis Prediction From In Situ Lung Squamous Cell Carcinoma Histopathology Images Using Deep Learning",
+        "venue_year": "Laboratory Investigation 2024",
+        "bottleneck_targeted": "Clinical application: lymph node metastasis prediction from in-situ lung SCC histopathology"
+      },
+      {
+        "paper_id": "openalex:W7133190961",
+        "title": "Benchmarking multiple instance learning architectures from patches to pathology for prostate cancer detection and grading using attention-based weak supervision",
+        "venue_year": "Scientific Reports 2026",
+        "bottleneck_targeted": "Clinical usefulness limited by need for pixel-level annotations; need large-scale weakly supervised benchmark"
+      },
+      {
+        "paper_id": "openalex:W4406231113",
+        "title": "GRAPHITE: Graph-Based Interpretable Tissue Examination for Enhanced Explainability in Breast Cancer Histopathology",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "Black-box histopathology models limit clinical trust"
+      },
+      {
+        "paper_id": "openalex:W4410215777",
+        "title": "Harnessing the Power of Multiple-Instance Learning for Conversion Therapy Outcome Prediction from Pretreatment CT images of Patients with Gastric Cancer",
+        "venue_year": "Research Square 2025",
+        "bottleneck_targeted": "Clinical application: conversion therapy outcome prediction from pretreatment CT"
+      },
+      {
+        "paper_id": "openalex:W7134094489",
+        "title": "Adaptive Prototype-based Interpretable Grading of Prostate Cancer",
+        "venue_year": "arXiv (Cornell University) 2026",
+        "bottleneck_targeted": "Prostate grading deep models lack interpretability; coarse explanations do not justify regions"
+      },
+      {
+        "paper_id": "openalex:W7082158811",
+        "title": "A Spatially-Aware Multiple Instance Learning Framework for Digital Pathology",
+        "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2025",
+        "bottleneck_targeted": "Spatial awareness in MIL for digital pathology"
+      },
+      {
+        "paper_id": "openalex:W7125959140",
+        "title": "MoMIL: Multi-order enhanced multiple instance learning for computational pathology",
+        "venue_year": "Image and Vision Computing 2026",
+        "bottleneck_targeted": "Higher-order (multi-order) interactions in MIL for computational pathology"
+      },
+      {
+        "paper_id": "arxiv:2605.02614v1",
+        "title": "Validation of an AI-based end-to-end model for prostate pathology using long-term archived routine samples",
+        "venue_year": "arXiv 2026-05",
+        "bottleneck_targeted": "Generalization of AI grading across long-term archival sample-preparation variation"
+      },
+      {
+        "paper_id": "arxiv:2608.14759v1",
+        "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+        "venue_year": "arXiv 2026-08",
+        "bottleneck_targeted": "Instance selection modules require additional training to prune redundant patches"
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "semanticscholar:4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+        "title": "A novel bridge crack detection framework based on a differentiable Canny-guided Dynamic Edge Gating U-Net",
+        "venue_year": "International Journal of Structural Stability and Dynamics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0f17bbb3fc55576a1511faae29d70e894c308fe7",
+        "title": "Byzantine-Resilient Federated Learning via QUBO-Based Client Selection on Quantum Annealers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:fd36b69bccc89e70a11bb5cbba27b93c5fb3a1ea",
+        "title": "Learning to Curate Context: Jointly Optimizing Retrieval and Prediction for Multimodal Social Media Popularity",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:233a8cae466f6f43532bdf470ddb0bc45d75c537",
+        "title": "PrepRet: Automated Data Preparation Pipeline Selection for Neural Retrieval",
+        "venue_year": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1af9ad51b4e6d11314dbcdfff5fcb269eb6da411",
+        "title": "GLOBE: Trajectory-Aligned Gradient Matching with Structured SparseOptimization for Coreset Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:271b74872aa2c28d97dbfae5c59dcc3635109bfb",
+        "title": "An Enhanced Cooperative Population-Based Iterated Greedy Algorithm for the Distributed Heterogeneous Flowshop Group Scheduling Problem",
+        "venue_year": "Cybersecurity and Cyberforensics Conference 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bd818f38c347102d053eaf04923549c15178e318",
+        "title": "A recommender system-based decision support model for sustainable supplier selection in manufacturing",
+        "venue_year": "Modern Innovations Systems and Technologies 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ef050809d2d340f47b4bd3e72c775bd1d1302199",
+        "title": "B-GRTO: Bootstrapped Group Relative Tool Optimization for Referring Segmentation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+        "title": "HFS: Holistic Query-Aware Frame Selection for Efficient Video Understanding",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "semanticscholar:054c07f0c20929497c4b7e8edc0169cc563cc268",
+        "title": "Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dynamics",
+        "venue_year": "International Conference on Machine Learning 2025"
+      },
+      {
+        "paper_id": "arxiv:2512.24757v2",
+        "title": "Generalization Capability of Deep Learning for Predicting Drag Reduction in Pulsating Turbulent Pipe Flow with Arbitrary Acceleration and Deceleration",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4417111448",
+        "title": "Prediction and Uncertainty Quantification of Flow Rate Through Rectangular Top-Hinged Gate Using Hybrid Gradient Boosting Models",
+        "venue_year": "Water 2025"
+      },
+      {
+        "paper_id": "openalex:W4415977612",
+        "title": "Revisiting the Evolution of Lactase Persistence: Insights from South Asian Genomes",
+        "venue_year": "bioRxiv (Cold Spring Harbor Laboratory) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:4446a3ec92905f4da97aacd228bed5955c2a60c1",
+        "title": "An Effective Framework for Optimized Group Selection under Uncertainty: Identification and Modeling of Effective Edge Dominating Sets in Fermatean Fuzzy Graphs",
+        "venue_year": "2025 International Conference on Information, Implementation, and Innovation in Technology (I2ITCON) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:747098e079efd3a40426ea170968c0b52ed66837",
+        "title": "Unsupervised Feature Selection Through Group Discovery",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:84f99cbc55d5f8e48025b2fb4c36fcc9d9b4434f",
+        "title": "High-risk pregnancy prediction using Taguchi-optimized machine learning methods and TOPSIS-based model selection",
+        "venue_year": "Scientific Reports 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8173a9eb5f3415a7f1eb472118b8a8aabab22f63",
+        "title": "Optimized Architectures for Kolmogorov-Arnold Networks",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:b9e9b90f21314d4b5e636d950fbc5174640f8ed3",
+        "title": "Differentiable architecture search for adversarially robust quantum computer vision",
+        "venue_year": "Quantum Machine Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b3fba21e64bae28031a3ce5dfeeb40accd396e88",
+        "title": "Semantic Information Assignment and Relay Selection for Green Cooperative RSMA Networks",
+        "venue_year": "IEEE Internet of Things Journal 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d62266eab4266bb64e6ecb3e3e6c46a8fc780186",
+        "title": "Adaptive Band Selection for Hyperspectral Classification with Spatially Disjoint Evaluation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0516c8d1e08ee6f953cc8a9bace26b242f4212ce",
+        "title": "Instancewise Feature Selection for UAV Classification Based on Radar Micro-Doppler Signatures",
+        "venue_year": "IEEE Sensors Journal 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7a13edf6cef6e91a4ab6887164929dc9c868b85c",
+        "title": "Ballet in Sky: Online Satellite Downlink with Joint ISL Balancing and GS Selection under Uncertainty",
+        "venue_year": "Annual IEEE Communications Society Conference on Sensor, Mesh and Ad Hoc Communications and Networks 2026"
+      },
+      {
+        "paper_id": "semanticscholar:205b6f568deb270ba89300547404a71a28675187",
+        "title": "Adaptive Group-Based Counterfactual Explanations for Time-Series Rehabilitation Data",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:f4fb3deef99c9ac94671e025089018a0aaa540ff",
+        "title": "Joint AP Selection and Power Allocation for Unicast–Multicast Cell-Free Massive MIMO",
+        "venue_year": "IEEE Internet of Things Journal 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75",
+        "title": "Stepwise Token Selection for Efficient Multimodal Large Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:00049984b41e0c0d122884e2077c1d807dc5f20a",
+        "title": "Fisher-Information-Based Cooperative Sensor Node Pre-Selection for UWB-Aided GNSS-Denied UAV Swarm Localization Under Heterogeneous Ranging Noise",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.16689v1",
+        "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.11114v1",
+        "title": "Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7125826324",
+        "title": "Global Recognition of Traumatic Brain Injury as a Chronic and Notifiable Condition: A Post-WHA78 Advocacy Commentary",
+        "venue_year": "Brain Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W4414633578",
+        "title": "Machine-Learned Renormalization-Group-Improved Gauge Actions and Classically Perfect Gradient Flows",
+        "venue_year": "Physical Review Letters 2025"
+      },
+      {
+        "paper_id": "openalex:W4416337223",
+        "title": "Assessment of the Impact of k-ε and k-ω Turbulence Models on the Compatibility of CFD Simulations with PIV Measurements for Flow Through a Measuring Orifice",
+        "venue_year": "Applied Sciences 2025"
+      },
+      {
+        "paper_id": "openalex:W7122529321",
+        "title": "Explainable attrition risk scoring for managerial retention decisions in human resource analytics",
+        "venue_year": "Frontiers in Big Data 2026"
+      },
+      {
+        "paper_id": "openalex:W7137836479",
+        "title": "TSPO: Temporal Sampling Policy Optimization for Long-form Video Language Understanding",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "openalex:W7123929340",
+        "title": "Drilling Rate Prediction Based on Bayesian Optimization LSTM Algorithm with Fusion Feature Selection",
+        "venue_year": "Processes 2026"
+      },
+      {
+        "paper_id": "openalex:W7152996831",
+        "title": "Mixed-Effects XGBoost with Group-Aware Permutation Importance and Cross-Validation for Multilevel Cross-Classified Continuous Outcomes",
+        "venue_year": "Psychometrika 2026"
+      },
+      {
+        "paper_id": "openalex:W7139956584",
+        "title": "Normative age-related structural brain deviations underlying psychopathology, cognitive impairment and neurological soft signs in schizophrenia spectrum disorders",
+        "venue_year": "Translational Psychiatry 2026"
+      },
+      {
+        "paper_id": "openalex:W4415158358",
+        "title": "GFT: Gradient Focal Transformer",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7126173547",
+        "title": "Optimizing feature selection in cancer microarray data using a heap-driven evolutionary framework for high-dimensional spaces",
+        "venue_year": "Scientific Reports 2026"
+      },
+      {
+        "paper_id": "openalex:W7124282657",
+        "title": "Comparison study of microfluidic sperm selection chips with density gradient centrifugation and upstream methods in sperm selection",
+        "venue_year": "African Journal of Reproductive Health 2026"
+      },
+      {
+        "paper_id": "openalex:W4417183354",
+        "title": "End-to-end large portfolio optimization for variance minimization with neural networks through covariance cleaning",
+        "venue_year": "The Journal of Finance and Data Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7134243652",
+        "title": "The population structure in the Baltic herring reflects natural selection and local adaptation",
+        "venue_year": "Proceedings of the National Academy of Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W7133656007",
+        "title": "Bioinspired Optimization for Feature Selection in Post-Compliance Risk Prediction",
+        "venue_year": "Biomimetics 2026"
+      },
+      {
+        "paper_id": "openalex:W4417156412",
+        "title": "Environmental gradients drive convergence in life history strategies among disparate but coevolved taxonomic groups",
+        "venue_year": "Ecology 2025"
+      },
+      {
+        "paper_id": "semanticscholar:6786b284d24bc0e0a3593ee14f6932c516c73f7c",
+        "title": "Sacred suffering and stigma: Cultural pathways to mental health in Ethiopia.",
+        "venue_year": "Explore 2025"
+      },
+      {
+        "paper_id": "semanticscholar:8e6a6c25e32a56a0efc34992d5f15c0e886c1e79",
+        "title": "Advanced bearing fault detection at varying rotational speeds using PSO-optimized SVM and CDET feature selection",
+        "venue_year": "Journal of engineering and applied sciences 2025"
+      },
+      {
+        "paper_id": "semanticscholar:57e37c4ba405073a1dc0f3f8bb6fcdcbca07c76b",
+        "title": "Experiences of fistula survivors, a case study of Bungoma, Kilifi and Kiambu Counties, Kenya",
+        "venue_year": "International Journal of Community Medicine and Public Health 2026"
+      },
+      {
+        "paper_id": "semanticscholar:434641245d4f60c907fd0e73897b5f212af96aa1",
+        "title": "A multicomponent behavior change intervention to promote walking in adults after traumatic brain injury: A Pilot Randomized Control Trial",
+        "venue_year": "medRxiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6341766ad22e4831880503e49d50fae4d969d9be",
+        "title": "An improved consistency-driven consensus model under interval-valued neutrosophic preference relations for drone transit station selection in group decision-making",
+        "venue_year": "Intelligent Data Analysis 2026"
+      },
+      {
+        "paper_id": "semanticscholar:dc107d2f6608eddc792dab4f390259e32e319491",
+        "title": "Climate and biological factors jointly shape microbial community structure in the Yarlung Zangbo River during the dry season.",
+        "venue_year": "Science of the Total Environment 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e01a760630ca3c7a2fd1b3a29a43052e5ed029b0",
+        "title": "Genome-wide selection signal analysis reveals the adaptability of Tibetan sheep to high altitudes",
+        "venue_year": "Frontiers in Veterinary Science 2025"
+      },
+      {
+        "paper_id": "semanticscholar:659c6ec067fa0ce78bdfbfdd5774ab5fe1aeb66f",
+        "title": "Feature Selection for Wind Power Forecasting Using Modified mRMR and Metadata-Based Pruning",
+        "venue_year": "International Youth Conference on Energy 2025"
+      },
+      {
+        "paper_id": "semanticscholar:02379e15ff6f4f7791cab81d164f9b8ea358ac6b",
+        "title": "Diversifying Differentiable Graph Retrieval with Topic-Adaptive Multi-Intent Learning",
+        "venue_year": "The Web Conference 2026"
+      },
+      {
+        "paper_id": "semanticscholar:96b373e28639af748b6c3838f53a31eb9ebb1c7e",
+        "title": "Attention-Guided Differentiable Channel Pruning for Efficient Deep Networks",
+        "venue_year": "Machine Learning and Knowledge Extraction 2025"
+      },
+      {
+        "paper_id": "semanticscholar:b82d931d5bdf876acb6447e40b5ccda2d5301125",
+        "title": "Node Selection and Path Optimization for Passive Target Localization via UAVs",
+        "venue_year": "Italian National Conference on Sensors 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3fa3f7c5e36c76a8197854a883f3f33ab61f4b54",
+        "title": "Deep Neural Network Parameter Selection via Dataset Similarity Under Meta-Learning Framework",
+        "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bdc906df0e969a85231c10fe4c6961142ddca87c",
+        "title": "Strategic Costs of Perceived Bias in Fair Selection",
+        "venue_year": "Neural Information Processing Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e638a4e06ec500054b661433b3dcb4e11e2d7d10",
+        "title": "Design and Implementation of Heterogeneous Route Selection Algorithm for Delay Minimization in VANET",
+        "venue_year": "International Journal of Communication Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:66824307c5ac52651214deefcba4bbad1759a9a2",
+        "title": "Auxiliary Gene Learning: Spatial Gene Expression Estimation by Auxiliary Gene Selection",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2025"
+      },
+      {
+        "paper_id": "semanticscholar:0f83ef4f23b0c0ca29fedf0f1bd6d5ea394c70bc",
+        "title": "LLM-Based Port Selection and Beamforming for Multiuser MISO With Fluid Antenna Systems",
+        "venue_year": "IEEE Transactions on Network Science and Engineering 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c741a5432777b3e7729cf89a823b56612494373b",
+        "title": "Shaping the Sound of the Zhuang Ethnic Group: Factors Influencing Maguhu Craftsmanship Improvement and Its Comparative Analysis with Erhu",
+        "venue_year": "International Journal of Sociologies and Anthropologies Science Reviews 2025"
+      },
+      {
+        "paper_id": "semanticscholar:cdc38c5310cec7f229c2667f25cc45fad882a5b8",
+        "title": "Hybrid Quantum-Classical Transformers for Port Selection and Beamforming in Multiuser Fluid Antenna Systems",
+        "venue_year": "IEEE Transactions on Cognitive Communications and Networking 2026"
+      },
+      {
+        "paper_id": "semanticscholar:22324b5c25f19acf1add9911bb2ecdae925316cb",
+        "title": "Adaptive Transmission Performance of Underwater Autoencoder Group Based on DNN Channel Estimation",
+        "venue_year": "Photonics 2025"
+      },
+      {
+        "paper_id": "semanticscholar:ee9d7f4633b5c6fc891555827c112aab28d0c127",
+        "title": "Unsupervised Multi-kernel Learning for Automated Algorithm Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:c8a6dbac83f8a80d1855433f615f1ae231a6b78f",
+        "title": "Role Differentiation in a Coupled Resource Ecology under Multi-Level Selection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:462f932b6070f94171df97acad86506ced8ff1fa",
+        "title": "Submodular Ground-Set Pruning: Monotone Tightness and a Non-Monotone Separation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.18754v3",
+        "title": "GIST: Greedy Independent Set Thresholding for Max-Min Diversification with Submodular Utility",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.07902v1",
+        "title": "Curvature Beyond Positivity: Greedy Guarantees for Arbitrary Submodular Functions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.24779v1",
+        "title": "Complement Submodular Information Measures for Balanced and Robust Data Selection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2210.11033v1",
+        "title": "Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2301.00557v2",
+        "title": "Learning to Maximize Mutual Information for Dynamic Feature Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "openalex:W4307311582",
+        "title": "Greedy Modality Selection via Approximate Submodular Maximization",
+        "venue_year": "arXiv (Cornell University) 2022"
+      },
+      {
+        "paper_id": "semanticscholar:170423c1d7410d1fec9625f36b3f215d0a7fe943",
+        "title": "Differentiable learning of sparse lossless Fourier filters",
+        "venue_year": "AIP Advances 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e6df98313257cafaa5ae5c1e359706c17a4268ab",
+        "title": "Soft Tuy-Completeness for Robust Projection Selection in Cone-Beam CT",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:de2107d5f674e3e65cb619b74ab4526696fcc000",
+        "title": "Efficient Feature Selection Algorithm Based on Counterfactuals",
+        "venue_year": "2024 6th International Conference on Communications, Information System and Computer Engineering (CISCE) 2024"
+      },
+      {
+        "paper_id": "semanticscholar:360cd0837ebbad4a4b5d15d66491e97164207a38",
+        "title": "MILO: Model-Agnostic Subset Selection Framework for Efficient Model Training and Tuning",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "semanticscholar:f884b92a7fda37180cccf1f002e76728a84af947",
+        "title": "Which Directions Matter? Sparse Design for Affine Robust Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2311.18239v2",
+        "title": "A unified continuous greedy algorithm for $k$-submodular maximization under a down-monotone constraint",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2302.13221v4",
+        "title": "Beyond Discrete Selection: Continuous Embedding Space Optimization for Generative Feature Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2601.03493v1",
+        "title": "Submodular Evaluation Subset Selection in Automatic Prompt Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.10930v3",
+        "title": "Submodular Information Selection for Hypothesis Testing with Misclassification Penalties",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "openalex:W4324393045",
+        "title": "Submodularity of optimal sensor placement for traffic networks",
+        "venue_year": "Transportation Research Part B Methodological 2023"
+      },
+      {
+        "paper_id": "openalex:W4381747981",
+        "title": "Greedy Sensor Selection: Leveraging Submodularity Based on Volume Ratio of Information Ellipsoid",
+        "venue_year": "IEEE Transactions on Signal Processing 2023"
+      },
+      {
+        "paper_id": "openalex:W4385767906",
+        "title": "Linear Query Approximation Algorithms for Non-monotone Submodular Maximization under Knapsack Constraint",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4306706453",
+        "title": "A Consistent and Differentiable Lp Canonical Calibration Error Estimator",
+        "venue_year": "arXiv (Cornell University) 2022"
+      },
+      {
+        "paper_id": "openalex:W4416429948",
+        "title": "Read Between the Tokens: Differentiable Text Pruning via Perturbed Top-k Selection",
+        "venue_year": "IEEE Transactions on Audio Speech and Language Processing 2025"
+      },
+      {
+        "paper_id": "openalex:W4401159050",
+        "title": "Revisiting matching pursuit: Beyond approximate submodularity",
+        "venue_year": "Signal Processing 2024"
+      },
+      {
+        "paper_id": "openalex:W4307574231",
+        "title": "Submodular maximization of concave utility functions composed with a set-union operator with applications to maximal covering location problems",
+        "venue_year": "Mathematical Programming 2022"
+      },
+      {
+        "paper_id": "openalex:W4393159547",
+        "title": "Combinatorial Stochastic-Greedy Bandit",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2024"
+      },
+      {
+        "paper_id": "openalex:W4406844638",
+        "title": "Play it Straight: An Intelligent Data Pruning Technique for Green-AI",
+        "venue_year": "Lecture notes in computer science 2025"
+      },
+      {
+        "paper_id": "semanticscholar:c7bcd906443ce6e664f502874d2b2e55b6bac2ba",
+        "title": "Three-Objective Integral R2 Subset Selection: NP-Hardness and Submodular Approximation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d63330762742b3dc39b20d59217a5ee1ab793016",
+        "title": "Enhancing Vector Quantization with Distributional Matching: A Theoretical and Empirical Study",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:ecd600573ea50b05332b1c518fccff94bcdee2c8",
+        "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:eefeb4015613d8f4e744bc3e61227653c80a7af1",
+        "title": "Robust Subset Selection by Greedy and Evolutionary Pareto Optimization",
+        "venue_year": "International Joint Conference on Artificial Intelligence 2022"
+      },
+      {
+        "paper_id": "semanticscholar:00280b001ab60ad3031d71d079ac9700be816904",
+        "title": "Layerwise Progressive Freezing Enables STE-Free Training of Deep Binary Neural Networks",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:650671c1c725c6d56b25be81e30f67bf0536d287",
+        "title": "Submodular Optimization with Applications to Decision and Control",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4df037c7c1332a3537317b3e20aa697d1771a1e5",
+        "title": "Wire Escalation And De-escalation Techniques in Antegrade and Retrograde Approaches to Chronic Total Occlusion Percutaneous Coronary Interventions",
+        "venue_year": "Interventional Cardiology 2024"
+      },
+      {
+        "paper_id": "semanticscholar:c66b25f452c171c49fb1e16c97c5ff71e78f7df8",
+        "title": "Robust Information Selection for Hypothesis Testing with Misclassification Penalties",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3283738a53cbe4a726dd6c5ec78ce3da7e22f425",
+        "title": "Combinatorial Stochastic-Greedy Bandit",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2023"
+      },
+      {
+        "paper_id": "semanticscholar:e9a5b2785daa049e090ab4eba6b20e6b3b23d59b",
+        "title": "sparsesurv: a Python package for fitting sparse survival models via knowledge distillation",
+        "venue_year": "Bioinform. 2024"
+      },
+      {
+        "paper_id": "semanticscholar:f242ff286a3dd94fdbc6785ea1ffb60a5a762e25",
+        "title": "Compacting Binary Neural Networks by Sparse Kernel Selection",
+        "venue_year": "Computer Vision and Pattern Recognition 2023"
+      },
+      {
+        "paper_id": "semanticscholar:709dc9bcf1112a8be5a10d22162ad9fa66c129b7",
+        "title": "Revisiting column subset selection through the lens of submodularity",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:e8609cc81b7513e2cec9e645688dd38a609b293b",
+        "title": "Top-$k$ Pareto Bandits: Hypervolume Regret for Multi-Objective Slate Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:84ebb5d879084673e6b81dee9cb50898bb11cf3c",
+        "title": "Coverage-Based Calibration for Post-Training Quantization via Weighted Set Cover over Outlier Channels",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:33a2c6b7dd01b7e5179bd2bcc8f70e7800cd8cdd",
+        "title": "Harnessing the n+1 dimensions of single‑cell omics data for the prediction and prevention of human diseases",
+        "venue_year": "Seminars in Immunopathology 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a54bf1e089548819b9009906dfa4b26fb07f4f34",
+        "title": "An Analysis of Discretization Methods for Communication Learning with Multi-Agent Reinforcement Learning",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "semanticscholar:64bbbc0d815d1c2fbfb67b3805422f30f7b397f2",
+        "title": "Scalable Link Recommendation for Influence Maximization",
+        "venue_year": "Knowledge Discovery and Data Mining 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e3ae591c7d524d0005a07c62d3eeb2cefba6f884",
+        "title": "Directed Information γ-covering: An Information-Theoretic Framework for Context Engineering",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:d1c88733950427026f10028ecbc9d20eb7521bb2",
+        "title": "Revisiting Matching Pursuit: Beyond Approximate Submodularity",
+        "venue_year": "Signal Processing 2023"
+      },
+      {
+        "paper_id": "semanticscholar:c5931a0a47288e55717e55350ccb35c39093d9c2",
+        "title": "Usher: Utility-based Scheduling Algorithms for Polymorphic Applications",
+        "venue_year": "IEEE International Conference on Mobile Adhoc and Sensor Systems 2023"
+      },
+      {
+        "paper_id": "semanticscholar:af027f0c6609895aa236932c5bb02aaf6b23b9b6",
+        "title": "Information-theoretic coordinate subset and partition selection of multivariate Markov chains via submodular optimization",
+        "venue_year": "Journal of combinatorial optimization 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bcd2f2c45904515f0425d32ea59df9c226f97f97",
+        "title": "Bandit Guided Submodular Curriculum for Adaptive Subset Selection",
+        "venue_year": "Neural Information Processing Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:22716ad016c905e15f26d705a8eed63ea5ed3830",
+        "title": "ENTROPY BASED GREEDY UNSUPERVISED FEATURE SELECTION METHOD USING ROUGH SET THEORY FOR CLASSIFICATION",
+        "venue_year": "ICTACT Journal on Soft Computing 2022"
+      },
+      {
+        "paper_id": "semanticscholar:aca2d2c1f829836dcd38837c7fbf2f3c73cfc338",
+        "title": "Localized Distributional Robustness in Submodular Multi-Task Subset Selection",
+        "venue_year": "IEEE Transactions on Signal Processing 2024"
+      },
+      {
+        "paper_id": "arxiv:2410.13331v2",
+        "title": "Improving Discrete Optimisation Via Decoupled Straight-Through Estimator",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.09746v2",
+        "title": "Sequential Feature Selection for Efficient Landslide Segmentation from Multi-Spectral Data",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.00651v1",
+        "title": "Exploring 3D Dataset Pruning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.05171v3",
+        "title": "Custom Gradient Estimators are Straight-Through Estimators in Disguise",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2404.03740v2",
+        "title": "Randomized Greedy Methods for Weak Submodular Sensor Selection with Robustness Considerations",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2602.16240v3",
+        "title": "Submodular Maximization under Supermodular Constraint: Greedy Guarantees",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2510.10693v1",
+        "title": "High-Dimensional Learning Dynamics of Quantized Models with Straight-Through Estimator",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2511.01592v2",
+        "title": "Defining Energy Indicators for Impact Identification on Aerospace Composites: A Structured Feature Selection Approach Guided by Domain Knowledge",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2608.20447v1",
+        "title": "Mutual information and sensitivity analysis for feature selection in customer targeting: a comparative study",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2307.00840v2",
+        "title": "Greedy Selection for Heterogeneous Sensors",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2505.18113v2",
+        "title": "Beyond Discreteness: Sample Complexity Analysis of Straight-Through Estimator for 1-bit Quantization",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2504.17356v3",
+        "title": "Comprehend, Divide, and Conquer: Feature Subspace Exploration via Multi-Agent Hierarchical Reinforcement Learning",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2508.11940v1",
+        "title": "Extending Straight-Through Estimation for Robust Neural Networks on Analog CIM Hardware",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2603.16001v1",
+        "title": "Mostly Text, Smart Visuals: Asymmetric Text-Visual Pruning for Large Vision-Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.25631v1",
+        "title": "Propensity Straight-Through Gradients for Discrete Stochastic Systems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2504.03890v1",
+        "title": "Handling the Selection Monad (Full Version)",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2603.25325v1",
+        "title": "How Pruning Reshapes Features: Sparse Autoencoder Analysis of Weight-Pruned Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2210.01941v2",
+        "title": "SIMPLE: A Gradient Estimator for $k$-Subset Sampling",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2302.11477v1",
+        "title": "An Interpretable Determinantal Choice Model for Subset Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2608.06912v1",
+        "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2504.01690v2",
+        "title": "Token Pruning in Audio Transformers: Optimizing Performance and Decoding Patch Importance",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4390105424",
+        "title": "Addressing Heterogeneity in Federated Learning with Client Selection via Submodular Optimization",
+        "venue_year": "ACM Transactions on Sensor Networks 2023"
+      },
+      {
+        "paper_id": "openalex:W4310885449",
+        "title": "Explainability as statistical inference",
+        "venue_year": "HAL (Le Centre pour la Communication Scientifique Directe) 2022"
+      },
+      {
+        "paper_id": "openalex:W7164182032",
+        "title": "Explaining Black-Box Language Models: Learning to Optimize Linguistically-Structured Word Subsets",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4408358411",
+        "title": "Greedy Selection for Heterogeneous Sensors",
+        "venue_year": "IEEE Transactions on Signal Processing 2025"
+      },
+      {
+        "paper_id": "openalex:W4315471905",
+        "title": "Approximate Submodularity of Maximizing Anticoordination in Network Games",
+        "venue_year": "2022 IEEE 61st Conference on Decision and Control (CDC) 2022"
+      },
+      {
+        "paper_id": "openalex:W4297380388",
+        "title": "Robust Adaptive Submodular Maximization",
+        "venue_year": "INFORMS journal on computing 2022"
+      },
+      {
+        "paper_id": "openalex:W4403662478",
+        "title": "Multilinear Extensions in Submodular Optimization for Optimal Sensor Scheduling in Nonlinear Networks",
+        "venue_year": "arXiv (Cornell University) 2024"
+      },
+      {
+        "paper_id": "openalex:W4402830534",
+        "title": "Leader Selection in Impulsive Multiagent Systems With Switching Topologies",
+        "venue_year": "IEEE Transactions on Cybernetics 2024"
+      },
+      {
+        "paper_id": "openalex:W4309795480",
+        "title": "DGRec: Graph Neural Network for Recommendation with Diversified Embedding Generation",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4378195107",
+        "title": "Measures and Optimization for Robustness and Vulnerability in Disconnected Networks",
+        "venue_year": "IEEE Transactions on Information Forensics and Security 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a19429e24017bab217644e79070b08bb097c535e",
+        "title": "Scalable variational inference for multinomial probit models under large choice sets and sample sizes",
+        "venue_year": "Statistics and computing 2025"
+      },
+      {
+        "paper_id": "semanticscholar:dc9aea5986b3a287f0c26c3954cda71be9e7193d",
+        "title": "First is Not Really Better Than Last: Evaluating Layer Choice and Aggregation Strategies in Language Model Data Influence Estimation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:40dfc3410039c514747260d74da67435619b2edb",
+        "title": "Tü-CL at SIGMORPHON 2023: Straight-Through Gradient Estimation for Hard Attention",
+        "venue_year": "Special Interest Group on Computational Morphology and Phonology Workshop 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a0380d13c5ede41f82ce36ff77ef946ece135f31",
+        "title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+        "venue_year": "Conference on Empirical Methods in Natural Language Processing 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5772531b6459887962aad4ce5167a81e65f9aa10",
+        "title": "Knowledge Dependency Estimation for Reliable Question Answering",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d1aa56ca64c106bd7e2fafe7b3d822d4362e8a76",
+        "title": "StableQAT: Stable Quantization-Aware Training at Ultra-Low Bitwidths",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6ecac4b1450de70ee41bc85477a9b7f478cd8e12",
+        "title": "Maximizing Rollout Informativeness under a Fixed Budget: A Submodular View of Tree Search for Tool-Use Agentic Reinforcement Learning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bd59d7e8975356e9a9579a39a051564c53ab900e",
+        "title": "Provably Efficient Personalized Multi-Objective Bandits with Proactive Conversational Queries",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c560a9422f85ffe41651eb01f28bf31be0da4bd1",
+        "title": "TriageRA-CCF: Source-Side Clinical Confidence and Coverage Signals for Adaptive Rank Budgeting in Medical LLMs",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1a46f47ee41e2bcfeb0147fb03dcecb208eff896",
+        "title": "Iterative image reconstruction algorithm analysis for optical CT radiochromic gel dosimetry",
+        "venue_year": "Biomedical engineering and physics express 2024"
+      },
+      {
+        "paper_id": "semanticscholar:b48ba961a059eaf36dc3747f5e41437924e0b6f7",
+        "title": "Quasar photometric redshifts beyond the spectroscopic coverage: Uncertainty models and redshift distributions in the Kilo-Degree Survey DR5",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:f5373da80c9c05eb367fc9c4fdc025629b930767",
+        "title": "A Principled Bayesian Framework for Training Binary and Spiking Neural Networks",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:99fcb2c9e1d6976cb67fee33a05653369a82f073",
+        "title": "Optimal Skill Selection for LLM Agents with Provable Bicriteria Guarantees",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:6dfae380ecadeac64815a9cb0fe7d1e14c4f7eb7",
+        "title": "A General Set-Based Framework for Cognitive State Estimation: Theory and Application to Conditionally Automated Driving",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:98b44d85a3d0afccbb1385ae68126ec35a36103f",
+        "title": "On Leader Selection for Strong Structural Controllability in Matrix-Weighted Networks",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:ed444939c864c4cffb7f4b375c2712ba7dd84c95",
+        "title": "Field-Level Inference of Primordial Non-Gaussianity with the Quijote Simulation Suite",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:eac57b6917ff0d954f233b46c3d53477f261262b",
+        "title": "Effect of the Period of the Fourier Series Approximation for Binarized Neural Network",
+        "venue_year": "Digital Signal Processing and Signal Processing Education Workshop 2022"
+      },
+      {
+        "paper_id": "semanticscholar:44feadba34955c0367907de54b3274b09a617b2a",
+        "title": "ResampleCraft: Modular Pipelines for Robust Learning on Skewed Data",
+        "venue_year": "International Journal of Intelligent Systems and Data Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bfe62714d3250da138f281dc39ecb7dc4dc5270e",
+        "title": "Multi-Strategy Based Information Spread Maximization in Social Networks",
+        "venue_year": "2025 IEEE 6th International Conference on Computer, Big Data, Artificial Intelligence (ICCBD+AI) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:6a365aa8a8d1250eb515409e2b2a4a525683798f",
+        "title": "Structure-Aware Abstraction of Hierarchical Time Series",
+        "venue_year": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a47ccdaa8709edbdcd87dfe58c8096af9b8c3d4e",
+        "title": "Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0bbaa942c2227594f4999b2f274ccaded17427f1",
+        "title": "Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics",
+        "venue_year": "Annual Conference on Genetic and Evolutionary Computation 2024"
+      },
+      {
+        "paper_id": "semanticscholar:91c7340228a060d4a18699c0bb67363becd5cf9f",
+        "title": "A Greedy Approximation for Minimum Cardinality Multiple Quasi-submodular Cover with Applications",
+        "venue_year": "INNO-PRESS: Journal of Emerging Applied AI 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5757ccec09f115f6ed466186ac3a0d8617d2e498",
+        "title": "Subcarrier Selection for WiFi CSI Sensing via Submodular Optimization",
+        "venue_year": "IEEE Conference on Decision and Control 2025"
+      },
+      {
+        "paper_id": "semanticscholar:129469faa5ae27363dfc35469383a4311a094af7",
+        "title": "AdaGReS:Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:858c20013e3f1ce6075ef56c22521bb3828bf8ec",
+        "title": "Efficient Greedy Decremental Hypervolume Subset Selection Using Space Partition Tree",
+        "venue_year": "IEEE Transactions on Evolutionary Computation 2025"
+      }
+    ]
+  }
+}

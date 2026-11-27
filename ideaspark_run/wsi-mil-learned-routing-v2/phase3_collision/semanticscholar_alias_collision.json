@@ -1,0 +1,2179 @@
+[
+ {
+  "title": "GIST: Greedy Independent Set Thresholding for Max-Min Diversification with Submodular Utility",
+  "title_norm": "gist greedy independent set thresholding for max min diversification with submod",
+  "abstract": "This work studies a novel subset selection problem called max-min diversification with monotone submodular utility ($\\textsf{MDMS}$), which has a wide range of applications in machine learning, e.g., data sampling and feature selection. Given a set of points in a metric space, the goal of $\\textsf{MDMS}$ is to maximize $f(S) = g(S) + \\lambda \\cdot \\texttt{div}(S)$ subject to a cardinality constraint $|S| \\le k$, where $g(S)$ is a monotone submodular function and $\\texttt{div}(S) = \\min_{u,v \\in S : u \\ne v} \\text{dist}(u,v)$ is the max-min diversity objective. We propose the $\\texttt{GIST}$ algorithm, which gives a $\\frac{1}{2}$-approximation guarantee for $\\textsf{MDMS}$ by approximating a series of maximum independent set problems with a bicriteria greedy algorithm. We also prove that it is NP-hard to approximate within a factor of $0.5584$. Finally, we show in our empirical study that $\\texttt{GIST}$ outperforms state-of-the-art benchmarks for a single-shot data sampling task on ImageNet.",
+  "tldr": "The GIST algorithm is proposed, which gives a $\\texttt{GIST}$-approximation guarantee for max-min diversification with monotone submodular utility by approximating a series of maximum independent set problems with a bicriteria greedy algorithm and it is proved that it is NP-hard to approximate within a factor of $0.5584\".",
+  "year": 2024,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Matthew Fahrbach",
+   "Srikumar Ramalingam",
+   "Morteza Zadimoghaddam",
+   "Sara Ahmadian",
+   "Gui Citovsky",
+   "Giulia DeSalvo"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "f428247fc2f7f5278fce03897b1451cec4e98da5",
+  "paper_id": "dblp:conf/nips/FahrbachRZACD25",
+  "doi": "10.52202/085713-1542",
+  "arxiv_id": "2405.18754",
+  "dblp_key": "conf/nips/FahrbachRZACD25",
+  "paper_url": "https://www.semanticscholar.org/paper/f428247fc2f7f5278fce03897b1451cec4e98da5",
+  "published_iso": "2024-05-29",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "SIMPLE: A Gradient Estimator for k-Subset Sampling",
+  "title_norm": "simple a gradient estimator for k subset sampling",
+  "abstract": "$k$-subset sampling is ubiquitous in machine learning, enabling regularization and interpretability through sparsity. The challenge lies in rendering $k$-subset sampling amenable to end-to-end learning. This has typically involved relaxing the reparameterized samples to allow for backpropagation, with the risk of introducing high bias and high variance. In this work, we fall back to discrete $k$-subset sampling on the forward pass. This is coupled with using the gradient with respect to the exact marginals, computed efficiently, as a proxy for the true gradient. We show that our gradient estimator, SIMPLE, exhibits lower bias and variance compared to state-of-the-art estimators, including the straight-through Gumbel estimator when $k = 1$. Empirical results show improved performance on learning to explain and sparse linear regression. We provide an algorithm for computing the exact ELBO for the $k$-subset distribution, obtaining significantly lower loss compared to SOTA.",
+  "tldr": "This work provides an algorithm for computing the exact ELBO for the $k-subset distribution, obtaining significantly lower loss compared to SOTA, and shows that the gradient estimator, SIMPLE, exhibits lower bias and variance compared to state-of-the-art estimators.",
+  "year": 2022,
+  "venue": "International Conference on Learning Representations",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kareem Ahmed",
+   "Zhe Zeng",
+   "Mathias Niepert",
+   "Guy Van den Broeck"
+  ],
+  "citations": 42,
+  "source": "semanticscholar",
+  "source_id": "24f89e3d55cd639a1f0f31c43e636d2b3bb66b2d",
+  "paper_id": "dblp:conf/iclr/AhmedZNB23",
+  "doi": "10.48550/arXiv.2210.01941",
+  "arxiv_id": "2210.01941",
+  "dblp_key": "conf/iclr/AhmedZNB23",
+  "paper_url": "http://arxiv.org/pdf/2210.01941",
+  "published_iso": "2022-10-04",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "On Submodular Set Cover Problems for Near-Optimal Online Kernel Basis Selection",
+  "title_norm": "on submodular set cover problems for near optimal online kernel basis selection",
+  "abstract": "",
+  "tldr": "",
+  "year": 2022,
+  "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Hrusikesha Pradhan",
+   "Alec Koppel",
+   "K. Rajawat"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "a7be9589be57a4eea1d2519ffe194317cfc492b9",
+  "paper_id": "dblp:conf/icassp/PradhanKR22",
+  "doi": "10.1109/ICASSP43922.2022.9746400",
+  "arxiv_id": "",
+  "dblp_key": "conf/icassp/PradhanKR22",
+  "paper_url": "https://www.semanticscholar.org/paper/a7be9589be57a4eea1d2519ffe194317cfc492b9",
+  "published_iso": "2022-05-23",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Scalable variational inference for multinomial probit models under large choice sets and sample sizes",
+  "title_norm": "scalable variational inference for multinomial probit models under large choice ",
+  "abstract": "The multinomial probit (MNP) model is widely used to analyze categorical outcomes due to its ability to capture flexible substitution patterns among alternatives. Conventional likelihood-based and Markov chain Monte Carlo (MCMC) estimators become computationally prohibitive in high-dimensional choice settings. This study introduces a fast and accurate conditional variational inference (CVI) approach to calibrate MNP model parameters, which is scalable to large samples and large choice sets. A flexible variational distribution on correlated latent utilities is defined using neural embeddings, and a reparameterization trick is used to ensure the positive definiteness of the resulting covariance matrix. The resulting CVI estimator is similar to a variational autoencoder, with the variational model being the encoder and the MNP’s data generating process being the decoder. Straight-through-estimation and Gumbel-SoftMax approximation are adopted for the ‘argmax’ operation to select an alternative with the highest latent utility. This eliminates the need to sample from high-dimensional truncated Gaussian distributions, significantly reducing computational costs as the number of alternatives grows. The point estimates from the proposed method align closely with the posterior mean estimates of MCMC. It can calibrate MNP parameters with 20 alternatives and one million observations in approximately 28 minutes - roughly 36 times faster while recovering point estimates with accuracy comparable to the existing benchmarks. Although the proposed approach is primarily designed for efficient point estimation, our experimental results confirm that valid statistical inference can be derived through bootstrapping.",
+  "tldr": "This study introduces a fast and accurate conditional variational inference (CVI) approach to calibrate MNP model parameters, which is scalable to large samples and large choice sets and confirms that valid statistical inference can be derived through bootstrapping.",
+  "year": 2025,
+  "venue": "Statistics and computing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Gyeongjun Kim",
+   "Yeseul Kang",
+   "Lucas Kock",
+   "Prateek Bansal",
+   "Keemin Sohn"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a19429e24017bab217644e79070b08bb097c535e",
+  "paper_id": "dblp:journals/sac/KimKKBS26",
+  "doi": "10.1007/s11222-025-10789-2",
+  "arxiv_id": "2507.10945",
+  "dblp_key": "journals/sac/KimKKBS26",
+  "paper_url": "https://arxiv.org/pdf/2507.10945",
+  "published_iso": "2025-07-15",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Three-Objective Integral R2 Subset Selection: NP-Hardness and Submodular Approximation",
+  "title_norm": "three objective integral r2 subset selection np hardness and submodular approxim",
+  "abstract": "Selecting a fixed number of representative points from a finite Pareto-front approximation is a fundamental post-processing task in multiobjective optimization. This paper studies this problem for the integral R2 indicator in three objectives, where the indicator is defined as the integral of the lower envelope of weighted Tchebycheff scalarizations over the two-dimensional weight simplex. We provide two complementary algorithmic results. On the positive side, we show that the integral R2 improvement with respect to any fixed baseline is a monotone submodular set function. For the usual ideal-point based R2 indicator, with the ideal point fixed, this yields a direct gap-reduction guarantee: greedy selection closes at least a $(1-1/e)$-fraction of the maximum possible R2 gap between a fixed dominated anchor value and the best cardinality-$k$ value. We also give a tested greedy implementation that evaluates exact integral R2 values by subdivision, with worst-case running time $O(n^6)$. On the negative side, we prove that exact fixed-cardinality subset selection is NP-hard already in three objectives. The hardness proof uses a perspective transformation that maps Tchebycheff-shadow improvements to a weighted anchored-box union problem with density $(x_1+x_2+x_3)^{-4}$, and then adapts the three-dimensional anchored-box construction of Bringmann, Cabello, and Emmerich. Together, these results separate the tractable two-objective case from the three-objective case while identifying a principled approximation route based on submodular optimization.",
+  "tldr": "The hardness proof uses a perspective transformation that maps Tchebycheff-shadow improvements to a weighted anchored-box union problem with density and then adapts the three-dimensional anchored-box construction of Bringmann, Cabello, and Emmerich.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Michael T. M. Emmerich"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "c7bcd906443ce6e664f502874d2b2e55b6bac2ba",
+  "paper_id": "dblp:journals/corr/abs-2606-26591",
+  "doi": "10.48550/arXiv.2606.26591",
+  "arxiv_id": "2606.26591",
+  "dblp_key": "journals/corr/abs-2606-26591",
+  "paper_url": "https://www.semanticscholar.org/paper/c7bcd906443ce6e664f502874d2b2e55b6bac2ba",
+  "published_iso": "2026-06-25",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "First is Not Really Better Than Last: Evaluating Layer Choice and Aggregation Strategies in Language Model Data Influence Estimation",
+  "title_norm": "first is not really better than last evaluating layer choice and aggregation str",
+  "abstract": "Identifying how training samples influence/impact Large Language Model (LLM) decision-making is essential for effectively interpreting model decisions and auditing large-scale datasets. Current training sample influence estimation methods (also known as influence functions) undertake this goal by utilizing information flow through the model via its first-order and higher-order gradient terms. However, owing to the large model sizes of today consisting of billions of parameters, these influence computations are often restricted to some subset of model layers to ensure computational feasibility. Prior seminal work by Yeh et al. (2022) in assessing which layers are best suited for computing language data influence concluded that the first (embedding) layers are the most informative for this purpose, using a hypothesis based on influence scores canceling out (i.e., the cancellation effect). In this work, we propose theoretical and empirical evidence demonstrating how the cancellation effect is unreliable, and that middle attention layers are better estimators for influence. Furthermore, we address the broader challenge of aggregating influence scores across layers, and showcase how alternatives to standard averaging (such as ranking and vote-based methods) can lead to significantly improved performance. Finally, we propose better methods for evaluating influence score efficacy in LLMs without undertaking model retraining, and propose a new metric known as the Noise Detection Rate (NDR) that exhibits strong predictive capability compared to the cancellation effect. Through extensive experiments across LLMs of varying types and scales, we concretely determine that the first (layers) are not necessarily better than the last (layers) for LLM influence estimation, contrasting with prior knowledge in the field.",
+  "tldr": "This work proposes better methods for evaluating influence score efficacy in LLMs without undertaking model retraining, and proposes a new metric known as the Noise Detection Rate (NDR) that exhibits strong predictive capability compared to the cancellation effect.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Dmytro Vitel",
+   "Anshuman Chhabra"
+  ],
+  "citations": 8,
+  "source": "semanticscholar",
+  "source_id": "dc9aea5986b3a287f0c26c3954cda71be9e7193d",
+  "paper_id": "dblp:journals/corr/abs-2511-04715",
+  "doi": "10.48550/arXiv.2511.04715",
+  "arxiv_id": "2511.04715",
+  "dblp_key": "journals/corr/abs-2511-04715",
+  "paper_url": "https://www.semanticscholar.org/paper/dc9aea5986b3a287f0c26c3954cda71be9e7193d",
+  "published_iso": "2025-11-06",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Evaluation Subset Selection in Automatic Prompt Optimization",
+  "title_norm": "submodular evaluation subset selection in automatic prompt optimization",
+  "abstract": "Automatic prompt optimization reduces manual prompt engineering, but relies on task performance measured on a small, often randomly sampled evaluation subset as its main source of feedback signal. Despite this, how to select that evaluation subset is usually treated as an implementation detail. We study evaluation subset selection for prompt optimization from a principled perspective and propose SESS, a submodular evaluation subset selection method. We frame selection as maximizing an objective set function and show that, under mild conditions, it is monotone and submodular, enabling greedy selection with theoretical guarantees. Across GSM8K, MATH, and GPQA-Diamond, submodularly selected evaluation subsets can yield better optimized prompts than random or heuristic baselines.",
+  "tldr": "This work studies evaluation subset selection for prompt optimization from a principled perspective and proposes SESS, a submodular evaluation subset selection method that is monotone and submodular, enabling greedy selection with theoretical guarantees.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jinming Nian",
+   "Zhiyuan Peng",
+   "Hongwei Shang",
+   "D. Park",
+   "Yi Fang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "72841ad0c57603bfdb2430818f6546f7b97fb6d6",
+  "paper_id": "dblp:journals/corr/abs-2601-03493",
+  "doi": "10.48550/arXiv.2601.03493",
+  "arxiv_id": "2601.03493",
+  "dblp_key": "journals/corr/abs-2601-03493",
+  "paper_url": "https://www.semanticscholar.org/paper/72841ad0c57603bfdb2430818f6546f7b97fb6d6",
+  "published_iso": "2026-01-07",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Tü-CL at SIGMORPHON 2023: Straight-Through Gradient Estimation for Hard Attention",
+  "title_norm": "tü cl at sigmorphon 2023 straight through gradient estimation for hard attention",
+  "abstract": "This paper describes our systems participating in the 2023 SIGMORPHON Shared Task on Morphological Inflection and in the 2023 SIGMORPHON Shared Task on Interlinear Glossing. We propose methods to enrich predictions from neural models with discrete, i.e. interpretable, information. For morphological inflection, our models learn deterministic mappings from subsets of source lemma characters and morphological tags to individual target characters, which introduces interpretability. For interlinear glossing, our models learn a shallow morpheme segmentation in an unsupervised way jointly with predicting glossing lines. Estimated segmentation may be useful when no ground-truth segmentation is available. As both methods introduce discreteness into neural models, our technical contribution is to show that straight-through gradient estimators are effective to train hard attention models.",
+  "tldr": "The technical contribution is to show that straight-through gradient estimators are effective to train hard attention models, as both methods introduce discreteness into neural models.",
+  "year": 2023,
+  "venue": "Special Interest Group on Computational Morphology and Phonology Workshop",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Leander Girrbach"
+  ],
+  "citations": 16,
+  "source": "semanticscholar",
+  "source_id": "40dfc3410039c514747260d74da67435619b2edb",
+  "paper_id": "dblp:conf/sigmorphon/Girrbach23",
+  "doi": "10.18653/v1/2023.sigmorphon-1.17",
+  "arxiv_id": "",
+  "dblp_key": "conf/sigmorphon/Girrbach23",
+  "paper_url": "https://aclanthology.org/2023.sigmorphon-1.17.pdf",
+  "published_iso": null,
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "A unified continuous greedy algorithm for $k$-submodular maximization under a down-monotone constraint",
+  "title_norm": "a unified continuous greedy algorithm for k submodular maximization under a down",
+  "abstract": "A $k$-submodular function is a generalization of the submodular set function. Many practical applications can be modeled as maximizing a $k$-submodular function, such as multi-cooperative games, sensor placement with $k$ type sensors, influence maximization with $k$ topics, and feature selection with $k$ partitions. In this paper, we provide a unified continuous greedy algorithm for $k$-submodular maximization problem under a down-monotone constraint. Our technique involves relaxing the discrete variables in a continuous space by using the multilinear extension of $k$-submodular function to find a fractional solution, and then rounding it to obtain the feasible solution. Our proposed algorithm runs in polynomial time and can be applied to both the non-monotone and monotone cases. When the objective function is non-monotone, our algorithm achieves an approximation ratio of $(1/e-o(1))$; for a monotone $k$-submodular objective function, it achieves an approximation ratio of $(1-1/e-o(1))$.",
+  "tldr": "This paper provides a unified continuous greedy algorithm for $k-submodular maximization problem under a down-monotone constraint by using the multilinear extension of $k$- submodular function to find a fractional solution, and then rounding it to obtain the feasible solution.",
+  "year": 2023,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Hongyang Zhang",
+   "Wenchang Luo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7b5796ddb3aae44eb212d09aeafb4626ce22335b",
+  "paper_id": "arxiv:2311.18239",
+  "doi": "",
+  "arxiv_id": "2311.18239",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/7b5796ddb3aae44eb212d09aeafb4626ce22335b",
+  "published_iso": "2023-11-30",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+  "title_norm": "quzo quantized zeroth order fine tuning for large language models",
+  "abstract": "Language Models (LLMs) are often quantized to lower precision to reduce the memory cost and latency in inference. However, quantization often degrades model performance, thus fine-tuning is required for various down-stream tasks. Traditional fine-tuning methods such as stochastic gradient descent and Adam optimization require backpropagation, which are error-prone in the low-precision settings. To overcome these limitations, we propose the Quantized Zeroth-Order (QuZO) framework, specifically designed for fine-tuning LLMs through low-precision (e.g., 4- or 8-bit) forward passes. Our method can avoid the error-prone low-precision straight-through estimator, and utilizes optimized stochastic rounding to mitigate the increased bias. QuZO simplifies the training process, while achieving results comparable to first-order methods in ${\\rm FP}8$ and superior accuracy in ${\\rm INT}8$ and ${\\rm INT}4$ training. Experiments demonstrate that low-bit training QuZO achieves performance comparable to MeZO optimization on GLUE, Multi-Choice, and Generation tasks, while reducing memory cost by $2.94 \\times$ in LLaMA2-7B fine-tuning compared to quantized first-order methods.",
+  "tldr": "The Quantized Zeroth-Order (QuZO) framework is proposed, specifically designed for fine-tuning LLMs through low-precision (e.g., 4- or 8-bit) forward passes, and can avoid the error-prone low-precision straight-through estimator, and utilizes optimized stochastic rounding to mitigate the increased bias.",
+  "year": 2025,
+  "venue": "Conference on Empirical Methods in Natural Language Processing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Jiajun Zhou",
+   "Yifan Yang",
+   "Kai Zhen",
+   "Z. Liu",
+   "Yequan Zhao",
+   "Ershad Banijamali"
+  ],
+  "citations": 11,
+  "source": "semanticscholar",
+  "source_id": "a0380d13c5ede41f82ce36ff77ef946ece135f31",
+  "paper_id": "dblp:conf/emnlp/ZhouYZLZBMWZ25",
+  "doi": "10.48550/arXiv.2502.12346",
+  "arxiv_id": "2502.12346",
+  "dblp_key": "conf/emnlp/ZhouYZLZBMWZ25",
+  "paper_url": "https://www.semanticscholar.org/paper/a0380d13c5ede41f82ce36ff77ef946ece135f31",
+  "published_iso": "2025-02-17",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Ground-Set Pruning: Monotone Tightness and a Non-Monotone Separation",
+  "title_norm": "submodular ground set pruning monotone tightness and a non monotone separation",
+  "abstract": "Large-scale subset selection asks for a small useful set of examples, features, sensors, seed users, or context passages from an enormous ground set. Submodular maximization is a canonical model for such diminishing-returns problems, but rapidly growing datasets make even linear-time algorithms ever costlier. We study \\emph{containment pruning}: first reduce the ground set to a smaller core $P$, then require that $P$ contain a near-optimal feasible solution for every downstream budget up to~$k$. Prior work has formulated many heuristics, but the theoretical limits of this preprocessing problem are largely unknown. For monotone submodular objectives, we prove that $1-1/e$ is tight: greedy achieves this containment factor, and no algorithm can beat it even with a larger pruning budget. For non-monotone objectives, we give the first$1/2-\\varepsilon$ containment algorithms under cardinality constraints and extend the approach to knapsack constraints. This $1/2$ factor exceeds the best known algorithmic ratio and the known hardness threshold for non-monotone maximization, showing that pruning can be provably easier than optimization. Empirically, pruning lets an exact IP solver run on the reduced MaxCut instance with a ${\\approx}620\\times$ speedup, and proof-of-concept experiments on LLM context selection demonstrate the utility of non-monotone submodular proxies and our proposed containment algorithms.",
+  "tldr": "This work proves that $1-1/e$ is tight: greedy achieves this containment factor, and no algorithm can beat it even with a larger pruning budget, and shows that pruning can be provably easier than optimization.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Alan Kuhnle"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "462f932b6070f94171df97acad86506ced8ff1fa",
+  "paper_id": "dblp:journals/corr/abs-2605-04428",
+  "doi": "10.48550/arXiv.2605.04428",
+  "arxiv_id": "2605.04428",
+  "dblp_key": "journals/corr/abs-2605-04428",
+  "paper_url": "https://www.semanticscholar.org/paper/462f932b6070f94171df97acad86506ced8ff1fa",
+  "published_iso": "2026-05-06",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Enhancing Vector Quantization with Distributional Matching: A Theoretical and Empirical Study",
+  "title_norm": "enhancing vector quantization with distributional matching a theoretical and emp",
+  "abstract": "The success of autoregressive models largely depends on the effectiveness of vector quantization, a technique that discretizes continuous features by mapping them to the nearest code vectors within a learnable codebook. Two critical issues in existing vector quantization methods are training instability and codebook collapse. Training instability arises from the gradient discrepancy introduced by the straight-through estimator, especially in the presence of significant quantization errors, while codebook collapse occurs when only a small subset of code vectors are utilized during training. A closer examination of these issues reveals that they are primarily driven by a mismatch between the distributions of the features and code vectors, leading to unrepresentative code vectors and significant data information loss during compression. To address this, we employ the Wasserstein distance to align these two distributions, achieving near 100\\% codebook utilization and significantly reducing the quantization error. Both empirical and theoretical analyses validate the effectiveness of the proposed approach.",
+  "tldr": "The Wasserstein distance is employed to align the distributions of the features and code vectors, achieving near 100\\% codebook utilization and significantly reducing the quantization error.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xia Fang",
+   "Litao Guo",
+   "Hengchao Chen",
+   "Yuxuan Zhang",
+   "XiaofanXia",
+   "Dingjie Song"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "d63330762742b3dc39b20d59217a5ee1ab793016",
+  "paper_id": "dblp:journals/corr/abs-2506-15078",
+  "doi": "10.48550/arXiv.2506.15078",
+  "arxiv_id": "2506.15078",
+  "dblp_key": "journals/corr/abs-2506-15078",
+  "paper_url": "https://www.semanticscholar.org/paper/d63330762742b3dc39b20d59217a5ee1ab793016",
+  "published_iso": "2025-06-18",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Greedy Selection for Heterogeneous Sensors",
+  "title_norm": "greedy selection for heterogeneous sensors",
+  "abstract": "Simultaneous operation of all sensors in a large-scale sensor network is power-consuming and computationally expensive. Hence, it is desirable to select fewer sensors. A greedy algorithm is widely used for sensor selection in homogeneous networks with a theoretical worst-case performance of <inline-formula><tex-math notation=\"LaTeX\">$\\boldsymbol{(\\mathbf{1-1}/\\mathbf{e})\\mathbf{\\approx 63}}$</tex-math></inline-formula>% of the optimal performance when optimizing submodular metrics. For heterogeneous sensor networks (HSNs) comprising multiple sets of sensors, most of the existing sensor selection methods optimize the performance constrained by a budget on the total value of the selected sensors. However, in many applications, the number of sensors to select from each set is known apriori and solutions are not well-explored. For this problem, we propose a joint greedy heterogeneous sensor selection algorithm. Theoretically, we show that the worst-case performance of the proposed algorithm is bounded to <inline-formula><tex-math notation=\"LaTeX\">$50$</tex-math></inline-formula>% of the optimum for submodular cost metrics. In the special case of HSNs with two sensor networks, the performance guarantee can be improved to <inline-formula><tex-math notation=\"LaTeX\">$63$</tex-math></inline-formula>% when the number of sensors to select from one set is much smaller than the other. To validate our results experimentally, we propose a submodular metric based on the frame potential measure that considers both the correlation among the sensor measurements and their heterogeneity. We prove theoretical bounds for the mean squared error of the solution when this performance metric is used. We validate our results through simulation experiments considering both linear and non-linear measurement models corrupted by additive noise and quantization errors. Our experiments show that the proposed algorithm results in <inline-formula><tex-math notation=\"LaTeX\">$4 {\\boldsymbol{\\mathbf{-}}} 10$</tex-math></inline-formula> dB lower error than existing methods.",
+  "tldr": "A submodular metric based on the frame potential measure that considers both the correlation among the sensor measurements and their heterogeneity is proposed that proves theoretical bounds for the mean squared error of the solution when this performance metric is used.",
+  "year": 2023,
+  "venue": "IEEE Transactions on Signal Processing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kaushani Majumder",
+   "S. R. B. Pillai",
+   "Satish Mulleti"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "225d669e1a43dbc63bf5c3fbd0bd341c4e942cf8",
+  "paper_id": "dblp:journals/tsp/MajumderPM25",
+  "doi": "10.1109/TSP.2025.3549301",
+  "arxiv_id": "2307.00840",
+  "dblp_key": "journals/tsp/MajumderPM25",
+  "paper_url": "https://www.semanticscholar.org/paper/225d669e1a43dbc63bf5c3fbd0bd341c4e942cf8",
+  "published_iso": "2023-07-03",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
+  "title_norm": "learning binary sampling patterns for single pixel imaging using bilevel optimis",
+  "abstract": "Single-Pixel Imaging (SPI) enables the reconstruction of objects using a single detector through sequential illuminations with structured light patterns. The choice of illumination patterns is critical, particularly in highly undersampled regimes, where it directly determines reconstruction quality and acquisition speed. Instead of relying on handcrafted or fixed patterns, we propose to learn task-specific patterns directly from data. Practical SPI hardware only supports binary patterns, making binary pattern design a necessary consideration. We propose a bilevel optimisation method for learning task-specific binary illumination patterns optimised for applications such as single-pixel fluorescence microscopy. We address the non-differentiable nature of binary optimisation using the Straight-Through Estimator. In addition, we incorporate learned variational regularisation, improving reconstruction quality and robustness. We demonstrate our method on the CytoImageNet microscopy dataset. We show that our learned patterns achieve superior reconstruction performance compared to baseline methods and end-to-end deep learning, particularly in highly undersampled regimes and in scarce-data settings.",
+  "tldr": "This work proposes a bilevel optimisation method for learning task-specific binary illumination patterns optimised for applications such as single-pixel fluorescence microscopy, and addresses the non-differentiable nature of binary optimisation using the Straight-Through Estimator.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Serban C. Tudosie",
+   "Alexander Denker",
+   "Željko Kereta",
+   "Simon R. Arridge"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "ecd600573ea50b05332b1c518fccff94bcdee2c8",
+  "paper_id": "dblp:journals/corr/abs-2508-19068",
+  "doi": "10.48550/arXiv.2508.19068",
+  "arxiv_id": "2508.19068",
+  "dblp_key": "journals/corr/abs-2508-19068",
+  "paper_url": "https://www.semanticscholar.org/paper/ecd600573ea50b05332b1c518fccff94bcdee2c8",
+  "published_iso": "2025-08-26",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Robust Subset Selection by Greedy and Evolutionary Pareto Optimization",
+  "title_norm": "robust subset selection by greedy and evolutionary pareto optimization",
+  "abstract": "Subset selection, which aims to select a subset from a ground set to maximize some objective function, arises in various applications such as influence maximization and sensor placement. In real-world scenarios, however, one often needs to find a subset which is robust against (i.e., is good over) a number of possible objective functions due to uncertainty, resulting in the problem of robust subset selection. This paper considers robust subset selection with monotone objective functions, relaxing the submodular property required by previous studies. We first show that the greedy algorithm can obtain an approximation ratio with respect to the correlation and submodularity ratios of the objective functions; and then propose EPORSS, an evolutionary Pareto optimization algorithm that can utilize more time to find better subsets. We prove that EPORSS can also be theoretically grounded, achieving a similar approximation guarantee to the greedy algorithm. In addition, we derive the lower bound of the correlation ratio for the application of robust influence maximization, and further conduct experiments to validate the performance of the greedy algorithm and EPORSS.",
+  "tldr": "This paper first shows that the greedy algorithm can obtain an approximation ratio with respect to the correlation and submodularity ratios of the objective functions; and then proposes EPORSS, an evolutionary Pareto optimization algorithm that can utilize more time to find better subsets.",
+  "year": 2022,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Chao Bian",
+   "Yawen Zhou",
+   "Chao Qian"
+  ],
+  "citations": 13,
+  "source": "semanticscholar",
+  "source_id": "eefeb4015613d8f4e744bc3e61227653c80a7af1",
+  "paper_id": "dblp:conf/ijcai/0002Z022",
+  "doi": "10.48550/arXiv.2205.01415",
+  "arxiv_id": "2205.01415",
+  "dblp_key": "conf/ijcai/0002Z022",
+  "paper_url": "http://arxiv.org/pdf/2205.01415",
+  "published_iso": "2022-05-03",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Differentiable learning of sparse lossless Fourier filters",
+  "title_norm": "differentiable learning of sparse lossless fourier filters",
+  "abstract": "Purpose. The Fourier transform-bounded Kolmogorov complexity proposed in the study by Terry-Jack [J. Software Eng. Appl. 15(10), 359 (2022)], as well as in that by Terry-Jack and O’Keefe [Physica D 453, 133824 (2023)], relies on finding the minimal subset of frequency coefficients that can exactly reconstruct the original image. However, we show that finding this minimal subset of coefficients is a combinatorial optimization problem that becomes computationally intractable for large images. As such, naive solutions such as greedy search are impractical at scale, limiting the feasibility and application of Fourier transform bounded Kolmogorov complexity. Methods. We reformulate the hard combinatorial problem as a differentiable optimization task via the introduction of smooth surrogates for non-differentiable components such as the quantization step and use a straight-through estimator (STE) to learn sparse binary masks (frequency filters) that allow for exact reconstruction of the original image via gradient-descent. Results. Experiments on elementary cellular automata, QR codes, a natural binary image, and random noise demonstrate that sparse Fourier masks capable of bit-exact reconstruction can be learned efficiently at scales that are impractical for a combinatorial or greedy search. Although the problem admits a linear LASSO reformulation that enables classical sparse-recovery methods, experiments against a FISTA baseline demonstrate the advantages of directly optimizing the original nonlinear objective via an STE. Conclusion. This work provides the first practical framework for learning lossless Fourier-domain filters at scale by reframing a hard combinatorial problem as a differentiable learning task.",
+  "tldr": "This work provides the first practical framework for learning lossless Fourier-domain filters at scale by reframing a hard combinatorial problem as a differentiable learning task by reformulating the hard combinatorial problem as a differentiable optimization task.",
+  "year": 2026,
+  "venue": "AIP Advances",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mohammed Terry-Jack",
+   "Simon E. M. O'Keefe"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "170423c1d7410d1fec9625f36b3f215d0a7fe943",
+  "paper_id": "doi:10.1063/5.0324352",
+  "doi": "10.1063/5.0324352",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1063/5.0324352",
+  "published_iso": "2026-07-01",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Multilinear Extensions in Submodular Optimization for Optimal Sensor Scheduling in Nonlinear Networks",
+  "title_norm": "multilinear extensions in submodular optimization for optimal sensor scheduling ",
+  "abstract": "Optimal sensing nodes selection (SNS) in dynamic systems is a combinatorial optimization problem that has been thoroughly studied in the recent literature. This problem can be formulated within the context of set optimization. For high-dimensional nonlinear systems, the problem is extremely difficult to solve. It scales poorly too. Current literature poses combinatorial submodular set optimization problems via maximizing observability performance metrics subject to matroid constraints. Such an approach is typically solved using greedy algorithms that require lower computational effort yet often yield sub-optimal solutions. In this paper, we address the SNS problem for nonlinear dynamical networks using a variational form of the system dynamics, that basically perturb the system physics. As a result, we show that the observability performance metrics under such system representation are indeed submodular. The optimal problem is then solved using the multilinear continuous extension. This extension offers a computationally scalable and approximate continuous relaxation with a performance guarantee. The effectiveness of the extended submodular program is studied and compared to greedy algorithms. We demonstrate the proposed set optimization formulation for SNS on nonlinear natural gas combustion networks.",
+  "tldr": "This paper addresses the SNS problem for nonlinear dynamical networks using a variational form of the system dynamics, that basically perturb the system physics, and shows that the observability performance metrics under such system representation are indeed submodular.",
+  "year": 2024,
+  "venue": "American Control Conference",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Mohamad H. Kazma",
+   "Ahmad F. Taha"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "c0ac520090c7cf61caceba7ffc8bc8c1fee8a8b8",
+  "paper_id": "dblp:conf/amcc/KazmaT25a",
+  "doi": "10.23919/ACC63710.2025.11107694",
+  "arxiv_id": "2408.03833",
+  "dblp_key": "conf/amcc/KazmaT25a",
+  "paper_url": "https://www.semanticscholar.org/paper/c0ac520090c7cf61caceba7ffc8bc8c1fee8a8b8",
+  "published_iso": "2024-08-07",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Layerwise Progressive Freezing Enables STE-Free Training of Deep Binary Neural Networks",
+  "title_norm": "layerwise progressive freezing enables ste free training of deep binary neural n",
+  "abstract": "We investigate progressive freezing as an alternative to straight-through estimators (STE) for training binary networks from scratch. Under controlled training conditions, we find that while global progressive freezing works for binary-weight networks, it fails for full binary neural networks due to activation-induced gradient blockades. We introduce StoMPP (Stochastic Masked Partial Progressive Binarization), which uses layerwise stochastic masking to progressively replace differentiable clipped weights/activations with hard binary step functions, while only backpropagating through the unfrozen (clipped) subset (i.e., no straight-through estimator). Under a matched minimal training recipe, StoMPP improves accuracy over a BinaryConnect-style STE baseline, with gains that increase with depth (e.g., for ResNet-50 BNN: +18.0 on CIFAR-10, +13.5 on CIFAR-100, and +3.8 on ImageNet; for ResNet-18: +3.1, +4.7, and +1.3). For binary-weight networks, StoMPP achieves 91.2\\% accuracy on CIFAR-10 and 69.5\\% on CIFAR-100 with ResNet-50. We analyze training dynamics under progressive freezing, revealing non-monotonic convergence and improved depth scaling under binarization constraints.",
+  "tldr": "Stochastic Masked Partial Progressive Binarization is introduced, which uses layerwise stochastic masking to progressively replace differentiable clipped weights/activations with hard binary step functions, while only backpropagating through the unfrozen (clipped) subset (i.e., no straight-through estimator).",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "E. Smith",
+   "Bashima Islam"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "00280b001ab60ad3031d71d079ac9700be816904",
+  "paper_id": "dblp:journals/corr/abs-2601-22660",
+  "doi": "10.48550/arXiv.2601.22660",
+  "arxiv_id": "2601.22660",
+  "dblp_key": "journals/corr/abs-2601-22660",
+  "paper_url": "https://www.semanticscholar.org/paper/00280b001ab60ad3031d71d079ac9700be816904",
+  "published_iso": "2026-01-30",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Revisiting stochastic submodular maximization with cardinality constraint: A bandit perspective",
+  "title_norm": "revisiting stochastic submodular maximization with cardinality constraint a band",
+  "abstract": "",
+  "tldr": "This paper proposes novel bandit stochastic greedy (BSG) algorithms in which selection of the next element at iteration i is posed as a ( ν i , δ i )-PAC best-arm identification problem and shows that BSG has lower computational cost than existing stochastic submodular maximization approaches.",
+  "year": 2024,
+  "venue": "Trans. Mach. Learn. Res.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Pratik Jawanpuria",
+   "Bamdev Mishra",
+   "Karthik S. Gurumoorthy"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "fd7dca5f119e0af4ec3b74b65e9446179be302fb",
+  "paper_id": "dblp:journals/tmlr/JawanpuriaMG24",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "journals/tmlr/JawanpuriaMG24",
+  "paper_url": "https://www.semanticscholar.org/paper/fd7dca5f119e0af4ec3b74b65e9446179be302fb",
+  "published_iso": null,
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Knowledge Dependency Estimation for Reliable Question Answering",
+  "title_norm": "knowledge dependency estimation for reliable question answering",
+  "abstract": "Reliable question answering requires identifying not only whether an answer is correct, but also which available knowledge the prediction depends on. In realistic LLM-based QA, this knowledge may come from context, retrieval, decomposition, or intermediate reasoning, forming a noisy and redundant candidate space rather than a clean gold evidence set. We study \\emph{knowledge dependency estimation}: estimating the sensitivity of a fixed black-box QA model to different candidate knowledge units. The challenge is to obtain fine-grained dependency scores without exhaustive test-time perturbation while modeling redundancy, substitutability, and complementarity. We propose \\textbf{Knot}, a structured rank-aware knowledge dependency estimator. Knot learns from subset-level counterfactual supervision, models subset sensitivity through coverage over latent dependency factors, and derives rank-aware unit scores to identify influential candidates. Across multiple-choice and generative QA benchmarks, Knot outperforms all compared baselines in subset-sensitivity prediction and produces more faithful unit rankings than deployable baselines without extra QA-model calls; when used for practical risk screening, its dependency scores help flag error-prone QA predictions early.",
+  "tldr": "Knot is proposed, a structured rank-aware knowledge dependency estimator that outperforms all compared baselines in subset-sensitivity prediction and produces more faithful unit rankings than deployable baselines without extra QA-model calls.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Chaodong Tong",
+   "Qi Zhang",
+   "Nannan Sun",
+   "Lei Jiang",
+   "Yanbing Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5772531b6459887962aad4ce5167a81e65f9aa10",
+  "paper_id": "dblp:journals/corr/abs-2605-28047",
+  "doi": "10.48550/arXiv.2605.28047",
+  "arxiv_id": "2605.28047",
+  "dblp_key": "journals/corr/abs-2605-28047",
+  "paper_url": "https://www.semanticscholar.org/paper/5772531b6459887962aad4ce5167a81e65f9aa10",
+  "published_iso": "2026-05-27",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Optimization with Applications to Decision and Control",
+  "title_norm": "submodular optimization with applications to decision and control",
+  "abstract": "Submodular set functions, characterized by the diminishing-returns property, provide a unifying combinatorial framework for many subset-selection problems in decision and control. Although exact maximization is NP-hard in general, the structural properties of submodular functions enable simple greedy algorithms that achieve constant-factor approximation guarantees for monotone objectives, with randomized greedy-based variants extending such guarantees to the non-monotone case. This survey reviews the theory, algorithms, and applications of submodular optimization with a focus on systems and control. We cover the structural properties of submodular functions, including curvature and the submodularity ratio, the constraint families that arise in practice (matroids, knapsack, and $p$-systems), and the main approximation algorithms for monotone and non-monotone submodular maximization, with up-to-date approximation ratios and hardness results. We then survey applications across sensor scheduling, multi-agent coordination, robust submodular optimization, leader-follower systems, distributed submodular optimization, game theory, system theory, resource allocation, social networks, and informative path planning. The survey emphasizes practically implementable greedy-based algorithms and instance-dependent refinements via curvature and the submodularity ratio. We close with observations on canonical control-theoretic objectives: certain functionals are submodular (the log-determinant and rank of the controllability Gramian, and the log-determinant of the Kalman filter information matrix), whereas closely related objectives fail to be sub- or supermodular (the steady-state Kalman filter error covariance, and the average control energy obtained from the inverse Gramian). We also highlight the cross-cutting open directions that follow.",
+  "tldr": "This survey reviews the theory, algorithms, and applications of submodular optimization with a focus on systems and control, and emphasizes practically implementable greedy-based algorithms and instance-dependent refinements via curvature and the submodularity ratio.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Shamak Dutta",
+   "Bahman Gharesifard",
+   "Stephen L. Smith"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "650671c1c725c6d56b25be81e30f67bf0536d287",
+  "paper_id": "dblp:journals/corr/abs-2606-10192",
+  "doi": "10.48550/arXiv.2606.10192",
+  "arxiv_id": "2606.10192",
+  "dblp_key": "journals/corr/abs-2606-10192",
+  "paper_url": "https://www.semanticscholar.org/paper/650671c1c725c6d56b25be81e30f67bf0536d287",
+  "published_iso": "2026-06-08",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "StableQAT: Stable Quantization-Aware Training at Ultra-Low Bitwidths",
+  "title_norm": "stableqat stable quantization aware training at ultra low bitwidths",
+  "abstract": "Quantization-aware training (QAT) is essential for deploying large models under strict memory and latency constraints, yet achieving stable and robust optimization at ultra-low bitwidths remains challenging. Common approaches based on the straight-through estimator (STE) or soft quantizers often suffer from gradient mismatch, instability, or high computational overhead. As such, we propose StableQAT, a unified and efficient QAT framework that stabilizes training in ultra low-bit settings via a novel, lightweight, and theoretically grounded surrogate for backpropagation derived from a discrete Fourier analysis of the rounding operator. StableQAT strictly generalizes STE as the latter arises as a special case of our more expressive surrogate family, yielding smooth, bounded, and inexpensive gradients that improve QAT training performance and stability across various hyperparameter choices. In experiments, StableQAT exhibits stable and efficient QAT at 2-4 bit regimes, demonstrating improved training stability, robustness, and superior performance with negligible training overhead against standard QAT techniques. Our code is available at https://github.com/microsoft/StableQAT.",
+  "tldr": "StableQAT is proposed, a unified and efficient QAT framework that stabilizes training in ultra low-bit settings via a novel, lightweight, and theoretically grounded surrogate for backpropagation derived from a discrete Fourier analysis of the rounding operator.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Tianyi Chen",
+   "Sihan Chen",
+   "Xiaoyi Qu",
+   "Dan Zhao",
+   "Ruomei Yan",
+   "Jongwoo Ko"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "d1aa56ca64c106bd7e2fafe7b3d822d4362e8a76",
+  "paper_id": "dblp:journals/corr/abs-2601-19320",
+  "doi": "10.48550/arXiv.2601.19320",
+  "arxiv_id": "2601.19320",
+  "dblp_key": "journals/corr/abs-2601-19320",
+  "paper_url": "https://www.semanticscholar.org/paper/d1aa56ca64c106bd7e2fafe7b3d822d4362e8a76",
+  "published_iso": "2026-01-27",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Maximizing Rollout Informativeness under a Fixed Budget: A Submodular View of Tree Search for Tool-Use Agentic Reinforcement Learning",
+  "title_norm": "maximizing rollout informativeness under a fixed budget a submodular view of tre",
+  "abstract": "We formalize Rollout Informativeness under a Fixed Budget (RIFB) as the expected non-vanishing policy-gradient mass that a tool-use rollout set injects into Group Relative Policy Optimization (GRPO). We prove that any budget-agnostic independent sampler suffers a collapse rate bounded away from zero for hard prompts regardless of the budget. Motivated by this, we recast intermediate state selection as a monotone submodular maximization problem, where a greedy one-step selector enjoys a 1 minus 1/e approximation guarantee. Our Uncertainty-aware Upper Confidence Bound (UUCB) terms arise as closed-form marginal gains of this objective. This turns the token-level entropy bonus from an empirical trick into an analytic consequence of the formulation. We present InfoTree, a training-time tree-search framework coupling UUCB with a learned Adaptive Budget Allocator (ABA) and an asynchronous Speculative Expansion scheme. ABA rescues prompts whose initial tree is wasted on uniform outcomes, lifting the mixed-outcome ratio from 58.1 percent to 76.3 percent with less than 5 percent budget overhead. Speculative Expansion reduces wall-clock overhead from 14.3 percent to 4.8 percent by tolerating bounded staleness in UUCB scores. Across nine benchmarks spanning math reasoning (AIME 2024 and 2025, MATH-500, OlympiadBench, USAMO), web-search agents (GAIA, HLE-100, BrowseComp-lite), and tool-rich coding and OS agents (APPS-verified, AgentBench-OS), InfoTree outperforms flat GRPO, DeepSearch, Tree-GRPO, AT2PO, CW-GRPO, and RC-GRPO. Head-to-head compositions with Tree-GRPO prefix sharing and CW-GRPO contribution weights deliver further gains, confirming that our selector operates orthogonally to rollout reuse and trajectory re-weighting. A 5 by 5 by 5 robustness grid reveals that over three quarters of the hyperparameter space lies on a performance plateau, confirming UUCB robustness.",
+  "tldr": "InformationTree, a training-time tree-search framework coupling UUCB with a learned Adaptive Budget Allocator (ABA) and an asynchronous Speculative Expansion scheme, is presented, which outperforms flat GRPO, DeepSearch, Tree-GRPO, AT2PO, CW-GRPO, and RC-GRPO and outperforms tool-rich coding and OS agents.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yuelin Hu",
+   "Zhen Yu",
+   "Zhengxue Cheng",
+   "Wei Liu",
+   "Lili Song"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6ecac4b1450de70ee41bc85477a9b7f478cd8e12",
+  "paper_id": "dblp:journals/corr/abs-2605-05262",
+  "doi": "10.48550/arXiv.2605.05262",
+  "arxiv_id": "2605.05262",
+  "dblp_key": "journals/corr/abs-2605-05262",
+  "paper_url": "https://www.semanticscholar.org/paper/6ecac4b1450de70ee41bc85477a9b7f478cd8e12",
+  "published_iso": "2026-05-06",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Wire Escalation And De-escalation Techniques in Antegrade and Retrograde Approaches to Chronic Total Occlusion Percutaneous Coronary Interventions",
+  "title_norm": "wire escalation and de escalation techniques in antegrade and retrograde approac",
+  "abstract": "Coronary chronic total occlusions (CTO) are frequently identified during coronary angiography and remain the most challenging subset of coronary artery lesions to treat; however, advancements in techniques and materials have greatly improved success rates. Various crossing algorithms have been developed to standardise the approach to CTO interventions based on angiographic criteria. Antegrade wiring is typically the initial strategy of choice, particularly in cases of short and straight CTOs with tapered proximal cap. Similarly, retrograde crossing can be achieved through retrograde wiring, although this approach has a very low success rate. This review aims to outline how to perform a CTO analysis, clarify the fundamental features of guidewires and provide insights into both antegrade and retrograde wire-based approaches.",
+  "tldr": "This review aims to outline how to perform a CTO analysis, clarify the fundamental features of guidewires and provide insights into both antegrade and retrograde wire-based approaches.",
+  "year": 2024,
+  "venue": "Interventional Cardiology",
+  "publication_types": [
+   "Review",
+   "JournalArticle"
+  ],
+  "authors": [
+   "L. Novelli",
+   "Jorge Sanz-Sánchez",
+   "G. Gasparini"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "4df037c7c1332a3537317b3e20aa697d1771a1e5",
+  "paper_id": "doi:10.15420/icr.2024.14",
+  "doi": "10.15420/icr.2024.14",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.15420/icr.2024.14",
+  "published_iso": "2024-11-12",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Robust Information Selection for Hypothesis Testing with Misclassification Penalties",
+  "title_norm": "robust information selection for hypothesis testing with misclassification penal",
+  "abstract": "We study the problem of robust information selection for a Bayesian hypothesis testing / classification task, where the goal is to identify the true state of the world from a finite set of hypotheses based on observations from the selected information sources. We introduce a novel misclassification penalty framework, which enables non-uniform treatment of different misclassification events. Extending the classical subset selection framework, we study the problem of selecting a subset of sources that minimize the maximum penalty of misclassification under a limited budget, despite deletions or failures of a subset of the selected sources. We characterize the curvature properties of the objective function and propose an efficient greedy algorithm with performance guarantees. Next, we highlight certain limitations of optimizing for the maximum penalty metric and propose a submodular surrogate metric to guide the selection of the information set. We propose a greedy algorithm with near-optimality guarantees for optimizing the surrogate metric. Finally, we empirically demonstrate the performance of our proposed algorithms in several instances of the information set selection problem.",
+  "tldr": "A novel misclassification penalty framework is introduced, which enables non-uniform treatment of different misclassification events and a greedy algorithm with near-optimality guarantees for optimizing the surrogate metric is proposed.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jayanth Bhargav",
+   "Shreyas Sundaram",
+   "Mahsa Ghasemi"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "c66b25f452c171c49fb1e16c97c5ff71e78f7df8",
+  "paper_id": "dblp:journals/corr/abs-2502-14738",
+  "doi": "10.48550/arXiv.2502.14738",
+  "arxiv_id": "2502.14738",
+  "dblp_key": "journals/corr/abs-2502-14738",
+  "paper_url": "https://www.semanticscholar.org/paper/c66b25f452c171c49fb1e16c97c5ff71e78f7df8",
+  "published_iso": "2025-02-20",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Provably Efficient Personalized Multi-Objective Bandits with Proactive Conversational Queries",
+  "title_norm": "provably efficient personalized multi objective bandits with proactive conversat",
+  "abstract": "Personalized decision-making in multi-objective bandits requires learning user-specific trade-offs among competing objectives. Since arm utility depends on both unknown rewards and unknown preferences, existing methods infer preferences only from utility feedback, entangling preference learning with reward exploration. In practice, however, users often reveal their priorities through proactive conversational queries (e.g.,\"cheap and clean hotel\"), yet this structured signal is not leveraged. We formalize a proactive query-based framework in which user queries provide structured preference signals. Modeling these signals via a Plackett-Luce subset choice model, we show that query-only learning is insufficient due to a fundamental shift-invariance barrier. To resolve this, we introduce MO-PQUCB, a hybrid algorithm that integrates query-based preference anchoring with bandit feedback through shift-invariant regularization and dual-exploration UCB. We prove that proactive queries accelerate preference estimation and yield improved regret scaling over prior preference-aware MO-MAB methods. Under corrupted queries, we further characterize statistical limits and design a robust estimator achieving near-optimal performance when the corruption is sparse. Experiments validate both theoretical and practical gains.",
+  "tldr": "MO-PQUCB is introduced, a hybrid algorithm that integrates query-based preference anchoring with bandit feedback through shift-invariant regularization and dual-exploration UCB, and it is proved that proactive queries accelerate preference estimation and yield improved regret scaling over prior preference-aware MO-MAB methods.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Linfeng Cao",
+   "Ming Shi",
+   "N. Shroff"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bd59d7e8975356e9a9579a39a051564c53ab900e",
+  "paper_id": "dblp:journals/corr/abs-2606-08410",
+  "doi": "10.48550/arXiv.2606.08410",
+  "arxiv_id": "2606.08410",
+  "dblp_key": "journals/corr/abs-2606-08410",
+  "paper_url": "https://www.semanticscholar.org/paper/bd59d7e8975356e9a9579a39a051564c53ab900e",
+  "published_iso": "2026-06-07",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Linear Query Approximation Algorithms for Non-monotone Submodular Maximization under Knapsack Constraint",
+  "title_norm": "linear query approximation algorithms for non monotone submodular maximization u",
+  "abstract": "This work, for the first time, introduces two constant factor approximation algorithms with linear query complexity for non-monotone submodular maximization over a ground set of size n subject to a knapsack constraint, DLA and RLA. DLA is a deterministic algorithm that provides an approximation factor of nearly 6 while RLA is a randomized algorithm with an approximation factor of nearly 4. Both run in linear query complexity. The key idea to obtain a constant approximation ratio with linear query lies in: (1) dividing the ground set into two appropriate subsets to find the near-optimal solution over these subsets with linear queries, and (2) combining a threshold greedy with properties of two disjoint sets or a random selection process to improve solution quality. In addition to the theoretical analysis, we have evaluated our proposed solutions with three applications: Revenue Maximization, Image Summarization, and Maximum Weighted Cut, showing that our algorithms not only return comparative results to state-of-the-art algorithms but also require significantly fewer queries.",
+  "tldr": "This work introduces two constant factor approximation algorithms with linear query complexity for non-monotone submodular maximization over a ground set of size n subject to a knapsack constraint, DLA and RLA and evaluated their proposed solutions with three applications, showing that they not only return comparative results to state-of-the-art algorithms but also require significantly fewer queries.",
+  "year": 2023,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Canh V. Pham",
+   "Tan D. Tran",
+   "Dung T. K. Ha",
+   "M. Thai"
+  ],
+  "citations": 12,
+  "source": "semanticscholar",
+  "source_id": "643605473f105155944e1f152d939b2a1cbecb3d",
+  "paper_id": "dblp:conf/ijcai/PhamT0T23",
+  "doi": "10.48550/arXiv.2305.10292",
+  "arxiv_id": "2305.10292",
+  "dblp_key": "conf/ijcai/PhamT0T23",
+  "paper_url": "https://arxiv.org/pdf/2305.10292",
+  "published_iso": "2023-05-17",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "TriageRA-CCF: Source-Side Clinical Confidence and Coverage Signals for Adaptive Rank Budgeting in Medical LLMs",
+  "title_norm": "triagera ccf source side clinical confidence and coverage signals for adaptive r",
+  "abstract": "Medical large language models are commonly adapted with a fixed low-rank budget, even though medical questions differ substantially in confidence, clinical coverage, and cross-domain difficulty. We study adaptive rank budgeting for parameter-efficient medical question answering: for each question, the adapter decides whether to activate a small, medium, or large subset of LoRA rank channels. The central challenge is that a naive adaptive budget router can collapse to unstable choices or spend capacity without improving shifted benchmarks. We propose TriageRA-CCF, a source-side teacher for adaptive rank-budgeted LoRA. It combines three signals computed only from source training data: base-model answer confidence, metadata-cell clinical coverage, and a counterfactual close-miss proxy. These signals supervise a straight-through budget router over active ranks {2,4,8}, together with budget-cost, entropy, and rank-balance regularization. Under a matched CMB-source training protocol, TriageRA-CCF achieves the best average accuracy among LoRA, DoRA, and MoELoRA baselines on both Qwen3-8B and Llama3.1-8B. The gains are modest and non-uniform across benchmarks: +0.21 average points over the strongest external baseline on Qwen3-8B and +0.16 on Llama3.1-8B. Component ablations show that confidence, coverage, and counterfactual signals all provide useful budget supervision, but their combination is not monotonically best on every backbone.",
+  "tldr": "TriageRA-CCF, a source-side teacher for adaptive rank-budgeted LoRA, combines three signals computed only from source training data: base-model answer confidence, metadata-cell clinical coverage, and a counterfactual close-miss proxy that supervise a straight-through budget router over active ranks.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shucan Ji",
+   "Yining Huang",
+   "Hongliang Guo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c560a9422f85ffe41651eb01f28bf31be0da4bd1",
+  "paper_id": "dblp:journals/corr/abs-2606-29375",
+  "doi": "10.48550/arXiv.2606.29375",
+  "arxiv_id": "2606.29375",
+  "dblp_key": "journals/corr/abs-2606-29375",
+  "paper_url": "https://www.semanticscholar.org/paper/c560a9422f85ffe41651eb01f28bf31be0da4bd1",
+  "published_iso": "2026-06-28",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Combinatorial Stochastic-Greedy Bandit",
+  "title_norm": "combinatorial stochastic greedy bandit",
+  "abstract": "We propose a novel combinatorial stochastic-greedy bandit (SGB) algorithm for combinatorial multi-armed bandit problems when no extra information other than the joint reward of the selected set of n arms at each time step t in [T] is observed. SGB adopts an optimized stochastic-explore-then-commit approach and is specifically designed for scenarios with a large set of base arms. Unlike existing methods that explore the entire set of unselected base arms during each selection step, our SGB algorithm samples only an optimized proportion of unselected arms and selects actions from this subset. We prove that our algorithm achieves a (1-1/e)-regret bound of O(n^(1/3) k^(2/3) T^(2/3) log(T)^(2/3)) for monotone stochastic submodular rewards, which outperforms the state-of-the-art in terms of the cardinality constraint k. Furthermore, we empirically evaluate the performance of our algorithm in the context of online constrained social influence maximization. Our results demonstrate that our proposed approach consistently outperforms the other algorithms, increasing the performance gap as k grows.",
+  "tldr": "It is proved that the proposed SGB algorithm achieves a (1-1/e)-regret bound of O(n^(1/3) k^(2/3) T^(2/3) log(T)^(2/3), which outperforms the state-of-the-art in terms of the cardinality constraint k.",
+  "year": 2023,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Fares Fourati",
+   "Christopher J. Quinn",
+   "M. Alouini",
+   "Vaneet Aggarwal"
+  ],
+  "citations": 19,
+  "source": "semanticscholar",
+  "source_id": "3283738a53cbe4a726dd6c5ec78ce3da7e22f425",
+  "paper_id": "dblp:journals/corr/abs-2312-08057",
+  "doi": "10.48550/arXiv.2312.08057",
+  "arxiv_id": "2312.08057",
+  "dblp_key": "journals/corr/abs-2312-08057",
+  "paper_url": "https://www.semanticscholar.org/paper/3283738a53cbe4a726dd6c5ec78ce3da7e22f425",
+  "published_iso": "2023-12-13",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "sparsesurv: a Python package for fitting sparse survival models via knowledge distillation",
+  "title_norm": "sparsesurv a python package for fitting sparse survival models via knowledge dis",
+  "abstract": "Abstract Motivation Sparse survival models are statistical models that select a subset of predictor variables while modeling the time until an event occurs, which can subsequently help interpretability and transportability. The subset of important features is often obtained with regularized models, such as the Cox Proportional Hazards model with Lasso regularization, which limit the number of non-zero coefficients. However, such models can be sensitive to the choice of regularization hyperparameter. Results In this work, we develop a software package and demonstrate how knowledge distillation, a powerful technique in machine learning that aims to transfer knowledge from a complex teacher model to a simpler student model, can be leveraged to learn sparse survival models while mitigating this challenge. For this purpose, we present sparsesurv, a Python package that contains a set of teacher–student model pairs, including the semi-parametric accelerated failure time and the extended hazards models as teachers, which currently do not have Python implementations. It also contains in-house survival function estimators, removing the need for external packages. Sparsesurv is validated against R-based Elastic Net regularized linear Cox proportional hazards models as implemented in the commonly used glmnet package. Our results reveal that knowledge distillation-based approaches achieve competitive discriminative performance relative to glmnet across the regularization path while making the choice of the regularization hyperparameter significantly easier. All of these features, combined with a sklearn-like API, make sparsesurv an easy-to-use Python package that enables survival analysis for high-dimensional datasets through fitting sparse survival models via knowledge distillation. Availability and implementation sparsesurv is freely available under a BSD 3 license on GitHub (https://github.com/BoevaLab/sparsesurv) and The Python Package Index (PyPi) (https://pypi.org/project/sparsesurv/).",
+  "tldr": "This work presents sparsesurv, a Python package that contains a set of teacher–student model pairs, including the semi-parametric accelerated failure time and the extended hazards models as teachers, which currently do not have Python implementations and is validated against R-based Elastic Net regularized linear Cox proportional hazards models as implemented in the commonly used glmnet package.",
+  "year": 2024,
+  "venue": "Bioinform.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "David Wissel",
+   "Nikita Janakarajan",
+   "Julius Schulte",
+   "Daniel Rowson",
+   "Xintian Yuan",
+   "Valentina Boeva"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "e9a5b2785daa049e090ab4eba6b20e6b3b23d59b",
+  "paper_id": "dblp:journals/bioinformatics/WisselJSRYB24",
+  "doi": "10.1093/bioinformatics/btae521",
+  "arxiv_id": "",
+  "dblp_key": "journals/bioinformatics/WisselJSRYB24",
+  "paper_url": "https://academic.oup.com/bioinformatics/advance-article-pdf/doi/10.1093/bioinformatics/btae521/58902371/btae521.pdf",
+  "published_iso": "2024-08-23",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Size-constrained k-submodular maximization in near-linear time",
+  "title_norm": "size constrained k submodular maximization in near linear time",
+  "abstract": "",
+  "tldr": "This work proposes and analyzes threshold-greedy algorithms that achieve the best known approximation ratios for both constraint types, up to a user-chosen parameter that balances computational complexity and the approximation ratio, while only using a number of function evaluations that depends linearly on the budget B.",
+  "year": 2023,
+  "venue": "Conference on Uncertainty in Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "G. Nie",
+   "Yanhui Zhu",
+   "Yididiya Y. Nadew",
+   "Samik Basu",
+   "A. Pavan",
+   "Christopher J. Quinn"
+  ],
+  "citations": 7,
+  "source": "semanticscholar",
+  "source_id": "4750052aaf565ee9ea7317225e5a24ea958f13e6",
+  "paper_id": "dblp:conf/uai/NieZNBPQ23",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "conf/uai/NieZNBPQ23",
+  "paper_url": "https://www.semanticscholar.org/paper/4750052aaf565ee9ea7317225e5a24ea958f13e6",
+  "published_iso": null,
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Compacting Binary Neural Networks by Sparse Kernel Selection",
+  "title_norm": "compacting binary neural networks by sparse kernel selection",
+  "abstract": "Binary Neural Network (BNN) represents convolution weights with 1-bit values, which enhances the efficiency of storage and computation. This paper is motivated by a previously revealed phenomenon that the binary kernels in successful BNNs are nearly power-law distributed: their values are mostly clustered into a small number of codewords. This phenomenon encourages us to compact typical BNNs and obtain further close performance through learning non-repetitive kernels within a binary kernel subspace. Specifically, we regard the binarization process as kernel grouping in terms of a binary codebook, and our task lies in learning to select a smaller subset of codewords from the full code-book. We then leverage the Gumbel-Sinkhorn technique to approximate the codeword selection process, and develop the Permutation Straight-Through Estimator (PSTE) that is able to not only optimize the selection process end-to-end but also maintain the non-repetitive occupancy of selected codewords. Experiments verify that our method reduces both the model size and bit-wise computational costs, and achieves accuracy improvements compared with state-of-the-art BNNs under comparable budgets.",
+  "tldr": "This paper regards the binarization process as kernel grouping in terms of a binary codebook, and their task lies in learning to select a smaller subset of codewords from the full code-book, which reduces both the model size and bit-wise computational costs, and achieves accuracy improvements compared with state-of-the-art BNNs under comparable budgets.",
+  "year": 2023,
+  "venue": "Computer Vision and Pattern Recognition",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yikai Wang",
+   "Wen-bing Huang",
+   "Yinpeng Dong",
+   "Fuchun Sun",
+   "Anbang Yao"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "f242ff286a3dd94fdbc6785ea1ffb60a5a762e25",
+  "paper_id": "dblp:journals/corr/abs-2303-14470",
+  "doi": "10.1109/CVPR52729.2023.02335",
+  "arxiv_id": "2303.14470",
+  "dblp_key": "journals/corr/abs-2303-14470",
+  "paper_url": "https://arxiv.org/pdf/2303.14470",
+  "published_iso": "2023-03-25",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Soft Tuy-Completeness for Robust Projection Selection in Cone-Beam CT",
+  "title_norm": "soft tuy completeness for robust projection selection in cone beam ct",
+  "abstract": "This work introduces a continuous soft near-orthogonality score and a resolution-aware saturated coverage objective for projection selection in region-of-interest focused cone-beam CT, grounded in Tuy's completeness theory. Replacing the binary hit-or-miss model of classical Tuy completeness with a graded, differentiable formulation preserves a direct link to achievable feature sizes while enabling both efficient approximate and exact optimisation. We establish that the underlying discrete decision problems are NP-complete via polynomial-time reductions from Set Cover, motivating a submodular greedy algorithm with proven $(1-1/\\mathrm{e})$ approximation guarantees and a mixed-integer linear program (MILP) that provides certified optimality bounds. The MILP serves as a quality certificate for the greedy solution rather than a competing optimiser. The primary empirical finding confirms this relationship: across a systematic benchmark spanning six target regions, multiple projection budgets, and four controlled occlusion conditions, the pooled median greedy-to-MILP objective ratio was 0.998, with a substantial fraction of cases certified globally optimal. A binary formulation is included as a diagnostic baseline; it strengthens hard directional completeness but is weaker on the continuous coverage scale. We additionally introduce Effective Spatial Resolution (ESR), a physically interpretable trajectory-level diagnostic that maps directional sampling gaps to achievable feature sizes. ESR correlates reliably with matched reconstruction quality across projection budgets and occlusion levels, providing a practical bridge between the selection stage and the image domain without requiring reconstruction.",
+  "tldr": null,
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Linda-Sophie Schneider",
+   "Andreas K. Maier"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e6df98313257cafaa5ae5c1e359706c17a4268ab",
+  "paper_id": "dblp:journals/corr/abs-2605-24023",
+  "doi": "10.48550/arXiv.2605.24023",
+  "arxiv_id": "2605.24023",
+  "dblp_key": "journals/corr/abs-2605-24023",
+  "paper_url": "https://www.semanticscholar.org/paper/e6df98313257cafaa5ae5c1e359706c17a4268ab",
+  "published_iso": "2026-05-20",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "AGD: Analytic Gradient Descent for Discrete Optimization in EDA and its Use to Gate Sizing",
+  "title_norm": "agd analytic gradient descent for discrete optimization in eda and its use to ga",
+  "abstract": "",
+  "tldr": "This article proposes an alternative to RL for EDA, namely analytic gradient descent (AGD), which starts with a differentiable performance model, which can be either a learned surrogate or a static model, and applies transformations similar to Shannon decomposition for each design variable in the performance model.",
+  "year": 2025,
+  "venue": "ACM Trans. Design Autom. Electr. Syst.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Phuoc Pham",
+   "Taehyeong Park",
+   "Sung-Hyuk Cho",
+   "Tayyeb Mahmood",
+   "Joon-Sung Yang",
+   "Jaeyong Chung"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "e27337933a6bad48abb1064dd63946d73c38952b",
+  "paper_id": "dblp:journals/todaes/PhamPCMYC25",
+  "doi": "10.1145/3748257",
+  "arxiv_id": "",
+  "dblp_key": "journals/todaes/PhamPCMYC25",
+  "paper_url": "https://www.semanticscholar.org/paper/e27337933a6bad48abb1064dd63946d73c38952b",
+  "published_iso": "2025-08-12",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Leader Selection in Impulsive Multiagent Systems With Switching Topologies",
+  "title_norm": "leader selection in impulsive multiagent systems with switching topologies",
+  "abstract": "In leader-follower multiagent systems (MASs), seeking an efficient scheme to select a set of agents as leaders is important for realizing the expected cooperative performance. In this article, the problem of minimal leader selection is investigated for impulsive general linear MASs with switching topologies. This study focuses on selecting a set of agents as leaders that receive information from a reference signal directly, while minimizing the number of leaders, subject to consensus tracking performance. First, adopting the average dwell time technique and a time-ratio constraint, an explicit criterion for consensus tracking is derived as prepreparation for leader selection. Second, applying the submodular optimization framework, leader selection metrics are established based on the derived criterion. Third, employing the greedy rule, an efficient leader selection scheme is presented according to the established metrics. The scheme comprises two polynomial-time algorithms that return selected leader sets within a logarithmic bound of the optimum. Finally, the effectiveness of the developed leader selection scheme is verified using an illustrative example.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE Transactions on Cybernetics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kaile Chen",
+   "Mengqi Xue",
+   "Jiahao Huang",
+   "Wen Yang",
+   "Wei Xing Zheng",
+   "Yang Tang"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "7b302e9ed49575dd20e3a49be6eadfdbc695fed9",
+  "paper_id": "dblp:journals/tcyb/ChenXHYZT24",
+  "doi": "10.1109/TCYB.2024.3457783",
+  "arxiv_id": "",
+  "dblp_key": "journals/tcyb/ChenXHYZT24",
+  "paper_url": "https://www.semanticscholar.org/paper/7b302e9ed49575dd20e3a49be6eadfdbc695fed9",
+  "published_iso": "2024-09-25",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Iterative image reconstruction algorithm analysis for optical CT radiochromic gel dosimetry",
+  "title_norm": "iterative image reconstruction algorithm analysis for optical ct radiochromic ge",
+  "abstract": "Background. Modern radiation therapy technologies aim to enhance radiation dose precision to the tumor and utilize hypofractionated treatment regimens. Verifying the dose distributions associated with these advanced radiation therapy treatments remains an active research area due to the complexity of delivery systems and the lack of suitable three-dimensional dosimetry tools. Gel dosimeters are a potential tool for measuring these complex dose distributions. A prototype tabletop solid-tank fan-beam optical CT scanner for readout of gel dosimeters was recently developed. This scanner does not have a straight raypath from source to detector, thus images cannot be reconstructed using filtered backprojection (FBP) and iterative techniques are required. Purpose. To compare a subset of the top performing algorithms in terms of image quality and quantitatively determine the optimal algorithm while accounting for refraction within the optical CT system. The following algorithms were compared: Landweber, superiorized Landweber with the fast gradient projection perturbation routine (S-LAND-FGP), the fast iterative shrinkage/thresholding algorithm with total variation penalty term (FISTA-TV), a monotone version of FISTA-TV (MFISTA-TV), superiorized conjugate gradient with the nonascending perturbation routine (S-CG-NA), superiorized conjugate gradient with the fast gradient projection perturbation routine (S-CG-FGP), superiorized conjugate gradient with with two iterations of CG performed on the current iterate and the nonascending perturbation routine (S-CG-2-NA). Methods. A ray tracing simulator was developed to track the path of light rays as they traverse the different mediums of the optical CT scanner. Two clinical phantoms and several synthetic phantoms were produced and used to evaluate the reconstruction techniques under known conditions. Reconstructed images were analyzed in terms of spatial resolution, signal-to-noise ratio (SNR), contrast-to-noise ratio (CNR), signal non-uniformity (SNU), mean relative difference (MRD) and reconstruction time. We developed an image quality based method to find the optimal stopping iteration window for each algorithm. Imaging data from the prototype optical CT scanner was reconstructed and analysed to determine the optimal algorithm for this application. Results. The optimal algorithms found through the quantitative scoring metric were FISTA-TV and S-CG-2-NA. MFISTA-TV was found to behave almost identically to FISTA-TV however MFISTA-TV was unable to resolve some of the synthetic phantoms. S-CG-NA showed extreme fluctuations in the SNR and CNR values. S-CG-FGP had large fluctuations in the SNR and CNR values and the algorithm has less noise reduction than FISTA-TV and worse spatial resolution than S-CG-2-NA. S-LAND-FGP had many of the same characteristics as FISTA-TV; high noise reduction and stability from over iterating. However, S-LAND-FGP has worse SNR, CNR and SNU values as well as longer reconstruction time. S-CG-2-NA has superior spatial resolution to all algorithms while still maintaining good noise reduction and is uniquely stable from over iterating. Conclusions. Both optimal algorithms (FISTA-TV and S-CG-2-NA) are stable from over iterating and have excellent edge detection with ESF MTF 50% values of 1.266 mm−1 and 0.992 mm−1. FISTA-TV had the greatest noise reduction with SNR, CNR and SNU values of 424, 434 and 0.91 × 10−4, respectively. However, low spatial resolution makes FISTA-TV only viable for large field dosimetry. S-CG-2-NA has better spatial resolution than FISTA-TV with PSF and LSF MTF 50% values of 1.581 mm−1 and 0.738 mm−1, but less noise reduction. S-CG-2-NA still maintains good SNR, CNR, and SNU values of 168, 158 and 1.13 × 10−4, respectively. Thus, S-CG-2-NA is a well rounded reconstruction algorithm that would be the preferable choice for small field dosimetry.",
+  "tldr": "This work compared a subset of the top performing algorithms in terms of image quality and quantitatively determine the optimal algorithm while accounting for refraction within the optical CT system to determine FISTA-TV and S-CG-2-NA.",
+  "year": 2024,
+  "venue": "Biomedical engineering and physics express",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. Collins",
+   "A. Ogilvy",
+   "W. Hare",
+   "M. Hilts",
+   "A. Jirasek"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "1a46f47ee41e2bcfeb0147fb03dcecb208eff896",
+  "paper_id": "doi:10.1088/2057-1976/ad3afe",
+  "doi": "10.1088/2057-1976/ad3afe",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1088/2057-1976/ad3afe",
+  "published_iso": "2024-04-05",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Revisiting column subset selection through the lens of submodularity",
+  "title_norm": "revisiting column subset selection through the lens of submodularity",
+  "abstract": "The problem is to select k columns with maximal volume from a real mxn matrix X. We show that the logarithm of the volume is a set submodular function on columns of X, and for full column-rank matrices X with sufficiently large singular values, it is a non-negative non-decreasing function. As a consequence, traditional Businger-Golub QR with column pivoting is a greedy algorithm, with a relative error of at most 37 percent. In contrast, Gu-Eisenstat strong rank-revealing QR is a 1-interchange algorithm, with a relative error of at most 50 percent. The higher accuracy, under this metric, of the simple QR with column pivoting confirms its well known effectiveness in practice. For general, possibly rank-deficient matrices, we derive probabilistic bounds for the absolute error based on a smoothed analysis. The above analyses are extended to finding kxk submatrices of maximal volume in symmetric positive-definite matrices.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Ilse C. F. Ipsen",
+   "A. Saibaba"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "709dc9bcf1112a8be5a10d22162ad9fa66c129b7",
+  "paper_id": "arxiv:2607.13823",
+  "doi": "",
+  "arxiv_id": "2607.13823",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/709dc9bcf1112a8be5a10d22162ad9fa66c129b7",
+  "published_iso": "2026-07-15",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Quasar photometric redshifts beyond the spectroscopic coverage: Uncertainty models and redshift distributions in the Kilo-Degree Survey DR5",
+  "title_norm": "quasar photometric redshifts beyond the spectroscopic coverage uncertainty model",
+  "abstract": "Photometric redshifts (photo-$z$) and their distributions underpin cosmology with photometric quasars, tracers in angular clustering and cross-correlations. Progress requires trustworthy uncertainties, especially beyond the spectroscopic training set. We compare how machine-learning frameworks estimate quasar photo-$z$ uncertainties and reconstruct the redshift distribution $n(z)$ under controlled data-quality shifts. Using Kilo-Degree Survey DR5 photometry and DESI DR1 spectroscopic quasars, we train artificial neural networks (ANNs), Mixture Density Networks (MDNs) and Bayesian Neural Networks (BNNs) with Gaussian-mixture outputs, plus a self-organizing map (SOM) as a direct $n(z)$ estimator. We evaluate them on four subsets, with and without magnitude extrapolation and missing bands, through the negative log-likelihood, probability integral transform, point-estimate accuracy and the bias of binned $n(z)$ moments; degeneracies are sought by clustering the predicted PDFs. At least two mixture components are essential: a single Gaussian is miscalibrated and produces more catastrophic outliers than the ANN. No model performs best everywhere. On well-covered data the five-component MDN, three-component BNN and SOM reconstruct $n(z)$ almost perfectly; under faint extrapolation the BNN gives the best likelihoods, while in the hardest faint-plus-missing regime the single Gaussian becomes the best-calibrated. For point estimates and tomographic binning, uncertainty models outperform the ANN, while the SOM fails out-of-distribution. PDF clustering exposes distinct colour-redshift degeneracies likely to grow for fainter samples. The best model is thus regime- and application-dependent: multi-component MDNs or BNNs are needed for clean binning and are the only intrinsically calibrated choice on a well-covered golden sample, a first step towards a full comparison of quasar photo-$z$ pipelines.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "Kacper Drabicki",
+   "S. Nakoneczny",
+   "M. Bilicki"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "b48ba961a059eaf36dc3747f5e41437924e0b6f7",
+  "paper_id": "arxiv:2603.19882",
+  "doi": "",
+  "arxiv_id": "2603.19882",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b48ba961a059eaf36dc3747f5e41437924e0b6f7",
+  "published_iso": "2026-03-20",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Top-$k$ Pareto Bandits: Hypervolume Regret for Multi-Objective Slate Selection",
+  "title_norm": "top k pareto bandits hypervolume regret for multi objective slate selection",
+  "abstract": "We consider a stochastic multi-objective bandit problem where, at each round, the agent selects a slate of $k$ arms and observes their $d$-dimensional reward vectors under semi-bandit feedback. We do not aim at identifying a single optimal arm; instead, we consider the problem of maintaining a small set of actions that jointly approximate the Pareto frontier. We formalize this objective through the dominated hypervolume induced by the selected subset of arms, and define an $\\alpha$-approximate hypervolume regret with respect to the best size-$k$ subset achievable in hindsight, where $\\alpha = 1 - 1/e$ reflects the approximation guarantee of greedy maximization for monotone submodular functions. To address this problem, we introduce \\textit{THV-UCB}, an optimistic algorithm that selects arms greedily based on optimistic estimates of their marginal hypervolume contributions. We establish a gap-free regret bound $\\tilde{O}(d\\sqrt{nkT})$ that holds on every instance, together with a gap-dependent bound $\\tilde{O}(nk^{2.5}/\\Delta_{\\min})$ that becomes polylogarithmic in $T$ once the arms are sufficiently well separated. Our results provide theoretical support for using small subsets to approximate Pareto fronts in various multi-objective applications.",
+  "tldr": "An optimistic algorithm is introduced that selects arms greedily based on optimistic estimates of their marginal hypervolume contributions, and a gap-free regret bound and a gap-dependent bound are established that become polylogarithmic in $T$ once the arms are sufficiently well separated.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Nicolas Gutowski",
+   "Fabien Chhel",
+   "Alexandre Letard",
+   "S. Lamprier"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e8609cc81b7513e2cec9e645688dd38a609b293b",
+  "paper_id": "arxiv:2607.26273",
+  "doi": "",
+  "arxiv_id": "2607.26273",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e8609cc81b7513e2cec9e645688dd38a609b293b",
+  "published_iso": "2026-07-28",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "A Principled Bayesian Framework for Training Binary and Spiking Neural Networks",
+  "title_norm": "a principled bayesian framework for training binary and spiking neural networks",
+  "abstract": "We propose a Bayesian framework for training binary and spiking neural networks that achieves state-of-the-art performance without normalisation layers. Unlike commonly used surrogate gradient methods -- often heuristic and sensitive to hyperparameter choices -- our approach is grounded in a probabilistic model of noisy binary networks, enabling fully end-to-end gradient-based optimisation. We introduce importance-weighted straight-through (IW-ST) estimators, a unified class generalising straight-through and relaxation-based estimators. We characterise the bias-variance trade-off in this family and derive a bias-minimising objective implemented via an auxiliary loss. Building on this, we introduce Spiking Bayesian Neural Networks (SBNNs), a variational inference framework that uses posterior noise to train Binary and Spiking Neural Networks with IW-ST. This Bayesian approach minimises gradient bias, regularises parameters, and introduces dropout-like noise. By linking low-bias conditions, vanishing gradients, and the KL term, we enable training of deep residual networks without normalisation. Experiments on CIFAR-10, DVS Gesture, and SHD show our method matches or exceeds existing approaches without normalisation or hand-tuned gradients.",
+  "tldr": "This work introduces importance-weighted straight-through (IW-ST) estimators, a unified class generalising straight-through and relaxation-based estimators, and characterise the bias-variance trade-off in this family and derive a bias-minimising objective implemented via an auxiliary loss.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "James A. Walker",
+   "Moein Khajehnejad",
+   "Adeel Razi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f5373da80c9c05eb367fc9c4fdc025629b930767",
+  "paper_id": "dblp:journals/corr/abs-2505-17962",
+  "doi": "10.48550/arXiv.2505.17962",
+  "arxiv_id": "2505.17962",
+  "dblp_key": "journals/corr/abs-2505-17962",
+  "paper_url": "https://www.semanticscholar.org/paper/f5373da80c9c05eb367fc9c4fdc025629b930767",
+  "published_iso": "2025-05-23",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Optimal Skill Selection for LLM Agents with Provable Bicriteria Guarantees",
+  "title_norm": "optimal skill selection for llm agents with provable bicriteria guarantees",
+  "abstract": "Loading reusable skill documents into a bounded context window is now the primary way large language model (LLM) agents acquire task-specific capabilities, which makes skill selection a first-order determinant of task performance and token cost. Yet current agents score skills independently by semantic relevance and assemble the set by top-$k$ or greedy packing, with no quality guarantee or cost awareness on the selected set. As a result, redundant or poorly chosen skills waste scarce context tokens and can even degrade performance. We give the first model of how the selected skill set shapes execution outcomes and cast skill selection as an optimization problem: choose a skill set under a hard token budget to maximize a monotone submodular benefit minus context penalty. For this problem, we develop Best Prefix Selection (BPS), a polynomial-time algorithm, and prove, to our knowledge, the first performance guarantee for skill selection: a bicriteria $(1-1/e,1)$ approximation whose benefit coefficient is optimal in polynomial time. On a contamination-controlled BigCodeBench variant, BPS outperforms all the baselines, reaching $0.73$ measured task success versus $0.20$--$0.52$ for released skill routers, text retrievers, and the executor's own selection, on $28\\%$ fewer tokens than the strongest released router.",
+  "tldr": "This work develops Best Prefix Selection (BPS), a polynomial-time algorithm, and proves, to the knowledge, the first performance guarantee for skill selection: a bicriteria $(1-1/e,1)$ approximation whose benefit coefficient is optimal in polynomial time.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Yu Chen",
+   "Ruishuo Chen",
+   "Xun Wang",
+   "Zhuoran Li",
+   "Longbo Huang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "99fcb2c9e1d6976cb67fee33a05653369a82f073",
+  "paper_id": "arxiv:2608.19993",
+  "doi": "",
+  "arxiv_id": "2608.19993",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/99fcb2c9e1d6976cb67fee33a05653369a82f073",
+  "published_iso": "2026-08-20",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "A General Set-Based Framework for Cognitive State Estimation: Theory and Application to Conditionally Automated Driving",
+  "title_norm": "a general set based framework for cognitive state estimation theory and applicat",
+  "abstract": "We present a set-based framework for estimating human cognitive states in human-automation interaction (HAI) contexts. Unlike probabilistic approaches dominant in the HAI literature, our framework treats process and measurement uncertainties as unknown but bounded, avoiding the need for large structured datasets or distributional assumptions on noise. We demonstrate the framework in the context of conditionally automated (SAE Level 3) driving, where we estimate three cognitive states (trust, perceived risk, and workload) that influence human reliance on the automation during a continuous, non-trial-based interaction. We leverage a hybrid dynamical modeling framework to identify individual-specific process and measurement models, systematically estimate noise bounds by enforcing reachset conformance, and identify the subset of cognitive states that influence each individual's reliance on the automation. Set-valued estimates of those states are then produced by fusing binary reliance observations and intermittent, quantized self-reports. The framework is evaluated through an in-person experiment in a medium-fidelity driving simulator with 20 participants. The set-valued estimator achieves at least 75% consistency for most participants during testing, and multi-step-ahead reliance predictions derived from the estimates outperform both an open-loop baseline and a particle filter across all choices of prediction horizons (15, 30, 45, 60 time steps), with the performance gap more evident at longer horizons. The proposed estimation framework can enable automation systems that are continuously aware of, and responsive to, the human driver's state.",
+  "tldr": "The proposed estimation framework can enable automation systems that are continuously aware of, and responsive to, the human driver's state, and can enable automation systems that are continuously aware of, and responsive to, the human driver's state.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Sibibalan Jeevanandam",
+   "Neera Jain"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6dfae380ecadeac64815a9cb0fe7d1e14c4f7eb7",
+  "paper_id": "arxiv:2608.02308",
+  "doi": "",
+  "arxiv_id": "2608.02308",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/6dfae380ecadeac64815a9cb0fe7d1e14c4f7eb7",
+  "published_iso": "2026-08-03",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "On Leader Selection for Strong Structural Controllability in Matrix-Weighted Networks",
+  "title_norm": "on leader selection for strong structural controllability in matrix weighted net",
+  "abstract": "The inverse synthesis problem of selecting a minimal leader set to guarantee strong structural controllability (SSC) in matrix-weighted networks remains an unresolved NP-hard challenge. This paper proposes a rigorous mathematical framework to solve this. We prove that structural uncontrollability stems exclusively from dimension-specific reachability isolation and topological symmetry equivalence. To overcome these bottlenecks, we formulate a two-phase synthesis: a reachability prerequisite to identify structural roots, followed by three distinct symmetry-breaking algorithms (Greedy Weisfeiler-Lehman Selection, Submodular Bound Maximization, and Partition Entropy Maximization). Mathematical proofs guarantee immunity to invariant subspaces and structural dilation, validated by extensive numerical evaluations across diverse topologies.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Lanhao Zhao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "98b44d85a3d0afccbb1385ae68126ec35a36103f",
+  "paper_id": "arxiv:2607.28168",
+  "doi": "",
+  "arxiv_id": "2607.28168",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/98b44d85a3d0afccbb1385ae68126ec35a36103f",
+  "published_iso": "2026-07-30",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Field-Level Inference of Primordial Non-Gaussianity with the Quijote Simulation Suite",
+  "title_norm": "field level inference of primordial non gaussianity with the quijote simulation ",
+  "abstract": "Local primordial non-Gaussianity, parameterised as $f_{\\rm NL}^{\\rm local}$, will be stringently constrained using state-of-the-art methods applied to next-generation galaxy redshift survey data. In this paper, in preparation for the upcoming data sets, we demonstrate for the first time the joint field-level inference of $f_{\\rm NL}^{\\rm local}$, nuisance parameters, and the initial conditions in realistic halo catalogues, ones which are generated through full dark-matter-only $N$-body simulations. The field-level inference algorithm optimally constrains $f_{\\rm NL}^{\\rm local}$ through a Bayesian forward-modelling approach at the field level, which outperforms traditional methods by leveraging the full statistical power of the data at the scales considered. In addition, we assess its performance under various design choices in the forward model, including tests of the structure formation model and resolution. We demonstrate the robustness of our approach by applying it to a subset of the \\textit{Quijote} simulation suite, performing the inference at scales down to $k_{\\rm max} \\approx 0.1 h \\rm{Mpc}^{-1}$. Compared with a power spectrum and bispectrum estimator, we find a $\\sim1.3$ improvement in $\\sigma(f_{\\rm NL}^{\\rm local})$ when applying \\borg{}, while marginalising over the initial conditions and bias parameters. From the small-scale information sensitivity tests, we show that the constraints on $f_{\\rm NL}^{\\rm local}$ improve as we increase the resolution of the inference. These findings underscore the transformative potential of field-level inference to leverage the information available in ongoing surveys such as \\textit{Euclid}, providing accurate insights into the physics of cosmic inflation and the number of fields driving it.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "A. Andrews",
+   "J. Jasche",
+   "G. Lavaux",
+   "W. Coulton",
+   "F. Villaescusa-Navarro",
+   "Marco Baldi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ed444939c864c4cffb7f4b375c2712ba7dd84c95",
+  "paper_id": "arxiv:2603.20855",
+  "doi": "",
+  "arxiv_id": "2603.20855",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/ed444939c864c4cffb7f4b375c2712ba7dd84c95",
+  "published_iso": "2026-03-21",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Efficient Feature Selection Algorithm Based on Counterfactuals",
+  "title_norm": "efficient feature selection algorithm based on counterfactuals",
+  "abstract": "Feature selection is crucial for model construction, involving the identification and selection of the most predictive subset of features from the original set. While information theory-based feature selection algorithms are broadly utilized, they primarily assess correlations and fail to uncover causality, which is essential for pinpointing key decision-influencing features. Additionally, the computational efficiency of these algorithms is often challenged by vast, high-dimensional datasets prevalent today. This chapter introduces a counterfactual-based feature selection algorithm that incorporates counterfactual reasoning to analyze and evaluate features. This innovative approach not only integrates causal analysis into the computation process but also enhances the selection effectiveness of the feature subset. The proposed algorithm includes submodular properties, allowing it to be optimized using greedy techniques, thereby significantly boosting computational efficiency. Experimental results confirm the efficacy of the algorithm, demonstrating its potential to improve feature selection outcomes in complex data environments.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "2024 6th International Conference on Communications, Information System and Computer Engineering (CISCE)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Diwen Liu",
+   "Xiaodong Yue"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "de2107d5f674e3e65cb619b74ab4526696fcc000",
+  "paper_id": "doi:10.1109/CISCE62493.2024.10653192",
+  "doi": "10.1109/CISCE62493.2024.10653192",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/de2107d5f674e3e65cb619b74ab4526696fcc000",
+  "published_iso": "2024-05-10",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Effect of the Period of the Fourier Series Approximation for Binarized Neural Network",
+  "title_norm": "effect of the period of the fourier series approximation for binarized neural ne",
+  "abstract": "The construction of low complexity models for the neural networks is an important issue in practical, real-world scenarios. One of the most famous construction methods for a simple neural network model is to represent weights and activations by the 1-bit quantization, called binarized neural networks (BNNs). However, it is still under research on how to represent the gradient in the backpropagation of BNNs because the activation function is the sign function whose gradients are zero almost everywhere. One way to address this problem is to approximate the gradient of the sign function by the Fourier series representation. In this paper, we analyze the effect of the period and the number of terms of the Fourier series representation on the network accuracy. Since the period has a direct relationship with the degree of the approximation for the sign function and the oscillation behavior of the gradient function, the choice of the period significantly affects the accuracy of the BNN model. The experiments on the CIFAR-10 dataset demonstrate that a proper choice of the period can outperform the conventional BNNs with straight through estimator.",
+  "tldr": "",
+  "year": 2022,
+  "venue": "Digital Signal Processing and Signal Processing Education Workshop",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "S. Lee",
+   "Heeyoul Kwak",
+   "Jong-Seon No"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "eac57b6917ff0d954f233b46c3d53477f261262b",
+  "paper_id": "dblp:conf/icaiic/LeeKN22",
+  "doi": "10.1109/ICAIIC54071.2022.9722632",
+  "arxiv_id": "",
+  "dblp_key": "conf/icaiic/LeeKN22",
+  "paper_url": "https://www.semanticscholar.org/paper/eac57b6917ff0d954f233b46c3d53477f261262b",
+  "published_iso": "2022-02-21",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "MILO: Model-Agnostic Subset Selection Framework for Efficient Model Training and Tuning",
+  "title_norm": "milo model agnostic subset selection framework for efficient model training and ",
+  "abstract": "Training deep networks and tuning hyperparameters on large datasets is computationally intensive. One of the primary research directions for efficient training is to reduce training costs by selecting well-generalizable subsets of training data. Compared to simple adaptive random subset selection baselines, existing intelligent subset selection approaches are not competitive due to the time-consuming subset selection step, which involves computing model-dependent gradients and feature embeddings and applies greedy maximization of submodular objectives. Our key insight is that removing the reliance on downstream model parameters enables subset selection as a pre-processing step and enables one to train multiple models at no additional cost. In this work, we propose MILO, a model-agnostic subset selection framework that decouples the subset selection from model training while enabling superior model convergence and performance by using an easy-to-hard curriculum. Our empirical results indicate that MILO can train models $3\\times - 10 \\times$ faster and tune hyperparameters $20\\times - 75 \\times$ faster than full-dataset training or tuning without compromising performance.",
+  "tldr": "MILO is proposed, a model-agnostic subset selection framework that decouples the subset selection from model training while enabling superior model convergence and performance by using an easy-to-hard curriculum.",
+  "year": 2023,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Krishnateja Killamsetty",
+   "A. Evfimievski",
+   "Tejaswini Pedapati",
+   "K. Kate",
+   "Lucian Popa",
+   "Rishabh K. Iyer"
+  ],
+  "citations": 11,
+  "source": "semanticscholar",
+  "source_id": "360cd0837ebbad4a4b5d15d66491e97164207a38",
+  "paper_id": "dblp:journals/corr/abs-2301-13287",
+  "doi": "10.48550/arXiv.2301.13287",
+  "arxiv_id": "2301.13287",
+  "dblp_key": "journals/corr/abs-2301-13287",
+  "paper_url": "http://arxiv.org/pdf/2301.13287",
+  "published_iso": "2023-01-30",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "ResampleCraft: Modular Pipelines for Robust Learning on Skewed Data",
+  "title_norm": "resamplecraft modular pipelines for robust learning on skewed data",
+  "abstract": "Modern classifiers often fail when target classes are heavily skewed, so this paper presents a modular toolkit that rebalances training data through complementary strategies and plugs directly into standard machine-learning workflows. The system offers four families of operations, reducing dominant examples, synthesizing informative minority instances, hybrid cleanup of boundary noise, and ensemble construction over balanced subsets, exposed via a consistent, pipeline-friendly API for seamless composition with preprocessing and estimators. Design choices emphasize reproducibility and engineering quality, including comprehensive tests, documentation, and convention-aligned interfaces that mirror common ML patterns to minimize integration overhead. Usage examples illustrate end-to-end application on imbalanced classification, along with metrics beyond accuracy to reflect costs under skew, enabling practitioners to choose strategies that best align with model behavior and data geometry. By unifying resampling, cleaning, and ensembling under a single interface, the toolkit turns imbalance handling into a first-class step of the ML pipeline rather than an ad-hoc afterthought.",
+  "tldr": "A modular toolkit that rebalances training data through complementary strategies and plugs directly into standard machine-learning workflows, turning imbalance handling into a first-class step of the ML pipeline rather than an ad-hoc afterthought.",
+  "year": 2026,
+  "venue": "International Journal of Intelligent Systems and Data Science",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Monisha Rengaraj"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "44feadba34955c0367907de54b3274b09a617b2a",
+  "paper_id": "doi:10.67231/jgme3g43",
+  "doi": "10.67231/jgme3g43",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journals.femington.com/ijisds/article/download/23/6",
+  "published_iso": "2026-04-25",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Coverage-Based Calibration for Post-Training Quantization via Weighted Set Cover over Outlier Channels",
+  "title_norm": "coverage based calibration for post training quantization via weighted set cover",
+  "abstract": "Post-Training Quantization (PTQ) compresses large language models to low bit-widths using a small calibration set, and its quality depends strongly on which samples are chosen. We identify a failure mode in which calibration samples fail to activate outlier channels, hidden dimensions with unusually large activations, causing the quantizer to underestimate their dynamic range and producing per-channel reconstruction errors that dominate layer-wise loss. Motivated by this observation, we argue that PTQ calibration quality is governed more by weighted outlier-channel coverage than by generic sample representativeness, and formulate calibration selection as a weighted set cover problem over outlier channels. The objective is monotone submodular, and the greedy algorithm, COVERCAL, operates on pre-computed activation statistics and requires no GPU time at selection. We further show that the weight choice is internally consistent: under a stylized clipping model, missed weighted coverage upper-bounds surrogate loss, justifying the weighted coverage objective as principled rather than purely empirical. Across LLaMA-2, LLaMA-3, and Mistral, under AWQ and GPTQ backends and five downstream evaluations, COVERCAL improves over random, max-perplexity, max-activation-variance, and stratified baselines, with the largest gains at small calibration budgets. At INT4 with 128 samples, COVERCAL improves MMLU by 1.2 to 1.5 points over random calibration and reduces perplexity degradation by 15 to 30\\%; with 64 samples, it matches or exceeds random calibration at 256. The contribution is not a new PTQ backend but a formulation of calibration selection as weighted outlier coverage, with a simple, efficient algorithm and a surrogate-based justification.",
+  "tldr": "It is argued that PTQ calibration quality is governed more by weighted outlier-channel coverage than by generic sample representativeness, and formulation of calibration selection as weighted outlier coverage is formulated, with a simple, efficient algorithm and a surrogate-based justification.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ibne Farabi Shihab",
+   "Sanjeda Akter",
+   "Anuj Sharma"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "84ebb5d879084673e6b81dee9cb50898bb11cf3c",
+  "paper_id": "dblp:journals/corr/abs-2604-24008",
+  "doi": "10.48550/arXiv.2604.24008",
+  "arxiv_id": "2604.24008",
+  "dblp_key": "journals/corr/abs-2604-24008",
+  "paper_url": "https://www.semanticscholar.org/paper/84ebb5d879084673e6b81dee9cb50898bb11cf3c",
+  "published_iso": "2026-04-27",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Harnessing the n+1 dimensions of single‑cell omics data for the prediction and prevention of human diseases",
+  "title_norm": "harnessing the n 1 dimensions of single cell omics data for the prediction and p",
+  "abstract": "Recent emphasis on precision medicine acknowledges the drawbacks of a one-size-fits-all approach to patient care. Advances in high-dimensional, single-cell omics technologies have enabled a parallel and synergistic movement in biomedical research that recognizes the need to capture cellular heterogeneity when deciphering the pathophysiological mechanisms of human diseases. Recent breakthroughs in spatial transcriptomics and proteomics have made yet another dimension — the n+1 dimension — accessible to the investigator to fully characterize the cellular architecture and spatial organization of human tissue in health and disease states. However, as the dimensionality of omics datasets increases, so do barriers and challenges in processing and analyzing large-scale omics data. This analytical bottleneck has hindered the meaningful translation of high-dimensional omics datasets into diagnostic or therapeutic clinical use cases. The early days of experimental medicine that held the possibility of progressing linearly through the phases of observation to hypothesis, experiment, results, and interpretation have now morphed into a tortuous path where observation increasingly involves interrogation of gargantuan datasets collected in a comparably limited number of patient samples. Even a seemingly straight forward process like identifying cell subsets to define the single-cell feature space has become an intricate analytical feat. As pointed out by Medina et al. in this special issue, this problem is compounded in many disease states, such as cancer, where cells aberrantly express markers that are typically utilized for cell phenotyping [1]. This issue further explores how single-cell technologies, particularly those that afford spatial resolution, are currently implemented in clinical outcome studies for the discovery of predictive biomarkers, novel pathobiological mechanisms, or therapeutic targets. Drawing from examples across multiple technologies, such as single-cell RNA sequencing (scRNAseq), spatial transcriptomics, COdetection by indexing (CODEX), and suspension and imaging mass cytometry (IMC), and diseases (from infectious and neurovascular diseases to transplantation and cancer), all authors contributing to this special issue emphasize important considerations with respect to clinical study design, sample processing, and the choice of machine learning-based analytical pipelines [1–10]. Several articles of this special issue focus on application of spatial proteomics and transcriptomics technologies to study the tumor immune microenvironment. In their review, Glasson et al. shed light on how spatial omics can be leveraged to characterize dynamically the cellular ecosystem of solid tumors over time and over the course of treatment [2]. Wlosik et al. discuss future prospect for high-content suspension and tissue-based omics approaches to address the need for predictive biomarkers of non-small cell lung cancer (NSCLC) clinical outcomes [3]. As the authors point out, existing NSCLC biomarkers are already employed to assign patients to treatment despite being inaccurate predictors of patient clinical outcomes. Similarly, Funingana et al. discuss the challenges of conventional chemotherapy resistance and non-response to immunotherapy in treating ovarian tumors [4], while Lo et al. emphasize the critical need for predictive biomarkers of treatment response and new therapeutic targets in the context of pediatric oncology [5]. In each clinical use-case, the potential of high-dimensional single-cell analysis of the tumor microenvironment combined with other omics modalities, such as genomics and radiomics, This article is a contribution to the special issue on: Single-cell and spatial multi-omics in clinical outcomes studies Guest Editor: Brice Gaudillière",
+  "tldr": "This issue further explores how single-cell technologies, particularly those that afford spatial resolution, are currently implemented in clinical outcome studies for the discovery of predictive biomarkers, novel pathobiological mechanisms, or therapeutic targets.",
+  "year": 2023,
+  "venue": "Seminars in Immunopathology",
+  "publication_types": [
+   "Editorial",
+   "Review"
+  ],
+  "authors": [
+   "D. Gaudillière",
+   "Brice L Gaudilliere"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "33a2c6b7dd01b7e5179bd2bcc8f70e7800cd8cdd",
+  "paper_id": "doi:10.1007/s00281-023-00985-5",
+  "doi": "10.1007/s00281-023-00985-5",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s00281-023-00985-5.pdf",
+  "published_iso": "2023-01-01",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "3D Map Exploration Using Topological Fourier Sparse Set",
+  "title_norm": "3d map exploration using topological fourier sparse set",
+  "abstract": "",
+  "tldr": "The Topological Fourier Sparse Set algorithm is proposed to enable an unmanned aerial vehicle (UAV) to explore 3D environments with theoretical guarantees and is 50 times faster than the SFSS.",
+  "year": 2022,
+  "venue": "Journal of Intelligent and Robotic Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bing-Xian Lu",
+   "K. Tseng"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "15c2d186e6adff9a863b821936622d0840780127",
+  "paper_id": "dblp:journals/jirs/LuT22",
+  "doi": "10.1007/s10846-021-01565-1",
+  "arxiv_id": "",
+  "dblp_key": "journals/jirs/LuT22",
+  "paper_url": "https://www.semanticscholar.org/paper/15c2d186e6adff9a863b821936622d0840780127",
+  "published_iso": "2022-04-01",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "An Analysis of Discretization Methods for Communication Learning with Multi-Agent Reinforcement Learning",
+  "title_norm": "an analysis of discretization methods for communication learning with multi agen",
+  "abstract": "Communication is crucial in multi-agent reinforcement learning when agents are not able to observe the full state of the environment. The most common approach to allow learned communication between agents is the use of a differentiable communication channel that allows gradients to flow between agents as a form of feedback. However, this is challenging when we want to use discrete messages to reduce the message size since gradients cannot flow through a discrete communication channel. Previous work proposed methods to deal with this problem. However, these methods are tested in different communication learning architectures and environments, making it hard to compare them. In this paper, we compare several state-of-the-art discretization methods as well as two methods that have not been used for communication learning before. We do this comparison in the context of communication learning using gradients from other agents and perform tests on several environments. Our results show that none of the methods is best in all environments. The best choice in discretization method greatly depends on the environment. However, the discretize regularize unit (DRU), straight through DRU and the straight through gumbel softmax show the most consistent results across all the tested environments. Therefore, these methods prove to be the best choice for general use while the straight through estimator and the gumbel softmax may provide better results in specific environments but fail completely in others.",
+  "tldr": "This paper compares several state-of-the-art discretization methods as well as two methods that have not been used for communication learning before and shows that none of the methods is best in all environments.",
+  "year": 2022,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Astrid Vanneste",
+   "Simon Vanneste",
+   "Kevin Mets",
+   "Tom De Schepper",
+   "Siegfried Mercelis",
+   "Steven Latr'e"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "a54bf1e089548819b9009906dfa4b26fb07f4f34",
+  "paper_id": "dblp:journals/corr/abs-2204-05669",
+  "doi": "10.48550/arXiv.2204.05669",
+  "arxiv_id": "2204.05669",
+  "dblp_key": "journals/corr/abs-2204-05669",
+  "paper_url": "http://arxiv.org/pdf/2204.05669",
+  "published_iso": "2022-04-12",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Scalable Link Recommendation for Influence Maximization",
+  "title_norm": "scalable link recommendation for influence maximization",
+  "abstract": "The rise of link recommendation systems in online social networks has sparked significant research interest in strategically adding links to enhance social influence. This paper delves into the influence maximization with augmentation (IMA) problem that aims to add k edges connecting seed nodes and ordinary nodes to boost the influence propagation of the given seed set. IMA is a monotone submodular maximization problem so that the greedy algorithm provides a (1-1/e-ε)-approximate solution, where ε is an error term caused by the intractable nature of influence spread computation. Previous work often utilizes an unbiased estimator that relies on the chosen edges for influence estimation, resulting in non-submodular estimate with respect to edge selection. To ensure the overall error being bounded by ε, such an estimator requires Θ(ε/k) multiplicative error for each estimation, incurring prohibitive overhead. Meanwhile, some other work approximates IMA via conventional influence maximization (IM) on an augmented graph by adding a new node for every edge candidate, leading to heavy extra sampling due to a significant increase in graph size. To address these challenges, we design a novel unbiased estimator on the original graph that is independent of the chosen edges by leveraging the tractability of one-hop influence computation. We show that the estimate via our estimator is submodular so that it enables the estimate of all k edges in a whole with a bounded estimation error of Θ(ε), saving O(k2) time compared to the chosen-edge-dependent estimator while retaining the same graph size. Moreover, we propose several techniques based on the properties of our estimator to further speed up the greedy selection. Putting it together, we develop a scalable algorithm for the IMA problem, namely ScaLIM. Finally, extensive experiments are conducted to validate the effectiveness and efficiency of our proposed approach, e.g., ScaLIM is faster than baselines by nearly two orders of magnitude.",
+  "tldr": "A novel unbiased estimator on the original graph that is independent of the chosen edges by leveraging the tractability of one-hop influence computation is designed, and it is shown that the estimate via the estimator is submodular so that it enables the estimate of all k edges in a whole with a bounded estimation error of Θ(ε), saving O(k2) time compared to the chosen-edge-dependent estimator while retaining the same graph size.",
+  "year": 2025,
+  "venue": "Knowledge Discovery and Data Mining",
+  "publication_types": [
+   "Book",
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xiaolong Chen",
+   "Jing Tang"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "64bbbc0d815d1c2fbfb67b3805422f30f7b397f2",
+  "paper_id": "dblp:conf/kdd/ChenT25",
+  "doi": "10.1145/3690624.3709190",
+  "arxiv_id": "",
+  "dblp_key": "conf/kdd/ChenT25",
+  "paper_url": "https://www.semanticscholar.org/paper/64bbbc0d815d1c2fbfb67b3805422f30f7b397f2",
+  "published_iso": "2025-07-20",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Directed Information γ-covering: An Information-Theoretic Framework for Context Engineering",
+  "title_norm": "directed information γ covering an information theoretic framework for context e",
+  "abstract": "We introduce \\textbf{Directed Information $\\gamma$-covering}, a simple but general framework for redundancy-aware context engineering. Directed information (DI), a causal analogue of mutual information, measures asymmetric predictiveness between chunks. If $\\operatorname{DI}_{i \\to j} \\ge H(C_j) - \\gamma$, then $C_i$ suffices to represent $C_j$ up to $\\gamma$ bits. Building on this criterion, we formulate context selection as a $\\gamma$-cover problem and propose a greedy algorithm with provable guarantees: it preserves query information within bounded slack, inherits $(1+\\ln n)$ and $(1-1/e)$ approximations from submodular set cover, and enforces a diversity margin. Importantly, building the $\\gamma$-cover is \\emph{query-agnostic}: it incurs no online cost and can be computed once offline and amortized across all queries. Experiments on HotpotQA show that $\\gamma$-covering consistently improves over BM25, a competitive baseline, and provides clear advantages in hard-decision regimes such as context compression and single-slot prompt selection. These results establish DI $\\gamma$-covering as a principled, self-organizing backbone for modern LLM pipelines.",
+  "tldr": "The results establish DI $\\gamma-covering as a principled, self-organizing backbone for modern LLM pipelines as a principled, self-organizing backbone for modern LLM pipelines.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hai Huang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "e3ae591c7d524d0005a07c62d3eeb2cefba6f884",
+  "paper_id": "dblp:journals/corr/abs-2510-00079",
+  "doi": "10.48550/arXiv.2510.00079",
+  "arxiv_id": "2510.00079",
+  "dblp_key": "journals/corr/abs-2510-00079",
+  "paper_url": "https://www.semanticscholar.org/paper/e3ae591c7d524d0005a07c62d3eeb2cefba6f884",
+  "published_iso": "2025-09-30",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Multi-Strategy Based Information Spread Maximization in Social Networks",
+  "title_norm": "multi strategy based information spread maximization in social networks",
+  "abstract": "Influence maximization is to seek few influential users in a social network to maximize their influence spread, which has received extensive study in various domains. However, most of the former studies focus on finding only an initial seed set to achieve the desired outcomes. In many actual marketing applications, companies usually adopt a mixture of multiple marketing strategies. In this paper, we investigate a new multi-strategy based influence maximization problem, which involves simultaneously selecting an initial seed set and an enhanced set in two stages. This problem is NP-hard and its influence spread function is monotone and submodular. We devise an effective two-stage greedy algorithm to approximately solve this problem. Moreover, to improve the computational efficiency of this algorithm, we further devise several efficient optimization techniques to greatly accelerate the selection of the seed set and enhanced set. Extensive experiments show that our proposed algorithm is effective and and efficient.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 IEEE 6th International Conference on Computer, Big Data, Artificial Intelligence (ICCBD+AI)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Lei Yu",
+   "Yuhui Wang",
+   "T. Cao",
+   "Hanwu Li"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bfe62714d3250da138f281dc39ecb7dc4dc5270e",
+  "paper_id": "doi:10.1109/ICCBDAI66607.2025.11388817",
+  "doi": "10.1109/ICCBDAI66607.2025.11388817",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/bfe62714d3250da138f281dc39ecb7dc4dc5270e",
+  "published_iso": "2025-11-21",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Structure-Aware Abstraction of Hierarchical Time Series",
+  "title_norm": "structure aware abstraction of hierarchical time series",
+  "abstract": "Abstracting hierarchical time series at scale requires methods that remain both effective and efficient. Existing approaches, however, are limited to flat clustering ignoring hierarchy or hierarchical summarization overlooking temporal similarities, and thus fail to capture hierarchical time series structures pervasive from finance and healthcare to bibliographic corpora. We propose a novel problem of hierarchical time series abstraction (HTSA), which seeks a small set of structure-aware subseries that jointly capture temporal dynamics and hierarchical organization. We provide the first formal analysis of HTSA, proving its NP-hardness and showing that the objective is neither monotone nor submodular. To address these challenges, we design a scalable framework that constructs disjoint representative subtrees through greedy selection, enhanced with techniques targeting both effectiveness and efficiency. To further improve the effectiveness, we propose OSS, whose discretized search provides a 1/alpha-approximation guarantee for each single optimal-subtree computation. Here, alpha is a parameter to trade off the effectiveness and efficiency. Extensive experiments on four real-world datasets and one large dataset demonstrate that our methods consistently outperform strong baselines in representativeness and scalability. A case study on the ACM dataset further highlights how HTSA abstracts complex hierarchical structures into concise, informative representations.",
+  "tldr": "This work provides the first formal analysis of HTSA, proving its NP-hardness and showing that the objective is neither monotone nor submodular, and proposes OSS, whose discretized search provides a 1/alpha-approximation guarantee for each single optimal-subtree computation.",
+  "year": 2026,
+  "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+  "publication_types": [
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Yihan Wu",
+   "Xuliang Zhu",
+   "Guozhong Li",
+   "Kai Wang",
+   "Xuemin Lin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6a365aa8a8d1250eb515409e2b2a4a525683798f",
+  "paper_id": "doi:10.1145/3770855.3817713",
+  "doi": "10.1145/3770855.3817713",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1145/3770855.3817713",
+  "published_iso": "2026-08-08",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation",
+  "title_norm": "covering the unseen information demand coverage optimization for retrieval augme",
+  "abstract": "Retrieval-augmented generation (RAG) typically treats context selection as ranking chunks against a single query embedding. This assumption breaks down for complex queries, such as multi-hop or ambiguous questions, where top-k selection tends to over-cover one semantic aspect while ignoring critical sub-questions. We propose GeoRAG, which recasts context selection as Information Demand Coverage Optimization. GeoRAG builds a multi-dimensional demand distribution through diverse sub-query generation and reverse-validation weighting, then selects context by minimizing the Sinkhorn-Wasserstein distance between this demand distribution and the coverage of the selected set. The resulting demand-weighted facility-location objective is monotone submodular, giving a $1-1/e$ greedy guarantee, which we approximate with a Sinkhorn-based marginal-gain surrogate. The method is unsupervised, training-free, and retrieval-agnostic. We further show that single-point, query-proximity scorers cannot cover multi-modal demands, exposing a structural limit of ranking-based selection. On six open-domain QA benchmarks, GeoRAG improves exact match (EM) by +6.5 to +7.5 points over top-k truncation (up to +9.7 on HotpotQA and ASQA) and outperforms strong baselines including MMR, DPP, BGE-Reranker, SMART-RAG, and AdaGReS, with stable gains across context budgets and sub-query generators.",
+  "tldr": "GeoRAG recasts context selection as Information Demand Coverage Optimization, which builds a multi-dimensional demand distribution through diverse sub-query generation and reverse-validation weighting, then selects context by minimizing the Sinkhorn-Wasserstein distance between this demand distribution and the coverage of the selected set.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bingxue Zhang",
+   "Jianying Jia",
+   "Feida Zhu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a47ccdaa8709edbdcd87dfe58c8096af9b8c3d4e",
+  "paper_id": "dblp:journals/corr/abs-2606-29328",
+  "doi": "10.48550/arXiv.2606.29328",
+  "arxiv_id": "2606.29328",
+  "dblp_key": "journals/corr/abs-2606-29328",
+  "paper_url": "https://www.semanticscholar.org/paper/a47ccdaa8709edbdcd87dfe58c8096af9b8c3d4e",
+  "published_iso": "2026-06-28",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Which Directions Matter? Sparse Design for Affine Robust Optimization",
+  "title_norm": "which directions matter sparse design for affine robust optimization",
+  "abstract": "Robust machine learning and optimization rely on the uncertainty model choice. We investigate which uncertainty directions a model must cover when defined by a finite dictionary and a budget constraint. Selecting a subset forms an atomic uncertainty set with a closed form support function, yielding tractable robust programs for affine objectives. We propose a data driven selection rule based on a coverage objective over evaluation directions, including gradients, adversarial perturbations, or shifts observed on held out data. We prove this objective is monotone and submodular, supporting a greedy method with a $(1-1/e)$ approximation guarantee and a matching hardness barrier. We also provide a certificate bounding the loss from the selected subset and a radius calibration rule with out of sample control.",
+  "tldr": "This work proposes a data driven selection rule based on a coverage objective over evaluation directions, including gradients, adversarial perturbations, or shifts observed on held out data, and proves this objective is monotone and submodular.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Pedro Chumpitaz-Flores",
+   "M. Duong",
+   "J. S. Borrero",
+   "Kaixun Hua"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f884b92a7fda37180cccf1f002e76728a84af947",
+  "paper_id": "dblp:journals/corr/abs-2606-14648",
+  "doi": "10.48550/arXiv.2606.14648",
+  "arxiv_id": "2606.14648",
+  "dblp_key": "journals/corr/abs-2606-14648",
+  "paper_url": "https://www.semanticscholar.org/paper/f884b92a7fda37180cccf1f002e76728a84af947",
+  "published_iso": "2026-06-12",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Revisiting Matching Pursuit: Beyond Approximate Submodularity",
+  "title_norm": "revisiting matching pursuit beyond approximate submodularity",
+  "abstract": "We study the problem of selecting a subset of vectors from a large set, to obtain the best signal representation over a family of functions. Although greedy methods have been widely used for tackling this problem and many of those have been analyzed under the lens of (weak) submodularity, none of these algorithms are explicitly devised using such a functional property. Here, we revisit the vector-selection problem and introduce a function which is shown to be submodular in expectation. This function does not only guarantee near-optimality through a greedy algorithm in expectation, but also alleviates the existing deficiencies in commonly used matching pursuit (MP) algorithms. We further show the relation between the single-point-estimate version of the proposed greedy algorithm and MP variants. Our theoretical results are supported by numerical experiments for the angle of arrival estimation problem, a typical signal representation task; the experiments demonstrate the benefits of the proposed method with respect to the traditional MP algorithms.",
+  "tldr": "A function which is shown to be submodular in expectation does not only guarantee near-optimality through a greedy algorithm in expectation, but also alleviates the existing deficiencies in commonly used matching pursuit (MP) algorithms.",
+  "year": 2023,
+  "venue": "Signal Processing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "E. Tohidi",
+   "M. Coutiño",
+   "D. Gesbert"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "d1c88733950427026f10028ecbc9d20eb7521bb2",
+  "paper_id": "dblp:journals/sigpro/TohidiCG25",
+  "doi": "10.48550/arXiv.2305.07782",
+  "arxiv_id": "2305.07782",
+  "dblp_key": "journals/sigpro/TohidiCG25",
+  "paper_url": "http://arxiv.org/pdf/2305.07782",
+  "published_iso": "2023-05-12",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Usher: Utility-based Scheduling Algorithms for Polymorphic Applications",
+  "title_norm": "usher utility based scheduling algorithms for polymorphic applications",
+  "abstract": "There is a growing set of sensor-driven latency-sensitive applications that are exceeding the capabilities of what can be provided through cloud services and are driving the adoption of distributed edge computing. We present Usher, a framework for structuring and scheduling such applications to enable efficient utilization of computing resources across networked devices. Usher exploits the concept of polymorphic applications, which refers to varied implementations of an application to provide different tradeoffs. Under the Usher framework, we introduce two utility-based scheduling algorithms for polymorphic applications, namely the Simple Greedy (SG) and Bundle-based Greedy (BG) algorithms. These heuristic algorithms are based on techniques for list scheduling and submodular set function optimization, respectively. In this work, we jointly consider the job version selection and scheduling problems by modeling it as a multiple-choice, multi-dimension 0-1 knapsack problem with multiple knapsacks, which we show to be NP-hard. We demonstrate that the SG algorithm, despite its simplicity, performs well for the types of sensor-driven applications we are considering, even outperforming the BG algorithm in most cases. In fact, SG performs optimally for our YOLO-based object detection task dataset in all cases we evaluated with an exact solution.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "IEEE International Conference on Mobile Adhoc and Sensor Systems",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Kwame-Lante Wright",
+   "Fan Bai",
+   "Bhaskar Krishnamachari"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c5931a0a47288e55717e55350ccb35c39093d9c2",
+  "paper_id": "doi:10.1109/MASS58611.2023.00047",
+  "doi": "10.1109/MASS58611.2023.00047",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/c5931a0a47288e55717e55350ccb35c39093d9c2",
+  "published_iso": "2023-09-25",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Towards Coreset Learning in Probabilistic Circuits",
+  "title_norm": "towards coreset learning in probabilistic circuits",
+  "abstract": "",
+  "tldr": "This work presents an orthogonal approach by sparsifying the set of n observations and shows that a core-set of k (cid:28) n data points can be phrased as a monotone submodular optimisation problem which can be solved greedily for a deterministic PCs of |G| nodes in O ( k n |G| ) .",
+  "year": 2022,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "M. Trapp",
+   "Steven Braun",
+   "Aastha Shah",
+   "Martin Mundt",
+   "K. Kersting",
+   "Arno Solin"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "823811dfaf12f2a0bb245d494f7593555faf1d0d",
+  "paper_id": "semanticscholar:823811dfaf12f2a0bb245d494f7593555faf1d0d",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/823811dfaf12f2a0bb245d494f7593555faf1d0d",
+  "published_iso": null,
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Randomized Greedy Methods for Weak Submodular Sensor Selection with Robustness Considerations",
+  "title_norm": "randomized greedy methods for weak submodular sensor selection with robustness c",
+  "abstract": "We study a pair of budget- and performance-constrained weak-submodular maximization problems. For computational efficiency, we explore the use of stochastic greedy algorithms which limit the search space via random sampling instead of the standard greedy procedure which explores the entire feasible search space. We propose a pair of stochastic greedy algorithms, namely, Modified Randomized Greedy (MRG) and Dual Randomized Greedy (DRG) to approximately solve the budget- and performance-constrained problems, respectively. For both algorithms, we derive approximation guarantees that hold with high probability. We then examine the use of DRG in robust optimization problems wherein the objective is to maximize the worst-case of a number of weak submodular objectives and propose the Randomized Weak Submodular Saturation Algorithm (Random-WSSA). We further derive a high-probability guarantee for when Random-WSSA successfully constructs a robust solution. Finally, we showcase the effectiveness of these algorithms in a variety of relevant uses within the context of Earth-observing low Earth orbit satellite constellations which estimate atmospheric weather conditions and provide Earth coverage.",
+  "tldr": "A pair of stochastic greedy algorithms, namely, Modified Randomized Greedy (MRG) and Dual Randomized Greedy (DRG) are proposed to approximately solve the budget- and performance-constrained problems, respectively and derive approximation guarantees that hold with high probability.",
+  "year": 2024,
+  "venue": "at - Automatisierungstechnik",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ege C. Kaya",
+   "Michael Hibbard",
+   "Takashi Tanaka",
+   "U. Topcu",
+   "Abolfazl Hashemi"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "c734bfc766d55fd65df07caaac53ba2906b42a93",
+  "paper_id": "dblp:journals/corr/abs-2404-03740",
+  "doi": "10.1016/j.automatica.2024.111984",
+  "arxiv_id": "2404.03740",
+  "dblp_key": "journals/corr/abs-2404-03740",
+  "paper_url": "https://arxiv.org/pdf/2404.03740",
+  "published_iso": "2024-04-04",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics",
+  "title_norm": "superior genetic algorithms for the target set selection problem based on power ",
+  "abstract": "The target set selection problem (TSS) asks for a set of vertices such that an influence spreading process started in these vertices reaches the whole graph. The current state of the art for this NP-hard problem are three recently proposed randomized search heuristics, namely a biased random-key genetic algorithm (BRKGA) obtained from extensive parameter tuning, a max-min ant system (MMAS), and a MMAS using Q-learning with a graph convolutional network. We show that the BRKGA with two simple modifications and without the costly parameter tuning obtains significantly better results. Our first modification is to simply choose all parameters of the BRKGA in each iteration randomly from a power-law distribution. The resulting parameterless BRKGA is already competitive with the tuned BRKGA, as our experiments on the previously used benchmarks show. We then add a natural greedy heuristic, namely to repeatedly discard small-degree vertices that are not necessary for reaching the whole graph. The resulting algorithm consistently outperforms all of the state-of-the-art algorithms. Besides providing a superior algorithm for the TSS problem, this work shows that randomized parameter choices and elementary greedy heuristics can give better results than complex algorithms and costly parameter tuning.",
+  "tldr": "Besides providing a superior algorithm for the TSS problem, this work shows that randomized parameter choices and elementary greedy heuristics can give better results than complex algorithms and costly parameter tuning.",
+  "year": 2024,
+  "venue": "Annual Conference on Genetic and Evolutionary Computation",
+  "publication_types": [
+   "JournalArticle",
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Benjamin Doerr",
+   "Martin S. Krejca",
+   "Nguyen Vu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "0bbaa942c2227594f4999b2f274ccaded17427f1",
+  "paper_id": "dblp:conf/gecco/DoerrKV24",
+  "doi": "10.1145/3638529.3654140",
+  "arxiv_id": "2404.04018",
+  "dblp_key": "conf/gecco/DoerrKV24",
+  "paper_url": "https://arxiv.org/pdf/2404.04018",
+  "published_iso": "2024-04-05",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "A Greedy Heuristic for Majority Target Set Selection in Social Networks",
+  "title_norm": "a greedy heuristic for majority target set selection in social networks",
+  "abstract": "The influence of individuals in a network and its propagation is dealt with in several studies in the literature. A well-known model is the majority target set, in which if most of the neighbors of an individual in the network are influenced, then the individual is also influenced. Finding a majority target set of minimum size is an NP-hard problem for general graphs. This paper proposes a heuristic for this problem, which has faster runtimes and achieves better solution values than related works, both on small random instances and on large real social network graphs.",
+  "tldr": "A heuristic for finding a majority target set of minimum size is proposed, which has faster runtimes and achieves better solution values than related works, both on small random instances and on large real social network graphs.",
+  "year": 2023,
+  "venue": "International Conference on Advances in Social Networks Analysis and Mining",
+  "publication_types": [
+   "JournalArticle",
+   "Book"
+  ],
+  "authors": [
+   "Braully R. Silva",
+   "E. M. M. Coelho",
+   "Hebert Coelho",
+   "Fábio Protti"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ff570225cca2ad544e4727caab404d3edce98c3d",
+  "paper_id": "dblp:conf/asunam/SilvaCCP23",
+  "doi": "10.1145/3625007.3627726",
+  "arxiv_id": "",
+  "dblp_key": "conf/asunam/SilvaCCP23",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3625007.3627726",
+  "published_iso": "2023-11-06",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Greedy modality selection via approximate submodular maximization",
+  "title_norm": "greedy modality selection via approximate submodular maximization",
+  "abstract": "Multimodal learning considers learning from multi-modality data, aiming to fuse heterogeneous sources of information. However, it is not always feasible to leverage all available modalities due to memory constraints. Further, training on all the modalities may be inefficient when redundant information exists within data, such as different subsets of modalities providing similar performance. In light of these challenges, we study modality selection, intending to efficiently select the most informative and complementary modalities under certain computational constraints. We formulate a theoretical framework for optimizing modality selection in multimodal learning and introduce a utility measure to quantify the benefit of selecting a modality. For this optimization problem, we present efficient algorithms when the utility measure exhibits monotonicity and approximate submodularity. We also connect the utility measure with existing Shapley-value-based feature importance scores. Last, we demonstrate the efficacy of our algorithm on synthetic (Patch-MNIST) and two real-world (PEMS-SF, CMU-MOSI) datasets.",
+  "tldr": "This work forms a theoretical framework for optimizing modality selection in multimodal learning and introduces a utility measure to quantify the benefit of selecting a modality and connects the utility measure with existing Shapley-value-based feature importance scores.",
+  "year": 2022,
+  "venue": "Conference on Uncertainty in Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Runxiang Cheng",
+   "Gargi Balasubramaniam",
+   "Yifei He",
+   "Yao-Hung Hubert Tsai",
+   "Han Zhao"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "cd6a5a32233f3f47e8a8ea8980accbdaaa4e492f",
+  "paper_id": "dblp:journals/corr/abs-2210-12562",
+  "doi": "10.48550/arXiv.2210.12562",
+  "arxiv_id": "2210.12562",
+  "dblp_key": "journals/corr/abs-2210-12562",
+  "paper_url": "http://arxiv.org/pdf/2210.12562",
+  "published_iso": "2022-10-22",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Hashing for Fast Pattern Set Selection",
+  "title_norm": "hashing for fast pattern set selection",
+  "abstract": "",
+  "tldr": "This paper considers the reconstruction error as a proxy measure for the goodness of the set, and proposes a method based on bottom-k hashing for efficiently selecting the set and extends the method for the common case where the patterns might only appear in approximate form in the data.",
+  "year": 2025,
+  "venue": "ECML/PKDD",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Maiju Karjalainen",
+   "Pauli Miettinen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d29b1be5961b41ebbea8006099b22dc3f1448264",
+  "paper_id": "dblp:journals/corr/abs-2507-08745",
+  "doi": "10.48550/arXiv.2507.08745",
+  "arxiv_id": "",
+  "dblp_key": "journals/corr/abs-2507-08745",
+  "paper_url": "https://www.semanticscholar.org/paper/d29b1be5961b41ebbea8006099b22dc3f1448264",
+  "published_iso": null,
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "ResQue Greedy: Rewiring Sequential Greedy for Improved Submodular Maximization",
+  "title_norm": "resque greedy rewiring sequential greedy for improved submodular maximization",
+  "abstract": "This paper introduces Rewired Sequential Greedy (ResQue Greedy), an enhanced approach for submodular maximization under cardinality constraints. By integrating a novel set curvature metric within a lattice-based framework, ResQue Greedy identifies and corrects suboptimal decisions made by the standard sequential greedy algorithm. Specifically, a curvature-aware rewiring strategy is employed to dynamically redirect the solution path, leading to improved approximation performance over the conventional sequential greedy algorithm without significantly increasing computational complexity. Numerical experiments demonstrate that ResQue Greedy achieves tighter near-optimality bounds compared to the traditional sequential greedy method.",
+  "tldr": "Re Rewired Sequential Greedy is introduced, an enhanced approach for submodular maximization under cardinality constraints by integrating a novel set curvature metric within a lattice-based framework, leading to improved approximation performance over the conventional sequential greedy algorithm without significantly increasing computational complexity.",
+  "year": 2025,
+  "venue": "IEEE Conference on Decision and Control",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Joan Vendrell",
+   "Alan Kuhnle",
+   "Solmaz S. Kia"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "fafd2eaa7ab8f8d0587202ee7a33caca9d99c951",
+  "paper_id": "dblp:journals/corr/abs-2505-13670",
+  "doi": "10.1109/CDC57313.2025.11312997",
+  "arxiv_id": "2505.13670",
+  "dblp_key": "journals/corr/abs-2505-13670",
+  "paper_url": "https://www.semanticscholar.org/paper/fafd2eaa7ab8f8d0587202ee7a33caca9d99c951",
+  "published_iso": "2025-05-19",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "A Greedy Approximation for Minimum Cardinality Multiple Quasi-submodular Cover with Applications",
+  "title_norm": "a greedy approximation for minimum cardinality multiple quasi submodular cover w",
+  "abstract": "Quasi-submodularity is a unified measurement to characterize submodularity or approximate submodularity of a set function. In this paper, we consider a variant of Minimum Cardinality Cover named Minimum Cardinality Multiple Quasi-submodular Cover, which requires to find the smallest subset of given ground set such that multiple quasi-submodular functions reach a maximum. We design and analyze a greedy approximation algorithm for Minimum Cardinality Multiple Quasi-submodular Cover. As some applications of our results, we achieve a O(ln n)-approximation algorithm for Minimum Resolving Restrained Dominating Set, and a O(ln delta)-approximation algorithm for Minimum Dominating Set in multiplex networks, where $n$ is the node number and delta is the maximum node degree of the input graph.",
+  "tldr": "This paper considers a variant of Minimum Cardinality Cover named Minimum Cardinality Multiple Quasi-submodular Cover, which requires to find the smallest subset of given ground set such that multiple quasi-submodular functions reach a maximum.",
+  "year": 2025,
+  "venue": "INNO-PRESS: Journal of Emerging Applied AI",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Qi Zhang",
+   "H. Zhong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "91c7340228a060d4a18699c0bb67363becd5cf9f",
+  "paper_id": "doi:10.65563/jeaai.v1i7.68",
+  "doi": "10.65563/jeaai.v1i7.68",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.inno-press.com/index.php/JAAI/article/download/68/49",
+  "published_iso": "2025-10-31",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Subcarrier Selection for WiFi CSI Sensing via Submodular Optimization",
+  "title_norm": "subcarrier selection for wifi csi sensing via submodular optimization",
+  "abstract": "WiFi-based sensing is a promising tool for activity recognition, localization, and human-robot interaction, enabled by the rich Channel State Information (CSI) of modern standards. However, the high dimensionality of CSI, often hundreds of subcarriers, creates challenges in computation, communication, and storage. We propose a submodular optimization framework for subcarrier selection, formulating the task as a combinatorial problem and exploiting the diminishing-returns property of submodular functions. A simple greedy algorithm provides near-optimal selection with theoretical guarantees, while analysis of a convex relaxation shows optimal solutions are sparse and boundary-optimal. We validate our method on the multimodal RoboMNIST dataset for robot activity recognition, showing that it reduces CSI dimensionality while preserving high accuracy and outperforming heuristic baselines. These results demonstrate the effectiveness of submodular optimization for scalable and resource-efficient WiFi sensing in robotic and IoT systems.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Conference on Decision and Control",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Kian Behzad",
+   "Rojin Zandi",
+   "Maral Mordad",
+   "Milad Siami"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5757ccec09f115f6ed466186ac3a0d8617d2e498",
+  "paper_id": "dblp:conf/cdc/BehzadZMS25",
+  "doi": "10.1109/CDC57313.2025.11312125",
+  "arxiv_id": "",
+  "dblp_key": "conf/cdc/BehzadZMS25",
+  "paper_url": "https://www.semanticscholar.org/paper/5757ccec09f115f6ed466186ac3a0d8617d2e498",
+  "published_iso": "2025-12-09",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Information-theoretic coordinate subset and partition selection of multivariate Markov chains via submodular optimization",
+  "title_norm": "information theoretic coordinate subset and partition selection of multivariate ",
+  "abstract": "We study the problem of optimally projecting the transition matrix of a finite ergodic multivariate Markov chain onto a lower-dimensional state space, as well as the problem of finding an optimal partition of coordinates such that the factorized Markov chain gives minimal information loss compared to the original multivariate chain. Specifically, we seek to construct a Markov chain that optimizes various information-theoretic criteria under cardinality constraints. These criteria include entropy rate, information-theoretic distance to factorizability, independence, and stationarity. We formulate these tasks as best subset or partition selection problems over multivariate Markov chains and leverage the (k-)submodular (or (k-)supermodular) structures of the objective functions to develop efficient greedy-based algorithms with theoretical guarantees. Along the way, we introduce a generalized version of the distorted greedy algorithm, which may be of independent interest. Finally, we illustrate the theory and algorithms through extensive numerical experiments with publicly available code on multivariate Markov chains associated with the Bernoulli–Laplace and Curie–Weiss models.",
+  "tldr": "This work seeks to construct a Markov chain that optimizes various information-theoretic criteria under cardinality constraints, and leverage the (k-)submodular (or (k-)supermodular) structures of the objective functions to develop efficient greedy-based algorithms with theoretical guarantees.",
+  "year": 2025,
+  "venue": "Journal of combinatorial optimization",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zheyuan Lai",
+   "M. Choi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "af027f0c6609895aa236932c5bb02aaf6b23b9b6",
+  "paper_id": "dblp:journals/jco/LaiC26",
+  "doi": "10.1007/s10878-026-01417-4",
+  "arxiv_id": "2503.23340",
+  "dblp_key": "journals/jco/LaiC26",
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10878-026-01417-4.pdf",
+  "published_iso": "2025-03-30",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Bandit Guided Submodular Curriculum for Adaptive Subset Selection",
+  "title_norm": "bandit guided submodular curriculum for adaptive subset selection",
+  "abstract": "Traditional curriculum learning proceeds from easy to hard samples, yet defining a reliable notion of difficulty remains elusive. Prior work has used submodular functions to induce difficulty scores in curriculum learning. We reinterpret adaptive subset selection and formulate it as a multi-armed bandit problem, where each arm corresponds to a submodular function guiding sample selection. We introduce ONLINESUBMOD, a novel online greedy policy that optimizes a utility-driven reward and provably achieves no-regret performance under various sampling regimes. Empirically, ONLINESUBMOD outperforms both traditional curriculum learning and bi-level optimization approaches across vision and language datasets, showing superior accuracy-efficiency tradeoffs. More broadly, we show that validationdriven reward metrics offer a principled way to guide the curriculum schedule.",
+  "tldr": "This work reinterpret adaptive subset selection as a multi-armed bandit problem, where each arm corresponds to a submodular function guiding sample selection, and introduces ONLINESUBMOD, a novel online greedy policy that optimizes a utility-driven reward and provably achieves no-regret performance under various sampling regimes.",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Prateek Chanda",
+   "Prayas Agrawal",
+   "Saral Sureka",
+   "Lokesh Reddy Polu",
+   "Atharva Kshirsagar",
+   "Ganesh Ramakrishnan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bcd2f2c45904515f0425d32ea59df9c226f97f97",
+  "paper_id": "dblp:journals/corr/abs-2511-22944",
+  "doi": "10.48550/arXiv.2511.22944",
+  "arxiv_id": "2511.22944",
+  "dblp_key": "journals/corr/abs-2511-22944",
+  "paper_url": "https://www.semanticscholar.org/paper/bcd2f2c45904515f0425d32ea59df9c226f97f97",
+  "published_iso": "2025-11-28",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "AdaGReS:Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG",
+  "title_norm": "adagres adaptive greedy context selection via redundancy aware scoring for token",
+  "abstract": "Retrieval-augmented generation (RAG) is highly sensitive to the quality of selected context, yet standard top-k retrieval often returns redundant or near-duplicate chunks that waste token budget and degrade downstream generation. We present AdaGReS, a redundancy-aware context selection framework for token-budgeted RAG that optimizes a set-level objective combining query-chunk relevance and intra-set redundancy penalties. AdaGReS performs greedy selection under a token-budget constraint using marginal gains derived from the objective, and introduces a closed-form, instance-adaptive calibration of the relevance-redundancy trade-off parameter to eliminate manual tuning and adapt to candidate-pool statistics and budget limits. We further provide a theoretical analysis showing that the proposed objective exhibits epsilon-approximate submodularity under practical embedding similarity conditions, yielding near-optimality guarantees for greedy selection. Experiments on open-domain question answering (Natural Questions) and a high-redundancy biomedical (drug) corpus demonstrate consistent improvements in redundancy control and context quality, translating to better end-to-end answer quality and robustness across settings.",
+  "tldr": "AdaGReS is presented, a redundancy-aware context selection framework for token-budgeted RAG that optimizes a set-level objective combining query-chunk relevance and intra-set redundancy penalties, and introduces a closed-form, instance-adaptive calibration of the relevance-redundancy trade-off parameter to eliminate manual tuning and adapt to candidate-pool statistics and budget limits.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Chao Peng",
+   "Bin Wang",
+   "Zhilei Long",
+   "Jinfang Sheng"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "129469faa5ae27363dfc35469383a4311a094af7",
+  "paper_id": "dblp:journals/corr/abs-2512-25052",
+  "doi": "10.48550/arXiv.2512.25052",
+  "arxiv_id": "2512.25052",
+  "dblp_key": "journals/corr/abs-2512-25052",
+  "paper_url": "https://www.semanticscholar.org/paper/129469faa5ae27363dfc35469383a4311a094af7",
+  "published_iso": "2025-12-31",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Efficient Greedy Decremental Hypervolume Subset Selection Using Space Partition Tree",
+  "title_norm": "efficient greedy decremental hypervolume subset selection using space partition ",
+  "abstract": "In the realm of evolutionary multiobjective optimization, the hypervolume (HV) indicator serves as a crucial metric for assessing the quality of solution sets. Due to the high costs in HV computation, HV-based optimization algorithms always meet the challenge of finding a certain number of points in a given point set to maximize the HV indicator, especially when there are many objectives. In response, the greedy decremental algorithm for HV subset selection problem (gHSSD) has emerged as a noteworthy alternative. This article introduces a general algorithm for gHSSD, applicable in any dimensionality above two. The proposed algorithm leverages a space partition tree and incorporates a once-build-multiple-use strategy, effectively reducing time complexity. We prove that the proposed algorithm has a time complexity of <inline-formula> <tex-math notation=\"LaTeX\">$O((n-k+\\sqrt {n})n^{{}({d-1}/{2})}\\log n)$ </tex-math></inline-formula> where n is the number of points, k is the number of points to be reserved, and d the dimensionality. Theoretically, this complexity is competitive with the current best algorithms for <inline-formula> <tex-math notation=\"LaTeX\">$d=3, 4$ </tex-math></inline-formula> and better than them for all <inline-formula> <tex-math notation=\"LaTeX\">$5\\le d\\le 7$ </tex-math></inline-formula>. To validate our algorithm, we have conducted extensive tests on various random point sets and multiobjective optimization benchmarks. Experimental results suggest that our implementation is more efficient than or competitive with state-of-the-art algorithms on many instances as n increases for <inline-formula> <tex-math notation=\"LaTeX\">$d=3,4$ </tex-math></inline-formula>.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Transactions on Evolutionary Computation",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jingda Deng",
+   "Jianyong Sun",
+   "Qingfu Zhang",
+   "Hui Li"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "858c20013e3f1ce6075ef56c22521bb3828bf8ec",
+  "paper_id": "dblp:journals/tec/DengSZL25",
+  "doi": "10.1109/TEVC.2024.3400801",
+  "arxiv_id": "",
+  "dblp_key": "journals/tec/DengSZL25",
+  "paper_url": "https://www.semanticscholar.org/paper/858c20013e3f1ce6075ef56c22521bb3828bf8ec",
+  "published_iso": "2025-08-01",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Towards Joint Graph Learning and Sampling Set Selection from Data",
+  "title_norm": "towards joint graph learning and sampling set selection from data",
+  "abstract": "We explore the problem of sampling graph signals in scenarios where the graph structure is not predefined and must be inferred from data. In this scenario, existing approaches rely on a two-step process, where a graph is learned first, followed by sampling. More generally, graph learning and graph signal sampling have been studied as two independent problems in the literature. This work provides a foundational step towards jointly optimizing the graph structure and sampling set. Our main contribution, Vertex Importance Sampling (VIS), is to show that the sampling set can be effectively determined from the vertex importance (node weights) obtained from graph learning. We further propose Vertex Importance Sampling with Repulsion (VISR), a greedy algorithm where spatially-separated “important” nodes are selected to ensure better reconstruction. Empirical results on simulated data show that sampling using VIS and VISR leads to competitive reconstruction performance and lower complexity than the conventional two-step approach of graph learning followed by graph sampling.",
+  "tldr": "This work proposes Vertex Importance Sampling with Repulsion (VIS), a greedy algorithm where spatially-separated “important” nodes are selected to ensure better reconstruction and shows that sampling using VIS and VISR leads to competitive reconstruction performance and lower complexity than the conventional two-step approach of graph learning followed by graph sampling.",
+  "year": 2024,
+  "venue": "Asilomar Conference on Signals, Systems and Computers",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "S. Sridhara",
+   "Eduardo Pavez",
+   "Antonio Ortega"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "1ca85ae793a1d6f8f328948b997768e60004a64f",
+  "paper_id": "dblp:conf/acssc/SridharaPO24",
+  "doi": "10.1109/IEEECONF60004.2024.10942625",
+  "arxiv_id": "2412.09753",
+  "dblp_key": "conf/acssc/SridharaPO24",
+  "paper_url": "http://arxiv.org/pdf/2412.09753",
+  "published_iso": "2024-10-27",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "ENTROPY BASED GREEDY UNSUPERVISED FEATURE SELECTION METHOD USING ROUGH SET THEORY FOR CLASSIFICATION",
+  "title_norm": "entropy based greedy unsupervised feature selection method using rough set theor",
+  "abstract": "Feature selection technique attempts to select and remove irrelevant features while ensuring that an informative subset of features remains in the dataset. The performance of a classifier often depends on the feature subset used for the robust classification task. In the medical and healthcare application domain, classification accuracy plays a vital role. The higher level of false negatives in medical diagnosis systems may raise the risk of patients not employing the necessary treatment they need. In this article, we have proposed an unsupervised feature selection method that underlines the concepts of rough set theory for the task of classification of high-dimensional datasets. Experiments are carried out on seven public domain healthcare and life science related datasets. The obtained experimental results justify the significance of the proposed method over five other state-of-the-art feature selection methods.",
+  "tldr": "An unsupervised feature selection method is proposed that underlines the concepts of rough set theory for the task of classification of high-dimensional datasets and the obtained experimental results justify the significance of the proposed method over five other state-of-the-art feature selection methods.",
+  "year": 2022,
+  "venue": "ICTACT Journal on Soft Computing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "R. Bania",
+   "Satyajit Sarmah"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "22716ad016c905e15f26d705a8eed63ea5ed3830",
+  "paper_id": "doi:10.21917/ijsc.2022.0391",
+  "doi": "10.21917/ijsc.2022.0391",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.21917/ijsc.2022.0391",
+  "published_iso": "2022-10-01",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Localized Distributional Robustness in Submodular Multi-Task Subset Selection",
+  "title_norm": "localized distributional robustness in submodular multi task subset selection",
+  "abstract": "In this work, we approach the problem of multi-task submodular optimization with the perspective of local distributional robustness, within the neighborhood of a reference distribution which assigns an importance score to each task. We initially propose to introduce a regularization term which makes use of the relative entropy to the standard multi-task objective. We then demonstrate through duality that this novel formulation itself is equivalent to the maximization of a monotone increasing function composed with a submodular function, which may be efficiently carried out through standard greedy selection methods. This approach bridges the existing gap in the optimization of performance-robustness trade-offs in multi-task subset selection. To numerically validate our theoretical results, we test the proposed method in two different settings, one on the selection of satellites in low Earth orbit constellations in the context of a sensor selection problem involving weak-submodular functions, and the other on an image summarization task using neural networks involving submodular functions. Our method is compared with two other algorithms focused on optimizing the performance of the worst-case task, and on directly optimizing the performance on the reference distribution itself. We conclude that our novel formulation produces a solution that is locally distributional robust, and computationally inexpensive.",
+  "tldr": "This work proposes to introduce a regularization term which makes use of the relative entropy to the standard multi-task objective, and demonstrates through duality that this novel formulation itself is equivalent to the maximization of a monotone increasing function composed with a submodular function, which may be efficiently carried out through standard greedy selection methods.",
+  "year": 2024,
+  "venue": "IEEE Transactions on Signal Processing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ege C. Kaya",
+   "Abolfazl Hashemi"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "aca2d2c1f829836dcd38837c7fbf2f3c73cfc338",
+  "paper_id": "dblp:journals/tsp/KayaH24",
+  "doi": "10.1109/TSP.2024.3492165",
+  "arxiv_id": "2404.03759",
+  "dblp_key": "journals/tsp/KayaH24",
+  "paper_url": "https://arxiv.org/pdf/2404.03759",
+  "published_iso": "2024-04-04",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ }
+]

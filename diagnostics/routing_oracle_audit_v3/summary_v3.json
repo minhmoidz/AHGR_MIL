@@ -45,18 +45,20 @@
   },
   "signed_boot95": {
     "ahgr": [
-      -0.28756989692143275,
-      -0.22465025683455714
+      -0.2812574677155895,
+      -0.21453124183581035
     ],
     "entropy": [
-      -0.27782213312414655,
-      -0.220810598797176
+      -0.2648488494122744,
+      -0.2008987120271475
     ],
     "css": [
-      -0.13117406083849037,
-      -0.07914814491995698
+      -0.12594451715381946,
+      -0.07290621405843395
     ]
   },
+  "signed_bootstrap_unit": "patient",
+  "signed_bootstrap_replicates": 2000,
   "per_fold_signed": [
     {
       "fold": 0,
@@ -1157,29 +1159,29 @@
       {
         "variant": "scalar_identity",
         "delta_auroc": 0.003915888853127325,
-        "ci95_lo": -0.00013191705978403412,
-        "ci95_hi": 0.008196099917257546,
+        "ci95_lo": -9.405397075780697e-05,
+        "ci95_hi": 0.008409483815316256,
         "n_patients": 946
       },
       {
         "variant": "scalar_permuted",
         "delta_auroc": 0.005663734220219485,
-        "ci95_lo": -0.0004987805316141985,
-        "ci95_hi": 0.012949716885467326,
+        "ci95_lo": -0.00039292522362458496,
+        "ci95_hi": 0.012493354666956958,
         "n_patients": 946
       },
       {
         "variant": "scalar_reversed",
         "delta_auroc": 0.007015967528519962,
-        "ci95_lo": 0.0009204299573901592,
-        "ci95_hi": 0.014039808224567386,
+        "ci95_lo": 0.0007508704624367868,
+        "ci95_hi": 0.01419979543798814,
         "n_patients": 946
       },
       {
         "variant": "oracle_support_3",
         "delta_auroc": -0.020802041984050335,
-        "ci95_lo": -0.03043481135665888,
-        "ci95_hi": -0.012474675050634036,
+        "ci95_lo": -0.029955351553092254,
+        "ci95_hi": -0.012306923526553668,
         "n_patients": 946
       },
       {
@@ -1190,39 +1192,5 @@
         "n_patients": 946
       }
     ]
-  },
-  "reference_reconciliation": {
-    "version": "2026-08-08-post-fix",
-    "reported": {
-      "v3_full_patient_auroc": 0.9282936380216715,
-      "canonical_reference_quoted_as": 0.9413087776600753
-    },
-    "canonical_levels": {
-      "slide_pooled_auroc_f64": 0.9413087776600753,
-      "patient_pooled_auroc_f64": 0.9379045524443015,
-      "patient_pooled_auroc_float32_cast": 0.9309,
-      "patient_pooled_auroc_saturated": 0.92719,
-      "patient_pooled_auroc_orig_predictions_csv": 0.931152
-    },
-    "first_divergence": {
-      "location": "KMeans coords_grouping dtype",
-      "canonical": "coords kept as exact int64 (dump_logits.py:207)",
-      "v3": "coords cast to float32 (run_routing_audit_v3.py:125)",
-      "n_divergent_slides_gt_1e-3": 12,
-      "worst_slide": {
-        "slide": "TCGA-85-A510-01Z-00-DX1",
-        "fold": 2,
-        "dp": 0.8868251579208023
-      },
-      "model_layers_identical": true
-    },
-    "patient_gap_decomposition": {
-      "total_0_9379_minus_0_92829": 0.0096,
-      "float32_storage_and_saturation": 0.007,
-      "kmeans_12_slide_dtype_divergence": 0.001,
-      "residual_rounding": 0.0006,
-      "note": "0.9413 is slide-level; patient reference is 0.9379 (f64) / 0.9309 (f32). Compare levels like-for-like."
-    }
-  },
-  "direction_vs_magnitude_semantics_note": "Per code run_routing_audit_v3.py:190-228: absrho_signed = mean(|Spearman(sel,d)|); absrho_magnitude = mean(|Spearman(sel,|d|)|); signed_med = median(Spearman(sel,d)); magnitude_med = median(Spearman(sel,|d|)); signed_pooled.mag_mean = mean(Spearman(sel,|d|)) = +0.071 for AHGR. The V3 report table value 0.07 == that signed mean of the |d| correlation (correct); the text 0.47 == absrho_signed (0.469) which is the directional correlation, NOT AHGR-vs-|d|; corrected in report."
+  }
 }

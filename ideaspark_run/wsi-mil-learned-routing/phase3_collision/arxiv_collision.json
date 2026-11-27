@@ -1,0 +1,566 @@
+[
+ {
+  "title": "On the Structure of Risk Contribution: A Leave-One-Out Decomposition into Inherent and Correlation Risk",
+  "title_norm": "on the structure of risk contribution a leave one out decomposition into inheren",
+  "abstract": "This paper develops a decomposition of standard Risk Contribution (RC) into two economically interpretable components: inherent risk and correlation risk. Using a leave-one-out representation, each position's RC separates into a term reflecting its own volatility contribution independent of the portfolio and a term capturing its covariance with the remainder of the portfolio. The inherent component is always positive, arising from the intrinsic volatility of the position, while the correlation component may amplify or mitigate total portfolio risk depending on how the position moves relative to other holdings. Because the decomposition operates within standard RC, it preserves the property of strict additivity. This separation provides diagnostic insight not visible from aggregate risk contributions alone. It distinguishes whether a position contributes risk because it is volatile in isolation or because it is highly correlated with the rest of the portfolio, and it clarifies when a negatively correlated position functions as an effective hedge. Two approaches to time-series analysis are presented to track how inherent and correlation risk evolve across market regimes, revealing whether changes in portfolio risk during stress periods are driven by volatility shocks, correlation shifts, or both. Empirical illustrations suggest that the decomposition provides stable, transparent, and easily implementable risk diagnostics that can support portfolio risk reporting, stress testing, and performance attribution.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nolan Alexander",
+   "Frank Fabozzi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.10375v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.10375v1",
+  "published_iso": "2026-04-11T23:02:26Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+  "title_norm": "learning to select not relearn hard routed mixtures of reasoning loras",
+  "abstract": "Composing independently trained LoRA adapters into a single large language model is useful for multi-domain adaptation, especially when the original training data cannot be shared. A common approach is to use MoE-style routing over LoRA experts, but for frozen pretrained adapters, soft weighted combinations can change the unit-scale additive update under which each LoRA module was originally trained. We propose \\textbf{Hard-Routed MoR-LoRA}, a two-stage framework for composing frozen reasoning LoRA experts through unit-scale hard selection. First, domain-specific LoRA adapters are trained independently using reinforcement learning from verifiable feedback to obtain reasoning experts. Then, all experts are frozen, reasoning traces are distilled from them, and only a lightweight shared router together with a small attention LoRA is trained for integration. The router selects exactly one expert per token using hard top-1 routing, while a straight-through estimator enables gradient-based training. Experiments across five benchmarks, multiple model scales, and additional model families show that Hard-Routed MoR-LoRA preserves expert behavior while requiring substantially fewer trainable parameters than soft-routing mixture baselines. Our analysis further shows that normalized soft mixtures often concentrate most routing mass on a single expert, suggesting that hard unit-scale routing provides a simple and efficient abstraction for frozen LoRA expert composition.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Seyed Alireza Molavi",
+   "Zhan Su",
+   "Yan Hu",
+   "Peyman Sheikholharam Mashhadi",
+   "Stefan Byttner",
+   "Prayag Tiwari"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31413v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31413v2",
+  "published_iso": "2026-06-30T09:40:38Z",
+  "from_query": [
+   "contribution-grounded hard group selection"
+  ]
+ },
+ {
+  "title": "How Much of the Routing Gap Is Real? Decomposing the Router-to-Oracle Gap into Reproducible Specialist Advantage and Single-Draw Label Noise",
+  "title_norm": "how much of the routing gap is real decomposing the router to oracle gap into re",
+  "abstract": "On real open-model pools, 12--36% of the reported router-to-oracle gap is single-draw label noise that no single-commit router can capture, while the majority is genuine, recoverable specialist advantage; this work proves why (a recoverability asymmetry) and releases a protocol to measure it. Routing among large language models (LLMs) trades cost for quality, motivated by the gap between learned routers and a per-instance oracle. But under stochastic decoding that oracle is a single Bernoulli draw, not a reproducible property. We recast the question structurally: the expected oracle decomposes as $O^{\\exp}=O^{\\mathrm{repro}}+Δ$, into reproducible single-commit headroom $O^{\\mathrm{repro}}$ and a non-negative single-commit selection floor $Δ$. Our main result is a recoverability asymmetry: this floor is closed by no single-commit router (deterministic or randomized), yet is provably recovered by test-time sampling: best-of-$K$ on the committed model, at the oracle's own budget, dominates the independent-pool single-draw oracle. This cap needs no cross-model independence, pinning \"not recoverable\" to single-commit selection, not to information. The floor's magnitude is a prospective, conservative localization, not an audit: LLMRouterBench (33 models, 391,645 instances) builds its oracle as a per-query union of single $T=0.2$ draws, so its 20-point gap is by construction a union of stochastic draws; since $O^{\\mathrm{repro}}$ is non-identifiable at $k=1$, we re-estimate by fresh $k\\ge20$ resampling under one-sided, dependence-corrected bounds. Across three controlled open-model re-generations (arithmetic, competition math, and non-math science), single-draw noise is a substantial minority of the gap, larger on unsaturated benchmarks and approaching half on the hardest queries. We release a multi-sample oracle protocol that routing benchmarks can adopt.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Teng-Ruei Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.03436v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.03436v2",
+  "published_iso": "2026-07-03T15:49:40Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement",
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "DeepMine-Mamba: Mitigating Information Dilution in Mamba-Based State Space Models for Document Image Binarization",
+  "title_norm": "deepmine mamba mitigating information dilution in mamba based state space models",
+  "abstract": "Document image binarization aims to separate foreground text from degraded backgrounds while preserving thin, broken, and low-contrast strokes. Although deep learning methods have improved binarization performance, most existing approaches rely on convolutional, transformer-based, or generative architectures, while Mamba-based state space models remain largely unexplored for this task. In this work, we investigate Mamba-based feature propagation and observe that direct state-space propagation may dilute weak foreground cues during long-range modeling, especially faint ink traces, fragmented characters, and boundary-sensitive stroke details. To address this problem, we propose DeepMine-Mamba, a Mamba-based binarization framework equipped with a novel Anti-Dilution Gate that estimates propagation-induced feature changes and selectively restores stroke-sensitive local responses while suppressing unnecessary background enhancement. Experiments on DIBCO/H-DIBCO benchmarks under a strict leave-one-year-out protocol show that DeepMine-Mamba achieves competitive overall performance, with strong average FM and Fps across benchmark years. Ablation results further show that the Anti-Dilution Gate is the key component for mitigating propagation-induced foreground dilution and improving stroke preservation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sheng-Wei Chan",
+   "Yung-Che Wang",
+   "Hsin-Jui Pan",
+   "Chia-Min Lin",
+   "Jen-Shiun Chiang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08781v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08781v2",
+  "published_iso": "2026-06-07T18:56:01Z",
+  "from_query": [
+   "hierarchical mamba group routing"
+  ]
+ },
+ {
+  "title": "Characterizing Finite-Dimensional Posterior Marginals in High-Dimensional GLMs via Leave-One-Out",
+  "title_norm": "characterizing finite dimensional posterior marginals in high dimensional glms v",
+  "abstract": "We investigate Bayes posterior distributions in high-dimensional generalized linear models (GLMs) under the proportional asymptotics regime, where the number of features and samples diverge at a comparable rate. Specifically, we characterize the limiting behavior of finite-dimensional marginals of the posterior. We establish that the posterior does not contract in this setting. Yet, the finite-dimensional posterior marginals converge to Gaussian tilts of the prior, where the mean of the Gaussian depends on the true signal coordinates of interest. Notably, the effect of the prior survives even in the limit of large samples and dimensions. We further characterize the behavior of the posterior mean and demonstrate that the posterior mean can strictly outperform the maximum likelihood estimate in mean-squared error in natural examples. Importantly, our results hold regardless of the sparsity level of the underlying signal. On the technical front, we introduce leave-one-out strategies for studying these marginals that may be of independent interest for analyzing low-dimensional functionals of high-dimensional signals in other Bayesian inference problems.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Manuel Sáenz",
+   "Pragya Sur"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.00091v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.00091v1",
+  "published_iso": "2025-12-31T19:51:21Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Cacheable by Design? Training Mixture-of-Experts Routers for Locality Against the Edge Memory-Bandwidth Wall: A Pre-Registered Negative Result with a Systems Measurement Study",
+  "title_norm": "cacheable by design training mixture of experts routers for locality against the",
+  "abstract": "Serving a 235B-parameter Mixture-of-Experts (MoE) model on a single 8 GB GPU is bottlenecked not by compute but by memory bandwidth: decode must stream each token's active experts from whichever tier holds them, and on consumer hardware most experts sit on an SSD far slower than RAM. We quantify this bandwidth wall on Qwen3-235B (Q4_K_M, 134 GB): measured decode is 0.44 tok/s warm, matching a bytes-per-token / bandwidth model, while a batching scheme that should amortize one disk sweep instead collapses at batch 32 from paging thrash. We build llama-moe-trace, a zero-surgery router-telemetry tool, and measure routing on Qwen3-30B: adjacent-token expert reuse is 2.0x chance, 95% of traffic uses 52.5% of experts, and an LRU cache of 13.4% of experts serves 66% of requests. We then ask whether cacheability is trainable: we pre-register training of 137M MoE language models with auxiliary locality and domain router losses, under joint criteria on cache-miss reduction and perplexity. The mechanism works (misses down up to 60%; a 99% static-pin hit rate) but every configuration fails the pre-registered <=1% perplexity gate -- miss reduction and quality are tightly coupled. Concurrent StickyMoE reports the same loss as near-free on single-domain sub-25M models; on multi-domain 137M we find the tax real. Our contribution is this pre-registered, stricter-criterion, multi-domain evaluation plus edge-serving measurements. A 340M rung shows the tax does not shrink with scale (it rises slightly). We further show training-free cache-aware rerouting stacks with trained locality -- together ~80% miss reduction at <=3.4% perplexity at both sizes, far cheaper than either alone -- while domain-primed prefetching does not help. All code, traces, and the pre-registration are released.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shriniwas Ramesh Suram"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.18261v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.18261v1",
+  "published_iso": "2026-08-18T19:23:32Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement",
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Adaptive Multi-Dimensional Coordinated Comprehensive Routing Scheme for IoV",
+  "title_norm": "adaptive multi dimensional coordinated comprehensive routing scheme for iov",
+  "abstract": "The characteristics of high-speed node movement and dynamic topology changes pose great challenges to the design of internet of vehicles (IoV) routing protocols. Existing schemes suffer from common problems such as insufficient adaptability and lack of global consideration, making it difficult to achieve a globally optimal balance between routing reliability, real-time performance and transmission efficiency. This paper proposes an adaptive multi-dimensional coordinated comprehensive routing scheme for IoV environments. A complete IoV system model including network topology, communication links, hierarchical congestion and transmission delay is first constructed, the routing problem is abstracted into a single-objective optimization model with multiple constraints, and a single-hop link comprehensive routing metric integrating link reliability, node local load, network global congestion and link stability is defined. Second, an intelligent transmission switching mechanism is designed: candidate nodes are screened through dual criteria of connectivity and progressiveness, a dual decision-making of primary and backup paths and a threshold switching strategy are introduced to avoid link interruption and congestion, and an adaptive update function is constructed to dynamically adjust weight coefficients and switching thresholds to adapt to changes in network status. Simulation results show that the proposed scheme can effectively adapt to the high dynamic topology and network congestion characteristics of IoV, perform excellently in key indicators such as routing interruption times, packet delivery rate and end-to-end delay, and its comprehensive performance is significantly superior to traditional routing schemes.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruixing Ren",
+   "Minqi Tao",
+   "Junhui Zhao",
+   "Qiuping Li",
+   "Xiaoke Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.27939v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.27939v1",
+  "published_iso": "2026-03-30T01:25:54Z",
+  "from_query": [
+   "hierarchical mamba group routing"
+  ]
+ },
+ {
+  "title": "Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation",
+  "title_norm": "uniform diffusion models revisited leave one out denoiser and absorbing state re",
+  "abstract": "Discrete diffusion models are often trained through clean-data prediction, but the prediction can be used in different ways to define the reverse dynamics. In Masked Diffusion Models (MDM) these choices largely coincide, whereas in Uniform Diffusion Models (UDM) they do not. We show that the standard plug-in bridge parameterization for UDM is not optimized by the denoising posterior, but by a leave-one-out posterior that predicts each clean token without using its own noisy observation. This identifies a mismatch between the plug-in ELBO and the usual cross-entropy denoising objective. We characterize the leave-one-out target and derive exact conversions between the denoiser, the leave-one-out posterior, and the score. These conversions allow us to disentangle parameterization and training objective. Our results also lead to inference improvements without any additional training through an informed predictor-corrector sampler and improved temperature sampling based on the leave-one-out predictor.\n  We further introduce an absorbing-state reformulation of uniform diffusion that preserves the UDM joint law while decomposing it into masked-diffusion-like sampling operations, with simpler denoising posteriors, carry-over unmasking, and a natural remasking mechanism. On language modeling, leave-one-out parameterizations consistently improve UDM generation, while the absorbing construction matches or surpasses masked diffusion. These results suggest that the empirical gap between masked and uniform diffusion is driven less by the choice of marginals themselves than by parameterization and sampling design. The code and models can be found at https://github.com/samsongourevitch/rev_udm.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Samson Gourevitch",
+   "Yazid Janati",
+   "Dario Shariatian",
+   "Umut Simsekli",
+   "Eric Moulines",
+   "Eric P. Xing",
+   "Alain Durmus"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.22765v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.22765v1",
+  "published_iso": "2026-05-21T17:27:19Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "ROMER: Expert Replacement and Router Calibration for Robust MoE LLMs on Analog Compute-in-Memory Systems",
+  "title_norm": "romer expert replacement and router calibration for robust moe llms on analog co",
+  "abstract": "Large language models (LLMs) with mixture-of-experts (MoE) architectures achieve remarkable scalability by sparsely activating a subset of experts per token, yet their frequent expert switching creates memory bandwidth bottlenecks that compute-in-memory (CIM) architectures are well-suited to mitigate. However, analog CIM systems suffer from inherent hardware imperfections that perturb stored weights, and its negative impact on MoE-based LLMs in noisy CIM environments remains unexplored. In this work, we present the first systematic investigation of MoE-based LLMs under noise model calibrated with real chip measurements, revealing that hardware noise critically disrupts expert load balance and renders clean-trained routing decisions consistently suboptimal. Based on these findings, we propose ROMER, a post-training calibration framework that (1) replaces underactivated experts with high-frequency ones to restore load balance, and (2) recalibrates router logits via percentile-based normalization to stabilize routing under noise. Extensive experiments across multiple benchmarks demonstrate that ROMER achieves up to 58.6\\%, 58.8\\%, and 59.8\\% reduction in perplexity under real-chip noise conditions for DeepSeek-MoE, Qwen-MoE, and OLMoE, respectively, establishing its effectiveness and generalizability across diverse MoE architectures.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wenyong Zhou",
+   "Yuannuo Feng",
+   "Yizhe Chen",
+   "Taiqiang Wu",
+   "Wendong Xu",
+   "Wenbo Qi",
+   "Zhengwu Liu",
+   "Wang Kang",
+   "Ngai Wong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.11800v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.11800v1",
+  "published_iso": "2026-05-12T08:57:59Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Learning to Route Electric Trucks Under Operational Uncertainty",
+  "title_norm": "learning to route electric trucks under operational uncertainty",
+  "abstract": "Electric truck operations require routing decisions that remain feasible under limited battery range, long charging times, travel and energy consumption, and competition for shared charging infrastructure. These features make electric truck routing a coupled logistics and energy problem, limiting the practicality of heuristics-based methods and rendering them computationally infeasible at scale. This paper proposes a learning-based framework for the stochastic electric truck routing under charging constraints and operational uncertainty. The problem, solved by Reinforcement Learning, is formulated as an event-driven semi-Markov decision process with shared charging resources, stochastic travel and energy requirements, and realistic nonlinear fast-charging behavior. To support learning in this setting, a graph-based representation of system state and feasible decisions is introduced, together with a rule-based action mask that restricts policies to operationally admissible actions; thus, improving training efficiency. Building on this formulation, an event-driven simulation environment is developed that supports both Reinforcement Learning and benchmarking against heuristic and mathematical programming baselines. Computational experiments across a range of fleet sizes show that the proposed learning-based algorithm consistently outperforms baselines and attains performance close to optimization benchmarks in many settings, while preserving high success rates under charging congestion and uncertainty.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Stavros Orfanoudakis",
+   "Ziyan Li",
+   "Ruixiao Yang",
+   "Nikolay Aristov",
+   "Pedro P. Vergara",
+   "Chuchu Fan",
+   "Elenna Dugundji"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.26566v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.26566v1",
+  "published_iso": "2026-04-29T11:52:00Z",
+  "from_query": [
+   "hierarchical mamba group routing"
+  ]
+ },
+ {
+  "title": "Accelerating Conformal Prediction via Approximate Leave-One-Out",
+  "title_norm": "accelerating conformal prediction via approximate leave one out",
+  "abstract": "While conformal prediction provides a general framework for uncertainty quantification in predictive inference, its application is often limited by computational cost. Recent methods, including Jackknife+ and Jackknife-minmax, achieve faster computation by trading a slight loss of efficiency relative to full conformal prediction, but still requires computing leave-one-out refits for all observations. In this paper, we further accelerate conformal prediction by incorporating approximate leave-one-out (ALO) estimators, and establish asymptotic coverage and efficiency. While our proof draws on methods developed for analyzing the consistency of ALO cross-validation risk estimators in high-dimensional statistics, it requires adaptations to handle conformal prediction, where leave-$i$-out residuals are needed for predictions at $x_{n+1}$ rather than just at the training covariate $x_i$. Simulation results validate our theoretical findings, showing that the ALO-based methods achieve coverage and efficiency comparable to the exact methods, while significantly reducing the runtime.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiachen Cong",
+   "Jingbo Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31915v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31915v1",
+  "published_iso": "2026-06-30T16:21:48Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Federate the Router: Learning Language Model Routers with Sparse and Decentralized Evaluations",
+  "title_norm": "federate the router learning language model routers with sparse and decentralize",
+  "abstract": "Large language models (LLMs) are increasingly accessed as remotely hosted services by edge and enterprise clients that cannot run frontier models locally. Since models vary widely in capability and price, routing queries to models that balance quality and inference cost is essential. Existing router approaches assume access to centralized query-model evaluation data. However, these data are often fragmented across clients, such as end users and organizations, and are privacy-sensitive, which makes centralizing data infeasible. Additionally, per-client router training is ineffective since local evaluation data is limited and covers only a restricted query distribution and a biased subset of model evaluations. We introduce the first federated framework for LLM routing, enabling clients to learn a shared routing policy from local offline query-model evaluation data. Our framework supports both parametric multilayer perceptron router and nonparametric K-means router under heterogeneous client query distributions and non-uniform model coverage. Across two benchmarks, federated collaboration improves the accuracy-cost frontier over client-local routers, both via increased effective model coverage and better query generalization. Our theoretical results also validate that federated training reduces routing suboptimality.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Baris Askin",
+   "Shivam Patel",
+   "Anupam Nayak",
+   "Andrea Vigano",
+   "Jiin Woo",
+   "Gauri Joshi",
+   "Carlee Joe-Wong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.22318v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.22318v1",
+  "published_iso": "2026-01-29T21:00:29Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Redesign Mixture-of-Experts Routers with Manifold Power Iteration",
+  "title_norm": "redesign mixture of experts routers with manifold power iteration",
+  "abstract": "Router is the cornerstone component to the Mixture-of-Experts models. Serving as expert proxies, the rows of the router matrix compute their similarity to the MoE inputs to determine which subset of experts is activated. Ideally, each router row is designed to encode the expert matrix into this representative vector, such that its dot-product with token can better reflect token-expert affinity. However, there exists no design principles to enforce this condensation. In this paper, we propose to align each router row with the principal singular direction of the associated expert, as this direction provides the most expressive mathematical description of a matrix. Based on this principle, we propose a router redesign with Manifold Power Iteration (MPI). Specifically, it introduces a \"Power-then-Retract\" paradigm, where a power iteration step is performed on the router weights, followed by a retraction to impose a norm constraint to ensure both efficiency and stability. Theoretically, we show that MPI drives router rows to converge toward the principal singular directions of associated experts. Empirically, we pretrain MoE model across scales from 1B to 11B parameters to confirm that this alignment facilitates more effective MoE models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Songhao Wu",
+   "Ang Lv",
+   "Ruobing Xie",
+   "Yankai Lin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.12397v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.12397v1",
+  "published_iso": "2026-06-10T17:57:36Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Credit the Right Box: Marginal Contribution Assignment for Structured Visual Perception",
+  "title_norm": "credit the right box marginal contribution assignment for structured visual perc",
+  "abstract": "Multimodal Large Language Models (MLLMs) are increasingly expected to solve structured perception tasks that require visual recognition, language-to-object binding, object cardinality preservation, and precisely localized grounding and segmentation outputs. However, existing group-relative reinforcement learning methods provide only response-level supervision, creating a granularity mismatch for structured multi-object prediction: a single advantage is broadcast to all tokens in a response, without distinguishing individual box contributions. To address this mismatch, we propose MCR-GRPO, a marginal contribution assignment framework that derives box-level credit directly from each sampled response. Specifically, Marginal Contribution Reward (MCR) estimates each predicted box's contribution through a leave-one-out comparison, measuring how the matched set value changes when the box is removed from the response. After within-response normalization, records that improve the set value receive positive credit, while redundant or harmful ones are suppressed. To make marginal attribution stable and informative, we further introduce a Continuous Matched Set Value Evaluator that integrates permutation-invariant matching, count-aware normalization, and graded localization. MCR-GRPO maps normalized box-level marginal advantages to the token spans that generated each box, preserving GRPO's response-level comparison while enabling box-aware optimization of structured multi-object grounding. Experiments across REC, DOD, segmentation, and counting benchmarks show state-of-the-art performance over prior GRPO-based baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xinheng Han",
+   "Jianfei Wang",
+   "Yu Chen",
+   "Xiang Wang",
+   "Shuai Li",
+   "Weixing Li",
+   "Feng Pan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.01055v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.01055v1",
+  "published_iso": "2026-08-02T07:43:09Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "TCAndon-Router: Adaptive Reasoning Router for Multi-Agent Collaboration",
+  "title_norm": "tcandon router adaptive reasoning router for multi agent collaboration",
+  "abstract": "Multi-Agent Systems(MAS) have become a powerful paradigm for building high performance intelligent applications. Within these systems, the router responsible for determining which expert agents should handle a given query plays a crucial role in overall performance. Existing routing strategies generally fall into two categories: performance routing, which balances latency and cost across models of different sizes, and task routing, which assigns queries to domain-specific experts to improve accuracy. In real-world enterprise applications, task routing is more suitable; however, most existing approaches rely on static single-label decisions, which introduce two major limitations: (i) difficulty in seamlessly integrating new agents as business domains expand, and (ii) routing conflicts caused by overlapping agent capabilities, ultimately degrading accuracy and robustness.To address these challenges, we propose TCAndon-Router(TCAR): an adaptive reasoning router for multi-agent collaboration. Unlike traditional routers, TCAR supports dynamic agent onboarding and first generates a natural-language reasoning chain before predicting a set of candidate agents capable of handling the query. In addition, we design a collaborative execution pipeline in which selected agents independently produce responses, which are then aggregated and refined into a single high-quality response by a dedicated Refining Agent.Experiments on public datasets and real enterprise data demonstrate that TCAR significantly improves routing accuracy, reduces routing conflicts, and remains robust in ambiguous scenarios. We have released TCAR at https://huggingface.co/tencent/TCAndon-Router to support future research on explainable and collaborative multi-agent routing.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiuzhou Zhao",
+   "Chunrong Chen",
+   "Chenqi Qiao",
+   "Lebin Zheng",
+   "Minqi Han",
+   "Yanchi Liu Yongzhou Xu Xiaochuan Xu Min Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.04544v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.04544v1",
+  "published_iso": "2026-01-08T03:17:33Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "A Leave-One-Out Influence Statistic for Density-Based Outlier Detection",
+  "title_norm": "a leave one out influence statistic for density based outlier detection",
+  "abstract": "We propose a density-based leave-one-out influence score for unsupervised outlier detection. The motivation is that outliers are naturally associated with regions of very small probability density, but direct leave-one-out density refitting can be computationally prohibitive. We use the Linear-Blend Frequency Polygon (LBFP) estimator and define a score that compares the full-sample fitted density at an observation with the fitted density obtained after removing that observation, while keeping the grid and bandwidth fixed. The resulting statistic measures a relative density perturbation at the observation's own location. For the LBFP estimator, this score has an exact closed-form update, so the density estimator does not need to be refitted for each observation. This preserves a direct density interpretation while making the method computationally efficient for large samples. We study the score under contamination and show that regular positive-density observations and contamination-driven observations have distinct asymptotic orders. Simulations over a broad range of contamination models illustrate these theoretical regimes, show competitive performance relative to standard benchmarks, and document computing time. A credit-card fraud application with 29 variables illustrates that the method works well on a large real data set.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aurélien Nicosia",
+   "Thierry Duchesne",
+   "Michel Carbon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.14335v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.14335v1",
+  "published_iso": "2026-07-15T19:59:28Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "IR3DE: A Linear Router for Large Language Models",
+  "title_norm": "ir3de a linear router for large language models",
+  "abstract": "Foundational Large Language Models (LLMs) demonstrate proficiency on a wide range of general tasks, and achieve remarkable results on various specialized tasks via domain-expert LLMs. With the ever-growing list of available LLMs, inference routers are being proposed to select the most appropriate LLM for each prompt. However, existing routing methods either optimize cost across weak-to-strong generalist LLMs or require substantial training to support domain-expertise routing. In this paper, we propose IR3DE, a Ridge Regression-based Router for Domain Experts that provides cheap and fast routing decisions for each prompt. We evaluate IR3DE in two Causal Language Modeling (CLM) settings where the tasks are next-token prediction for all domains, and one reasoning setting where each domain has its own distinct reasoning task. Despite being a linear router, IR3DE achieves performance comparable to the other baselines in both CLM settings, and surpassing them in the reasoning setting, with a normalized performance of 98.4%. Moreover, IR3DE enables the addition or removal of new domain experts without requiring the router to be retrained from scratch, allowing a dynamic set of LLMs to be served with minimal disruption to the router itself. Our code is available at: github.com/gensyn-ai/IR3DE.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Eros Fanì",
+   "Oğuzhan Ersoy"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06098v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06098v1",
+  "published_iso": "2026-06-04T12:36:28Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Leave-One-Out Learning with Log-Loss",
+  "title_norm": "leave one out learning with log loss",
+  "abstract": "We study batch learning with log-loss in the individual setting, where the outcome sequence is deterministic. Because empirical statistics are not directly applicable in this regime, obtaining regret guarantees for batch learning has long posed a fundamental challenge. We propose a natural criterion based on leave-one-out regret and analyze its minimax value for several hypothesis classes. For the multinomial simplex over $m$ symbols, we show that the minimax regret is $\\frac{m-1}{N} + o\\!\\left(\\frac{1}{N}\\right)$, and compare it to the stochastic realizable case where it is $\\frac{m-1}{2N} + o\\!\\left(\\frac{1}{N}\\right)$. More generally, we prove that every hypothesis class of VC dimension $d$ is learnable in the individual batch-learning problem, with regret at most $\\frac{d\\log(N)}{N} + o\\!\\left(\\frac{\\log(N)}{N}\\right)$, and we establish matching lower bounds for certain classes. We further derive additional upper bounds that depend on structural properties of the hypothesis class. These results establish, for the first time, that universal batch learning with log-loss is possible in the individual setting.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yaniv Fogel",
+   "Meir Feder"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.12718v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.12718v1",
+  "published_iso": "2025-11-16T18:02:33Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Routers Learn the Geometry of Their Experts: Geometric Coupling in Sparse Mixture-of-Experts",
+  "title_norm": "routers learn the geometry of their experts geometric coupling in sparse mixture",
+  "abstract": "Sparse Mixture-of-Experts (SMoE) models enable scaling language models efficiently, but training them remains challenging, as routing can collapse onto few experts and auxiliary load-balancing losses can reduce specialization. Motivated by these hurdles, we study how routing decisions in SMoEs are formed mechanistically. First, we reveal a geometric coupling between routers and their corresponding experts. For a given token, the router weights for the selected expert and the expert weights processing it receive gradients along the same input direction, differing only in scalar coefficients. Thus, matched router--expert directions accumulate the same routed token history. This theoretical coupling also appears empirically in routing dynamics. In a $1$B SMoE trained from scratch, higher router scores predict stronger expert neuron activations, showing that routing decisions are mirrored inside the selected expert. Next, we analyze the effects of auxiliary load balancing on the router--expert geometric coupling, showing that such losses break this structure by spreading input-directed gradients across router weights, making distinct router directions nearly three times more similar to each other. Last, we demonstrate the centrality of geometric coupling for effective routing with a parameter-free online K-Means router, in which each expert maintains a running average of the hidden states routed to it and tokens are assigned based on cosine similarity. Compared with auxiliary-loss and loss-free balancing, this router achieves the lowest load imbalance with only a modest perplexity increase, indicating that geometric coupling captures a substantial part of what the router learns. Overall, our results explain how routers form assignment geometry that supports an effective division of labor.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sagi Ahrac",
+   "Noya Hochwald",
+   "Mor Geva"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12476v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12476v1",
+  "published_iso": "2026-05-12T17:55:02Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Leave-one-out testing for node-level differences in Gaussian graphical models",
+  "title_norm": "leave one out testing for node level differences in gaussian graphical models",
+  "abstract": "We study two-sample equality testing in Gaussian graphical models. Classical likelihood ratio tests on decomposable graphs admit clique-wise factorizations, offering limited localization and unstable finite-sample behaviour. We propose node-level inference via a leave-one-out Bartlett-adjusted test on a fully connected graph. The resulting increments have standard chi-square null limits, enabling calibrated significance for single nodes and fixed-size subsets. Simulations confirm validity, and a case study shows practical utility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Davide Benussi",
+   "Ester Alongi",
+   "Erika Banzato"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.15896v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.15896v1",
+  "published_iso": "2026-01-22T12:23:51Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Camera-aware color routers optimized for imaging information",
+  "title_norm": "camera aware color routers optimized for imaging information",
+  "abstract": "Nanophotonic color routers are conventionally optimized under a normal plane wave against fixed targets. A camera satisfies neither condition: each sensor position integrates a finite-numerical-aperture cone whose chief ray varies across the field. We show this mismatch changes which design scores best: re-scored under the camera pupil, the highest-scoring plane-wave design is overtaken and the plane-wave ranking no longer holds, so the optimum depends on the source model. We design a single-etch silicon nitride router under this illumination ensemble, scoring it by the imaging information its measurements preserve about the reconstructed image. The router collects 2.8 times the photoelectrons of a color-filter array and is, to our knowledge, the only single-layer color router that surpasses it in image information under low light (below about $14$~dB). We fabricate the router and a plane-wave reference, and the fabricated router's measured routing reproduces this low-light crossover.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hyoseok Park",
+   "Sehyeon Park",
+   "Myungjae Lee",
+   "Yeonsang Park"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.13019v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.13019v3",
+  "published_iso": "2026-08-13T09:43:44Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Is Retraining-Free Enough? The Necessity of Router Calibration for Efficient MoE Compression",
+  "title_norm": "is retraining free enough the necessity of router calibration for efficient moe ",
+  "abstract": "Mixture-of-Experts (MoE) models scale capacity efficiently, but their massive parameter footprint creates a deployment-time memory bottleneck. We organize retraining-free MoE compression into three paradigms - Expert Pruning, Expert Editing, and Expert Merging - and show that persistent post-compression degradation largely stems from a neglected factor: router-expert mismatch when experts are changed but the router is left untouched. We argue that effective retraining-free compression should avoid updating expert parameters while allowing lightweight router calibration. To this end, we propose Router Knowledge Distillation (Router KD), which updates only a tiny fraction of parameters (the router) by distilling the original model's next-token distribution on unlabeled calibration data. Experiments across representative methods in all three paradigms demonstrate consistent performance recovery, with substantially larger gains in fine-grained MoEs (many small experts) than in coarse-grained MoEs due to their more complex routing decision boundaries.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sieun Hyeon",
+   "Jaeyoung Do"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.02217v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.02217v1",
+  "published_iso": "2026-02-10T08:04:07Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "ACES: Who Tests the Tests? Leave-One-Out AUC Consistency for Code Generation",
+  "title_norm": "aces who tests the tests leave one out auc consistency for code generation",
+  "abstract": "Selecting LLM-generated code candidates using LLM-generated tests is challenging because the tests themselves may be incorrect. Existing methods either treat all tests equally or rely on ad-hoc heuristics to filter unreliable tests. Yet determining test correctness requires knowing which codes are correct, creating a \\emph{circular dependency}. Our key insight is that we need not determine test correctness at all: \\emph{test votes should rank, not merely count}. What matters is not how many codes pass a test, but whether the test can \\emph{distinguish} correct from incorrect code. We break the circular dependency via leave-one-out evaluation: hold out one test, rank codes by their aggregate scores on all remaining tests, and measure whether the held-out test's pass/fail pattern agrees with this ranking. We formalize this agreement as the leave-one-out AUC~(LOO-AUC) and prove that the expected LOO-AUC is proportional to each test's ability to separate correct code from incorrect code. Building on this, we propose \\textbf{ACES}~(\\textbf{A}UC \\textbf{C}onsist\\textbf{E}ncy \\textbf{S}coring) with two complementary variants: ACES-C provides closed-form weights that provably approximate the oracle in expectation under a mild assumption on average test quality; ACES-O drops this assumption and iteratively optimizes a differentiable LOO-AUC objective. Both operate solely on the binary pass matrix with negligible overhead, and achieve state-of-the-art Pass@$k$ on multiple code generation benchmarks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hui Sun",
+   "Yun-Ji Zhang",
+   "Zheng Xie",
+   "Ren-Biao Liu",
+   "Yali Du",
+   "Xin-Ye Li",
+   "Ming Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.03922v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.03922v2",
+  "published_iso": "2026-04-05T01:15:57Z",
+  "from_query": [
+   "leave-one-out marginal contribution router"
+  ]
+ },
+ {
+  "title": "Agent-as-a-Router: Agentic Model Routing for Coding Tasks",
+  "title_norm": "agent as a router agentic model routing for coding tasks",
+  "abstract": "Real-world users typically have access to multiple Large Language Models (LLMs) from different providers, and these LLMs often excel at distinct domains, yet none dominate all. Consequently, routing each task to the most suitable model becomes critical for both performance and cost. Existing routers treat this as a static, one-off classification problem. However, we identify the performance bottleneck for these routers as information deficit: simply augmenting a vanilla LLM router with performance statistics at the task-dimension level yields a 15.3% relative gain, surpassing a heuristic router built on the same dimension-level priors. Motivated by this finding, we propose Agent-as-a-Router, a framework that formalizes routing as a C-A-F loop (Context->Action->Feedback->Context). It closes the information gap by accumulating execution-grounded experience during deployment. We instantiate this framework as ACRouter, composed of an Orchestrator, a Verifier, a Memory module, and introduce CodeRouterBench, an evaluation environment comprising ~10K task instances with verified scores from 8 frontier LLMs, enabling regret-based router comparison on streaming tasks. Experiments show that ACRouter achieves the lowest cumulative regret on in-distribution tasks and generalizes to out-of-distribution agentic-programming tasks, demonstrating that our routing framework actively closes the information gap. Codes and benchmarks are released at https://github.com/LanceZPF/agent-as-a-router.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Pengfei Zhou",
+   "Zhiwei Tang",
+   "Yixing Ma",
+   "Jiasheng Tang",
+   "Yizeng Han",
+   "Zhenglin Wan",
+   "Fanqing Meng",
+   "Wei Wang",
+   "Bohan Zhuang",
+   "Wangbo Zhao",
+   "Yang You"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.22902v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.22902v3",
+  "published_iso": "2026-06-22T06:37:31Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ },
+ {
+  "title": "Attending to Routers Aids Indoor Wireless Localization",
+  "title_norm": "attending to routers aids indoor wireless localization",
+  "abstract": "Modern machine learning-based wireless localization using Wi-Fi signals continues to face significant challenges in achieving groundbreaking performance across diverse environments. A major limitation is that most existing algorithms do not appropriately weight the information from different routers during aggregation, resulting in suboptimal convergence and reduced accuracy. Motivated by traditional weighted triangulation methods, this paper introduces the concept of attention to routers, ensuring that each router's contribution is weighted differently when aggregating information from multiple routers for triangulation. We demonstrate, by incorporating attention layers into a standard machine learning localization architecture, that emphasizing the relevance of each router can substantially improve overall performance. We have also shown through evaluation over the open-sourced datasets and demonstrate that Attention to Routers outperforms the benchmark architecture by over 30% in accuracy.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ayush Roy",
+   "Tahsin Fuad Hassan",
+   "Roshan Ayyalasomayajula",
+   "Vishnu Suresh Lokhande"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.16762v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.16762v1",
+  "published_iso": "2026-02-18T16:17:59Z",
+  "from_query": [
+   "entropy-anti-aligned router replacement"
+  ]
+ }
+]

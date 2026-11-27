@@ -1,0 +1,1187 @@
+[
+ {
+  "title": "Attention-Challenging Multiple Instance Learning for Whole Slide Image Classification",
+  "title_norm": "attention challenging multiple instance learning for whole slide image classific",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Yunlong Zhang",
+   "Honglin Li",
+   "Yunxuan Sun",
+   "Sunyi Zheng",
+   "Chenglu Zhu",
+   "Yang Lin"
+  ],
+  "citations": 54,
+  "source": "openalex",
+  "source_id": "W4404879644",
+  "doi": "10.1007/978-3-031-73668-1_8",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4404879644",
+  "published_iso": "2024-12-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "A Comprehensive Survey of Mamba Architectures for Medical Image Analysis: Classification, Segmentation, Restoration and Beyond",
+  "title_norm": "a comprehensive survey of mamba architectures for medical image analysis classif",
+  "abstract": "Mamba, a special case of the State Space Model, is gaining popularity as an alternative to template-based deep learning approaches in medical image analysis. While transformers are powerful architectures, they have drawbacks, including quadratic computational complexity and an inability to address long-range dependencies efficiently. This limitation affects the analysis of large and complex datasets in medical imaging, where there are many spatial and temporal relationships. In contrast, Mamba offers benefits that make it well-suited for medical image analysis. It has linear time complexity, which is a significant improvement over transformers. Mamba processes longer sequences without attention mechanisms, enabling faster inference and requiring less memory. Mamba also demonstrates strong performance in merging multimodal data, improving diagnosis accuracy and patient outcomes. The organization of this paper allows readers to appreciate the capabilities of Mamba in medical imaging step by step. We begin by defining core concepts of SSMs and models, including S4, S5, and S6, followed by an exploration of Mamba architectures such as pure Mamba, U-Net variants, and hybrid models with convolutional neural networks, transformers, and Graph Neural Networks. We also cover Mamba optimizations, techniques and adaptations, scanning, datasets, applications, experimental results, and conclude with its challenges and future directions in medical imaging. This review aims to demonstrate the transformative potential of Mamba in overcoming existing barriers within medical imaging while paving the way for innovative advancements in the field. A comprehensive list of Mamba architectures applied in the medical field, reviewed in this work, is available at Github.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Shubhi Bansal",
+   "A Sreeharish",
+   "Mart iacute nez-Murcia Francisco J.",
+   "S Manikandan",
+   "Sreekanth Madisetty",
+   "Mohammad Zia Ur Rehman"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4403882898",
+  "doi": "10.48550/arxiv.2410.02362",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2410.02362",
+  "published_iso": "2024-10-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "A clinical benchmark of public self-supervised pathology foundation models",
+  "title_norm": "a clinical benchmark of public self supervised pathology foundation models",
+  "abstract": "The use of self-supervised learning to train pathology foundation models has increased substantially in the past few years. Notably, several models trained on large quantities of clinical data have been made publicly available in recent months. This will significantly enhance scientific research in computational pathology and help bridge the gap between research and clinical deployment. With the increase in availability of public foundation models of different sizes, trained using different algorithms on different datasets, it becomes important to establish a benchmark to compare the performance of such models on a variety of clinically relevant tasks spanning multiple organs and diseases. In this work, we present a collection of pathology datasets comprising clinical slides associated with clinically relevant endpoints including cancer diagnoses and a variety of biomarkers generated during standard hospital operation from three medical centers. We leverage these datasets to systematically assess the performance of public pathology foundation models and provide insights into best practices for training foundation models and selecting appropriate pretrained models. To enable the community to evaluate their models on our clinical datasets, we make available an automated benchmarking pipeline for external use.",
+  "year": 2025,
+  "venue": "Nature Communications",
+  "authors": [
+   "Gabriele Campanella",
+   "Shengjia Chen",
+   "Manbir Singh",
+   "Ruchika Verma",
+   "Silke Muehlstedt",
+   "Jennifer Zeng"
+  ],
+  "citations": 98,
+  "source": "openalex",
+  "source_id": "W4409488923",
+  "doi": "10.1038/s41467-025-58796-1",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41467-025-58796-1.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "A Comprehensive Review of Deep Learning: Architectures, Recent Advances, and Applications",
+  "title_norm": "a comprehensive review of deep learning architectures recent advances and applic",
+  "abstract": "Deep learning (DL) has become a core component of modern artificial intelligence (AI), driving significant advancements across diverse fields by facilitating the analysis of complex systems, from protein folding in biology to molecular discovery in chemistry and particle interactions in physics. However, the field of deep learning is constantly evolving, with recent innovations in both architectures and applications. Therefore, this paper provides a comprehensive review of recent DL advances, covering the evolution and applications of foundational models like convolutional neural networks (CNNs) and Recurrent Neural Networks (RNNs), as well as recent architectures such as transformers, generative adversarial networks (GANs), capsule networks, and graph neural networks (GNNs). Additionally, the paper discusses novel training techniques, including self-supervised learning, federated learning, and deep reinforcement learning, which further enhance the capabilities of deep learning models. By synthesizing recent developments and identifying current challenges, this paper provides insights into the state of the art and future directions of DL research, offering valuable guidance for both researchers and industry experts.",
+  "year": 2024,
+  "venue": "Information",
+  "authors": [
+   "Ibomoiye Domor Mienye",
+   "Theo G. Swart"
+  ],
+  "citations": 298,
+  "source": "openalex",
+  "source_id": "W4404756614",
+  "doi": "10.3390/info15120755",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2078-2489/15/12/755/pdf?version=1732706016",
+  "published_iso": "2024-11-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "AttriMIL: Revisiting attention-based multiple instance learning for whole-slide pathological image classification from a perspective of instance attributes",
+  "title_norm": "attrimil revisiting attention based multiple instance learning for whole slide p",
+  "abstract": "Multiple instance learning (MIL) is a powerful approach for whole-slide pathological image (WSI) analysis, particularly suited for processing gigapixel-resolution images with slide-level labels. Recent attention-based MIL architectures have significantly advanced weakly supervised WSI classification, facilitating both clinical diagnosis and localization of disease-positive regions. However, these methods often face challenges in differentiating between instances, leading to tissue misidentification and a potential degradation in classification performance. To address these limitations, we propose AttriMIL, an attribute-aware multiple instance learning framework. By dissecting the computational flow of attention-based MIL models, we introduce a multi-branch attribute scoring mechanism that quantifies the pathological attributes of individual instances. Leveraging these quantified attributes, we further establish region-wise and slide-wise attribute constraints to dynamically model instance correlations both within and across slides during training. These constraints encourage the network to capture intrinsic spatial patterns and semantic similarities between image patches, thereby enhancing its ability to distinguish subtle tissue variations and sensitivity to challenging instances. To fully exploit the two constraints, we further develop a pathology adaptive learning technique to optimize pre-trained feature extractors, enabling the model to efficiently gather task-specific features. Extensive experiments on five public datasets demonstrate that AttriMIL consistently outperforms state-of-the-art methods across various dimensions, including bag classification accuracy, generalization ability, and disease-positive region localization. The implementation code is available at https://github.com/MedCAI/AttriMIL.",
+  "year": 2025,
+  "venue": "Medical Image Analysis",
+  "authors": [
+   "Linghan Cai",
+   "Shenjin Huang",
+   "Ye Zhang",
+   "Jinpeng Lu",
+   "Yongbing Zhang"
+  ],
+  "citations": 28,
+  "source": "openalex",
+  "source_id": "W4410362102",
+  "doi": "10.1016/j.media.2025.103631",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4410362102",
+  "published_iso": "2025-05-14",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Combining graph neural network and Mamba to capture local and global tissue spatial relationships in whole slide images",
+  "title_norm": "combining graph neural network and mamba to capture local and global tissue spat",
+  "abstract": "In computational pathology, extracting and representing spatial features from gigapixel whole slide images (WSIs) are fundamental tasks, but due to their large size, WSIs are typically segmented into smaller tiles. A critical aspect of analyzing WSIs is how information across tiles is aggregated to predict outcomes such as patient prognosis. We introduce a model that combines a message-passing graph neural network (GNN) with a state space model (Mamba) to capture both local and global spatial relationships among the tiles in WSIs. The model's effectiveness was demonstrated in predicting progression-free survival among patients with early-stage lung adenocarcinomas (LUAD). We compared the model with other state-of-the-art methods for tile-level information aggregation in WSIs, including statistics-based, multiple instance learning (MIL)-based, GNN-based, and GNN-transformer-based aggregation. Our model achieved the highest c-index (0.70) and has the largest number of parameters among comparison models yet maintained a short inference time. Additional experiments showed the impact of different types of node features and different tile sampling strategies on model performance. Code: https://github.com/rina-ding/gat-mamba .",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Ruiwen Ding",
+   "Kha-Dinh Luong",
+   "Erika F. Rodriguez",
+   "Ana Cristina Araújo Lemos da Silva",
+   "William Hsu"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4410718818",
+  "doi": "10.1038/s41598-025-99042-4",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-99042-4.pdf",
+  "published_iso": "2025-05-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Digital profiling of gene expression from histology images with linearized attention",
+  "title_norm": "digital profiling of gene expression from histology images with linearized atten",
+  "abstract": "Cancer is a heterogeneous disease requiring costly genetic profiling for better understanding and management. Recent advances in deep learning have enabled cost-effective predictions of genetic alterations from whole slide images (WSIs). While transformers have driven significant progress in non-medical domains, their application to WSIs lags behind due to high model complexity and limited dataset sizes. Here, we introduce SEQUOIA, a linearized transformer model that predicts cancer transcriptomic profiles from WSIs. SEQUOIA is developed using 7584 tumor samples across 16 cancer types, with its generalization capacity validated on two independent cohorts comprising 1368 tumors. Accurately predicted genes are associated with key cancer processes, including inflammatory response, cell cycles and metabolism. Further, we demonstrate the value of SEQUOIA in stratifying the risk of breast cancer recurrence and in resolving spatial gene expression at loco-regional levels. SEQUOIA hence deciphers clinically relevant information from WSIs, opening avenues for personalized cancer management. Predicting gene alterations and expression from whole-slide images (WSIs) can be a cost-efficient solution for cancer profiling. Here, the authors develop SEQUOIA, a transformer model with linearised attention to predict gene expression from WSIs, and validate its performance and clinical utility across multiple pan-cancer datasets.",
+  "year": 2024,
+  "venue": "Nature Communications",
+  "authors": [
+   "Marija Pizurica",
+   "Yuanning Zheng",
+   "Francisco Carrillo‐Pérez",
+   "Humaira Noor",
+   "Wei Yao",
+   "Christian Wohlfart"
+  ],
+  "citations": 67,
+  "source": "openalex",
+  "source_id": "W4404349892",
+  "doi": "10.1038/s41467-024-54182-5",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4404349892",
+  "published_iso": "2024-11-14",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Deep learning and computer vision in plant disease detection: a comprehensive review of techniques, models, and trends in precision agriculture",
+  "title_norm": "deep learning and computer vision in plant disease detection a comprehensive rev",
+  "abstract": "Abstract Plant diseases cause significant damage to agriculture, leading to substantial yield losses and posing a major threat to food security. Detection, identification, quantification, and diagnosis of plant diseases are crucial parts of precision agriculture and crop protection. Modernizing agriculture and improving production efficiency are significantly affected by using computer vision technology for crop disease diagnosis. This technology is notable for its non-destructive nature, speed, real-time responsiveness, and precision. Deep learning (DL), a recent breakthrough in computer vision, has become a focal point in agricultural plant protection that can minimize the biases of manually selecting disease spot features. This study reviews the techniques and tools used for automatic disease identification, state-of-the-art DL models, and recent trends in DL-based image analysis. The techniques, performance, benefits, drawbacks, underlying frameworks, and reference datasets of more than 278 research articles were analyzed and subsequently highlighted in accordance with the architecture of computer vision and deep learning models. Key findings include the effectiveness of imaging techniques and sensors like RGB, multispectral, and hyperspectral cameras for early disease detection. Researchers also evaluated various DL architectures, such as convolutional neural networks, vision transformers, generative adversarial networks, vision language models, and foundation models. Moreover, the study connects academic research with practical agricultural applications, providing guidance on the suitability of these models for production environments. This comprehensive review offers valuable insights into the current state and future directions of deep learning in plant disease detection, making it a significant resource for researchers, academicians, and practitioners in precision agriculture.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Abhishek Upadhyay",
+   "Narendra Singh Chandel",
+   "Krishna Pratap Singh",
+   "Subir Kumar Chakraborty",
+   "B. M. Nandede",
+   "Mohit Kumar"
+  ],
+  "citations": 416,
+  "source": "openalex",
+  "source_id": "W4406488712",
+  "doi": "10.1007/s10462-024-11100-x",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-11100-x.pdf",
+  "published_iso": "2025-01-17",
+  "oa_field": "Agricultural and Biological Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "DGR-MIL: Exploring Diverse Global Representation in Multiple Instance Learning for Whole Slide Image Classification",
+  "title_norm": "dgr mil exploring diverse global representation in multiple instance learning fo",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Wenhui Zhu",
+   "Xiwen Chen",
+   "Peijie Qiu",
+   "Aristeidis Sotiras",
+   "Abolfazl Razi",
+   "Yalin Wang"
+  ],
+  "citations": 25,
+  "source": "openalex",
+  "source_id": "W4402997182",
+  "doi": "10.1007/978-3-031-72920-1_19",
+  "arxiv_id": null,
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12425359/pdf/nihms-2104097.pdf",
+  "published_iso": "2024-09-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification",
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Networking Systems for Video Anomaly Detection: A Tutorial and Survey",
+  "title_norm": "networking systems for video anomaly detection a tutorial and survey",
+  "abstract": "The increasing utilization of surveillance cameras in smart cities, coupled with the surge of online video applications, has heightened concerns regarding public security and privacy protection, which propelled automated Video Anomaly Detection (VAD) into a fundamental research task within the Artificial Intelligence (AI) community. With the advancements in deep learning and edge computing, VAD has made significant progress and advances synergized with emerging applications in smart cities and video internet, which has moved beyond the conventional research scope of algorithm engineering to deployable Networking Systems for VAD (NSVAD), a practical hotspot for intersection exploration in the AI, IoVT, and computing fields. In this article, we delineate the foundational assumptions, learning frameworks, and applicable scenarios of various deep learning-driven VAD routes, offering an exhaustive tutorial for novices in NSVAD. In addition, this article elucidates core concepts by reviewing recent advances and typical solutions and aggregating available research resources accessible at https://github.com/fdjingliu/NSVAD . Last, this article projects future development trends and discusses how the integration of AI and computing technologies can address existing research challenges and promote open opportunities, serving as an insightful guide for prospective researchers and engineers.",
+  "year": 2025,
+  "venue": "ACM Computing Surveys",
+  "authors": [
+   "Jing Liu",
+   "Yang Liu",
+   "Jieyu Lin",
+   "Jielin Li",
+   "Liang Cao",
+   "Peng Sun"
+  ],
+  "citations": 63,
+  "source": "openalex",
+  "source_id": "W4409507112",
+  "doi": "10.1145/3729222",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3729222",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Advances in Medical Image Segmentation: A Comprehensive Review of Traditional, Deep Learning and Hybrid Approaches",
+  "title_norm": "advances in medical image segmentation a comprehensive review of traditional dee",
+  "abstract": "Medical image segmentation plays a critical role in accurate diagnosis and treatment planning, enabling precise analysis across a wide range of clinical tasks. This review begins by offering a comprehensive overview of traditional segmentation techniques, including thresholding, edge-based methods, region-based approaches, clustering, and graph-based segmentation. While these methods are computationally efficient and interpretable, they often face significant challenges when applied to complex, noisy, or variable medical images. The central focus of this review is the transformative impact of deep learning on medical image segmentation. We delve into prominent deep learning architectures such as Convolutional Neural Networks (CNNs), Fully Convolutional Networks (FCNs), U-Net, Recurrent Neural Networks (RNNs), Adversarial Networks (GANs), and Autoencoders (AEs). Each architecture is analyzed in terms of its structural foundation and specific application to medical image segmentation, illustrating how these models have enhanced segmentation accuracy across various clinical contexts. Finally, the review examines the integration of deep learning with traditional segmentation methods, addressing the limitations of both approaches. These hybrid strategies offer improved segmentation performance, particularly in challenging scenarios involving weak edges, noise, or inconsistent intensities. By synthesizing recent advancements, this review provides a detailed resource for researchers and practitioners, offering valuable insights into the current landscape and future directions of medical image segmentation.",
+  "year": 2024,
+  "venue": "Bioengineering",
+  "authors": [
+   "Yan Xu",
+   "Rixiang Quan",
+   "Weiting Xu",
+   "Yi‐Wen Huang",
+   "Xiaolong Chen",
+   "Fengyuan Liu"
+  ],
+  "citations": 284,
+  "source": "openalex",
+  "source_id": "W4403456736",
+  "doi": "10.3390/bioengineering11101034",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2306-5354/11/10/1034/pdf?version=1729073909",
+  "published_iso": "2024-10-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "CAMIL: channel attention-based multiple instance learning for whole slide image classification",
+  "title_norm": "camil channel attention based multiple instance learning for whole slide image c",
+  "abstract": "MOTIVATION: The classification task based on whole-slide images (WSIs) is a classic problem in computational pathology. Multiple instance learning (MIL) provides a robust framework for analyzing whole slide images with slide-level labels at gigapixel resolution. However, existing MIL models typically focus on modeling the relationships between instances while neglecting the variability across the channel dimensions of instances, which prevents the model from fully capturing critical information in the channel dimension. RESULTS: To address this issue, we propose a plug-and-play module called Multi-scale Channel Attention Block (MCAB), which models the interdependencies between channels by leveraging local features with different receptive fields. By alternately stacking four layers of Transformer and MCAB, we designed a channel attention-based MIL model (CAMIL) capable of simultaneously modeling both inter-instance relationships and intra-channel dependencies. To verify the performance of the proposed CAMIL in classification tasks, several comprehensive experiments were conducted across three datasets: Camelyon16, TCGA-NSCLC, and TCGA-RCC. Empirical results demonstrate that, whether the feature extractor is pretrained on natural images or on WSIs, our CAMIL surpasses current state-of-the-art MIL models across multiple evaluation metrics. AVAILABILITY AND IMPLEMENTATION: All implementation code is available at https://github.com/maojy0914/CAMIL.",
+  "year": 2025,
+  "venue": "Bioinformatics",
+  "authors": [
+   "Jinyang Mao",
+   "Junlin Xu",
+   "Xianfang Tang",
+   "Yong-Jin Liu",
+   "Heaven Zhao",
+   "Geng Tian"
+  ],
+  "citations": 19,
+  "source": "openalex",
+  "source_id": "W4406485051",
+  "doi": "10.1093/bioinformatics/btaf024",
+  "arxiv_id": null,
+  "paper_url": "https://academic.oup.com/bioinformatics/advance-article-pdf/doi/10.1093/bioinformatics/btaf024/61461331/btaf024.pdf",
+  "published_iso": "2025-01-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Foundation Models in Computational Pathology: A Review of Challenges, Opportunities, and Impact",
+  "title_norm": "foundation models in computational pathology a review of challenges opportunitie",
+  "abstract": "From self-supervised, vision-only models to contrastive visual-language frameworks, computational pathology has rapidly evolved in recent years. Generative AI \"co-pilots\" now demonstrate the ability to mine subtle, sub-visual tissue cues across the cellular-to-pathology spectrum, generate comprehensive reports, and respond to complex user queries. The scale of data has surged dramatically, growing from tens to millions of multi-gigapixel tissue images, while the number of trainable parameters in these models has risen to several billion. The critical question remains: how will this new wave of generative and multi-purpose AI transform clinical diagnostics? In this article, we explore the true potential of these innovations and their integration into clinical practice. We review the rapid progress of foundation models in pathology, clarify their applications and significance. More precisely, we examine the very definition of foundational models, identifying what makes them foundational, general, or multipurpose, and assess their impact on computational pathology. Additionally, we address the unique challenges associated with their development and evaluation. These models have demonstrated exceptional predictive and generative capabilities, but establishing global benchmarks is crucial to enhancing evaluation standards and fostering their widespread clinical adoption. In computational pathology, the broader impact of frontier AI ultimately depends on widespread adoption and societal acceptance. While direct public exposure is not strictly necessary, it remains a powerful tool for dispelling misconceptions, building trust, and securing regulatory support.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Mohsin Bilal",
+   "Aadam",
+   "Manahil Raza",
+   "Youssef N. Altherwy",
+   "Anas Alsuhaibani",
+   "Abdulrahman Abduljabbar"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4417315064",
+  "doi": "10.48550/arxiv.2502.08333",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2502.08333",
+  "published_iso": "2025-02-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "GAMMIL: A graph attention-guided multi-scale fusion multiple instance learning model for the WHO grading of meningioma in whole slide images",
+  "title_norm": "gammil a graph attention guided multi scale fusion multiple instance learning mo",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Biomedical Signal Processing and Control",
+  "authors": [
+   "Guilan Tu",
+   "Wuchao Li",
+   "Yan‐Hui Lin",
+   "Zi Xu",
+   "Junjie He",
+   "Bangkang Fu"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4407264768",
+  "doi": "10.1016/j.bspc.2025.107652",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4407264768",
+  "published_iso": "2025-02-08",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "A comprehensive survey of deep learning for time series forecasting: architectural diversity and open challenges",
+  "title_norm": "a comprehensive survey of deep learning for time series forecasting architectura",
+  "abstract": "Abstract Time series forecasting is a critical task that provides key information for decision-making across various fields, such as economic planning, supply chain management, and medical diagnosis. After the use of traditional statistical methodologies and machine learning in the past, various fundamental deep learning architectures such as MLPs, CNNs, RNNs, and GNNs have been developed and applied to solve time series forecasting problems. However, the structural limitations caused by the inductive biases of each deep learning architecture constrained their performance. Transformer models, which excel at handling long-term dependencies, have become significant architectural components for time series forecasting. However, recent research has shown that alternatives such as simple linear layers can outperform Transformers. These findings have opened up new possibilities for using diverse architectures, ranging from fundamental deep learning models to emerging architectures and hybrid approaches. In this context of exploration into various models, the architectural modeling of time series forecasting has now entered a renaissance. This survey not only provides a historical context for time series forecasting but also offers comprehensive and timely analysis of the movement toward architectural diversification. By comparing and re-examining various deep learning models, we uncover new perspectives and present the latest trends in time series forecasting, including the emergence of hybrid models, diffusion models, Mamba models, and foundation models. By focusing on the inherent characteristics of time series data, we also address open challenges that have gained attention in time series forecasting, such as channel dependency, distribution shift, causality, and feature extraction. This survey explores vital elements that can enhance forecasting performance through diverse approaches. These contributions help lower entry barriers for newcomers by providing a systematic understanding of the diverse research areas in time series forecasting (TSF), while offering seasoned researchers broader perspectives and new opportunities through in-depth exploration of TSF challenges.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Jongseon Kim",
+   "Hyungjoon Kim",
+   "HyunGi Kim",
+   "Dongjun Lee",
+   "Sungroh Yoon"
+  ],
+  "citations": 226,
+  "source": "openalex",
+  "source_id": "W4409695029",
+  "doi": "10.1007/s10462-025-11223-9",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11223-9.pdf",
+  "published_iso": "2025-04-23",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Positional encoding-guided transformer-based multiple instance learning for histopathology whole slide images classification",
+  "title_norm": "positional encoding guided transformer based multiple instance learning for hist",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "authors": [
+   "Jun Shi",
+   "Dongdong Sun",
+   "Kun Wu",
+   "Zhiguo Jiang",
+   "Xue Kong",
+   "Wei Wang"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4404201271",
+  "doi": "10.1016/j.cmpb.2024.108491",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4404201271",
+  "published_iso": "2024-11-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Edge- and Color–Texture-Aware Bag-of-Local-Features Model for Accurate and Interpretable Skin Lesion Diagnosis",
+  "title_norm": "edge and color texture aware bag of local features model for accurate and interp",
+  "abstract": "Background/Objectives: Deep models have achieved remarkable progress in the diagnosis of skin lesions but face two significant drawbacks. First, they cannot effectively explain the basis of their predictions. Although attention visualization tools like Grad-CAM can create heatmaps using deep features, these features often have large receptive fields, resulting in poor spatial alignment with the input image. Second, the design of most deep models neglects interpretable traditional visual features inspired by clinical experience, such as color–texture and edge features. This study aims to propose a novel approach integrating deep learning with traditional visual features to handle these limitations. Methods: We introduce the edge- and color–texture-aware bag-of-local-features model (ECT-BoFM), which limits the receptive field of deep features to a small size and incorporates edge and color–texture information from traditional features. A non-rigid reconstruction strategy ensures that traditional features enhance rather than constrain the model’s performance. Results: Experiments on the ISIC 2018 and 2019 datasets demonstrated that ECT-BoFM yields precise heatmaps and achieves high diagnostic performance, outperforming state-of-the-art methods. Furthermore, training models using only a small number of the most predictive patches identified by ECT-BoFM achieved diagnostic performance comparable to that obtained using full images, demonstrating its efficiency in exploring key clues. Conclusions: ECT-BoFM successfully combines deep learning and traditional visual features, addressing the interpretability and diagnostic accuracy challenges of existing methods. ECT-BoFM provides an interpretable and accurate framework for skin lesion diagnosis, advancing the integration of AI in dermatological research and clinical applications.",
+  "year": 2025,
+  "venue": "Diagnostics",
+  "authors": [
+   "Dichao Liu",
+   "Kenji Suzuki"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4412690552",
+  "doi": "10.3390/diagnostics15151883",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2075-4418/15/15/1883/pdf?version=1753603655",
+  "published_iso": "2025-07-27",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Dual-Attention Multiple Instance Learning Framework for Pathology Whole-Slide Image Classification",
+  "title_norm": "dual attention multiple instance learning framework for pathology whole slide im",
+  "abstract": "Conventional methods for tumor diagnosis suffer from two inherent limitations: they are time-consuming and subjective. Computer-aided diagnosis (CAD) is an important approach for addressing these limitations. Pathology whole-slide images (WSIs) are high-resolution tissue images that have made significant contributions to cancer diagnosis and prognosis assessment. Due to the complexity of WSIs and the availability of only slide-level labels, multiple instance learning (MIL) has become the primary framework for WSI classification. However, most MIL methods fail to capture the interdependence among image patches within a WSI, which is crucial for accurate classification prediction. Moreover, due to the weak supervision of slide-level labels, overfitting may occur during the training process. To address these issues, this paper proposes a dual-attention-based multiple instance learning framework (DAMIL). DAMIL leverages the spatial relationships and channel information between WSI patches for classification prediction, without detailed pixel-level tumor annotations. The output of the model preserves the semantic variations in the latent space, enhances semantic disturbance invariance, and provides reliable class identification for the final slide-level representation. We validate the effectiveness of DAMIL on the most commonly used public dataset, Camelyon16. The results demonstrate that DAMIL outperforms the state-of-the-art methods in terms of classification accuracy (ACC), area under the curve (AUC), and F1-Score. Our model also allows for the examination of its interpretability by visualizing the dual-attention weights. To the best of our knowledge, this is the first attempt to use a dual-attention mechanism, considering both spatial and channel information, for whole-slide image classification.",
+  "year": 2024,
+  "venue": "Electronics",
+  "authors": [
+   "Dehua Liu",
+   "Chengming Li",
+   "Xiping Hu",
+   "Bin Hu"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4404301943",
+  "doi": "10.3390/electronics13224445",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/13/22/4445/pdf?version=1731490353",
+  "published_iso": "2024-11-13",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Machine learning in point-of-care testing: innovations, challenges, and opportunities",
+  "title_norm": "machine learning in point of care testing innovations challenges and opportuniti",
+  "abstract": "The landscape of diagnostic testing is undergoing a significant transformation, driven by the integration of artificial intelligence (AI) and machine learning (ML) into decentralized, rapid, and accessible sensor platforms for point-of-care testing (POCT). The COVID-19 pandemic has accelerated the shift from centralized laboratory testing but also catalyzed the development of next-generation POCT platforms that leverage ML to enhance the accuracy, sensitivity, and overall efficiency of point-of-care sensors. This Perspective explores how ML is being embedded into various POCT modalities, including lateral flow assays, vertical flow assays, nucleic acid amplification tests, and imaging-based sensors, illustrating their impact through different applications. We also discuss several challenges, such as regulatory hurdles, reliability, and privacy concerns, that must be overcome for the widespread adoption of ML-enhanced POCT in clinical settings and provide a comprehensive overview of the current state of ML-driven POCT technologies, highlighting their potential impact in the future of healthcare. Recent years have seen an increasing shift from centralized laboratory diagnostics to decentralized point-of-care testing, a shift which has the potential to increase health equity. Here the authors provide their perspective on how the integration of machine learning and artificial intelligence with point-of-care technologies can - and could - support this transition",
+  "year": 2025,
+  "venue": "Nature Communications",
+  "authors": [
+   "Gyeo‐Re Han",
+   "Artem Goncharov",
+   "Merve Eryılmaz",
+   "Shun Ye",
+   "Barath Palanisamy",
+   "Rajesh Ghosh"
+  ],
+  "citations": 221,
+  "source": "openalex",
+  "source_id": "W4409147844",
+  "doi": "10.1038/s41467-025-58527-6",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41467-025-58527-6.pdf",
+  "published_iso": "2025-04-02",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Focus Your Attention: Multiple Instance Learning With Attention Modification for Whole Slide Pathological Image Classification",
+  "title_norm": "focus your attention multiple instance learning with attention modification for ",
+  "abstract": "Computer-aided pathology diagnosis based on whole slide images, which is often formulated as a weakly supervised multiple instance learning (MIL) paradigm. Current approaches generally employ attention mechanisms to aggregate instance-level features. However, the weakly supervised signal and the imbalanced instance distribution often lead to inaccurate attention localization, compromising the performance and generalization capability of the MIL framework. To address these problems, this paper presents a novel MIL framework called FAMIL that focuses on inaccurate attention and refines them. FAMIL adopts a dual-branch structure and incorporates two innovative online data augmentation strategies: attention-based Mixup (ABMix) and attention-based Masking (ABMask). ABMix emphasizes the significance of positive instances, generalizing Mixup in the MIL scenarios, while ABMask flexibly identifies challenging positive instances to optimize the feature representation. Moreover, these two methods are plug-and-play and can be easily embedded into attention-based MIL methods. Extensive experiments on three public benchmarks demonstrate the superiority of our FAMIL, outperforming current state-of-the-art methods. The test AUC for the binary tumor classification can be up to 92.61% over CAMELYON16. And the AUC over the cancer subtype classification can be up to 93.81% and 98.41% on TCGA-NSCLC and TCGA-RCC datasets, respectively.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+  "authors": [
+   "Hailun Cheng",
+   "Shenjin Huang",
+   "Linghan Cai",
+   "Yangfan Xu",
+   "Runming Wang",
+   "Yongbing Zhang"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4406321370",
+  "doi": "10.1109/tcsvt.2025.3528625",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406321370",
+  "published_iso": "2025-01-13",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Development and validation of an artificial intelligence system for triple-negative breast cancer identification and prognosis prediction: a multicentre retrospective study",
+  "title_norm": "development and validation of an artificial intelligence system for triple negat",
+  "abstract": "Background: Triple-negative breast cancer (TNBC), recognised as the most aggressive subtype of breast cancer, has a high recurrence rate and poor treatment outcomes. Current diagnosis relies heavily on immunohistochemistry, which can be time-consuming and costly, while prognostic stratification remains limited by traditional clinicopathological features. This study aimed to develop and validate an artificial intelligence (AI)-powered TNBC identification and prognosis prediction (TRIP) system using haematoxylin and eosin (H&E)-stained pathology images. Methods: In this multicentre retrospective study, we analysed haematoxylin and eosin (H&E)-stained whole slide images (WSIs) of 2045 patients with breast cancer from The First Affiliated Hospital, Zhejiang University School of Medicine, Hangzhou, China (FAH) between June 1, 2007 and December 31, 2022. Among these, 451 patients with TNBC had follow-up outcomes on disease-free survival and overall survival. Patients were excluded if they had other synchronous malignant neoplasms within five years or had previously received neoadjuvant chemotherapy. We developed and validated a deep learning system, TRIP, to classify TNBC versus other breast cancer subtypes and predict the cancer disease-free survival and overall survival on the FAH cohort. We employed the area under the receiver operating characteristic curve (AUC) to evaluate TNBC identification performance, and the concordance index (C-index) to evaluate the performance of disease-free survival and overall survival predictions. Beyond internal validation, the system was externally evaluated on independent retrospective cohorts from four tertiary hospitals in Eastern and Central China (Shandong Provincial Hospital [SDPH], Sir Run Run Shaw Hospital of Zhejiang University [SRRS], Yiwu Central Hospital [YWCH], and The Central Hospital of Wuhan [WHCH]) between June 26, 2013 and December 31, 2024, and The Cancer Genome Atlas (TCGA) dataset between January 1, 1988 and December 31, 2013, comprising 2793 cases for TNBC identification and 463 cases for prognosis prediction. Model interpretability was enhanced using pathology heatmaps, and multi-omics analysis was conducted to explore TNBC heterogeneity. Findings: The deep-learning model achieved an AUC of 0.980, 95% Confidence Interval (CI): 0.958-0.996, for identifying TNBC in the internal cohort, and AUCs of 0.916 (95% CI: 0.848-0.959), 0.936 (95% CI: 0.907-0.962), 0.860 (95% CI: 0.779-0.930), and 0.890 (95% CI: 0.841-0.929) in the SDPH, SRRS, WHCH, and TCGA external validation cohorts, respectively. Moreover, it effectively predicted disease-free survival with a C-index of 0.747 ± 0.070 (95% CI: 0.617-0.852) in the internal cohort and C-indices of 0.731 ± 0.047 (95% CI: 0.623-0.839) and 0.732 ± 0.043 (95% CI: 0.621-0.840) in the SDPH, SRRS, YWCH cohorts combined (EXSURV), and the TCGA cohort, respectively, and overall survival with a C-index of 0.744 ± 0.075 (95% CI: 0.602-0.865) in the internal cohort and C-indices of 0.720 ± 0.034 (95% CI: 0.566-0.865) and 0.721 ± 0.030 (95% CI: 0.625-0.818) in the EXSURV and TCGA cohorts, respectively. Heatmaps revealed key histologic features of TNBC, including nuclear atypia, necrosis, and immune-cold microenvironments in aggressive cases, while lymphoplasmacytic infiltration indicated better prognosis. Multi-omics analysis identified three molecular subtypes with distinct immune and pro-tumour signalling profiles, supporting the TRIP system's prognostic accuracy in alignment with molecular evidence. Interpretation: TRIP is an effective and interpretable artificial intelligence system that demonstrates strong performance in identifying TNBC and predicting its disease-free survival and overall survival. However, the current findings are primarily derived from post-surgical tissue data and do not incorporate clinical variables, which limits the system's immediate applicability in pre-operative settings. To overcome these constraints, future prospective studies should be conducted to validate its clinical utility, particularly in pre-operative and broader real-world scenarios. Funding: National Natural Science Foundation of China; Hong Kong Innovation and Technology Commission; Zhejiang Provincial Natural Science Foundation of China; and National Health Commission Scientific Research Fund, China.",
+  "year": 2025,
+  "venue": "EClinicalMedicine",
+  "authors": [
+   "Xiuming Zhang",
+   "Huajun Zhou",
+   "Qing Chen",
+   "Xi Wang",
+   "Yuhua Fu",
+   "Cheng Jin"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4415017449",
+  "doi": "10.1016/j.eclinm.2025.103557",
+  "arxiv_id": null,
+  "paper_url": "https://www.thelancet.com/pdfs/journals/eclinm/PIIS2589-5370(25)00490-0.pdf",
+  "published_iso": "2025-10-10",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Detection, localization, and staging of breast cancer lymph node metastasis in digital pathology whole slide images using selective neighborhood attention-based deep learning",
+  "title_norm": "detection localization and staging of breast cancer lymph node metastasis in dig",
+  "abstract": "Accurate detection, localization, and staging of breast cancer lymph node metastases are critical for guiding treatment decisions and predicting patient outcomes. This study presents a selective neighborhood attention-based deep learning framework that combines nuclei-level features with high-level tissue embeddings to detect, annotate and stage breast cancer metastases in whole-slide images (WSIs) of lymph node biopsy specimens precisely. The proposed framework leverages a dual-path feature extractor, incorporating both nuclei segmentation/classification outputs and transformer-based tissue features, alongside a dynamic attention mechanism that selects and emphasizes neighboring patches based on similarity to the target patch. Experimental results on the CAMELYON16 test set demonstrate high performance in patch-level tumor detection, with sensitivity of 96.2 ± 1.5%, precision of 95.3 ± 2.4%, and an F1-score of 95.7 ± 3.1%. The model achieves accurate tumor boundary delineation, evidenced by a Dice score of 90.5 ± 2.0% and a Jaccard index of 82.6 ± 0.8%, along with a lesion-level free-response receiver operating characteristic (FROC) score of 84.6 ± 2.8%. Additionally, the slide-level classification achieves an area under the receiver operating characteristic (ROC) curve (AUC) of 0.96 ± 0.01, highlighting the system's strong diagnostic capability. Out-of-distribution evaluation on the CAMELYON17 dataset confirms the framework's generalizability, yielding an F1-score of 87.0 ± 1.8% at the patch level and an AUC of 0.88 ± 0.03 at the slide level. Furthermore, the proposed model achieves a kappa score of 0.94 ± 0.02 for automated pN-staging at the patient level, indicating near-expert concordance in detecting and classifying the extent of nodal metastasis. Ablation analyses underscore the importance of incorporating nuclei-based features and selective neighborhood attention, with noticeable performance degradation observed when either element is removed. By integrating cellular-level insights with tissue-level contextual information, the proposed framework replicates key aspects of human pathological assessment effectively and shows promise as a decision-support tool in the era of digital pathology.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Abdullah Tauqeer",
+   "Amir Asif",
+   "Ali Sadeghi‐Naini"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4415667207",
+  "doi": "10.1038/s41598-025-21787-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-21787-9.pdf",
+  "published_iso": "2025-10-29",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Signature-based intrusion detection using machine learning and deep learning approaches empowered with fuzzy clustering",
+  "title_norm": "signature based intrusion detection using machine learning and deep learning app",
+  "abstract": "Network security is crucial in today's digital world, since there are multiple ongoing threats to sensitive data and vital infrastructure. The aim of this study to improve network security by combining methods for instruction detection from machine learning (ML) and deep learning (DL). Attackers have tried to breach security systems by accessing networks and obtaining sensitive information.Intrusion detection systems (IDSs) are one of the significant aspect of cybersecurity that involve the monitoring and analysis, with the intention of identifying and reporting of dangerous activities that would help to prevent the attack.Support Vector Machine (SVM), K-Nearest Neighbors (KNN), Random Forest (RF), Decision Tree (DT), Long Short-Term Memory (LSTM), and Artificial Neural Network (ANN) are the vector figures incorporated into the study through the results. These models are subjected to various test to established the best results on the identification and prevention of network violation. Based on the obtained results, it can be stated that all the tested models are capable of organizing data originating from network traffic. thus, recognizing the difference between normal and intrusive behaviors, models such as SVM, KNN, RF, and DT showed effective results. Deep learning models LSTM and ANN rapidly find long-term and complex pattern in network data. It is extremely effective when dealing with complex intrusions since it is characterised by high precision, accuracy and recall.Based on our study, SVM and Random Forest are considered promising solutions for real-world IDS applications because of their versatility and explainability. For the companies seeking IDS solutions which are reliable and at the same time more interpretable, these models can be promising. Additionally, LSTM and ANN, with their ability to catch successive conditions, are suitable for situations involving nuanced, advancing dangers.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Usama Ahmed",
+   "Mohammad Nazir",
+   "Amna Sarwar",
+   "Tariq Ali",
+   "El‐Hadi M. Aggoune",
+   "Tariq Shahzad"
+  ],
+  "citations": 120,
+  "source": "openalex",
+  "source_id": "W4406291624",
+  "doi": "10.1038/s41598-025-85866-7",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-85866-7.pdf",
+  "published_iso": "2025-01-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "SAM-MIL: A Spatial Contextual Aware Multiple Instance Learning Approach for Whole Slide Image Classification",
+  "title_norm": "sam mil a spatial contextual aware multiple instance learning approach for whole",
+  "abstract": "Multiple Instance Learning (MIL) represents the predominant framework in Whole Slide Image (WSI) classification, covering aspects such as sub-typing, diagnosis, and beyond. Current MIL models predominantly rely on instance-level features derived from pretrained models such as ResNet. These models segment each WSI into independent patches and extract features from these local patches, leading to a significant loss of global spatial context and restricting the model's focus to merely local features. To address this issue, we propose a novel MIL framework, named SAM-MIL, that emphasizes spatial contextual awareness and explicitly incorporates spatial context by extracting comprehensive, image-level information. The Segment Anything Model (SAM) represents a pioneering visual segmentation foundational model that can capture segmentation features without the need for additional fine-tuning, rendering it an outstanding tool for extracting spatial context directly from raw WSIs. Our approach includes the design of group feature extraction based on spatial context and a SAM-Guided Group Masking strategy to mitigate class imbalance issues. We implement a dynamic mask ratio for different segmentation categories and supplement these with representative group features of categories. Moreover, SAM-MIL divides instances to generate additional pseudo-bags, thereby augmenting the training set, and introduces consistency of spatial context across pseudo-bags to further enhance the model's performance. Experimental results on the CAMELYON-16 and TCGA Lung Cancer datasets demonstrate that our proposed SAM-MIL model outperforms existing mainstream methods in WSIs classification. Our open-source implementation code is is available at https://github.com/FangHeng/SAM-MIL.",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Heng Fang",
+   "Sheng Huang",
+   "Wenhao Tang",
+   "Luwen Huangfu",
+   "Bo Liu"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4403780638",
+  "doi": "10.1145/3664647.3681534",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403780638",
+  "published_iso": "2024-10-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Breast cancer homologous recombination deficiency prediction from pathological images with a sufficient and representative Transformer",
+  "title_norm": "breast cancer homologous recombination deficiency prediction from pathological i",
+  "abstract": "Homologous recombination deficiency (HRD) has been recognized as a key biomarker for poly-ADP ribose polymerase inhibitors (PARPi) and platinum-based chemotherapy in breast cancer (BC). HRD prediction typically relies on molecular biology assays, which have a high turnaround time, and cost. In contrast, tissue sections stained with hematoxylin and eosin (H&E) are ubiquitously available. However, current HRD prediction methods that utilize pathological images are usually based on attention-based multiple instance learning, which is ineffective for modeling the global context of whole slide images (WSIs). To address this challenge, we propose a Sufficient and Representative Transformer (SuRe-Transformer) for WSI-based prediction of HRD. Experimental results demonstrate the superior performance of SuRe-Transformer in predicting HRD status compared to state-of-the-art methods, achieving an AUROC of 0.887 ± 0.034. Furthermore, SuRe-Transformer demonstrates generalizability across multiple external patient cohorts and achieves state-of-the-art performance in predicting several gene mutation biomarkers from BC WSIs.",
+  "year": 2025,
+  "venue": "npj Precision Oncology",
+  "authors": [
+   "Haijing Luan",
+   "Taiyuan Hu",
+   "Jifang Hu",
+   "Weier Liu",
+   "Kaixing Yang",
+   "Yue Pei"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4410886066",
+  "doi": "10.1038/s41698-025-00950-5",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41698-025-00950-5.pdf",
+  "published_iso": "2025-05-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "An interpretable framework for gastric cancer classification using multi-channel attention mechanisms and transfer learning approach on histopathology images",
+  "title_norm": "an interpretable framework for gastric cancer classification using multi channel",
+  "abstract": "The importance of gastric cancer (GC) and the role of deep learning techniques in categorizing GC histopathology images have recently increased. Identifying the drawbacks of traditional deep learning models, including lack of interpretability, inability to capture complex patterns, lack of adaptability, and sensitivity to noise. A multi-channel attention mechanism-based framework is proposed that can overcome the limitations of conventional deep learning models by dynamically focusing on relevant features, enhancing extraction, and capturing complex relationships in medical data. The proposed framework uses three different attention mechanism channels and convolutional neural networks to extract multichannel features during the classification process. The proposed framework's strong performance is confirmed by competitive experiments conducted on a publicly available Gastric Histopathology Sub-size Image Database, which yielded remarkable classification accuracies of 99.07% and 98.48% on the validation and testing sets, respectively. Additionally, on the HCRF dataset, the framework achieved high classification accuracy of 99.84% and 99.65% on the validation and testing sets, respectively. The effectiveness and interchangeability of the three channels are further confirmed by ablation and interchangeability experiments, highlighting the remarkable performance of the framework in GC histopathological image classification tasks. This offers an advanced and pragmatic artificial intelligence solution that addresses challenges posed by unique medical image characteristics for intricate image analysis. The proposed approach in artificial intelligence medical engineering demonstrates significant potential for enhancing diagnostic precision by achieving high classification accuracy and treatment outcomes.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Muhammad Zubair",
+   "Muhammad Owais",
+   "Taimur Hassan",
+   "Malika Bendechache",
+   "Muzammil Hussain",
+   "Irfan Hussain"
+  ],
+  "citations": 34,
+  "source": "openalex",
+  "source_id": "W4409483171",
+  "doi": "10.1038/s41598-025-97256-0",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-97256-0.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Deep learning for time series forecasting: a survey",
+  "title_norm": "deep learning for time series forecasting a survey",
+  "abstract": "Abstract Time series forecasting (TSF) has long been a crucial task in both industry and daily life. Most classical statistical models may have certain limitations when applied to practical scenarios in fields such as energy, healthcare, traffic, meteorology, and economics, especially when high accuracy is required. With the continuous development of deep learning, numerous new models have emerged in the field of time series forecasting in recent years. However, existing surveys have not provided a unified summary of the wide range of model architectures in this field, nor have they given detailed summaries of works in feature extraction and datasets. To address this gap, in this review, we comprehensively study the previous works and summarize the general paradigms of Deep Time Series Forecasting (DTSF) in terms of model architectures. Besides, we take an innovative approach by focusing on the composition of time series and systematically explain important feature extraction methods. Additionally, we provide an overall compilation of datasets from various domains in existing works. Finally, we systematically emphasize the significant challenges faced and future research directions in this field.",
+  "year": 2025,
+  "venue": "International Journal of Machine Learning and Cybernetics",
+  "authors": [
+   "Xiangjie Kong",
+   "Zhenghao Chen",
+   "Weiyao Liu",
+   "Kaijie Ning",
+   "Lechao Zhang",
+   "Syauqie Muhammad Marier"
+  ],
+  "citations": 180,
+  "source": "openalex",
+  "source_id": "W4407276595",
+  "doi": "10.1007/s13042-025-02560-w",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s13042-025-02560-w.pdf",
+  "published_iso": "2025-02-08",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Queryable Prototype Multiple Instance Learning with Vision-Language Models for Incremental Whole Slide Image Classification",
+  "title_norm": "queryable prototype multiple instance learning with vision language models for i",
+  "abstract": "Whole Slide Image (WSI) classification has very significant applications in clinical pathology, e.g., tumor identification and cancer diagnosis. Currently, most research attention is focused on Multiple Instance Learning (MIL) using static datasets. One of the most obvious weaknesses of these methods is that they cannot efficiently preserve and utilize previously learned knowledge. With any new data arriving, classification models are required to be re-trained on both previous and current new data. To overcome this shortcoming and break through traditional vision modality, this paper proposes the first Vision-Language-based framework with Queryable Prototype Multiple Instance Learning (QPMIL-VL) specially designed for incremental WSI classification. This framework mainly consists of two information processing branches: one is for generating bag-level features by prototype-guided aggregation of instance features, while the other is for enhancing class features through a combination of class ensemble, tunable vector and class similarity loss. The experiments on four public WSI datasets demonstrate that our QPMIL-VL framework is effective for incremental WSI classification and often significantly outperforms other compared methods, achieving state-of-the-art (SOTA) performance.",
+  "year": 2025,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "authors": [
+   "Jiaxiang Gou",
+   "Luping Ji",
+   "Pei Liu",
+   "Mao Ye"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4409369909",
+  "doi": "10.1609/aaai.v39i3.32325",
+  "arxiv_id": null,
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/32325/34480",
+  "published_iso": "2025-04-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Deep Learning in Medical Image Analysis: A Comprehensive Review of Algorithms, Trends, Applications, and Challenges",
+  "title_norm": "deep learning in medical image analysis a comprehensive review of algorithms tre",
+  "abstract": "Medical image analysis has become a cornerstone of modern healthcare, driven by the exponential growth of data from imaging modalities such as MRI, CT, PET, ultrasound, and X-ray. Traditional machine learning methods have mad... | Find, read and cite all the research you need on Tech Science Press",
+  "year": 2025,
+  "venue": "Computer Modeling in Engineering & Sciences",
+  "authors": [
+   "Dawa Chyophel Lepcha",
+   "Bhawna Goyal",
+   "Ayush Dogra",
+   "Ahmed Alkhayyat",
+   "Prabhat Kumar Sahu",
+   "Aaliya Ali"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4416773163",
+  "doi": "10.32604/cmes.2025.070964",
+  "arxiv_id": null,
+  "paper_url": "https://cdn.techscience.press/files/CMES/2025/TSP_CMES-145-2/TSP_CMES_70964/TSP_CMES_70964.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Predicting Nottingham grade in breast cancer digital pathology using a foundation model",
+  "title_norm": "predicting nottingham grade in breast cancer digital pathology using a foundatio",
+  "abstract": "BACKGROUND: The Nottingham histologic grade is crucial for assessing severity and predicting prognosis in breast cancer, a prevalent cancer worldwide. Traditional grading systems rely on subjective expert judgment and require extensive pathological expertise, are time-consuming, and often lead to inter-observer variability. METHODS: To address these limitations, we develop an AI-based model to predict Nottingham grade from whole-slide images of hematoxylin and eosin (H&E)-stained breast cancer tissue using a pathology foundation model. From TCGA database, we trained and evaluated using 521 H&E breast cancer slide images with available Nottingham scores through internal split validation, and further validated its clinical utility using an additional set of 597 cases without Nottingham scores. The model leveraged deep features extracted from a pathology foundation model (UNI) and incorporated 14 distinct multiple instance learning (MIL) algorithms. RESULTS: The best-performing model achieved an F1 score of 0.731 and a multiclass average AUC of 0.835. The top 300 genes correlated with model predictions were significantly enriched in pathways related to cell division and chromosome segregation, supporting the model's biological relevance. The predicted grades demonstrated statistically significant association with 5-year overall survival (p < 0.05). CONCLUSION: Our AI-based automated Nottingham grading system provides an efficient and reproducible tool for breast cancer assessment, offering potential for standardization of histologic grade in clinical practice.",
+  "year": 2025,
+  "venue": "Breast Cancer Research",
+  "authors": [
+   "Jun Seo Kim",
+   "Jeong Hoon Lee",
+   "Y. H. Yeon",
+   "Doyeon An",
+   "Seok Jun Kim",
+   "Myung‐Giun Noh"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4409599711",
+  "doi": "10.1186/s13058-025-02019-4",
+  "arxiv_id": null,
+  "paper_url": "https://breast-cancer-research.biomedcentral.com/counter/pdf/10.1186/s13058-025-02019-4",
+  "published_iso": "2025-04-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "MamMIL: Multiple Instance Learning for Whole Slide Images with State Space Models",
+  "title_norm": "mammil multiple instance learning for whole slide images with state space models",
+  "abstract": "Recently, pathological diagnosis has achieved superior performance by combining deep learning models with the multiple instance learning (MIL) framework using whole slide images (WSIs). However, the giga-pixeled nature of WSIs poses a great challenge for efficient MIL. Existing studies either do not consider global dependencies among instances, or use approximations such as linear attentions to model the pair-to-pair instance interactions, which inevitably brings performance bottlenecks. To tackle this challenge, we propose a framework named MamMIL for WSI analysis by cooperating the selective structured state space model (i.e., Mamba) with MIL, enabling the modeling of global instance dependencies while maintaining linear complexity. Specifically, considering the irregularity of the tissue regions in WSIs, we represent each WSI as an undirected graph. To address the problem that Mamba can only process 1D sequences, we further propose a topology-aware scanning mechanism to serialize the WSI graphs while preserving the topological relationships among the instances. Finally, in order to further perceive the topological structures among the instances and incorporate short-range feature interactions, we propose an instance aggregation block based on graph neural networks. Experiments show that MamMIL can achieve advanced performance than the state-of-the-art frameworks. The code can be accessed at https://github.com/Vison307/MamMIL.",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Zijie Fang",
+   "Yifeng Wang",
+   "Ye Zhang",
+   "Zhi Wang",
+   "Jian Zhang",
+   "Xiangyang Ji"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4406260040",
+  "doi": "10.1109/bibm62325.2024.10822552",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406260040",
+  "published_iso": "2024-12-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "MSMMIL: Multi-scan Mamba-based Multiple Instance Learning for whole slide image classification",
+  "title_norm": "msmmil multi scan mamba based multiple instance learning for whole slide image c",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Knowledge-Based Systems",
+  "authors": [
+   "Haiqin Zhong",
+   "Meidan Ding",
+   "Cheng Zhao",
+   "Yongtao Zhang",
+   "Tianfu Wang",
+   "Baiying Lei"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4411300911",
+  "doi": "10.1016/j.knosys.2025.113871",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4411300911",
+  "published_iso": "2025-06-14",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "A multiple instance learning Framework with Feature Fine-Tuning for Whole Slide image classification",
+  "title_norm": "a multiple instance learning framework with feature fine tuning for whole slide ",
+  "abstract": "The upgrading of computer hardware and the development of artificial intelligence are driving the advancement of computational pathology. However, Whole Slide images (WSIs) which contain billions of pixels, typically only have labels at the image level. As a result, multiple instance learning (MIL) is commonly used for pathology image analysis. Most existing methods utilize attention mechanisms to aggregate instance-level features. However, relying solely on attention mechanisms to aggregate instance-level features can constrain the model to local optima and risk overlooking key regions or features. To address this issue, we draw inspiration from the principles of Generative Adversarial Networks (GANs) and introduce adversarial networks into the multi-instance learning framework. By incorporating adversarial networks, we introduce a degree of intervention into the attention mechanism when aggregating bag-level features, allowing for the fine-tuning of these features. We conducted experiments on two publicly available datasets, TCGA-NSCLC and TCGA-RCC, and demonstrated the effectiveness and feasibility of our approach.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Pengchao Lan",
+   "Bing Liu",
+   "Yingchen Hua",
+   "Bei Yang"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4413019637",
+  "doi": "10.1145/3745034.3745048",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3745034.3745048",
+  "published_iso": "2025-04-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Multi-scale multi-instance contrastive learning for whole slide image classification",
+  "title_norm": "multi scale multi instance contrastive learning for whole slide image classifica",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Engineering Applications of Artificial Intelligence",
+  "authors": [
+   "Jianan Zhang",
+   "Hao Fang",
+   "Xueyu Liu",
+   "Shupei Yao",
+   "Yongfei Wu",
+   "Xiaogang Li"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4402481765",
+  "doi": "10.1016/j.engappai.2024.109300",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4402481765",
+  "published_iso": "2024-09-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Glocale: Global and Local Feature Integration for Enhanced Classification of Whole Slide Images with Multiple Instance Learning",
+  "title_norm": "glocale global and local feature integration for enhanced classification of whol",
+  "abstract": "",
+  "year": 2025,
+  "venue": "SSRN Electronic Journal",
+  "authors": [
+   "Litao Yang",
+   "Deval Mehta",
+   "Sidong Liu",
+   "Antonio Di Ieva",
+   "Zongyuan Ge"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4410950486",
+  "doi": "10.2139/ssrn.5239843",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4410950486",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Top-Down Attention-Based Multiple Instance Learning for Whole Slide Image Analysis",
+  "title_norm": "top down attention based multiple instance learning for whole slide image analys",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Daniel Reisenbüchler",
+   "Ruining Deng",
+   "Christian Matek",
+   "Friedrich Feuerhake",
+   "Dorit Merhof"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4414373981",
+  "doi": "10.1007/978-3-032-04927-8_62",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4414373981",
+  "published_iso": "2025-09-20",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Mamba-ND: Selective State Space Modeling for Multi-dimensional Data",
+  "title_norm": "mamba nd selective state space modeling for multi dimensional data",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Shufan Li",
+   "Harkanwar Singh",
+   "Aditya Grover"
+  ],
+  "citations": 65,
+  "source": "openalex",
+  "source_id": "W4403727496",
+  "doi": "10.1007/978-3-031-73414-4_5",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403727496",
+  "published_iso": "2024-10-24",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "DPEM: Dual-Perspective Enhanced Mamba for multivariate time series forecasting",
+  "title_norm": "dpem dual perspective enhanced mamba for multivariate time series forecasting",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Information Fusion",
+  "authors": [
+   "Rui Hou",
+   "Qiao Liu",
+   "Peng He",
+   "Yao Liu",
+   "Yanwen Huang",
+   "Jun Xie"
+  ],
+  "citations": 17,
+  "source": "openalex",
+  "source_id": "W4410022315",
+  "doi": "10.1016/j.inffus.2025.103250",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4410022315",
+  "published_iso": "2025-05-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "DGMamba: Domain Generalization via Generalized State Space Model",
+  "title_norm": "dgmamba domain generalization via generalized state space model",
+  "abstract": "Domain generalization (DG) aims at solving distribution shift problems in various scenes. Existing approaches are based on Convolution Neural Networks (CNNs) or Vision Transformers (ViTs), which suffer from limited receptive fields or quadratic complexity issues. Mamba, as an emerging state space model (SSM), possesses superior linear complexity and global receptive fields. Despite this, it can hardly be applied to DG to address distribution shifts, due to the hidden state issues and inappropriate scan mechanisms. In this paper, we propose a novel framework for DG, named DGMamba, that excels in strong generalizability toward unseen domains and meanwhile has the advantages of global receptive fields, and efficient linear complexity. Our DGMamba compromises two core components: Hidden State Suppressing (HSS) and Semantic-aware Patch Refining (SPR). In particular, HSS is introduced to mitigate the influence of hidden states associated with domain-specific features during output prediction. SPR strives to encourage the model to concentrate more on objects rather than context, consisting of two designs: Prior-Free Scanning (PFS), and Domain Context Interchange (DCI). Concretely, PFS aims to shuffle the non-semantic patches within images, creating more flexible and effective sequences from images, and DCI is designed to regularize Mamba with the combination of mismatched non-semantic and semantic information by fusing patches among domains. Extensive experiments on four commonly used DG benchmarks demonstrate that the proposed DGMamba achieves remarkably superior results to state-of-the-art models. The code will be made publicly available at https://github.com/longshaocong/DGMamba.",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Shaocong Long",
+   "Qianyu Zhou",
+   "Xiangtai Li",
+   "Xuequan Lu",
+   "Chenhao Ying",
+   "Yuan Luo"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4403791450",
+  "doi": "10.1145/3664647.3681247",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403791450",
+  "published_iso": "2024-10-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Hierarchical Information-Guided Spatio-Temporal Mamba for Stock Time Series Forecasting",
+  "title_norm": "hierarchical information guided spatio temporal mamba for stock time series fore",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Wenbo Yan",
+   "Shurui Wang",
+   "Ying Tan"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4414781676",
+  "doi": "10.1007/978-3-662-72243-5_2",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4414781676",
+  "published_iso": "2025-10-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "A comprehensive survey and taxonomy of mamba: Applications, Challenges, and Future Directions",
+  "title_norm": "a comprehensive survey and taxonomy of mamba applications challenges and future ",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Information Fusion",
+  "authors": [
+   "Qiguang Miao",
+   "Linxing Jia",
+   "Kun Xie",
+   "Kaiyuan Fu",
+   "Zongkai Yang"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W7116686863",
+  "doi": "10.1016/j.inffus.2025.104094",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7116686863",
+  "published_iso": "2025-12-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Mamba Adaptive Anomaly Transformer with association discrepancy for time series",
+  "title_norm": "mamba adaptive anomaly transformer with association discrepancy for time series",
+  "abstract": "Anomaly detection in time series poses a critical challenge in industrial monitoring, environmental sensing, and infrastructure reliability, where accurately distinguishing anomalies from complex temporal patterns remains an open problem. While existing methods, such as the Anomaly Transformer leveraging multi-layer association discrepancy between prior and series distributions and Dual Attention Contrastive Representation Learning architecture (DCdetector) employing dual-attention contrastive learning, have advanced the field, critical limitations persist. These include sensitivity to short-term context windows, computational inefficiency, and degraded performance under noisy and non-stationary real-world conditions. To address these challenges, we present MAAT (Mamba Adaptive Anomaly Transformer), an enhanced architecture that refines association discrepancy modeling and reconstruction quality for more robust anomaly detection. Our work introduces two key contributions to the existing Anomaly transformer architecture: Sparse Attention, which computes association discrepancy more efficiently by selectively focusing on the most relevant time steps. This reduces computational redundancy while effectively capturing long-range dependencies critical for discerning subtle anomalies. A Mamba-Selective State Space Model (Mamba-SSM) is also integrated into the reconstruction module. A skip connection bridges the original reconstruction and the Mamba-SSM output, while a Gated Attention mechanism adaptively fuses features from both pathways. This design balances fidelity and contextual enhancement dynamically, improving anomaly localization and overall detection performance. Extensive experiments on benchmark datasets demonstrate that MAAT significantly outperforms prior methods, achieving superior anomaly distinguishability and generalization across diverse time series applications. By addressing the limitations of existing approaches, MAAT sets a new standard for unsupervised time series anomaly detection in real-world scenarios. Code available at https://github.com/ilyesbenaissa/MAAT . • MAAT uses Sparse Attention and Mamba-SSM for temporal dependencies. • Block-wise sparse attention reduces costs vs models like DCdetector . • Gated attention merges sparse attention with Mamba-SSM for better detection. • Uses SSM via Mamba for effective complex, noisy data management . • Outperforms Anomaly Transformer and DCdetector in F1, accuracy .",
+  "year": 2025,
+  "venue": "Engineering Applications of Artificial Intelligence",
+  "authors": [
+   "Abdellah Zakaria Sellam",
+   "Ilyes Benaissa",
+   "Abdelmalik Taleb‐Ahmed",
+   "Luigi Patrono",
+   "Cosimo Distante"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4413272212",
+  "doi": "10.1016/j.engappai.2025.111685",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4413272212",
+  "published_iso": "2025-07-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Weakly Supervised Classification of Mohs Surgical Sections Using Artificial Intelligence",
+  "title_norm": "weakly supervised classification of mohs surgical sections using artificial inte",
+  "abstract": "Basal cell carcinoma (BCC) is the most frequently diagnosed form of skin cancer, and its incidence continues to rise, particularly among older individuals. This trend puts a significant strain on health care systems, especially in terms of histopathologic diagnostics required for Mohs micrographic surgery (MMS), which is used to treat BCC in sensitive locations to minimize tissue loss. This study aims to address the challenges in BCC detection within MMS whole-slide images by developing and evaluating a deep learning model that bridges weakly supervised learning with interpretable segmentation-based methods through attention maps. Utilizing data sets from 2 medical centers, the model demonstrated an average area under the receiver operating characteristic curve (AUC) of 0.958 on internal testing and an AUC of 0.934 on an independent third external data set despite no fine-tuning or preprocessing for the latter. Attention maps provided insights into the model's decision making, highlighting critical regions for slide-level classification. The sensitivity of the attention maps in localizing tumor regions was 0.853 when no filtering was applied and gave 8 revision false positives per slide on average and was reduced to an average of 2 false positives per slide with a sensitivity of 0.873 when detections smaller than 200 μm were removed from the attention maps. These findings indicate that the deep learning model is highly effective in detecting BCC in MMS whole-slide images, with robust performance across different data sets and conditions. The use of attention maps enhances the model's interpretability, making it a promising tool for aiding dermatopathologists and MMS surgeons.",
+  "year": 2024,
+  "venue": "Modern Pathology",
+  "authors": [
+   "Daan Geijs",
+   "Lisa M. Hillen",
+   "Stephan Dooper",
+   "Véronique Winnepenninckx",
+   "Vamsi Varra",
+   "David R. Carr"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4404169180",
+  "doi": "10.1016/j.modpat.2024.100653",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4404169180",
+  "published_iso": "2024-11-08",
+  "oa_field": "Medicine",
+  "semantic_recall": true,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "A pathology-attention multi-instance learning framework for multimodal classification of colorectal lesions",
+  "title_norm": "a pathology attention multi instance learning framework for multimodal classific",
+  "abstract": "Introduction: Colorectal cancer is the third most common cancer worldwide, and accurate pathological diagnosis is crucial for clinical intervention and prognosis assessment. Although deep learning has shown promise in classifying whole slide images (WSIs) in digital pathology, existing weakly supervised methods struggle to fully model the multimodal diagnostic process, which involves both visual feature analysis and pathological knowledge. Additionally, staining variability and tissue heterogeneity hinder model generalization. Methods: We propose a multimodal weakly supervised learning framework named PAT-MIL (Pathology-Attention-MIL), which performs five-class WSI-level classification. The model integrates dynamic attention mechanisms with expert-defined text prototypes. It includes: (1) the construction of pathology knowledge-driven text prototypes for semantic guidance, (2) a refinement strategy that gradually adjusts category centers to adaptively improve prototype distribution, and (3) a loss balancing method that dynamically adjusts training weights based on gradient feedback to optimize both visual clustering and semantic alignment. Results: PAT-MIL achieves an accuracy of 86.45% (AUC = 0.9624) on an internal five-class dataset, outperforming ABMIL and DSMIL by +2.96% and +2.19%, respectively. On external datasets CRS-2024 and UniToPatho, the model reaches 95.78% and 84.09% accuracy, exceeding the best baselines by 2.22% and 5.68%, respectively. Discussion: These results demonstrate that PAT-MIL effectively mitigates staining variability and enhances cross-center generalization through the collaborative modeling of visual and textual modalities. It provides a robust solution for colorectal lesion classification without relying on pixel-level annotations, advancing the field of multimodal pathological image analysis.",
+  "year": 2025,
+  "venue": "Frontiers in Pharmacology",
+  "authors": [
+   "Freddie H. Fu",
+   "Xuemei Zhang",
+   "Zhaoxuan Wang",
+   "Luxi Xie",
+   "Mingye Fu",
+   "Jing Peng"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4411101651",
+  "doi": "10.3389/fphar.2025.1592950",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2025.1592950/pdf",
+  "published_iso": "2025-06-06",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Enhanced hierarchical attention mechanism for mixed MIL in automatic Gleason grading and scoring",
+  "title_norm": "enhanced hierarchical attention mechanism for mixed mil in automatic gleason gra",
+  "abstract": "Segmenting histological images and analyzing relevant regions are crucial for supporting pathologists in diagnosing various diseases. In prostate cancer diagnosis, Gleason grading and scoring relies on the recognition of different patterns in tissue samples. However, annotating large histological datasets is laborious, expensive, and often limited to slide-level or limited instance-level labels. To address this, we propose an enhanced hierarchical attention mechanism within a mixed multiple instance learning (MIL) model that effectively integrates slide-level and instance-level labels. Our hierarchical attention mechanism dynamically suppresses noisy instance-level labels while adaptively amplifying discriminative features, achieving a synergistic integration of global slide-level context and local superpixel patterns. This design significantly improves label utilization efficiency, leading to state-of-the-art performance in Gleason grading. Experimental results on the SICAPv2 and TMAs datasets demonstrate the superior performance of our model, achieving AUC scores of 0.9597 and 0.8889, respectively. Our work not only advances the state-of-the-art in Gleason grading but also highlights the potential of hierarchical attention mechanisms in mixed MIL models for medical image analysis.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Meili Ren",
+   "Meili Ren",
+   "Mengxing Huang",
+   "Yu Zhang",
+   "Zhijun Zhang",
+   "Minghua Ren"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4410186204",
+  "doi": "10.1038/s41598-025-00048-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-00048-9.pdf",
+  "published_iso": "2025-05-08",
+  "oa_field": "Medicine",
+  "semantic_recall": true,
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ }
+]

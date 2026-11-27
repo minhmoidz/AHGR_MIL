@@ -1,0 +1,1443 @@
+[
+ {
+  "title": "Seeing the Forest and the Trees: Query-Aware Tokenizer for Long-Video Multimodal Language Models",
+  "title_norm": "seeing the forest and the trees query aware tokenizer for long video multimodal ",
+  "abstract": "Despite the recent advances in the video understanding ability of multimodal large language models (MLLMs), long video understanding remains a challenge. One of the main issues is that the number of vision tokens grows linearly with video length, which causes an explosion in attention cost, memory, and latency. To solve this challenge, we present Query-aware Token Selector (\\textbf{QTSplus}), a lightweight yet powerful visual token selection module that serves as an information gate between the vision encoder and LLMs. Given a text query and video tokens, QTSplus dynamically selects the most important visual evidence for the input text query by (i) scoring visual tokens via cross-attention, (ii) \\emph{predicting} an instance-specific retention budget based on the complexity of the query, and (iii) \\emph{selecting} Top-$n$ tokens with a differentiable straight-through estimator during training and a hard gate at inference. Furthermore, a small re-encoder preserves temporal order using absolute time information, enabling second-level localization while maintaining global coverage. Integrated into Qwen2.5-VL, QTSplus compresses the vision stream by up to \\textbf{89\\%} and reduces end-to-end latency by \\textbf{28\\%} on long videos. The evaluation on eight long video understanding benchmarks shows near-parity accuracy overall when compared with the original Qwen models and outperforms the original model by \\textbf{+20.5} and \\textbf{+5.6} points respectively on TempCompass direction and order accuracies. These results show that QTSplus is an effective, general mechanism for scaling MLLMs to real-world long-video scenarios while preserving task-relevant evidence.",
+  "tldr": "Query-aware Token Selector is presented, a lightweight yet powerful visual token selection module that serves as an information gate between the vision encoder and LLMs and is an effective, general mechanism for scaling MLLMs to real-world long-video scenarios while preserving task-relevant evidence.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Siyou Li",
+   "Huanan Wu",
+   "Juexi Shao",
+   "Yinghao Ma",
+   "Yujian Gan",
+   "Yihao Luo"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "cebb9b29f2ac36ca1dd081d4df393e619aaaca16",
+  "paper_id": "dblp:journals/corr/abs-2511-11910",
+  "doi": "10.48550/arXiv.2511.11910",
+  "arxiv_id": "2511.11910",
+  "dblp_key": "journals/corr/abs-2511-11910",
+  "paper_url": "https://www.semanticscholar.org/paper/cebb9b29f2ac36ca1dd081d4df393e619aaaca16",
+  "published_iso": "2025-11-14",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Gradient-Based Service Placement for Capacity-Constrained Edge Computing in DTNs",
+  "title_norm": "gradient based service placement for capacity constrained edge computing in dtns",
+  "abstract": "This paper investigates service placement in an edge computing scenario for Delay/Disruption-Tolerant Networks (DTNs), where intermittent contacts, time-varying reachability, and limited on-board resources make conventional placement techniques ineffective. We consider a demand-weighted latency objective in which users are served by the best available service instance at any time. This results in a non-differentiable, combinatorial optimization problem due to binary deployment decisions and hard minimum operators. To enable efficient policy search, we propose differentiable surrogate formulations that relax binary deployments into continuous variables and replace minimum-latency instance selection with a soft-min approximation while enforcing host capacity constraints through smooth penalties. We develop variants for both single-instance deployment (limits exactly one host per service) and multi-instance placement, where the optimizer determines replication levels subject to capacity. The approach is evaluated through a Monte Carlo study using a very large number of randomly generated DTN contact plans considering both statistically homogeneous and disruption-heterogeneous cases. Results show that gradient-based optimization consistently outperforms baselines that use either consolidation or heuristic distribution, with the largest gains observed under disruption variability. Our method provides a scalable optimization framework for DTN edge service placement and is applicable to satellite constellations and integrated terrestrial–satellite networks.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 IEEE International Conference on Communications Workshops (ICC Workshops)",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Md Mozammal Hoque",
+   "Ricardo Lent"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a71d29643e9b02b8a6d0d8c9971836a793e1d5cb",
+  "paper_id": "dblp:conf/icc/HoqueL26",
+  "doi": "10.1109/ICCWorkshops63917.2026.11586736",
+  "arxiv_id": "",
+  "dblp_key": "conf/icc/HoqueL26",
+  "paper_url": "https://www.semanticscholar.org/paper/a71d29643e9b02b8a6d0d8c9971836a793e1d5cb",
+  "published_iso": "2026-05-24",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A . Additional Experimental Results A . 1 . Variants of Weight with Hard Instance Selection",
+  "title_norm": "a additional experimental results a 1 variants of weight with hard instance sele",
+  "abstract": "",
+  "tldr": "Between hard and soft weights, it is found that soft weights are slightly better as it still assigns different weights to instances while hard weight assigns uniform weights to top-k instances.",
+  "year": 2022,
+  "venue": "",
+  "publication_types": [],
+  "authors": [],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "9ceafee47526c1f1de144318f7b803db1305a346",
+  "paper_id": "semanticscholar:9ceafee47526c1f1de144318f7b803db1305a346",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/9ceafee47526c1f1de144318f7b803db1305a346",
+  "published_iso": null,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "DARTS-GT: Differentiable Architecture Search for Graph Transformers with Quantifiable Instance-Specific Interpretability Analysis",
+  "title_norm": "darts gt differentiable architecture search for graph transformers with quantifi",
+  "abstract": "Graph Transformers (GTs) have emerged as powerful architectures for graph-structured data, yet remain constrained by rigid designs and lack quantifiable interpretability. Current state-of-the-art GTs commit to fixed GNN types across all layers, missing potential benefits of depth-specific component selection, while their complex architectures become opaque where performance gains cannot be distinguished between meaningful patterns and spurious correlations. We redesign GT attention through asymmetry, decoupling structural encoding from feature representation: queries derive from node features while keys and values come from GNN transformations. Within this framework, we use Differentiable ARchiTecture Search (DARTS) to select optimal GNN operators at each layer, enabling depth-wise heterogeneity inside transformer attention itself (DARTS-GT). To understand discovered architectures, we develop the first quantitative interpretability framework for GTs through causal ablation. Our metrics (Head-deviation, Specialization, and Focus), identify which heads and nodes drive predictions while enabling model comparison. Experiments across eight benchmarks show DARTS-GT achieves state-of-the-art on four datasets while remaining competitive on others, with discovered architectures revealing dataset-specific patterns. Our interpretability analysis reveals that visual attention salience and causal importance do not always correlate, indicating widely used visualization approaches may miss components that actually matter. Crucially, heterogeneous architectures found by DARTS-GT consistently produced more interpretable models than baselines, establishing that Graph Transformers need not choose between performance and interpretability.",
+  "tldr": "DARTS-GT achieves state-of-the-art on four datasets while remaining competitive on others, with discovered architectures revealing dataset-specific patterns, establishing that Graph Transformers need not choose between performance and interpretability.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shruti Chakraborty",
+   "Peter Minary"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "76d01ab84f7eeb51ec4e8df022460a70d9dae489",
+  "paper_id": "dblp:journals/corr/abs-2510-14336",
+  "doi": "10.48550/arXiv.2510.14336",
+  "arxiv_id": "2510.14336",
+  "dblp_key": "journals/corr/abs-2510-14336",
+  "paper_url": "https://www.semanticscholar.org/paper/76d01ab84f7eeb51ec4e8df022460a70d9dae489",
+  "published_iso": "2025-10-16",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Improving Performance of Algorithm Selection Pipelines on Large Instance Sets via Dynamic Reallocation of Budget.",
+  "title_norm": "improving performance of algorithm selection pipelines on large instance sets vi",
+  "abstract": "Special Issue PPSN 2024: Algorithm-selection (AS) methods are essential in order to obtain the best performance from a portfolio of solvers. When considering large sets of instances that either arrive in a stream or in a single batch, there is significant potential to save the function evaluation budget on some instances and reallocate it to others, thereby improving overall performance. We propose an AS pipeline which (1) identifies easy instances which are solved using the single best solver, avoiding the need to run a selector; (2) curtails runs on both easy and hard instances if they become stalled in the search space and/or are predicted to remain in a stalled state thereby saving budget; (3) reallocates budget saved from both previous steps to downstream instances, using an intelligent strategy to predict which instances will benefit most from extra function evaluations. Experiments using the BBOB dataset in two settings (batch and streaming) show that augmenting an AS pipeline with strategies to save and reallocate budget obtains significantly better results in both settings compared to a standard pipeline.",
+  "tldr": "Experiments using the BBOB dataset in two settings show that augmenting an AS pipeline with strategies to save and reallocate budget obtains significantly better results in both settings compared to a standard pipeline.",
+  "year": 2025,
+  "venue": "Evolutionary Computation",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Quentin Renau",
+   "E. Hart"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c32b244952dd3643fe95c186ef2143117587aa94",
+  "paper_id": "doi:10.1162/EVCO.a.378",
+  "doi": "10.1162/EVCO.a.378",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/c32b244952dd3643fe95c186ef2143117587aa94",
+  "published_iso": "2025-12-18",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Evolutionary Feature Selection based on Curriculum Learning for Large-instance Datasets",
+  "title_norm": "evolutionary feature selection based on curriculum learning for large instance d",
+  "abstract": "Among wrapper-based feature selection, evolutionary computation is considered as one of the most promising solutions and has became increasingly popular. However, it faces a serious scalability challenge, especially when dealing with large-instance datasets that are very widespread in the era of big data. To address this issue, this paper proposes a feature selection algorithm tailored for large-instance datasets, namely, curriculum learning based evolutionary feature selection (called CLefs for short). As far as we know, it’s the first work combining curriculum learning with evolutionary computation. By using a model-agnostic subset selection method and an adaptive mechanism for adjusting the subset size, a curriculum is constructed based on a series of easy-to-hard subsets for fitness evaluations, greatly reducing the heavy computational cost of evolutionary feature selection algorithms without sacrificing accuracy. A series of experiments are conducted on several large datasets to verify the effectiveness and efficiency of the proposed CLefs algorithm. Empirical results demonstrate that our proposed CLefs algorithm significantly outperforms seven peer algorithms in most cases, and can efficiently tackle feature selection on large-instance datasets.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "2024 5th International Conference on Computer, Big Data and Artificial Intelligence (ICCBD+AI)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Hao Li",
+   "Ganyuan Luo",
+   "Hui-Cong Yao",
+   "Zefeng Chen",
+   "Yuren Zhou"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e55117ebce193c2945dfce59551d0a4cecdf23b0",
+  "paper_id": "doi:10.1109/ICCBD-AI65562.2024.00113",
+  "doi": "10.1109/ICCBD-AI65562.2024.00113",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e55117ebce193c2945dfce59551d0a4cecdf23b0",
+  "published_iso": "2024-11-01",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "LLM-Driven Instance-Specific Heuristic Generation and Selection",
+  "title_norm": "llm driven instance specific heuristic generation and selection",
+  "abstract": "Combinatorial optimization problems are widely encountered in real-world applications. A critical research challenge lies in designing high-quality heuristic algorithms that efficiently approximate optimal solutions within a reasonable time. In recent years, many works have explored integrating Large Language Models (LLMs) with Evolutionary Algorithms to automate heuristic algorithm design through prompt engineering. However, these approaches generally adopt a problem-specific paradigm, applying a single algorithm across all problem instances, failing to account for the heterogeneity across instances. In this paper, we propose InstSpecHH, a novel framework that introduces the concept of instance-specific heuristic generation. InstSpecHH partitions the overall problem class into sub-classes based on instance features and performs differentiated, automated heuristic design for each problem subclass. By tailoring heuristics to the unique features of different sub-classes, InstSpecHH achieves better performance at the problem class level while avoiding redundant heuristic generation for similar instances, thus reducing computational overhead. This approach effectively balances the trade-off between the cost of automatic heuristic design and the quality of the obtained solutions. To evaluate the performance of InstSpecHH, we conduct comprehensive experiments on 4,500 subclasses of the Online Bin Packing Problem (OBPP) and 365 subclasses of the Capacitated Vehicle Routing Problem (CVRP). Experimental results show that InstSpecHH demonstrates strong intra-subclass and inter-subclass generalization capabilities. Compared to previous problem-specific methods, InstSpecHH reduces the average optimality gap by 6.06\\% for OBPP and 0.66\\% for CVRP. These results highlight the potential of instance-aware automatic heuristic design to further enhance solution quality.",
+  "tldr": "Experimental results show that InstSpecHH demonstrates strong intra-subclass and inter-subclass generalization capabilities and the potential of instance-aware automatic heuristic design to further enhance solution quality.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shaofeng Zhang",
+   "Shengcai Liu",
+   "Ning Lu",
+   "Jiahao Wu",
+   "Ji Liu",
+   "Ke Tang"
+  ],
+  "citations": 16,
+  "source": "semanticscholar",
+  "source_id": "37847c91f6a534fbd440d97dd60e3f1a937356d0",
+  "paper_id": "dblp:journals/corr/abs-2506-00490",
+  "doi": "10.48550/arXiv.2506.00490",
+  "arxiv_id": "2506.00490",
+  "dblp_key": "journals/corr/abs-2506-00490",
+  "paper_url": "https://www.semanticscholar.org/paper/37847c91f6a534fbd440d97dd60e3f1a937356d0",
+  "published_iso": "2025-05-31",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "DISC: Learning from Noisy Labels via Dynamic Instance-Specific Selection and Correction",
+  "title_norm": "disc learning from noisy labels via dynamic instance specific selection and corr",
+  "abstract": "Existing studies indicate that deep neural networks (DNNs) can eventually memorize the label noise. We observe that the memorization strength of DNNs towards each instance is different and can be represented by the confidence value, which becomes larger and larger during the training process. Based on this, we propose a Dynamic Instance-specific Selection and Correction method (DISC) for learning from noisy labels (LNL). We first use a two- view-based backbone for image classification, obtaining confidence for each image from two views. Then we propose a dynamic threshold strategy for each instance, based on the momentum of each instance's memorization strength in previous epochs to select and correct noisy labeled data. Benefiting from the dynamic threshold strategy and two-view learning, we can effectively group each instance into one of the three subsets (i.e., clean, hard, and purified) based on the prediction consistency and discrepancy by two views at each epoch. Finally, we employ different regularization strategies to conquer subsets with different degrees of label noise, improving the whole network's robustness. Comprehensive evaluations on three controllable and four real-world LNL benchmarks show that our method outperforms the state-of-the-art (SOTA) methods to leverage useful information in noisy data while alleviating the pollution of label noise. Code is available at https://github.com/JackYFL/DISC.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "Computer Vision and Pattern Recognition",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yifan Li",
+   "Hu Han",
+   "S. Shan",
+   "Xilin Chen"
+  ],
+  "citations": 137,
+  "source": "semanticscholar",
+  "source_id": "84dcb4b0fc22eda37a73ab81b378359a060381f9",
+  "paper_id": "dblp:conf/cvpr/Li0S023",
+  "doi": "10.1109/CVPR52729.2023.02305",
+  "arxiv_id": "",
+  "dblp_key": "conf/cvpr/Li0S023",
+  "paper_url": "https://www.semanticscholar.org/paper/84dcb4b0fc22eda37a73ab81b378359a060381f9",
+  "published_iso": "2023-06-01",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Differentiable feature selection method for neural additive models",
+  "title_norm": "differentiable feature selection method for neural additive models",
+  "abstract": "",
+  "tldr": "A modified neural additive model with integrated hard attention mechanism to select features under processing is proposed, well suited for areas, such as clinical risk prediction and diagnostic support, where interpretability of results is important and compact, transparent models are needed.",
+  "year": 2026,
+  "venue": "Computational Mathematics and Modeling",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "R. Dumaev",
+   "S. Molodyakov"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0a247291e1a1447af4eea74e75e6613f0fd26b8c",
+  "paper_id": "doi:10.1007/s10598-026-09718-3",
+  "doi": "10.1007/s10598-026-09718-3",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/0a247291e1a1447af4eea74e75e6613f0fd26b8c",
+  "published_iso": "2026-05-07",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Robust Malicious Traffic Representation Under Instance-Dependent Noise via Entropy Selection and Semisupervised Learning",
+  "title_norm": "robust malicious traffic representation under instance dependent noise via entro",
+  "abstract": "Traffic labeling methods have inherent limitations, including the potential to mislabel hard samples and introduce noisy labels when annotating real-world malicious traffic. Training on such noisy-labeled samples significantly degrades both the training effectiveness and evaluation reliability of malicious traffic detection models. This study proposes MEn2SLe, a method for robust malicious traffic representation under instance-dependent noise (IDN) based on entropy-guided selection and semisupervised learning. First, an algorithm for constructing traffic datasets with IDN labels is introduced. Subsequently, leveraging the distributional characteristics of IDN, an information entropy-based sample selection strategy is proposed to identify high-confidence samples by analyzing per-sample training stability. To achieve robust representations, MEn2SLe integrates three complementary training strategies: noise label correction, unsupervised interclass similarity learning, and ground-truth sample contrastive learning. These strategies collectively mitigate the influence of noisy labels and prevent the model from overfitting to label noise. Extensive experiments were conducted to evaluate the performance of MEn2SLe. The results demonstrate that MEn2SLe surpasses baseline methods in both robust training and data-pruning tasks across IDN, class-conditional noise, and symmetric noise scenarios. Specifically, MEn2SLe achieves classification accuracies of 90% and 82% on the CIC-IDS-2017 and Malicious_TLS datasets, respectively, at a 50% noise level, outperforming the best baseline by 13.6% and 9.87%. To further evaluate generalizability, the impact of noisy labels generated by different labeling methods was also assessed. The results confirm that MEn2SLe effectively resists the adverse effects of noise introduced by diverse annotation approaches, demonstrating strong generalization capability.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Reliability",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Degang Li",
+   "Qingjun Yuan",
+   "Xi Chen",
+   "Baoquan Liu",
+   "Chunxiang Gu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d14b7dc29280bbecddfb7cba1bb854860b2ca9ef",
+  "paper_id": "dblp:journals/tr/LiYCLG26",
+  "doi": "10.1109/TR.2026.3703837",
+  "arxiv_id": "",
+  "dblp_key": "journals/tr/LiYCLG26",
+  "paper_url": "https://www.semanticscholar.org/paper/d14b7dc29280bbecddfb7cba1bb854860b2ca9ef",
+  "published_iso": null,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Learning Structural Hardness for Combinatorial Auctions: Instance-Dependent Algorithm Selection via Graph Neural Networks",
+  "title_norm": "learning structural hardness for combinatorial auctions instance dependent algor",
+  "abstract": "The Winner Determination Problem (WDP) in combinatorial auctions is NP-hard, and no existing method reliably predicts which instances will defeat fast greedy heuristics. The ML-for-combinatorial-optimization community has focused on learning to \\emph{replace} solvers, yet recent evidence shows that graph neural networks (GNNs) rarely outperform well-tuned classical methods on standard benchmarks. We pursue a different objective: learning to predict \\emph{when} a given instance is hard for greedy allocation, enabling instance-dependent algorithm selection. We design a 20-dimensional structural feature vector and train a lightweight MLP hardness classifier that predicts the greedy optimality gap with mean absolute error 0.033, Pearson correlation 0.937, and binary classification accuracy 94.7\\% across three random seeds. For instances identified as hard -- those exhibiting ``whale-fish''trap structure where greedy provably fails -- we deploy a heterogeneous GNN specialist that achieves ${\\approx}0\\%$ optimality gap on all six adversarial configurations tested (vs.\\ 3.75--59.24\\% for greedy). A hybrid allocator combining the hardness classifier with GNN and greedy solvers achieves 0.51\\% overall gap on mixed distributions. Our honest evaluation on CATS benchmarks confirms that GNNs do not outperform Gurobi (0.45--0.71 vs.\\ 0.20 gap), motivating the algorithm selection framing. Learning \\emph{when} to deploy expensive solvers is more tractable than learning to replace them.",
+  "tldr": "This work designs a 20-dimensional structural feature vector and trains a lightweight MLP hardness classifier that predicts the greedy optimality gap, and deploys a heterogeneous GNN specialist that achieves optimality gap on all six adversarial configurations tested.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sungwoo Kang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "723c2094198a4313979f316efd73d9cf93cce844",
+  "paper_id": "dblp:journals/corr/abs-2602-14772",
+  "doi": "10.48550/arXiv.2602.14772",
+  "arxiv_id": "2602.14772",
+  "dblp_key": "journals/corr/abs-2602-14772",
+  "paper_url": "https://www.semanticscholar.org/paper/723c2094198a4313979f316efd73d9cf93cce844",
+  "published_iso": "2026-02-16",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "TIMS: A Novel Approach for Incrementally Few-Shot Text Instance Selection via Model Similarity",
+  "title_norm": "tims a novel approach for incrementally few shot text instance selection via mod",
+  "abstract": "Large-scale pre-trained models' demand for high-quality instances forces people to consider how to select instances for annotation with limited resources. Nonetheless, little attention has been paid to the scenario where the number of instances that ultimately need to be annotated is agnostic. Meanwhile, the anisotropy of the sentence vector output by pre-trained models makes it hard to represent the instance itself well. Faced with the two challenges, we propose an incrementally few-shot instance selection approach (TIMS) based on model similarity and outlier detection, which suits the starting step of active learning well and serves as a better benchmark for few-shot learning. Specifically, TIMS determines the representative candidate set by calculating the similarity between changes in model parameters caused by each instance and by the full dataset. Meanwhile, Isolation Forest is adopted to select instances from the candidate set for annotation, which prevents selected instances from being too similar. Comprehensive experiments on WikiLingua & SQuAD show that TIMS outperforms other algorithms across almost every circumstance. It inspires us that the proper implementation of model similarity detection and outlier detection is of great help to select representative instances incrementally.",
+  "tldr": "",
+  "year": 2022,
+  "venue": "IEEE International Joint Conference on Neural Network",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Tianjie Ju",
+   "Han Liao",
+   "Gongshen Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "74671b4f898daf2b8234d5a4cdf2f25b81f1e4fd",
+  "paper_id": "dblp:conf/ijcnn/JuLL22",
+  "doi": "10.1109/IJCNN55064.2022.9892802",
+  "arxiv_id": "",
+  "dblp_key": "conf/ijcnn/JuLL22",
+  "paper_url": "https://www.semanticscholar.org/paper/74671b4f898daf2b8234d5a4cdf2f25b81f1e4fd",
+  "published_iso": "2022-07-18",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Low-Rank Compression of Language Models via Differentiable Rank Selection",
+  "title_norm": "low rank compression of language models via differentiable rank selection",
+  "abstract": "Approaches for compressing large-language models using low-rank decomposition have made strides, particularly with the introduction of activation and loss-aware SVD, which improves the trade-off between decomposition rank and downstream task performance. Despite these advancements, a persistent challenge remains--selecting the optimal ranks for each layer to jointly optimise compression rate and downstream task accuracy. Current methods either rely on heuristics that can yield sub-optimal results due to their limited discrete search space or are gradient-based but are not as performant as heuristic approaches without post-compression fine-tuning. To address these issues, we propose Learning to Low-Rank Compress (LLRC), a gradient-based approach which directly learns the weights of masks that select singular values in a fine-tuning-free setting. Using a calibration dataset, we train only the mask weights to select fewer and fewer singular values while minimising the divergence of intermediate activations from the original model. Our approach outperforms competing ranking selection methods that similarly require no post-compression fine-tuning across various compression rates on common-sense reasoning and open-domain question-answering tasks. For instance, with a compression rate of 20% on Llama-2-13B, LLRC outperforms the competitive Sensitivity-based Truncation Rank Searching (STRS) on MMLU, BoolQ, and OpenbookQA by 12%, 3.5%, and 4.4%, respectively. Compared to other compression techniques, our approach consistently outperforms fine-tuning-free variants of SVD-LLM and LLM-Pruner across datasets and compression rates. Our fine-tuning-free approach also performs competitively with the fine-tuning variant of LLM-Pruner.",
+  "tldr": "learning to Low-Rank Compress (LLRC), a gradient-based approach which directly learns the weights of masks that select singular values in a fine-tuning-free setting, which outperforms competing ranking selection methods that similarly require no post-compression fine-tuning across various compression rates on common-sense reasoning and open-domain question-answering tasks.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sidhant Sundrani",
+   "Francesco Tudisco",
+   "Pasquale Minervini"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "94eec0a7b98dce12d4538f4c38479f25a9bd694c",
+  "paper_id": "dblp:journals/corr/abs-2512-13733",
+  "doi": "10.48550/arXiv.2512.13733",
+  "arxiv_id": "2512.13733",
+  "dblp_key": "journals/corr/abs-2512-13733",
+  "paper_url": "https://www.semanticscholar.org/paper/94eec0a7b98dce12d4538f4c38479f25a9bd694c",
+  "published_iso": "2025-12-14",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Multi‐trait genomic selection improves the prediction accuracy of end‐use quality traits in hard winter wheat",
+  "title_norm": "multi trait genomic selection improves the prediction accuracy of end use qualit",
+  "abstract": "Improvement of end‐use quality remains one of the most important goals in hard winter wheat (HWW) breeding. Nevertheless, the evaluation of end‐use quality traits is confined to later development generations owing to resource‐intensive phenotyping. Genomic selection (GS) has shown promise in facilitating selection for end‐use quality; however, lower prediction accuracy (PA) for complex traits remains a challenge in GS implementation. Multi‐trait genomic prediction (MTGP) models can improve PA for complex traits by incorporating information on correlated secondary traits, but these models remain to be optimized in HWW. A set of advanced breeding lines from 2015 to 2021 were genotyped with 8725 single‐nucleotide polymorphisms and was used to evaluate MTGP to predict various end‐use quality traits that are otherwise difficult to phenotype in earlier generations. The MTGP model outperformed the ST model with up to a twofold increase in PA. For instance, PA was improved from 0.38 to 0.75 for bake absorption and from 0.32 to 0.52 for loaf volume. Further, we compared MTGP models by including different combinations of easy‐to‐score traits as covariates to predict end‐use quality traits. Incorporation of simple traits, such as flour protein (FLRPRO) and sedimentation weight value (FLRSDS), substantially improved the PA of MT models. Thus, the rapid low‐cost measurement of traits like FLRPRO and FLRSDS can facilitate the use of GP to predict mixograph and baking traits in earlier generations and provide breeders an opportunity for selection on end‐use quality traits by culling inferior lines to increase selection accuracy and genetic gains.",
+  "tldr": "",
+  "year": 2023,
+  "venue": "The Plant Genome",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Harsimardeep S. Gill",
+   "Navreet K. Brar",
+   "J. Halder",
+   "Cody Hall",
+   "B. Seabourn",
+   "Yuanhong R. Chen"
+  ],
+  "citations": 21,
+  "source": "semanticscholar",
+  "source_id": "32f59c3f92199ef1dedfc4127e6e6845f38bff98",
+  "paper_id": "doi:10.1002/tpg2.20331",
+  "doi": "10.1002/tpg2.20331",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/tpg2.20331",
+  "published_iso": "2023-05-17",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "QReduce: A novel quantum annealing approach for graph-based instance selection of high-fidelity training labels in supervised classification and regression datasets",
+  "title_norm": "qreduce a novel quantum annealing approach for graph based instance selection of",
+  "abstract": "Instance selection algorithms for supervised classification and regression tasks in machine learning aim to reduce the size of training datasets whilst maintaining the performance of models by selecting the most important, high-fidelity training labels from a large pool of instances in the original datasets. Traditional instance selection methods such as cluster-based techniques demonstrate enhanced generalization capabilities on fewer data points compared with random sampling approaches, but often suffer from high computational costs, sensitivity to hyperparameters and non-deterministic time complexities. This paper proposes QReduce which is a novel instance selection algorithm which models datasets as N-dimensional graphs with each data point corresponding to a vertex and edges constructed between points in a k-nearest neighbour manner. This graph is subjected to quantum annealing to solve the minimum vertex cover or maximum cut graph combinatorial optimization problems and yield a subgraph representing the reduced subset of instances selected for the reduced dataset. Solving such NP-hard problems are intractable for exact classical solvers on account of combinatorial explosion of the problem’s search space, and quantum annealing was shown to outperform other approximate metaheuristic techniques such as simulated annealing, justifying it as a strong metaheuristic optimization model. QReduce enables recursive reduction of the dataset and has the benefits of less sensitivity to hyperparameters as well as a deterministic time complexity, enabling efficient and effective reduction in storage and compute requirements for training complex machine learning models in the age of green and sustainable AI. Experimental results demonstrate the efficacy of QReduce, outperforming existing instance selection techniques and having the highest average percentage data reduction to percentage accuracy reduction ratios on datasets for both classification and regression tasks, thereby making it a best-in-class instance selection algorithm for selecting high-fidelity training labels in supervised machine learning tasks.",
+  "tldr": "Experimental results demonstrate the efficacy of QReduce, outperforming existing instance selection techniques and having the highest average percentage data reduction to percentage accuracy reduction ratios on datasets for both classification and regression tasks, thereby making it a best-in-class instance selection algorithm for selecting high-fidelity training labels in supervised machine learning tasks.",
+  "year": 2026,
+  "venue": "Quantum Machine Intelligence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Archit Chadalawada",
+   "Shaleen Bhatnagar"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4f4ed7ecb2b6c721c09cade1a14a7fe25448a659",
+  "paper_id": "dblp:journals/qmi/ChadalawadaB26",
+  "doi": "10.1007/s42484-026-00422-4",
+  "arxiv_id": "",
+  "dblp_key": "journals/qmi/ChadalawadaB26",
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s42484-026-00422-4.pdf",
+  "published_iso": "2026-07-23",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Learning Selection Bias and Group Importance: Differentiable Reparameterization for the Hypergeometric Distribution",
+  "title_norm": "learning selection bias and group importance differentiable reparameterization f",
+  "abstract": "",
+  "tldr": "This work introduces reparameterizable gradients to enable learning of the importance or the selection bias between groups, and proposes a differentiable reparameterization trick for the multivariate noncentral hypergeometric distribution.",
+  "year": 2022,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "T. Sutter",
+   "Laura Manduchi",
+   "Alain Ryser",
+   "Julia E. Vogt"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "18bd2fcb554c605663d47700f52bf769f425e7f3",
+  "paper_id": "semanticscholar:18bd2fcb554c605663d47700f52bf769f425e7f3",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/18bd2fcb554c605663d47700f52bf769f425e7f3",
+  "published_iso": null,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Hard Constraints, Smooth Gradients: Learning Feasible Inventory Policies via Differentiable Projection",
+  "title_norm": "hard constraints smooth gradients learning feasible inventory policies via diffe",
+  "abstract": "Many operational problems are constrained sequential decision processes with large, combinatorial action spaces and interdependent feasibility constraints. Mixed-integer linear programs (MILPs) handle such constraints flexibly but scale poorly in stochastic environments. Deep reinforcement learning (DRL) promises scalable decision rules, but existing methods either penalize constraints rather than enforce them, or rely on feasibility mechanisms that break down once constraints interact. We bridge this gap by embedding a differentiable convex optimization module inside the policy: a neural network proposes continuous action targets, a quadratic program projects them onto the relaxed feasible set, and a dual-informed integer mapping restores integrality while preserving feasibility. Given a differentiable simulator, the policy trains end to end from sampled trajectories using pathwise gradients, while handling hard constraints with similar flexibility to MILPs. We show that our feasibility enforcement has bounded error relative to an exact integer projection and ensures the entire feasible action space is reachable. We apply the method to multi-echelon production-inventory planning under shared resource and material constraints. Our policy attains an average optimality gap below 1% on small instances. It further outperforms state-of-the-art echelon base-stock policies by up to 9.75% and a rolling-horizon multi-stage stochastic program by at least 7.7% in larger networks. On an industry-scale case study from ASML, it reduces average cost by up to 3.22% relative to the best-known benchmark policy. The savings are largest where planning is hardest: in tightly capacitated systems with high demand variability. More broadly, our work shows that DRL can deliver economically significant savings in sequential decision problems with interdependent hard constraints, which are widespread in practice.",
+  "tldr": "This work shows that DRL can deliver economically significant savings in sequential decision problems with interdependent hard constraints, which are widespread in practice and where planning is hardest: in tightly capacitated systems with high demand variability.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Patrick Helm",
+   "John Doerr",
+   "Joren Gijsbrechts",
+   "Stefan Minner"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "84f085f04f2b8f4322fc30c11ad8abf92ca7084e",
+  "paper_id": "arxiv:2608.02343",
+  "doi": "",
+  "arxiv_id": "2608.02343",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/84f085f04f2b8f4322fc30c11ad8abf92ca7084e",
+  "published_iso": "2026-08-03",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Hard-Landing Risk in Touchdown-Load Physics: A Multiple Instance Learning Framework for Interpretable Cause Attribution From QAR Data",
+  "title_norm": "hard landing risk in touchdown load physics a multiple instance learning framewo",
+  "abstract": "Hard landings impose vertical loads beyond design limits and are a primary precursor to runway excursions, structural fatigue, and unscheduled maintenance. Existing per-flight attribution on Quick Access Recorder (QAR) data reports contributing parameters or deviation windows separately, with their link to landing physics often limited to empirical association. This paper proposes a physics-informed framework that jointly assesses hard-landing risk and identifies its cause through three modules. A mechanism module turns the closed-form touchdown vertical-load equations into a 12-parameter kinematic reference set and enforces it on the model’s feature gate, constraining the network to the physical drivers of touchdown load. An attention module, a Gated Attention Unit Transformer with max-pooling multiple instance learning, produces a bag-level prediction and a per-instance risk sequence. An attribution module identifies the dominant deviating parameter and its time window by deviation analysis against a normal-cohort envelope. On 2,075 Airbus A320 flights, four independent measurement channels agree on the kinematic set in 82.4% of dominant-parameter selections, with the gate regularizer concentrating 94.1% of the feature-gate mass on the same set. The proposed encoder reaches the highest per-instance score concentration, with a coefficient of variation 3.4 to 30 times that of diffuse-attention alternatives, and cascading the attribution alarm after the classifier raises recall from 0.964 to 0.994. For each flagged hard landing, the framework reports the dominant parameter, its time window, and the contributing approach sub-phase, all traceable to landing physics, supporting parameter-level FOQA review.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Access",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Mingming Yang",
+   "Shiyi Peng",
+   "Xiaosong Ren",
+   "Xiaolin Peng",
+   "Quan Shao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4305b5db45c2be832acf99ce2857f094a6a6959b",
+  "paper_id": "dblp:journals/access/YangPRPS26",
+  "doi": "10.1109/ACCESS.2026.3706790",
+  "arxiv_id": "",
+  "dblp_key": "journals/access/YangPRPS26",
+  "paper_url": "https://doi.org/10.1109/access.2026.3706790",
+  "published_iso": null,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Learning Where to Look: Differentiable Slice Selection and Efficient Channel Attention for FCD-II MRI Classification.",
+  "title_norm": "learning where to look differentiable slice selection and efficient channel atte",
+  "abstract": "Focal Cortical Dysplasia (FCD) is a major cause of drug-resistant epilepsy both in children and adults. In most such cases, surgery is the most effective treatment unless other treatments, such as rehabilitation, are the most effective intervention; hence, it is important to have the correct identification of FCD in order to make a clinical decision. Magnetic resonance imaging (MRI) is a common technique of imaging FCD because it is painless and offers good resolution images. Nevertheless, MRI is still a big challenge in detecting the lesions of FCD. The lesions are diverse in size and shape, and their location andimagingfeatures are usually subtle and atypical. Therefore, the process of manual identification is not only time consuming but also very much relies on the knowledge of the epileptologist, which brings inconsistency in diagnosis. To overcome these difficulties, this research is de voted to the automated detection of FCD lesions (i.e., FCD type-II) with the help of the state-of-the-art deep-learning methods. An automatic slice selection architecture based on Gumbel-softmax hard thresholding is proposed, which selects the top k important slices in a 3D MRI volume. The selected slices are then passed to Efficient Channel Attention (ECA) enhanced pre-trained Convolutional Neural Networks(CNNs) of DenseNet201, VGG16 and VGG19. The proposed method can detect the changes in healthy brain tissue, FCD-II lesions and T1w features by comparing FCD II lesions and T1w features with healthy brain tissue us ing FCD-II, T1-weighted (T1w) and FLAIR MRI sequences. Amongthese models, ECA-DenseNet201 demonstrated the best performance in classification, achieving high accuracy (96.7% for FLAIR and 96.8% for T1w), precision (0.972 for FLAIR and 0.957 for T1W), and F1-score (0.953 for FLAIR and 0.967 for T1W) in distinguishing FCD-II slices from healthy brain slices.",
+  "tldr": "An automatic slice selection architecture based on Gumbel-softmax hard thresholding is proposed, which selects the top k important slices in a 3D MRI volume, which can detect the changes in healthy brain tissue, FCD-II lesions and T1w features by comparing FCD II lesions and T1w features with healthy brain tissue.",
+  "year": 2026,
+  "venue": "IEEE journal of biomedical and health informatics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "H. Pathak",
+   "S. Priya",
+   "Unnati Chaurasia",
+   "K. Singh",
+   "M. Antonakakis",
+   "M. Zervakis"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "672bd9c05c27cea19a5eb2e4048ea88b1906617a",
+  "paper_id": "doi:10.1109/jbhi.2026.3685656",
+  "doi": "10.1109/jbhi.2026.3685656",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/672bd9c05c27cea19a5eb2e4048ea88b1906617a",
+  "published_iso": "2026-04-20",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Instance-Level Composed Image Retrieval",
+  "title_norm": "instance level composed image retrieval",
+  "abstract": "The progress of composed image retrieval (CIR), a popular research direction in image retrieval, where a combined visual and textual query is used, is held back by the absence of high-quality training and evaluation data. We introduce a new evaluation dataset, i-CIR, which, unlike existing datasets, focuses on an instance-level class definition. The goal is to retrieve images that contain the same particular object as the visual query, presented under a variety of modifications defined by textual queries. Its design and curation process keep the dataset compact to facilitate future research, while maintaining its challenge-comparable to retrieval among more than 40M random distractors-through a semi-automated selection of hard negatives. To overcome the challenge of obtaining clean, diverse, and suitable training data, we leverage pre-trained vision-and-language models (VLMs) in a training-free approach called BASIC. The method separately estimates query-image-to-image and query-text-to-image similarities, performing late fusion to upweight images that satisfy both queries, while down-weighting those that exhibit high similarity with only one of the two. Each individual similarity is further improved by a set of components that are simple and intuitive. BASIC sets a new state of the art on i-CIR but also on existing CIR datasets that follow a semantic-level class definition. Project page: https://vrg.fel.cvut.cz/icir/.",
+  "tldr": "A new evaluation dataset, i-CIR, is introduced, which, unlike existing datasets, focuses on an instance-level class definition, and sets a new state of the art on i-CIR but also on existing CIR datasets that follow a semantic-level class definition.",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bill Psomas",
+   "George Retsinas",
+   "Nikos Efthymiadis",
+   "P. Filntisis",
+   "Yannis Avrithis",
+   "Petros Maragos"
+  ],
+  "citations": 12,
+  "source": "semanticscholar",
+  "source_id": "d25a448b04e52623b31e28f2c3ae962ba75c9ce2",
+  "paper_id": "dblp:journals/corr/abs-2510-25387",
+  "doi": "10.48550/arXiv.2510.25387",
+  "arxiv_id": "2510.25387",
+  "dblp_key": "journals/corr/abs-2510-25387",
+  "paper_url": "https://www.semanticscholar.org/paper/d25a448b04e52623b31e28f2c3ae962ba75c9ce2",
+  "published_iso": "2025-10-29",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "DEMOTIC: A Differentiable Sampler for Multi-Level Digital Circuits",
+  "title_norm": "demotic a differentiable sampler for multi level digital circuits",
+  "abstract": "Efficient sampling of satisfying formulas for circuit satisfiability (CircuitSAT), a well-known NP-complete problem, is essential in modern front-end applications for thorough testing and verification of digital circuits. Generating such samples is a hard computational problem due to the inherent complexity of digital circuits, size of the search space, and resource constraints involved in the process. Addressing these challenges has prompted the development of specialized algorithms that heavily rely on heuristics. However, these heuristic-based approaches frequently encounter scalability issues when tasked with sampling from a larger number of solutions, primarily due to their sequential nature. Different from such heuristic algorithms, we propose a novel differentiable sampler for multi-level digital circuits, called Demotic, that utilizes gradient descent (GD) to solve the CircuitSAT problem and obtain a wide range of valid and distinct solutions. Demotic leverages the circuit structure of the problem instance to learn valid solutions using GD by re-framing the CircuitSAT problem as a supervised multi-output regression task. This differentiable approach allows bit-wise operations to be performed independently on each element of a tensor, enabling parallel execution of learning operations, and accordingly, GPU-accelerated sampling with significant runtime improvements compared to state-of-the-art heuristic samplers. We demonstrate the superior runtime performance of Demotic in the sampling task across various CircuitSAT instances from the ISCAS-85 benchmark suite. Specifically, Demotic outperforms the state-of-the-art sampler by more than two orders of magnitude in most cases.",
+  "tldr": "This work proposes a novel differentiable sampler for multi-level digital circuits, called Demotic, that utilizes gradient descent (GD) to solve the CircuitSAT problem and obtain a wide range of valid and distinct solutions.",
+  "year": 2025,
+  "venue": "Asia and South Pacific Design Automation Conference",
+  "publication_types": [
+   "Book",
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Arash Ardakani",
+   "Minwoo Kang",
+   "Kevin He",
+   "Qijing Huang",
+   "Vighnesh M. Iyer",
+   "Suhong Moon"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "16b2c988343c59f48d0123d4190fdae0ffc34969",
+  "paper_id": "dblp:conf/aspdac/ArdakaniKH0IMW25",
+  "doi": "10.1145/3658617.3697760",
+  "arxiv_id": "2502.08086",
+  "dblp_key": "conf/aspdac/ArdakaniKH0IMW25",
+  "paper_url": "https://doi.org/10.1145/3658617.3697760",
+  "published_iso": "2025-01-20",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Multi-Label Adaptive Batch Selection by Highlighting Hard and Imbalanced Samples",
+  "title_norm": "multi label adaptive batch selection by highlighting hard and imbalanced samples",
+  "abstract": "Deep neural network models have demonstrated their effectiveness in classifying multi-label data from various domains. Typically, they employ a training mode that combines mini-batches with optimizers, where each sample is randomly selected with equal probability when constructing mini-batches. However, the intrinsic class imbalance in multi-label data may bias the model towards majority labels, since samples relevant to minority labels may be underrepresented in each mini-batch. Meanwhile, during the training process, we observe that instances associated with minority labels tend to induce greater losses. Existing heuristic batch selection methods, such as priority selection of samples with high contribution to the objective function, i.e., samples with high loss, have been proven to accelerate convergence while reducing the loss and test error in single-label data. However, batch selection methods have not yet been applied and validated in multi-label data. In this study, we introduce a simple yet effective adaptive batch selection algorithm tailored to multi-label deep learning models. It adaptively selects each batch by prioritizing hard samples related to minority labels. A variant of our method also takes informative label correlations into consideration. Comprehensive experiments combining five multi-label deep learning models on thirteen benchmark datasets show that our method converges faster and performs better than random batch selection.",
+  "tldr": "A simple yet effective adaptive batch selection algorithm tailored to multi-label deep learning models that adaptively selects each batch by prioritizing hard samples related to minority labels and takes informative label correlations into consideration.",
+  "year": 2024,
+  "venue": "ECML/PKDD",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ao Zhou",
+   "Bin Liu",
+   "Jin Wang",
+   "Grigorios Tsoumakas"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "ca138d164c57a08dbfb171e7038ddced01977e8f",
+  "paper_id": "dblp:conf/pkdd/ZhouLPWT24",
+  "doi": "10.48550/arXiv.2403.18192",
+  "arxiv_id": "2403.18192",
+  "dblp_key": "conf/pkdd/ZhouLPWT24",
+  "paper_url": "https://www.semanticscholar.org/paper/ca138d164c57a08dbfb171e7038ddced01977e8f",
+  "published_iso": "2024-03-27",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "AG2aussian: Anchor-Graph Structured Gaussian Splatting for Instance-Level 3D Scene Understanding and Editing",
+  "title_norm": "ag2aussian anchor graph structured gaussian splatting for instance level 3d scen",
+  "abstract": "3D Gaussian Splatting (3DGS) has witnessed exponential adoption across diverse applications, driving a critical need for semantic-aware 3D Gaussian representations to enable scene understanding and editing tasks. Existing approaches typically attach semantic features to a collection of free Gaussians and distill the features via differentiable rendering, leading to noisy segmentation and a messy selection of Gaussians. In this paper, we introduce AG2 aussian, a novel framework that leverages an anchor-graph structure to organize semantic features and regulate Gaussian primitives. Our anchor-graph structure not only promotes compact and instance-aware Gaussian distributions, but also facilitates graph-based propagation, achieving a clean and accurate instance-level Gaussian selection. Extensive validation across four applications, i.e. interactive click-based query, open-vocabulary text-driven query, object removal editing, and physics simulation, demonstrates the advantages of our approach and its benefits to various applications. The experiments and ablation studies further evaluate the effectiveness of the key designs of our approach.",
+  "tldr": "AG2 aussian is introduced, a novel framework that leverages an anchor-graph structure to organize semantic features and regulate Gaussian primitives and facilitates graph-based propagation, achieving a clean and accurate instance-level Gaussian selection.",
+  "year": 2025,
+  "venue": "IEEE International Conference on Computer Vision",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Zhaonan Wang",
+   "Manyi Li",
+   "Changhe Tu"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "3d19039f1f6e358b1fc6022add6c50a3f991b808",
+  "paper_id": "dblp:journals/corr/abs-2508-01740",
+  "doi": "10.1109/ICCV51701.2025.02488",
+  "arxiv_id": "2508.01740",
+  "dblp_key": "journals/corr/abs-2508-01740",
+  "paper_url": "https://www.semanticscholar.org/paper/3d19039f1f6e358b1fc6022add6c50a3f991b808",
+  "published_iso": "2025-08-03",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Contrastive Continual Learning with Importance Sampling and Prototype-Instance Relation Distillation",
+  "title_norm": "contrastive continual learning with importance sampling and prototype instance r",
+  "abstract": "Recently, because of the high-quality representations of contrastive learning methods, rehearsal-based contrastive continual learning has been proposed to explore how to continually learn transferable representation embeddings to avoid the catastrophic forgetting issue in traditional continual settings. Based on this framework, we propose Contrastive Continual Learning via Importance Sampling (CCLIS) to preserve knowledge by recovering previous data distributions with a new strategy for Replay Buffer Selection (RBS), which minimize estimated variance to save hard negative samples for representation learning with high quality. Furthermore, we present the Prototype-instance Relation Distillation (PRD) loss, a technique designed to maintain the relationship between prototypes and sample representations using a self-distillation process. Experiments on standard continual learning benchmarks reveal that our method notably outperforms existing baselines in terms of knowledge preservation and thereby effectively counteracts catastrophic forgetting in online contexts. The code is available at https://github.com/lijy373/CCLIS.",
+  "tldr": "Experiments reveal that the proposed Contrastive Continual Learning via Importance Sampling (CCLIS) method notably outperforms existing baselines in terms of knowledge preservation and thereby effectively counteracts catastrophic forgetting in online contexts.",
+  "year": 2024,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Jiyong Li",
+   "Dilshod Azizov",
+   "Yang Li",
+   "Shangsong Liang"
+  ],
+  "citations": 25,
+  "source": "semanticscholar",
+  "source_id": "d039bf8fdb276dae1ed0219b62fb35e69482c6bd",
+  "paper_id": "dblp:conf/aaai/LiALL24",
+  "doi": "10.1609/aaai.v38i12.29259",
+  "arxiv_id": "2403.04599",
+  "dblp_key": "conf/aaai/LiALL24",
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29259/30376",
+  "published_iso": "2024-03-07",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Beyond Filtering: Leveraging Instance Hardness for Data-Centric Machine Learning in Healthcare",
+  "title_norm": "beyond filtering leveraging instance hardness for data centric machine learning ",
+  "abstract": "Machine learning models often struggle to generalize to real-world healthcare settings due to data imperfections such as noise, biases, and label inconsistencies. A promising approach to improving model robustness is instance hardness analysis, which quantifies the difficulty of classifying individual data points in a dataset. While previous studies have explored filtering hard instances to enhance predictive performance, our findings indicate that this strategy can lead to overfitting and reduced generalization on external datasets. This work systematically evaluates the effects of filtering hard instances across multiple healthcare-related datasets, revealing the nuanced relationship between data complexity and model performance. Beyond filtering, we propose alternative data-centric strategies, including expert-guided instance selection, explainability-driven insights, and fairness-aware approaches, to ensure that machine learning models remain both accurate and equitable. Our results highlight the need for a holistic view of data quality, moving beyond naive filtering approaches to leverage instance hardness as a tool for dataset refinement and model improvement.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE International Joint Conference on Neural Network",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "M. G. Valeriano",
+   "C. Kiffer",
+   "A. C. Lorena"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "3738c938ed1d588177db455d4ac7958f49f1d066",
+  "paper_id": "dblp:conf/ijcnn/ValerianoKL25",
+  "doi": "10.1109/IJCNN64981.2025.11228958",
+  "arxiv_id": "",
+  "dblp_key": "conf/ijcnn/ValerianoKL25",
+  "paper_url": "https://www.semanticscholar.org/paper/3738c938ed1d588177db455d4ac7958f49f1d066",
+  "published_iso": "2025-06-30",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Maximum Solow-Polasky Diversity Subset Selection Is NP-hard Even in the Euclidean Plane",
+  "title_norm": "maximum solow polasky diversity subset selection is np hard even in the euclidea",
+  "abstract": "We prove that, for every fixed $\\theta_0>0$, selecting a subset of prescribed cardinality that maximizes the Solow--Polasky diversity indicator is NP-hard for finite point sets in $\\mathbb{R}^2$ with the Euclidean metric, and therefore also for finite point sets in $\\mathbb{R}^d$ for every fixed dimension $d \\ge 2$. This strictly strengthens our earlier NP-hardness result for general metric spaces by showing that hardness persists under the severe geometric restriction to the Euclidean plane. At the same time, the Euclidean proof technique is different from the conceptually easier earlier argument for arbitrary metric spaces, and that general metric-space construction does not directly translate to the Euclidean setting. In the earlier proof one can use an exact construction tailored to arbitrary metrics, essentially exploiting a two-distance structure. In contrast, such an exact realization is unavailable in fixed-dimensional Euclidean space, so the present reduction requires a genuinely geometric argument. Our Euclidean proof is based on two distance thresholds, which allow us to separate yes-instances from no-instances by robust inequalities rather than by the exact construction used in the general metric setting. The main technical ingredient is a bounded-box comparison lemma for the nonlinear objective $\\mathbf{1}^{\\top}Z^{-1}\\mathbf{1}$, where $Z_{ij}=e^{-\\theta_0 d(x_i,x_j)}$. This lemma controls the effect of perturbations in the pairwise distances well enough to transfer the gap created by the reduction. The reduction is from \\emph{Geometric Unit-Disk Independent Set}. We present the main argument in geometric form for finite subsets of $\\mathbb{R}^2$, with an appendix supplying the bit-complexity details needed for polynomial-time reducibility.",
+  "tldr": "The Euclidean proof is based on two distance thresholds, which allow us to separate yes-instances from no-instances by robust inequalities rather than by the exact construction used in the general metric setting.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Michael T. M. Emmerich",
+   "K. Pereverdieva",
+   "A. Deutz"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "a1454eca26b7ece1f70e0abc3c2b3c2da148b371",
+  "paper_id": "dblp:journals/corr/abs-2604-19484",
+  "doi": "10.48550/arXiv.2604.19484",
+  "arxiv_id": "2604.19484",
+  "dblp_key": "journals/corr/abs-2604-19484",
+  "paper_url": "https://www.semanticscholar.org/paper/a1454eca26b7ece1f70e0abc3c2b3c2da148b371",
+  "published_iso": "2026-04-21",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Reimagining cancer tissue classification: a multi-scale framework based on multi-instance learning for whole slide image classification",
+  "title_norm": "reimagining cancer tissue classification a multi scale framework based on multi ",
+  "abstract": "",
+  "tldr": "An integrated recognition framework comprising a preprocessing selection method, an Efficient Feature Pyramid Network (EFPN) model, and a Similarity Focal Loss improves model efficiency, enhance feature recognition, and boost classification accuracy, as demonstrated in experiments on CAMELYON16 and Pituitary Adenoma datasets.",
+  "year": 2025,
+  "venue": "Medical and Biological Engineering and Computing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zixuan Wu",
+   "Haiyong He",
+   "Xiushun Zhao",
+   "Zhenghui Lin",
+   "Yanyan Ye",
+   "Jing Guo"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "bf006e18fd1dd1c23f25f234a4772623f031bdbb",
+  "paper_id": "dblp:journals/mbec/WuHZLYGHJ25",
+  "doi": "10.1007/s11517-025-03341-x",
+  "arxiv_id": "",
+  "dblp_key": "journals/mbec/WuHZLYGHJ25",
+  "paper_url": "https://www.semanticscholar.org/paper/bf006e18fd1dd1c23f25f234a4772623f031bdbb",
+  "published_iso": "2025-03-15",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A Self-Paced Multiple Instance Learning Framework for Weakly Supervised Video Anomaly Detection",
+  "title_norm": "a self paced multiple instance learning framework for weakly supervised video an",
+  "abstract": "Weakly supervised video anomaly detection (WS-VAD) is often addressed as a multi-instance learning problem in which a few fixed number of video segments are selected for classifier training. However, this kind of selection strategy usually leads to a biased classifier. To solve this problem, we propose a novel self-paced multiple-instance learning (SP-MIL) framework for WS-VAD. Given a pre-trained baseline model, the proposed SP-MIL can enhance its performance by adaptively selecting video segments (from easy to hard) and persistently updating the classifier. In particular, for each training epoch, the baseline classifier is firstly used to predict the anomaly score of each segment, and their pseudo-labels are generated. Then, for all segments in each video, their age parameter is estimated based on their loss values. Based on the age parameter, we can determine the self-paced learning weight (hard weight with values of 0 or 1) of each segment, which is used to select the subset of segments. Finally, the selected segments, along with their pseudo-labels, are used to update the classifier. Extensive experiments conducted on the UCF-Crime, ShanghaiTech, and XD-Violence datasets demonstrate the effectiveness of the proposed framework, outperforming state-of-the-art methods.",
+  "tldr": "A novel self-paced multiple-instance learning (SP-MIL) framework for WS-VAD that can enhance its performance by adaptively selecting video segments (from easy to hard) and persistently updating the classifier.",
+  "year": 2025,
+  "venue": "Applied Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ping He",
+   "Huibin Li",
+   "Miaolin Han"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "cbd6bbb49883c368ba81e83233ba1fe57f3e34ad",
+  "paper_id": "doi:10.3390/app15031049",
+  "doi": "10.3390/app15031049",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/app15031049",
+  "published_iso": "2025-01-21",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "HyGloadAttack: Hard-label black-box textual adversarial attacks via hybrid optimization",
+  "title_norm": "hygloadattack hard label black box textual adversarial attacks via hybrid optimi",
+  "abstract": "Hard-label black-box textual adversarial attacks present a highly challenging task due to the discrete and non-differentiable nature of text data and the lack of direct access to the model's predictions. Research in this issue is still in its early stages, and the performance and efficiency of existing methods has potential for improvement. For instance, exchange-based and gradient-based attacks may become trapped in local optima and require excessive queries, hindering the generation of adversarial examples with high semantic similarity and low perturbation under limited query conditions. To address these issues, we propose a novel framework called HyGloadAttack (adversarial Attacks via Hybrid optimization and Global random initialization) for crafting high-quality adversarial examples. HyGloadAttack utilizes a perturbation matrix in the word embedding space to find nearby adversarial examples after global initialization and selects synonyms that maximize similarity while maintaining adversarial properties. Furthermore, we introduce a gradient-based quick search method to accelerate the search process of optimization. Extensive experiments on five datasets of text classification and natural language inference, as well as two real APIs, demonstrate the significant superiority of our proposed HyGloadAttack method over state-of-the-art baseline methods.",
+  "tldr": "Extensive experiments demonstrate the significant superiority of the proposed HyGloadAttack method over state-of-the-art baseline methods over state-of-the-art baseline methods for crafting high-quality adversarial examples.",
+  "year": 2024,
+  "venue": "Neural Networks",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zhaorong Liu",
+   "Xi Xiong",
+   "Yuanyuan Li",
+   "Yan Yu",
+   "Jiazhong Lu",
+   "Shuai Zhang"
+  ],
+  "citations": 48,
+  "source": "semanticscholar",
+  "source_id": "950c5b50f9259256349661d6320a8a5f9eb99dd0",
+  "paper_id": "dblp:journals/nn/LiuXLYLZX24",
+  "doi": "10.1016/j.neunet.2024.106461",
+  "arxiv_id": "",
+  "dblp_key": "journals/nn/LiuXLYLZX24",
+  "paper_url": "https://www.semanticscholar.org/paper/950c5b50f9259256349661d6320a8a5f9eb99dd0",
+  "published_iso": "2024-06-01",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Beyond Surrogate Gradients: Fully Differentiable Token Pruning for Vision-Language Models",
+  "title_norm": "beyond surrogate gradients fully differentiable token pruning for vision languag",
+  "abstract": "Visual token pruning reduces the computational cost of Vision-Language Models (VLMs) by removing redundant visual tokens. Existing methods typically rely on Gumbel-Softmax to approximate discrete selection during training. However, the optimization is driven by surrogate gradients rather than the true selection process, leading to unreliable learning of token importance. In this paper, we propose DiffPrune, which reformulates pruning as continuous control of token information instead of discrete selection learning. Specifically, we introduce an Information Throttler that modulates each token using variance-preserving noise conditioned on importance scores, where higher scores induce less information suppression during training. This design directly operates on token representations, naturally providing a fully differentiable optimization path for learning token importance. At inference, tokens are removed via hard thresholding on the learned scores. Across ten VLM benchmarks, DiffPrune retains 96.5% of full-model accuracy while accelerating LLM prefill by 2.85x, with only 0.69 ms of inference overhead.",
+  "tldr": "DiffPrune is proposed, which reformulates pruning as continuous control of token information instead of discrete selection learning, and introduces an Information Throttler that modulates each token using variance-preserving noise conditioned on importance scores, where higher scores induce less information suppression during training.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Lan He",
+   "Min Yao",
+   "S. Young",
+   "Lijian Xu"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "5865585d29f0c9c83b717729ec3f82edc705bed4",
+  "paper_id": "dblp:journals/corr/abs-2605-28051",
+  "doi": "10.48550/arXiv.2605.28051",
+  "arxiv_id": "2605.28051",
+  "dblp_key": "journals/corr/abs-2605-28051",
+  "paper_url": "https://www.semanticscholar.org/paper/5865585d29f0c9c83b717729ec3f82edc705bed4",
+  "published_iso": "2026-05-27",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Calculating lexicase selection probabilities is NP-Hard",
+  "title_norm": "calculating lexicase selection probabilities is np hard",
+  "abstract": "Lexicase selection is a state-of-the-art parent selection algorithm in evolutionary computation. Recently, there have been efforts to develop stronger theoretical analyses of lexicase selection. Many of these analysis hinge on calculating the probability of an individual solution being selected under lexicase selection. Discovering a fast way to perform this calculation would be very helpful to the development of theory regarding lexicase selection, and would also have implications for efforts to develop practical improvements to lexicase selection. Here, I prove that this problem of calculating selection probabilities under lexicase selection, which I name lex-prob, is NP-Hard. I achieve this proof by reducing SAT, a well-known NP-Hard problem, to lex-prob in polynomial time. This reduction involves an intermediate step in which a popular variant of lexicase selection, ∊-lexicase selection, is reduced to standard lexicase selection. This result also has deeper theoretical implications about the relationship between ∊-lexicase selection and lexicase selection and the relationship between lex-prob and other NP-Hard problems. Finally, I present a highly-optimized brute-force algorithm (and open-source implementation) for performing these calculations. While the worst-case time complexity of this solution is, of course, exponential it is capable of solving realistically-sized instances of the problem in approximately 15 seconds.",
+  "tldr": "It is proved that this problem of calculating selection probabilities under lexicase selection, which I name lex-prob, is NP-Hard by reducing SAT, a well-known NP- hard problem, to lex-Prob in polynomial time.",
+  "year": 2023,
+  "venue": "Annual Conference on Genetic and Evolutionary Computation",
+  "publication_types": [
+   "Book",
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Emily L. Dolson"
+  ],
+  "citations": 7,
+  "source": "semanticscholar",
+  "source_id": "43b074a64bfd1c7e90829357e23e3833599866a8",
+  "paper_id": "dblp:conf/gecco/Dolson23",
+  "doi": "10.1145/3583131.3590356",
+  "arxiv_id": "2301.06724",
+  "dblp_key": "conf/gecco/Dolson23",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3583131.3590356",
+  "published_iso": "2023-01-17",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "AAC: Admissible-by-Architecture Differentiable Landmark Compression for ALT",
+  "title_norm": "aac admissible by architecture differentiable landmark compression for alt",
+  "abstract": "We introduce \\textbf{AAC} (Architecturally Admissible Compressor), a differentiable landmark-selection module for ALT (A*, Landmarks, and Triangle inequality) shortest-path heuristics whose outputs are admissible by construction: each forward pass is a row-stochastic mixture of triangle-inequality lower bounds, so the heuristic is admissible for \\emph{every} parameter setting without requiring convergence, calibration, or projection. At deployment, the module reduces to classical ALT on a learned subset, composing end-to-end with neural encoders while preserving the classical toolchain. The construction is the first differentiable instance of the compress-while-preserving-admissibility tradition in classical heuristic search. Under a matched per-vertex memory protocol, we establish that ALT with farthest-point-sampling landmarks (FPS-ALT) has provably near-optimal coverage on metric graphs, leaving at most a few percentage points of headroom for \\emph{any} selector. AAC operates near this ceiling: the gap is $0.9$--$3.9$ percentage points on 9 road networks and ${\\leq}1.3$ percentage points on synthetic graphs, with zero admissibility violations across $1{,}500+$ queries and all logged runs. At matched memory, AAC is also $1.2$--$1.5{\\times}$ faster than FPS-ALT at the median query on DIMACS road networks, amortizing its offline cost within $170$--$1{,}924$ queries. A controlled ablation isolates the binding constraint: training-objective drift under default initialization, not architectural capacity; identity-on-first-$m$ initialization closes the expansion-count gap entirely. We release the module, a reusable matched-memory benchmarking protocol with paired two-one-sided-test (TOST) equivalence and pre-registration, and a reference compressed-differential-heuristics baseline.",
+  "tldr": "Under a matched per-vertex memory protocol, it is established that ALT with farthest-point-sampling landmarks (FPS-ALT) has provably near-optimal coverage on metric graphs, leaving at most a few percentage points of headroom for \\emph{any} selector.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. T. Le",
+   "V. Ngo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "21d66028b49ac1cd6e9ba6e84c98baaa890a9096",
+  "paper_id": "dblp:journals/corr/abs-2604-20744",
+  "doi": "10.48550/arXiv.2604.20744",
+  "arxiv_id": "2604.20744",
+  "dblp_key": "journals/corr/abs-2604-20744",
+  "paper_url": "https://www.semanticscholar.org/paper/21d66028b49ac1cd6e9ba6e84c98baaa890a9096",
+  "published_iso": "2026-04-22",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+  "title_norm": "hide seek learning to explain in an end to end differentiable network",
+  "abstract": "Instance-wise feature selection is a valuable tool for interpreting labeled data and the predictions of black-box models. In contrast to global feature selection techniques, instance-wise methods dynamically identify important features for each instance. A growing number of methods learn a selector, which identifies important features, and a predictor, which uses these to make predictions. However, these pioneering methods face challenges including information leakage and lack of differentiability, which can slow training. In this paper, we present Hide&Seek, an end-to-end differentiable model for instance-wise feature selection. We jointly learn feature selection and prediction under a single objective without information leakage. Hide&Seek outperforms existing state-of-the-art models across a range of experiments and is fast to train. We achieve this by reformulating feature removal as a differentiable operation where instead of discretely removing features, we replace a proportion of each feature. Training is further stabilized via a parsimony-weight annealing framework.",
+  "tldr": "This paper presents Hide&Seek, an end-to-end differentiable model for instance-wise feature selection and prediction under a single objective without information leakage that outperforms existing state-of-the-art models across a range of experiments and is fast to train.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Tal Ellinson",
+   "H. Afshar",
+   "S. Cripps"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "03b98bc994ae9930b65020b29098f4f8cb12e6d3",
+  "paper_id": "arxiv:2608.16689",
+  "doi": "",
+  "arxiv_id": "2608.16689",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/03b98bc994ae9930b65020b29098f4f8cb12e6d3",
+  "published_iso": "2026-08-17",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Graph Normalization: Fast Binarizing Dynamics for Differentiable MWIS",
+  "title_norm": "graph normalization fast binarizing dynamics for differentiable mwis",
+  "abstract": "We introduce Graph Normalization (GN), a principled dynamical system on graphs that serves as a differentiable approximation engine for the NP-hard Maximum Weight Independent Set (MWIS) problem. MWIS encompasses many combinatorial challenges, including optimal assignment, scheduling, set packing, and MAP inference in discrete Markov Random Fields. Unlike Belief Propagation, we prove GN always converges to a binary indicator of a Maximum Independent Set. GN realizes a fast quasi-Newton descent through an exact Majorization-Minimization step, systematically improving the MWIS relaxed primal objective. We establish an equivalence between GN and the Replicator Dynamics of a nonlinear evolutionary game, where vertices compete for inclusion in an independent set. While a non-potential game, the GN game follows Fisher's Fundamental Theorem of Natural Selection, where the average fitness equals the MWIS primal objective and strictly increases. This connection leads to a weighted extension of the Motzkin-Straus theorem, showing MISes are in bijection with the local minima of a quadratic form over a tilted simplex. For the Assignment Problem, GN acts as a variant of the Sinkhorn algorithm that naturally converges to a hard assignment while generalizing to arbitrary constraint graphs. We demonstrate GN's performance as a fast binarization engine for the state-of-the-art Bregman-Sinkhorn relaxed MWIS solver. On real-world benchmarks with up to 1M edges, GN identifies solutions within 1% of the best known results in seconds on a CPU. GN opens new avenues for deep learning architectures requiring differentiable,\"hard\"decisions under constraints, with applications in structured sparse attention, dynamic network pruning, and Mixture-of-Experts. Beyond core AI, the GN framework enables end-to-end learning of constrained optimization in computer vision, computational biology, and resource allocation.",
+  "tldr": "Graph Normalization is introduced, a principled dynamical system on graphs that serves as a differentiable approximation engine for the NP-hard Maximum Weight Independent Set (MWIS) problem and opens new avenues for deep learning architectures requiring differentiable,\"hard\" decisions under constraints.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Laurent Guigues"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "52c747ad1eb99bd18f30c5c3271f9904a6458e47",
+  "paper_id": "dblp:journals/corr/abs-2605-05330",
+  "doi": "10.48550/arXiv.2605.05330",
+  "arxiv_id": "2605.05330",
+  "dblp_key": "journals/corr/abs-2605-05330",
+  "paper_url": "https://www.semanticscholar.org/paper/52c747ad1eb99bd18f30c5c3271f9904a6458e47",
+  "published_iso": "2026-05-06",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "LaPrune: Controllable Differentiable Sparsity at Million Scale",
+  "title_norm": "laprune controllable differentiable sparsity at million scale",
+  "abstract": "Top-$k$ selection determines which components of a sparse model remain active. Hard selection blocks gradients, while continuous relaxations often couple mask hardness to the selected mass. We introduce LaPrune, a mathematically exact-budget differentiable layer that controls the normalized second moment while preserving the selected mass. A LapSum barrier preserves the selection mass, and a normalized second-moment constraint moves the mask from a dense equal-mass allocation toward hard top-$k$ at each budget. We derive a population prediction of the saturated fraction, a near-binary limiting law, and a tight worst-case guarantee on the near-zero fraction. The normalized hardness parameter is invariant to score scale, while a fixed LapSum temperature is not.",
+  "tldr": "LaPrune, a mathematically exact-budget differentiable layer that controls the normalized second moment while preserving the selected mass is introduced, a mathematically exact-budget differentiable layer that controls the normalized second moment while preserving the selected mass.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "J. Antczak",
+   "Joanna Wojciechowicz",
+   "Łukasz Struski",
+   "Jacek Tabor"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "14bd5052a480c89cba27b89a6e9963d5590641f2",
+  "paper_id": "arxiv:2608.04057",
+  "doi": "",
+  "arxiv_id": "2608.04057",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/14bd5052a480c89cba27b89a6e9963d5590641f2",
+  "published_iso": "2026-08-04",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A novel bridge crack detection framework based on a differentiable Canny-guided Dynamic Edge Gating U-Net",
+  "title_norm": "a novel bridge crack detection framework based on a differentiable canny guided ",
+  "abstract": "Accurate pixel-level crack detection and geometric quantification are essential for bridge structural health monitoring. However, existing deep learning methods often struggle to delineate fine and discontinuous crack boundaries under complex backgrounds, while traditional edge detection methods such as Canny are inherently non-differentiable and cannot be optimized end-to-end within neural networks. To address these limitations, this study proposes a novel bridge crack detection framework based on a Dynamic Edge Gating U-Net (DEGU-Net), in which the classical Canny operator is reformulated as a fully differentiable module. Specifically, soft-weighted non-maximum suppression and multi-directional gradient estimation are introduced to replace hard thresholding and discrete local maxima selection, enabling stable gradient propagation and end-to-end training without explicit edge supervision. Furthermore, a dynamic edge gating mechanism is designed to adaptively fuse multi-scale edge priors with semantic features, and a channel-spatial attention mechanism is embedded to enhance crack boundary discrimination and suppress background interference. These components jointly improve semantic-edge consistency, particularly for thin and low-contrast cracks. In addition to segmentation, an integrated pipeline is developed for crack type classification and geometric quantification of crack length and width. Experiments on a large-scale dataset of 20,000 crack images demonstrate that DEGU-Net outperforms both general-purpose semantic segmentation models and representative crack-aware baselines, achieving a precision of 93.76%, a recall of 91.82%, an F1-score of 92.78%, and an MIoU of 73.25%, indicating strong performance in both crack boundary delineation and segmentation completeness. Field tests on full-scale bridge inspections in Xinjiang further validate its robustness, with geometric measurement errors below 10%.",
+  "tldr": "This study proposes a novel bridge crack detection framework based on a Dynamic Edge Gating U-Net (DEGU-Net), in which the classical Canny operator is reformulated as a fully differentiable module, and a dynamic edge gating mechanism is designed to adaptively fuse multi-scale edge priors with semantic features.",
+  "year": 2026,
+  "venue": "International Journal of Structural Stability and Dynamics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xinfeng Yin",
+   "Chengwu Tan",
+   "Tuohuti Kahaer",
+   "Zhou Huang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+  "paper_id": "doi:10.1142/s0219455427504232",
+  "doi": "10.1142/s0219455427504232",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+  "published_iso": "2026-05-12",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+  "title_norm": "fast lapsum exact differentiable top k at million scale",
+  "abstract": "The top-$k$ operation is a fundamental building block of modern sparse computation, enabling token routing, expert activation, memory selection, and attention pruning. Yet standard hard top-$k$ blocks gradients, while existing continuous (soft) relaxations remain too costly for large-scale models. We introduce Fast LapSum, an exact-budget soft top-$k$ primitive whose GPU solver runs in linear time after sorting. Unlike prior linear-time methods such as DFTopK, which relax the normalization constraint, Fast LapSum is, to our knowledge, the first method to preserve an exact selection mass of $k$ while remaining fully differentiable end-to-end. Our solver combines a linear-time threshold computation with an analytical vector--Jacobian product, and for extreme scales employs probabilistic bracketing to sort only the uncertain middle band of kernel-noised scores. The resulting overhead is almost negligible: the solver processes $10^6$, $10^7$, and $10^8$ scores in $0.41$, $1.15$, and $5.23$\\,ms, respectively. This makes exact soft top-$k$ practical for sparse routing, retrieval, and large-scale optimization. We demonstrate Fast LapSum on two demanding applications operating over millions of coordinates inside the training loop: generating megapixel sparse adversarial examples with an exact soft budget of ${\\sim}0.02\\%$ of an image's pixels, achieving an order-of-magnitude speedup over state-of-the-art methods, and training a fully differentiable sparse image coder from scratch.",
+  "tldr": "This work introduces Fast LapSum, an exact-budget soft top-$k$ primitive whose GPU solver runs in linear time after sorting, and is, to the knowledge, the first method to preserve an exact selection mass of $k$ while remaining fully differentiable end-to-end.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Łukasz Struski",
+   "Joanna Wojciechowicz",
+   "J. Antczak",
+   "Marcin Mazur",
+   "Kamil Książek",
+   "Jacek Tabor"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ae60e42b33b9348b864542642ce45bb3bc64861b",
+  "paper_id": "arxiv:2608.06912",
+  "doi": "",
+  "arxiv_id": "2608.06912",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/ae60e42b33b9348b864542642ce45bb3bc64861b",
+  "published_iso": "2026-08-07",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "SAFIRE: Mathematical Analysis of a Differentiable Fuzzy-Inspired Rule-Scoring Surrogate for Medical Tabular Classification",
+  "title_norm": "safire mathematical analysis of a differentiable fuzzy inspired rule scoring sur",
+  "abstract": "We develop SAFIRE (Self-Attention Fuzzy-Inspired Rule Estimator), a differentiable fuzzy-inspired rule-scoring surrogate for binary medical tabular classification coupling multi-head self-attention, Gaussian membership functions, and Hard Concrete gates for continuous rule scoring. We position SAFIRE as a smooth surrogate of the discrete L0-regularised rule-selection problem and establish five mathematical results and one complexity remark: (1) the relaxed objective is differentiable almost everywhere under positive Gaussian widths (enforced by a Softplus reparameterisation) and fixed batch-normalisation statistics; (2) the deterministic-inference active threshold is strictly stricter than the expected-nonzero training threshold, identifying Hard Concrete gates as continuous rule-scoring devices rather than automatic pruning mechanisms; (3) per-sample forward complexity identifies attention and rule layers as the dominant terms; (4) the Softplus–BatchNorm–linear rule operator violates all four triangular-norm axioms—with necessary and sufficient conditions per axiom and a no-finite-parameterisation impossibility result—while a Softplus reparameterisation restores coordinate-wise monotonicity; (5) a margin-based upper bound characterises disagreement between the full classifier and a top-k rule-only surrogate; and (6) the Softplus-reparameterised constrained variant is provably coordinate-wise monotone with explicit asymptotic regimes. Evaluated on four University of California, Irvine (UCI), medical binary tabular benchmarks under repeated stratified cross-validation, SAFIRE-Prog is statistically competitive with strong interpretable, modern, and gradient-boosting baselines, with one Bonferroni-significant gain over RuleFit on the Diabetic Retinopathy Debrecen corpus. The 48-configuration Hard Concrete sweep, constrained-variant comparison, and a top-k fidelity analysis (per-fold range 0.73–0.95) provide quantitative companion measurements for the mathematical framework. A supplementary large-scale hospital electronic health record (EHR) benchmark (Diabetes 130-US Hospitals, n=101,766) shows the rule-scoring mechanism scales to ∼105 records and, under severe class imbalance, statistically matches gradient boosting on accuracy while significantly exceeding it on macro-F1. The results offer a mathematically auditable pathway towards interpretable, auditable rule scoring for medical tabular classification, with rule signatures defined in a projected latent space rather than over raw clinical variables.",
+  "tldr": null,
+  "year": 2026,
+  "venue": "Mathematics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "P. Nguyen",
+   "T. Nguyen",
+   "Thu-Nga Nguyen",
+   "Manh-Dong Tran",
+   "Truong Nguyen",
+   "Tuan-Linh Nguyen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "17503df6fed3b69d60714d5185e3940e0fa3bec4",
+  "paper_id": "doi:10.3390/math14132255",
+  "doi": "10.3390/math14132255",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2227-7390/14/13/2255/pdf?version=1782301898",
+  "published_iso": "2026-06-24",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Differentiable Dual Anchor Negative Sampling for Graph-based Recommendation",
+  "title_norm": "differentiable dual anchor negative sampling for graph based recommendation",
+  "abstract": "Negative sampling plays a pivotal role in training recommendation systems with implicit feedback, where the effectiveness of negatives directly impacts model convergence and recommendation quality. The key challenge is to efficiently mine high-quality hard negatives from the massive item space. Existing strategies typically rely on a single user perspective as the sampling anchor and use discrete arg max operations to select negatives. However, the single-anchor design introduces noisy negatives, and the discrete hard selection prevents end-to-end optimization. To address these limitations, we propose a differentiable dual-anchor negative sampling framework for graph-based recommendation. Our framework introduces a differentiable cross-hop sampling mechanism based on the Gumbel-Softmax trick, enabling hard negative selection while preserving gradient flow. Furthermore, we incorporate both the user and the corresponding positive item as complementary sampling anchors to improve the quality and stability of negative samples. Extensive experiments on three benchmark datasets demonstrate that our approach consistently improves recommendation performance.",
+  "tldr": "This framework introduces a differentiable cross-hop sampling mechanism based on the Gumbel-Softmax trick, enabling hard negative selection while preserving gradient flow, and incorporates both the user and the corresponding positive item as complementary sampling anchors to improve the quality and stability of negative samples.",
+  "year": 2026,
+  "venue": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "publication_types": [
+   "Book",
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xi Wu",
+   "Wenzhe Zhang",
+   "Kexin Zhao",
+   "Jiquan Peng",
+   "Jibing Gong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ba453c8f1b6e4b65a38f302854d6a9ebf5c1f709",
+  "paper_id": "dblp:conf/sigir/WuZZPG26",
+  "doi": "10.1145/3805712.3809853",
+  "arxiv_id": "",
+  "dblp_key": "conf/sigir/WuZZPG26",
+  "paper_url": "https://doi.org/10.1145/3805712.3809853",
+  "published_iso": "2026-07-19",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dynamics",
+  "title_norm": "optimal sensor scheduling and selection for continuous discrete kalman filtering",
+  "abstract": "We study the Continuous-Discrete Kalman Filter (CD-KF) for State-Space Models (SSMs) where continuous-time dynamics are observed via multiple sensors with discrete, irregularly timed measurements. Our focus extends to scenarios in which the measurement process is coupled with the states of an auxiliary SSM. For instance, higher measurement rates may increase energy consumption or heat generation, while a sensor's accuracy can depend on its own spatial trajectory or that of the measured target. Each sensor thus carries distinct costs and constraints associated with its measurement rate and additional constraints and costs on the auxiliary state. We model measurement occurrences as independent Poisson processes with sensor-specific rates and derive an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state. The bound is continuously differentiable with respect to the measurement rates, which enables efficient gradient-based optimization. Exploiting this bound, we propose a finite-horizon optimal control framework to optimize measurement rates and auxiliary-state dynamics jointly. We further introduce a deterministic method for scheduling measurement times from the optimized rates. Empirical results in state-space filtering and dynamic temporal Gaussian process regression demonstrate that our approach achieves improved trade-offs between resource usage and estimation accuracy.",
+  "tldr": "This work models measurement occurrences as independent Poisson processes with sensor-specific rates and derives an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state, which enables efficient gradient-based optimization.",
+  "year": 2025,
+  "venue": "International Conference on Machine Learning",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Mohamad Al Ahdab",
+   "John Leth",
+   "Zheng-Hua Tan"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "paper_id": "dblp:conf/icml/AhdabLT25",
+  "doi": "10.5555/3780338.3780366",
+  "arxiv_id": "2507.11240",
+  "dblp_key": "conf/icml/AhdabLT25",
+  "paper_url": "https://www.semanticscholar.org/paper/054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "published_iso": "2025-07-15",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "How hard is learning to cut? Trade-offs and sample complexity",
+  "title_norm": "how hard is learning to cut trade offs and sample complexity",
+  "abstract": "In the recent years, branch-and-cut algorithms have been the target of data-driven approaches designed to enhance the decision making in different phases of the algorithm such as branching, or the choice of cutting planes (cuts). In particular, for cutting plane selection two score functions have been proposed in the literature to evaluate the quality of a cut: branch-and-cut tree size and gap closed. In this paper, we present new sample complexity lower bounds, valid for both scores. We show that for a wide family of classes $\\mathcal{F}$ that maps an instance to a cut, learning over an unknown distribution of the instances to minimize those scores requires at least (up to multiplicative constants) as many samples as learning from the same class function $\\mathcal{F}$ any generic target function (using square loss). Our results also extend to the case of learning from a restricted set of cuts, namely those from the Simplex tableau. To the best of our knowledge, these constitute the first lower bounds for the learning-to-cut framework. We compare our bounds to known upper bounds in the case of neural networks and show they are nearly tight. We illustrate our results with a graph neural network selection evaluated on set covering and facility location integer programming models and we empirically show that the gap closed score is an effective proxy to minimize the branch-and-cut tree size. Although the gap closed score has been extensively used in the integer programming literature, this is the first principled analysis discussing both scores at the same time both theoretically and computationally.",
+  "tldr": "This paper empirically shows that the gap closed score is an effective proxy to minimize the branch-and-cut tree size and empirically shows that the gap closed score is an effective proxy to minimize the branch-and-cut tree size.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sammy Khalife",
+   "Andrea Lodi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a39e90225f19d792032c77acd453af1056adb3b4",
+  "paper_id": "dblp:journals/corr/abs-2506-00252",
+  "doi": "10.48550/arXiv.2506.00252",
+  "arxiv_id": "2506.00252",
+  "dblp_key": "journals/corr/abs-2506-00252",
+  "paper_url": "https://www.semanticscholar.org/paper/a39e90225f19d792032c77acd453af1056adb3b4",
+  "published_iso": "2025-05-30",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Novel applications of item response theory for analysing data set complexity and benchmark selection",
+  "title_norm": "novel applications of item response theory for analysing data set complexity and",
+  "abstract": "",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Machine-mediated learning",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "João Luiz Junho Pereira",
+   "A. A. A. E. D. Queiroz",
+   "T. S. Filho",
+   "A. C. Lorena",
+   "Rafael Gomes Mantovani",
+   "Gisele L. Pappa"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "2450b2a4abe32390d0f168bc83ad0ef9b9877b99",
+  "paper_id": "dblp:journals/ml/PereiraQFLMPP25",
+  "doi": "10.1007/s10994-025-06873-3",
+  "arxiv_id": "",
+  "dblp_key": "journals/ml/PereiraQFLMPP25",
+  "paper_url": "https://www.semanticscholar.org/paper/2450b2a4abe32390d0f168bc83ad0ef9b9877b99",
+  "published_iso": "2025-08-29",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Instance-Aware Automatic Parameter Set-up of Genetic Algorithm Using Symbolic Regression --- a Case Study on Multi-Objective Multi-Skill Resource-Constrained Project Scheduling Problem",
+  "title_norm": "instance aware automatic parameter set up of genetic algorithm using symbolic re",
+  "abstract": "This paper presents an application of Genetic Programming (GP) for automated control of metaheuristic parameters. Specifically, key parameters of a multi-objective Cluster-Based Region Selection Genetic Algorithm (CRSGA) are linked to the characteristics of a given optimisation problem instance using symbolic regression, resulting in human-readable formulas expressing the relationship. The main objective is to tune CRSGA using Problem Instance Analysis and obtain a generalised and scalable CRSGA setup across problem instances, rather than relying on fixed or manually tuned parameters. As a case study, the NP-hard Multi-Objective Multi-Skill Resource-Constrained Project Scheduling Problem (MS-RCPSP) is considered. Experimental results show that CRSGA can be effectively tuned by GP by linking parameters—such as mutation probability and tournament selection size—to MS-RCPSP instance characteristics, enabling effective instance-aware parameter control. The proposed GP-based symbolic regression approach outperforms classical symbolic regression methods, and the resulting GP-controlled CRSGA surpasses other state-of-the-art methods on the multi-objective MS-RCPSP benchmark. These results demonstrate the potential of instance-based parameter tuning.",
+  "tldr": "The proposed GP-based symbolic regression approach outperforms classical symbolic regression methods, and the resulting GP-controlled CRSGA surpasses other state-of-the-art methods on the multi-objective MS-RCPSP benchmark.",
+  "year": 2026,
+  "venue": "Proceedings of the Genetic and Evolutionary Computation Conference Companion",
+  "publication_types": [
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Lukasz P. Olech",
+   "Paweł B. Myszkowski",
+   "Konrad Gmyrek"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cd291ee153a399ec3749ea26ec04820bc39a3a03",
+  "paper_id": "doi:10.1145/3795101.3805437",
+  "doi": "10.1145/3795101.3805437",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1145/3795101.3805437",
+  "published_iso": "2026-07-13",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Instance Specific Approximations for Unconstrained Submodular Maximization with Modular Costs",
+  "title_norm": "instance specific approximations for unconstrained submodular maximization with ",
+  "abstract": "Subset selection for profit maximization is important to applications like web mining, recommendation, and machine learning, which are commonly modeled as unconstrained submodular maximization with modular costs (USM-MC) \\max_S\\subseteq V f(S)-łambda c(S) where f is a nonnegative monotone submodular utility function, c is a nonnegative modular cost function and łambda is a penalty parameter. Since USM-MC is NP-hard, many existing works have developed approximation algorithms with worst-case approximation ratios. However, these approximation ratios are often too pessimistic to measure the performance of the approximate algorithms on real-world problem instances. To better evaluate the instance-specific performance of an approximate algorithm, we study data-dependent upper bounds on the optimal value, which enable an empirical approximation ratio computed as the ratio between the algorithm's solution value and the data-dependent upper bound. In this paper, we propose the Monotone Surrogate Method (MSM), a unified framework for constructing data-dependent upper bounds for USM-MC by leveraging any data-dependent upper bound developed for monotone submodular maximization with a knapsack constraint. This design makes MSM extensible and theoretically competitive. Building on the vanilla MSM upper bound, we introduce an improved upper bound as MSM+IP based on an algorithm called Iterative Prune (IP) and prove that MSM+IP is no larger than MSM. In addition, we further improve tightness using Stability Interval (SI) : when łambda changes within an SI, the IP-generated sublattice remains invariant, enabling additional tightening of MSM+IP. Experiments across eight web-based applications show that MSM+IP+SI consistently yields tighter data-dependent upper bounds than prior baselines and thus gives more informative empirical approximation ratios. The empirical approximation ratios of MSM+IP+SI are far above the classic 1/3-approximation ratio of the double greedy algorithm and are often close to 0.9, providing a more precise evaluation of solution quality than the worst-case approximation ratio.",
+  "tldr": "The Monotone Surrogate Method (MSM) is proposed, a unified framework for constructing data-dependent upper bounds for USM-MC by leveraging any data-dependent upper bound developed for monotone submodular maximization with a knapsack constraint.",
+  "year": 2026,
+  "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+  "publication_types": [
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Tong Cheng",
+   "Xueyan Tang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d0a89103a48d4da24cb9643a79404c94da8eb6df",
+  "paper_id": "doi:10.1145/3770855.3817612",
+  "doi": "10.1145/3770855.3817612",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1145/3770855.3817612",
+  "published_iso": "2026-08-08",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Feature Selection for Data-driven Explainable Optimization",
+  "title_norm": "feature selection for data driven explainable optimization",
+  "abstract": "Mathematical optimization, although often leading to NP-hard models, is now capable of solving even large-scale instances within reasonable time. However, the primary focus is often placed solely on optimality. This implies that while obtained solutions are globally optimal, they are frequently not comprehensible to humans, in particular when obtained by black-box routines. In contrast, explainability is a standard requirement for results in Artificial Intelligence, but it is rarely considered in optimization yet. There are only a few studies that aim to find solutions that are both of high quality and explainable. In recent work, explainability for optimization was defined in a data-driven manner: A solution is considered explainable if it closely resembles solutions that have been used in the past under similar circumstances. To this end, it is crucial to identify a preferably small subset of features from a presumably large set that can be used to measure instance similarity. In this work, we formally define the feature selection problem for explainable optimization and prove that its decision version is NP-complete. We introduce mathematical models for optimized feature selection. As their global solution requires significant computation time with modern mixed-integer linear solvers, we employ local heuristics. Our computational study using data that reflect real-world scenarios demonstrates that the problem can be solved practically efficiently for instances of reasonable size.",
+  "tldr": "The feature selection problem for explainable optimization is formally defined and it is proved that its decision version is NP-complete and the problem can be solved practically efficiently for instances of reasonable size.",
+  "year": 2025,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Kevin-Martin Aigner",
+   "Marc Goerigk",
+   "Michael Hartisch",
+   "F. Liers",
+   "Arthur Miehlich",
+   "Florian Rosel"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "01197281ade70e2607a64cf140e3db3c097b9030",
+  "paper_id": "arxiv:2504.12184",
+  "doi": "",
+  "arxiv_id": "2504.12184",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/01197281ade70e2607a64cf140e3db3c097b9030",
+  "published_iso": "2025-04-16",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Dual-threshold sample selection with latent tendency difference for label-noise-robust pneumoconiosis staging",
+  "title_norm": "dual threshold sample selection with latent tendency difference for label noise ",
+  "abstract": "Background The precise pneumoconiosis staging suffers from progressive pair label noise (PPLN) in chest X-ray datasets, because adjacent stages are confused due to unidentifialble and diffuse opacities in the lung fields. As deep neural networks are employed to aid the disease staging, the performance is degraded under such label noise. Objective This study improves the effectiveness of pneumoconiosis staging by mitigating the impact of PPLN through network architecture refinement and sample selection mechanism adjustment. Methods We propose a novel multi-branch architecture that incorporates the dual-threshold sample selection. Several auxiliary branches are integrated in a two-phase module to learn and predict the progressive feature tendency. A novel difference-based metric is introduced to iteratively obtained the instance-specific thresholds as a complementary criterion of dynamic sample selection. All the samples are finally partitioned into clean and hard sets according to dual-threshold criteria and treated differently by loss functions with penalty terms. Results Compared with the state-of-the-art, the proposed method obtains the best metrics (accuracy: 90.92%, precision: 84.25%, sensitivity: 81.11%, F1-score: 82.06%, and AUC: 94.64%) under real-world PPLN, and is less sensitive to the rise of synthetic PPLN rate. An ablation study validates the respective contributions of critical modules and demonstrates how variations of essential hyperparameters affect model performance. Conclusions The proposed method achieves substantial effectiveness and robustness against PPLN in pneumoconiosis dataset, and can further assist physicians in diagnosing the disease with a higher accuracy and confidence.",
+  "tldr": "A novel multi-branch architecture that incorporates the dual-threshold sample selection that achieves substantial effectiveness and robustness against PPLN in pneumoconiosis dataset, and can further assist physicians in diagnosing the disease with a higher accuracy and confidence.",
+  "year": 2025,
+  "venue": "Journal of X-Ray Science and Technology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shuming Zhang",
+   "Xueting Ren",
+   "Yan Qiang",
+   "Juanjuan Zhao",
+   "Ying Qiao",
+   "Huajie Yue"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "64b905676328b2dbc313f76b8f093638503796eb",
+  "paper_id": "doi:10.1177/08953996251319652",
+  "doi": "10.1177/08953996251319652",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/64b905676328b2dbc313f76b8f093638503796eb",
+  "published_iso": "2025-03-25",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Relay Selection in Wireless Networks as Restless Bandits",
+  "title_norm": "relay selection in wireless networks as restless bandits",
+  "abstract": "We consider a wireless network in which a source node needs to transmit a large file to a destination node. The direct wireless link between the source and the destination is assumed to be blocked. Multiple candidate relays are available to forward packets from the source to the destination. A holding cost is incurred for each packet stored at every relay in each time slot. The objective is to design a policy for selecting a relay in each time slot to which the source attempts to send a packet, so as to minimize the expected long-run time-averaged total packet holding cost at the relays. This problem is an instance of the restless multi-armed bandit (RMAB) problem, which is provably hard to solve. We establish the Whittle indexability of this relay selection problem and propose a computationally efficient policy to compute the Whittle index of each relay in every time slot. In each time slot, our relay selection policy transmits a packet to the relay with the smallest Whittle index. Using simulations, we show that our proposed policy outperforms several relay selection policies proposed in prior work in terms of the average cost, delay, as well as throughput.",
+  "tldr": "The Whittle indexability of this relay selection problem is established and a computationally efficient policy to compute the Whittle index of each relay in every time slot is proposed, so as to minimize the expected long-run time-averaged total packet holding cost at the relays.",
+  "year": 2025,
+  "venue": "IEEE Networking Letters",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mandar R. Nalavade",
+   "Ravindra S. Tomar",
+   "G. Kasbekar"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3b6012b3f2b4deadd48cac69447c6d82157f0e40",
+  "paper_id": "dblp:journals/corr/abs-2508-20625",
+  "doi": "10.1109/LNET.2026.3668871",
+  "arxiv_id": "2508.20625",
+  "dblp_key": "journals/corr/abs-2508-20625",
+  "paper_url": "https://www.semanticscholar.org/paper/3b6012b3f2b4deadd48cac69447c6d82157f0e40",
+  "published_iso": "2025-08-28",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "MarginSel : Max-Margin Demonstration Selection for LLMs",
+  "title_norm": "marginsel max margin demonstration selection for llms",
+  "abstract": "Large Language Models (LLMs) excel at few-shot learning via in-context learning (ICL). However, the effectiveness of ICL is often sensitive to the selection and ordering of demonstration examples. To address this, we present MarginSel: Max-Margin Demonstration Selection for LLMs, a two-step method that selects hard demonstration examples for the ICL prompt, adapting to each test instance. Our approach achieves 2-7% absolute improvement in F1-score across classification tasks, compared to a random selection of examples. We also provide theoretical insights and empirical evidence showing that MarginSel induces max-margin behavior in LLMs by effectively increasing the margin for hard examples, analogous to support vectors, thereby shifting the decision boundary in a beneficial direction.",
+  "tldr": "MarginSel: Max-Margin Demonstration Selection for LLMs is presented, a two-step method that selects hard demonstration examples for the ICL prompt, adapting to each test instance, which achieves 2-7% absolute improvement in F1-score across classification tasks, compared to a random selection of examples.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Rajeev Bhatt Ambati",
+   "James C. Lester",
+   "Shashank Srivastava",
+   "Snigdha Chaturvedi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "efadfaaeda49e67b65f994b8e294626596a37583",
+  "paper_id": "dblp:journals/corr/abs-2506-06699",
+  "doi": "10.48550/arXiv.2506.06699",
+  "arxiv_id": "2506.06699",
+  "dblp_key": "journals/corr/abs-2506-06699",
+  "paper_url": "https://www.semanticscholar.org/paper/efadfaaeda49e67b65f994b8e294626596a37583",
+  "published_iso": "2025-06-07",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Fully differentiable, fully distributed rainfall-runoff modeling",
+  "title_norm": "fully differentiable fully distributed rainfall runoff modeling",
+  "abstract": "Abstract. Traditional hydrological modeling simulates rainfall-runoff process dynamics using process-based models (PBMs). PBMs are grounded in physical laws and therefore highly interpretable. As environmental systems are highly complex, though, subprocesses are sometimes hard or even impossible to identify and quantify. Data-driven approaches, like artificial neural networks (ANNs), offer an alternative. Such approaches can automatically discover hidden relationships within the data. As a result, superior model performance may be achieved. However, the uncovered relationships are hard to analyze within black-box ANNs and often fail to respect physical laws. Differentiable modeling calls for knowledge discovery by combining both approaches, benefiting from their respective advantages. In this work, we present a physically inspired, fully differentiable, and fully distributed model, which we term DRRAiNN (Distributed Rainfall-Runoff ArtIficial Neural Network). DRRAiNN is a neural network model that estimates river discharge at gauging stations based on meteorological forcings and elevation. Focusing on the Neckar river catchment in Southwest Germany, DRRAiNN is trained to predict daily water discharge measurements using data from 17 stations and from ten meteorological years only. DRRAiNN's performance is compared to the performance of the European Flood Awareness System (EFAS) reanalysis. Some instances of our model outperform EFAS at lead times of over 50 d in terms of the applied metrics for model performance. As DRRAiNN is fully differentiable and fully distributed, efficient source allocation algorithms can be used to identify the precipitation sources responsible for the water discharge dynamics at specific gauging stations. Besides DRRAiNN's potential to forecast upcoming water discharge dynamics, its full differentiability could be utilized to infer erosion sites from turbidity data, particularly when integrated with an appropriate erosion model.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Hydrology and Earth System Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Fedor Scholz",
+   "Manuel Traub",
+   "Christiane Zarfl",
+   "Thomas Scholten",
+   "Martin V. Butz"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "e9fbd34dfa62ce57bf3e4e0d51d29bc0b50e98c8",
+  "paper_id": "doi:10.5194/hess-29-6257-2025",
+  "doi": "10.5194/hess-29-6257-2025",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.5194/hess-29-6257-2025",
+  "published_iso": "2025-11-13",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Differentiable Economics: Strategic Behavior, Mechanisms, and Machine Learning",
+  "title_norm": "differentiable economics strategic behavior mechanisms and machine learning",
+  "abstract": "Economics studies the behavior of individuals and firms in making decisions regarding the allocation of scarce resources and the interactions among these agents. Game theory had a substantial impact on economic modeling because it allows us to model the outcome of such economic interaction while taking the incentives of individual agents into account. Mechanism design does the same when designing the rules of economic institutions. Unfortunately, these economic models have turned out to be computationally hard to solve. For example, finding equilibrium in some incomplete-information models of markets with continuous valuation and action spaces are hard in PP, and designing a revenue-maximizing multi-item auction is #P-hard. This computational complexity poses a fundamental barrier in modeling economic systems but is worst-case and considers non-generic instances. Differentiable economics describes a new approach to solving these central problems in the economic sciences. It uses learning algorithms to find or approximate solutions to equilibrium computation or economic design problems. In particular, neural networks and learning algorithms such as Stochastic Gradient Descent have been shown to be very effective. Machine learning has led to breakthroughs in many sciences, and it also holds the potential to fundamentally alter how we analyze and design economic systems. A new approach to solving central problems in the economic sciences uses learning algorithms to find or approximate solutions to equilibrium computation or economic design problems.",
+  "tldr": "Differentiable economics describes a new approach to solving central problems in the economic sciences that uses learning algorithms to find or approximate solutions to equilibrium computation or economic design problems.",
+  "year": 2025,
+  "venue": "Communications of the ACM",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Martin Bichler",
+   "David C. Parkes"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "fdc2d12e1d66d0b53434b3cfb8187d1bc36a6fcc",
+  "paper_id": "dblp:journals/cacm/BichlerP25",
+  "doi": "10.1145/3725809",
+  "arxiv_id": "",
+  "dblp_key": "journals/cacm/BichlerP25",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3725809",
+  "published_iso": "2025-08-01",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ }
+]

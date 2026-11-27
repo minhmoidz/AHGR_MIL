@@ -1,0 +1,110 @@
+{
+  "user_ref:title:DSMIL: Dual-stream multiple instance learning for whole slide image classification": {
+    "file": "fulltext/user_ref_title_DSMIL__Dual-stream_multiple_instance_learning_for_whole_slide_image_classification.md",
+    "title": "[user-supplied anchor] DSMIL: Dual-stream multiple instance learning for whole slide image classification",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:GMMamba: A Versatile Group-based Multiple Instance Learning Framework for Whole Slide Image Classification": {
+    "file": "fulltext/user_ref_title_GMMamba__A_Versatile_Group-based_Multiple_Instance_Learning_Framework_for_Whole_Slide_Image_Classification.md",
+    "title": "[user-supplied anchor] GMMamba: A Versatile Group-based Multiple Instance Learning Framework for Whole Slide Image Classification",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74": {
+    "file": "fulltext/semanticscholar_b5b72d246c868c112fc99081339e2d76a7760d74.md",
+    "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4095,
+    "method_chars": 11215,
+    "warning": null
+  },
+  "arxiv:2606.31413v2": {
+    "file": "fulltext/arxiv_2606.31413v2.md",
+    "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4378,
+    "method_chars": 6609,
+    "warning": null
+  },
+  "semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47": {
+    "file": "fulltext/semanticscholar_9f01bc4c428ccc30a9127354494d62c296bc7f47.md",
+    "title": "Differentiable Fast Top-K Selection for Large-Scale Recommendation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 7296,
+    "method_chars": 1369,
+    "warning": null
+  },
+  "arxiv:2608.14719v1": {
+    "file": "fulltext/arxiv_2608.14719v1.md",
+    "title": "DeCo-MIL: Debiased Counterfactual Reasoning for Long-Tailed Whole Slide Image Analysis",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4053,
+    "method_chars": 17962,
+    "warning": null
+  },
+  "arxiv:2604.07298v1": {
+    "file": "fulltext/arxiv_2604.07298v1.md",
+    "title": "Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4070,
+    "method_chars": 8648,
+    "warning": null
+  },
+  "arxiv:2605.06676v1": {
+    "file": "fulltext/arxiv_2605.06676v1.md",
+    "title": "LKV: End-to-End Learning of Head-wise Budgets and Token Selection for LLM KV Cache Eviction",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6232,
+    "method_chars": 15125,
+    "warning": null
+  },
+  "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a": {
+    "file": "fulltext/semanticscholar_3a95513c8d518324e230ad68d87ad23c5c62959a.md",
+    "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6151,
+    "method_chars": 11631,
+    "warning": null
+  },
+  "arxiv:2608.06912v1": {
+    "file": "fulltext/arxiv_2608.06912v1.md",
+    "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6562,
+    "method_chars": 7602,
+    "warning": null
+  },
+  "arxiv:2608.16689v1": {
+    "file": "fulltext/arxiv_2608.16689v1.md",
+    "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 10477,
+    "method_chars": 8367,
+    "warning": null
+  },
+  "semanticscholar:a70ce7dde563051a11893e4a5f96a773e5ba297e": {
+    "file": "fulltext/semanticscholar_a70ce7dde563051a11893e4a5f96a773e5ba297e.md",
+    "title": "Learning tree-based models with gradient descent",
+    "tier": "T2",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 429,
+    "method_chars": 542,
+    "warning": null
+  }
+}

@@ -1,0 +1,862 @@
+[
+ {
+  "title": "Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks",
+  "title_norm": "auditing data leakage in whole slide image multimodal benchmarks",
+  "abstract": "Recent vision-language models (VLMs) for computational pathology report striking zero-shot performance on whole-slide image (WSI) visual question answering (VQA) benchmarks. We audit these claims and find them fundamentally compromised by data leakage at two hierarchical levels: patient-level leakage, where slides from the same case appear in both training and test folds, and institutional-level leakage, where different cases nonetheless share staining-batch and scanner signatures through a common Tissue Source Site (TSS). By tracing canonical slide, case, and TSS identifiers across major public resources, we document case level train test overlaps of 92.3~100% on TCGA-derived benchmarks, together with near-complete TSS overlap. We further demonstrate that both leakage levels are linearly decodable from foundation-model feature space, that they induce a measurable accuracy gap between leaked and audit-clean cases on a published checkpoint, and that across multiple published WSI VLMs, peak reported accuracies concentrate on the most heavily contaminated benchmarks. Therefore, the current WSI VQA evaluation cannot distinguish genuine multimodal reasoning from nearest-neighbor retrieval over memorized institutional and patient-specific artifacts. Finally, we outline concrete recommendations for contamination-free evaluation. By addressing benchmark construction, provenance disclosure, and automated overlap auditing, we aim to guide future research toward verifiable claims of progress.",
+  "tldr": "This work finds that the current WSI VQA evaluation cannot distinguish genuine multimodal reasoning from nearest-neighbor retrieval over memorized institutional and patient-specific artifacts, and outlines concrete recommendations for contamination-free evaluation.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Wenhao Zhang",
+   "Zhongliang Zhou",
+   "John Kang",
+   "Sheng Li"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+  "paper_id": "arxiv:2607.12278",
+  "doi": "",
+  "arxiv_id": "2607.12278",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+  "published_iso": "2026-07-14",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+  "title_norm": "admil attention distilled multiple instance learning for selective foundation mo",
+  "abstract": "Attention-based multiple instance learning (ABMIL) using pathology foundation model embeddings is effective for slide-level tasks, but exhaustive inference requires applying a large image encoder to every foreground tile despite the subsequent attention distribution often concentrating over a small subset of informative regions. We introduce ADMIL (Attention-Distilled Multiple Instance Learning), a selective-compute framework that distills an ABMIL teacher's attention into a lightweight tile-selection model, PriorNet. Using an EfficientNet architecture, PriorNet learns the teacher attention distribution from raw tile pixels with KL divergence; at inference, it scores the foreground pool, selects the top-K tiles, and invokes the expensive foundation model only on that subset before a selected-bag ABMIL student predicts the slide label. Across BRACS, PANDA, and CAMELYON16, ADMIL matches full-teacher headline performance at K=4, 8, and 128 tiles, respectively, avoiding>98% of foundation model (Virchow2) tile embeddings and model inference FLOPs. Random and teacher-attention oracle controls show that this result depends on task-relevant selection rather than tile-count reduction alone. Quantitative and qualitative analyses suggest that PriorNet recovers the teacher's tile ordering with high fidelity while focusing on task-relevant morphological regions. ADMIL shows that nearly all expensive tile encodings can be removed without sacrificing slide-level performance, providing a potential path for more efficient deployment in clinical settings where latency and compute costs are key considerations.",
+  "tldr": "ADMIL (Attention-Distilled Multiple Instance Learning) shows that nearly all expensive tile encodings can be removed without sacrificing slide-level performance, providing a potential path for more efficient deployment in clinical settings where latency and compute costs are key considerations.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Duncan Stothers",
+   "Ren-Chin Wu",
+   "William Lotter"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b2a60a1eb1bf67f3d53ec5d4cf22585c8db35e95",
+  "paper_id": "arxiv:2608.22066",
+  "doi": "",
+  "arxiv_id": "2608.22066",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b2a60a1eb1bf67f3d53ec5d4cf22585c8db35e95",
+  "published_iso": "2026-08-22",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Enabling Privacy-Preserving External Sharing of Electronic Medical Records Through a Tripartite Hybrid Blockchain Architecture",
+  "title_norm": "enabling privacy preserving external sharing of electronic medical records throu",
+  "abstract": " \nPatient-centric privacy, rapid interoperability, and verifiable auditability remain open problems in smart-healthcare data exchange. We present a tripartite hybrid blockchain framework that splits electronic medical records (EMRs) across three permissioned ledgers-Patient Chain, Provider Chain, and Social Chain-to decouple clinical processing from privacy-preserving external sharing. A crosschain Boneh-Lynn-Shacham aggregate-signature scheme fuses dual-chain approvals into a single 32byte proof, reducing signature storage by  and enabling constant-time verification. Zeroknowledge redaction releases only Tier-2 statistical summaries through the Social Chain, embedding GDPR/HIPAA principles of data minimization, purpose limitation, and complete auditability into the protocol rather than post-hoc governance. Security reductions to the Computational Diffie-Hellman problem and gambler's-ruin analysis show that, at  adversarial hash power, safe external finality requires 118 confirmations, which is  fewer than dual- or single-chain baselines. A three-chain prototype on private Ethereum sustains < 6 s mean latency at , while ZK processing averages 288.3 ms per request. The framework therefore delivers stronger security, lower cost, and regulatorready compliance, offering a practical blueprint for privacy-preserving EMR sharing in nextgeneration healthcare networks.",
+  "tldr": "A tripartite hybrid blockchain framework that splits electronic medical records across three permissioned ledgers-Patient Chain, Provider Chain, and Social Chain-to decouple clinical processing from privacy-preserving external sharing is presented, offering a practical blueprint for privacy-preserving EMR sharing in nextgeneration healthcare networks.",
+  "year": 2026,
+  "venue": "Journal of Applied Science and Technology Trends",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Yousif",
+   "Omar Alsaffar",
+   "S. Ameen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f2dbadd02d5af2381ccdb2af6532801608acaf92",
+  "paper_id": "doi:10.38094/jastt7031075",
+  "doi": "10.38094/jastt7031075",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.38094/jastt7031075",
+  "published_iso": "2026-04-19",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "QG-MIL: A Gated Transformer Aggregator for Domain-Agnostic Multiple Instance Learning in Medical Imaging",
+  "title_norm": "qg mil a gated transformer aggregator for domain agnostic multiple instance lear",
+  "abstract": "Attention-based Multiple Instance Learning aggregators in medical imaging are prone to attention concentration, producing overconfident and unstable predictions. We introduce QG-MIL, a gated transformer aggregator that addresses this through four synergistic architectural components: RMSNorm-based pre-normalization, per-head QK normalization, fine-grained attention output gating, and SwiGLU-style feed-forward modules. Together, these design choices stabilize training and distribute attention more uniformly across instances without auxiliary losses, masking, or multi-stage regularization. We evaluate QG-MIL across six benchmarks spanning whole-slide pathology and cell-level hematology, covering two fundamentally different MIL scales. The best-performing QG-MIL variants outperform leading baselines on all six benchmarks, with an average improvement of +6.1 mean macro F1 points. Attention overlays and attention mass analysis confirm more distributed instance weighting. Ablation studies show that while individual components can match the full model on specific datasets, the QG-MIL design provides the most consistent cross-domain performance and tightest variance when compared to selected baselines. We release a configurable implementation to support reproducibility at: https://github.com/unica-visual-intelligence-lab/QG-MIL",
+  "tldr": "QG-MIL, a gated transformer aggregator that addresses attention concentration through four synergistic architectural components: RMSNorm-based pre-normalization, per-head QK normalization, fine-grained attention output gating, and SwiGLU-style feed-forward modules, provides the most consistent cross-domain performance and tightest variance when compared to selected baselines.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Luca Zedda",
+   "Davide Antonio Mura",
+   "C. D. Ruberto",
+   "Maurizio Atzori",
+   "Muhammed Furkan Dasdelen",
+   "Carsten Marr"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e74a02eb8074e16fbec8638233001dd96bd04b93",
+  "paper_id": "dblp:journals/corr/abs-2606-20027",
+  "doi": "10.48550/arXiv.2606.20027",
+  "arxiv_id": "2606.20027",
+  "dblp_key": "journals/corr/abs-2606-20027",
+  "paper_url": "https://www.semanticscholar.org/paper/e74a02eb8074e16fbec8638233001dd96bd04b93",
+  "published_iso": "2026-06-18",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Federated Distillation for Whole Slide Image via Gaussian-Mixture Feature Alignment and Curriculum Integration",
+  "title_norm": "federated distillation for whole slide image via gaussian mixture feature alignm",
+  "abstract": "Federated learning (FL) offers a promising framework for collaborative digital pathology by enabling model training across institutions. However, real-world deployments face heterogeneity arising from diverse multiple instance learning (MIL) architectures and heterogeneous feature extractors across institutions. We propose FedHD, a novel FL framework that performs local Gaussian-mixture feature alignment tailored for WSI analysis. Instead of exchanging model parameters, each client independently distills semantically rich synthetic feature representations aligned with the distribution of real WSIs. To preserve diagnostic diversity, FedHD adopts a one-to-one distillation strategy, generating a synthetic counterpart for each real slide to avoid over-compression. During federation, a curriculum-based integration strategy progressively incorporates cross-site synthetic features into local training once performance plateaus. Furthermore, an optional interpretation module reconstructs pseudo-patches from synthetic embeddings, enhancing transparency. FedHD is architecture-agnostic, privacy-preserving, and supports personalized yet collaborative training across diverse institutions. Experiments on TCGA-IDH, CAMELYON16, and CAMELYON17 show that FedHD consistently outperforms state-of-the-art federated and distillation baselines.",
+  "tldr": "FedHD, a novel FL framework that performs local Gaussian-mixture feature alignment tailored for WSI analysis, is proposed, which is architecture-agnostic, privacy-preserving, and supports personalized yet collaborative training across diverse institutions.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Luru Jing",
+   "Cong Cong",
+   "Yanyuan Chen",
+   "Yongzhi Cao"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "bdf8548527ad4318f3e1375eff6cf2d7a29d145e",
+  "paper_id": "dblp:journals/corr/abs-2605-00578",
+  "doi": "10.48550/arXiv.2605.00578",
+  "arxiv_id": "2605.00578",
+  "dblp_key": "journals/corr/abs-2605-00578",
+  "paper_url": "https://www.semanticscholar.org/paper/bdf8548527ad4318f3e1375eff6cf2d7a29d145e",
+  "published_iso": "2026-05-01",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+  "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+  "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+  "tldr": "GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xiangyu Li",
+   "Ran Su"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "paper_id": "dblp:journals/corr/abs-2605-17456",
+  "doi": "10.48550/arXiv.2605.17456",
+  "arxiv_id": "2605.17456",
+  "dblp_key": "journals/corr/abs-2605-17456",
+  "paper_url": "https://www.semanticscholar.org/paper/3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "published_iso": "2026-05-17",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Embedding-Only Federated Edge Learning for Privacy-Preserving eHealth",
+  "title_norm": "embedding only federated edge learning for privacy preserving ehealth",
+  "abstract": "The next wave of digital health innovation lies in combining federated learning and edge intelligence for secure, low-latency physiological monitoring. This paper introduces a federated self-supervised edge framework for wearable devices that track physiological transitions such as heart-rate variability, skin temperature, and galvanic skin response. The system enables decentralized learning directly on devices without transmitting sensitive data, addressing key challenges in privacy and communication efficiency. Each client employs a lightweight one-dimensional convolutional encoder trained via contrastive self-supervised learning to capture temporal patterns in local signals. Instead of sharing raw data or model weights, each device uploads a compressed embedding centroid to a central aggregator that computes a global reference embedding for anomaly scoring. A prototype simulation across five edge clients achieved Area Under the Receiver Operating Characteristic (AUROC) $=0.86$ while reducing communication overhead by 82 %. Visualization via t-SNE revealed separable manifolds of normal and anomalous physiology, demonstrating a novel, communication-efficient paradigm for privacy-preserving, federated IoT-based healthcare.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Digital Signal Processing and Signal Processing Education Workshop",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "B. Vijayakumar",
+   "Sam R. Alapati",
+   "Sahana Varadaraju"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0b4a1cfc49f071f97ca6a4dd9a2080732a4bc5f3",
+  "paper_id": "dblp:conf/icaiic/VijayakumarAV26",
+  "doi": "10.1109/ICAIIC68212.2026.11454341",
+  "arxiv_id": "",
+  "dblp_key": "conf/icaiic/VijayakumarAV26",
+  "paper_url": "https://www.semanticscholar.org/paper/0b4a1cfc49f071f97ca6a4dd9a2080732a4bc5f3",
+  "published_iso": "2026-02-24",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "GD-MIL: Grade-Disentangled Multiple Instance Learning for Multimodal Biochemical Recurrence Prediction in Prostate Cancer",
+  "title_norm": "gd mil grade disentangled multiple instance learning for multimodal biochemical ",
+  "abstract": "Biochemical recurrence (BCR) after radical prostatectomy is a critical endpoint in prostate cancer, yet risk stratification relies almost entirely on variables dominated by Gleason grade. Whether H&E whole slide images (WSIs) carry prognostic signal beyond grade, and whether multiple instance learning (MIL) can recover it, remains unsettled. A key obstacle is that many pipelines select model checkpoints on the evaluation fold, artificially inflating concordance. We construct a rigorous benchmark on TCGA-PRAD (487 patients, 101 BCR events) using strict out-of-fold scoring over five-fold cross-validation repeated across five seeds. The choice of MIL aggregator (ABMIL, CLAM, TransMIL, PatchGCN) has little effect (C-index 0.61-0.64 with UNI2-h), while the feature extractor is the dominant factor (ResNet50 0.566 versus pathology foundation models up to 0.639). A clinical Cox model on grade, stage, and age reaches 0.687; no imaging-only model significantly outperforms it (p>0.10). We introduce Grade-Disentangled MIL (GD-MIL), a gated-attention MIL encoder trained with a gradient-reversal grade adversary that encourages the slide representation to be invariant to Gleason grade before late fusion with clinical variables. GD-MIL achieves C-index 0.704, significantly outperforming both the clinical baseline (delta-c = +0.029, p = 0.0005) and the best imaging-only model (delta-c = +0.062, p = 0.039), suggesting H&E morphology contains prognostic information complementary to grade. A median risk split yields log-rank p<0.0001 separation in BCR-free survival (~20% vs ~70% at five years).",
+  "tldr": "Grade-Disentangled MIL (GD-MIL), a gated-attention MIL encoder trained with a gradient-reversal grade adversary that encourages the slide representation to be invariant to Gleason grade before late fusion with clinical variables is introduced.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "D. N. Raju"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b111d6b54ceb0f20fc6c97962d2fbd9aea504bab",
+  "paper_id": "dblp:journals/corr/abs-2606-09453",
+  "doi": "10.48550/arXiv.2606.09453",
+  "arxiv_id": "2606.09453",
+  "dblp_key": "journals/corr/abs-2606-09453",
+  "paper_url": "https://www.semanticscholar.org/paper/b111d6b54ceb0f20fc6c97962d2fbd9aea504bab",
+  "published_iso": "2026-06-08",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "ProstAI-Net: A Federated Privacy-Preserving Deep Learning Framework for Sustainable Prostate Cancer Image Classification in Digital Pathology",
+  "title_norm": "prostai net a federated privacy preserving deep learning framework for sustainab",
+  "abstract": "The rapid growth of medical imaging data has provided great potential to automate image classification, especially in prostate cancer diagnosis. Digital pathology and whole-slide imaging (WSI) produce high-resolution data that is a prerequisite for precise Gleason grading. Yet, this progress brings its own set of challenges, centered on privacy and data sensitivity, institutional data heterogeneity, and the sustainability of computational resources. In this study, ProstAI-Net, a novel federated deep learning system, is introduced to address these challenges and maintain high diagnostic performance while ensuring data privacy in multi-institutional networks. Employing a combination of convolutional neural networks and federated learning methods such as federated averaging and gradient noise injection, ProstAI-Net maintains patient confidentiality since users’ medical data never leaves their local institutions. As a result, it reduces those concerns of a central storage as well as a shared area for data, leading to increased security. Furthermore, by exploiting decentralized training, the system relieves the computation burden of centralized servers, which in turn reduces 48% in Carbon emissions with respect to data processing. Moreover, ProstAI-Net also uses multi-modal feature fusion: the morphological patterns, GLCM, and optical density measures are combined with WSI features to further improve the classification performance. The framework comes with the attention-based visualization module that guarantees explainability and promotes clinician trust to reveal image regions important for the model predictions. Experiments on the multi-institutional distributed datasets of three hospitals show that ProstAI-Net achieves an average AUC of 0.96, and is an accurate, interpretable, and privacy-preserving approach for prostate cancer image classification. The results demonstrate that ProstAI-Net is a secure, interpretable, and sustainable model for medical image classification and can offer scalable AI solutions with smooth integration into the clinical practice following privacy & security protocols. Our work provides a stepping stone for the development of privacy-preserving AI systems in healthcare and paves the way for future research on adaptive and secure health information systems.",
+  "tldr": "The results demonstrate that ProstAI-Net is a secure, interpretable, and sustainable model for medical image classification and can offer scalable AI solutions with smooth integration into the clinical practice following privacy & security protocols.",
+  "year": 2026,
+  "venue": "International Journal of Computational Intelligence Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Muhammad Arshad",
+   "Chengliang Wang",
+   "R. Ghodhbani",
+   "J. Shaikh",
+   "Nihal Abuzinadah",
+   "Khaled Alnowaiser"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "aea55f825909ddfb855df962d2d8e97fdb5fcfa6",
+  "paper_id": "dblp:journals/ijcisys/ArshadWGSAANC26",
+  "doi": "10.1007/s44196-026-01271-6",
+  "arxiv_id": "",
+  "dblp_key": "journals/ijcisys/ArshadWGSAANC26",
+  "paper_url": "https://doi.org/10.1007/s44196-026-01271-6",
+  "published_iso": "2026-04-09",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "MeCaMIL: Causality-Aware Multiple Instance Learning for Fair and Interpretable Whole Slide Image Diagnosis.",
+  "title_norm": "mecamil causality aware multiple instance learning for fair and interpretable wh",
+  "abstract": "Multiple instance learning (MIL) has emerged as the dominant paradigm for whole slide image (WSI) analysis in computational pathology, achieving strong diagnostic performance through patch-level feature aggregation. However, existing MIL methods face critical limitations: (1) they rely on attention mechanisms that lack causal interpretability-the ability to explain why predictions vary across demographic subgroups through explicit cause-effect pathways, and (2) they fail to integrate patient demographics (age, gender, race), leading to fairness concerns across diverse populations. These shortcomings hinder clinical translation, where algorithmic bias can exacerbate health disparities. We introduce MeCaMIL, a causality-aware MIL framework that explicitly models demographic confounders through structured causal graphs. Unlike prior approaches treating demographics as auxiliary features, MeCaMIL employs principled causal inference with collider structures to disentangle disease-relevant signals from spurious demographic correlations. Extensive evaluation on three benchmarks demonstrates state-of-the-art performance across CAMELYON16 (ACC/AUC/F1: 0.939/0.983/0.946), TCGA-Lung (0.935/0.979/0.931), and TCGA-Multi (0.977/0.993/0.970, five cancer types). Critically, MeCaMIL achieves superior fairness-demographic disparity variance drops by over 65% relative reduction on average across attributes, with notable improvements for under-served populations. The framework generalizes to survival prediction (mean C-index: 0.653, +0.017 over best base-line across five cancer types). Ablation studies confirm that thecausal graph structure is essential: alternative designs yield 0.048 lower accuracy and 4.2× worse fairness. These results establish MeCaMIL as a principled framework for fair, causally interpretable, and clinically actionable AI in digital pathology, where interpretability derives from explicit structural causal modeling rather than post-hoc attention visualization. We release our complete implementation at https://github.com/zongzi13545329/MeCaMIL.git.",
+  "tldr": "MeCaMIL is introduced, a causality-aware MIL framework that explicitly models demographic confounders through structured causal graphs and employs principled causal inference with collider structures to disentangle disease-relevant signals from spurious demographic correlations.",
+  "year": 2026,
+  "venue": "IEEE Transactions on Medical Imaging",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yiran Song",
+   "Yikai Zhang",
+   "Shuang Zhou",
+   "Guojun Xiong",
+   "Xiaofeng Yang",
+   "Nian Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "1a31f51a11011fd9f378c7efa83ad78dd9d62e4f",
+  "paper_id": "doi:10.1109/TMI.2026.3711803",
+  "doi": "10.1109/TMI.2026.3711803",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://arxiv.org/pdf/2511.11004",
+  "published_iso": "2026-07-13",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "privateST: a feasible framework for privacy-preserving spatial transcriptomics prediction from histopathology images",
+  "title_norm": "privatest a feasible framework for privacy preserving spatial transcriptomics pr",
+  "abstract": "Predicting spatial transcriptomics from histology images offers cost-effective insights but faces privacy barriers preventing cross-institutional data sharing. To address this, we present privateST, a homomorphic-encryption-optimized framework that substantiates the feasibility of secure spatial transcriptomics prediction. To accommodate the computational constraints of homomorphic encryption, we downsampled the input images using bilinear interpolation. To improve prediction accuracy for the 100 target genes, we incorporated predictions for an auxiliary set of 150 highly expressed genes. This approach enables the model to learn from a more diverse genomic context, thereby refining the feature representations for the high-priority target genes. To adapt the architecture for homomorphic encryption, we replaced Max-Pooling and ReLU with Average-Pooling and polynomial approximation, respectively. These modifications eliminate non-linear comparison operations, significantly reducing the multiplicative depth. We also implemented multiplexed packing to optimize the efficiency of encrypted data processing. Remarkably, our results demonstrate that despite the reduced input resolution, this proposed approach achieves accuracy comparable to the original ResNet-18 configurations without downsampling.",
+  "tldr": "This work presents privateST, a homomorphic-encryption-optimized framework that substantiates the feasibility of secure spatial transcriptomics prediction and achieves accuracy comparable to the original ResNet-18 configurations without downsampling.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hakin Kim",
+   "Miran Kim",
+   "Buhm Han"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "9e7fbff87b021ffe8f1fc06633dd8d06cb554d69",
+  "paper_id": "doi:10.1038/s41598-026-55961-4",
+  "doi": "10.1038/s41598-026-55961-4",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1038/s41598-026-55961-4",
+  "published_iso": "2026-06-03",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Adversarial Erasing Enhanced Multiple Instance Learning (siMILe): Discriminative Identification of Oligomeric Protein Structures in Single Molecule Localization Microscopy",
+  "title_norm": "adversarial erasing enhanced multiple instance learning simile discriminative id",
+  "abstract": "Single-molecule localization microscopy (SMLM) achieves nanoscale imaging of complex protein structures in the cell. However, the ability to capture structural variability across cell conditions (cell lines, gene expression, treatment) from 3D point cloud SMLM data remains limited. We present siMILe, a weakly-supervised multiple instance learning (MIL) machine learning method to close this gap in interpretable subcellular discovery. siMILe identifies condition-specific changes in protein assemblies by leveraging their shape and network features, without requiring structure-level supervision. siMILe improves structure classification by extending embedded instance selection (MILES) through adversarial erasing and a symmetric classifier. We validated siMILe by detecting caveolae from caveolin-1 (Cav1) labeled PC3 prostate cancer cells differentially expressing cavin-1. In PC3-CAVIN1 cells, cavin-1 closely associates with siMILe-identified caveolae, to a lesser extent with higher-order non-caveolar Cav1 scaffolds, but not small Cav1 oligomers corresponding to 8S complexes, supporting a role for progressive cavin-1 interaction in 8S complex oligomerization. We also validated siMILe on simulated SMLM data and in detecting inhibitor-induced structural variations within clathrin-coated pit data. These results highlight siMILe’s potential to identify differential molecular structures in distinct cell conditions. siMILe extends the SuperResNET SMLM software platform with the ability to detect interpretable structural differences across conditions.",
+  "tldr": "In PC3-CAVIN1 cells, cavin-1 closely associates with siMILe-identified caveolae, to a lesser extent with higher-order non-caveolar Cav1 scaffolds, but not small Cav1 oligomers corresponding to 8S complexes, supporting a role for progressive cavin-1 interaction in 8S complex oligomers.",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Christian Hallgrimson",
+   "Y. L. Li",
+   "Claire A. Shou",
+   "B. Cardoen",
+   "John Lim",
+   "Timothy H. Wong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "37ea26f562ebe569bafc288290e5337f0414067d",
+  "paper_id": "doi:10.1101/2025.09.29.679377",
+  "doi": "10.1101/2025.09.29.679377",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.biorxiv.org/content/biorxiv/early/2025/10/01/2025.09.29.679377.full.pdf",
+  "published_iso": "2026-03-27",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Homologous recombination deficiency prediction from whole slide images using label refinement and foundation-model benchmarking in ovarian cancer",
+  "title_norm": "homologous recombination deficiency prediction from whole slide images using lab",
+  "abstract": "Background Homologous recombination deficiency (HRD) is clinically imperative in high-grade serous ovarian carcinoma (HGSOC), particularly because of its association with platinum sensitivity and benefit from poly(ADP-ribose) polymerase inhibitor (PARPi) therapy. However, public datasets rarely contain a complete combination of diagnostic haematoxylin and eosin (H&E) whole-slide images (WSIs), validated clinical HRD assay results, genomic scar scores, BRCA1 promoter methylation data, and treatment-response outcomes. This creates a major barrier for computational pathology studies seeking to develop clinically interpretable models of HRD or PARPi response from routine histology. Objective We performed an exploratory, leakage-controlled computational pathology benchmarking study to evaluate whether H&E WSIs from TCGA-OV contain a measurable morphology-linked signal associated with research-grade molecular HRD labels, and whether label refinement and pathology foundation-model embeddings alter predictive performance. Methods We assembled a frozen-primary TCGA-OV WSI cohort comprising 717 tissue-section/biospecimen slides from 316 patients. Diagnostic FFPE DX slides were excluded from model selection because of complete patient overlap with the frozen-primary cohort. Two HRD labels were evaluated: an initial mutation-only molecular label based on BRCA/HR-gene mutation evidence, and a refined methylation-enhanced molecular label that additionally incorporated BRCA1 promoter methylation. Feature extraction was performed using ResNet50, UNI, CONCH, Virchow2, Phikon-v2, and UNI2-h encoders. Patient-level attention-based multiple instance learning (ABMIL) was used with patient-as-bag modelling. Evaluation used patient-level grouped 5-fold x 5-repeat stratified cross-validation, with 25 folds total, bootstrap confidence intervals, and patient-level leakage control. Results The initial mutation-only label classified 78 patients as positive and 238 as negative. The refined methylation-enhanced label recovered 33 additional positives, resulting in 111 positive and 205 negative patients. Patient-level ABMIL using UNI2-h features achieved the strongest performance for the refined label, with AUROC 0.634 (95% CI 0.571-0.698), AUPRC 0.468 (95% CI 0.390-0.562), balanced accuracy 0.597, sensitivity 0.532, specificity 0.663, F1 score 0.494, and Brier score 0.233. The calibrated threshold was 0.512, yielding TN=136, FP=69, FN=52, and TP=59. Comparative models showed lower discrimination, including UNI2-h with the initial label (AUROC 0.628), Phikon-v2 refined (0.582), Virchow2 refined (0.582), CONCH initial (0.587), ResNet50 refined (0.570), and clinical baselines (AUROC 0.54-0.57). Conclusions TCGA-OV H&E WSIs contain a modest but reproducible morphology-linked signal associated with research-grade molecular HRD status. However, the AUROC around 0.63, absence of clinical HRD assay labels, lack of genomic scar endpoints in the implemented workflow, and absence of PARPi/platinum response targets prevent clinical interpretation. This study should be interpreted as a proof-of-concept benchmarking framework and methodological foundation for future H&E-based predictive modelling in clinically curated PARPi response cohorts.",
+  "tldr": "TCGA-OV H&E WSIs contain a modest but reproducible morphology-linked signal associated with research-grade molecular HRD status, however, the AUROC around 0.63, absence of clinical HRD assay labels, lack of genomic scar endpoints in the implemented workflow, and absence of PARPi/platinum response targets prevent clinical interpretation are prevent clinical interpretation.",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "publication_types": [],
+  "authors": [
+   "Nauman Ali Shah",
+   "Makhdoom Sarwar",
+   "Ehsan Ullah"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "288861ffcd4d3e495f84d777e8685ccdc1c39fab",
+  "paper_id": "doi:10.64898/2026.06.25.734452",
+  "doi": "10.64898/2026.06.25.734452",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.64898/2026.06.25.734452",
+  "published_iso": "2026-06-30",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Evaluating multi-level membership inference risk in federated EEG learning",
+  "title_norm": "evaluating multi level membership inference risk in federated eeg learning",
+  "abstract": "Electroencephalography (EEG) records electrical brain activity from the scalp and is widely used in brain–computer interface (BCI) systems for communication, and assistive technologies. EEG is widely used in motor-imagery (MI) based BCIs, where neural recordings contain highly individual and potentially sensitive information. In this regard, federated learning (FL) is a prominent privacy-enhancing approach which enables collaborative model training without centralising raw signals. However, recent work has shown that FL models still leak private information through membership inference attacks (MIAs). Most existing studies examine only single attack type, so it remains unclear how multiple MIAs together expose different layers of privacy risk in FL-based EEG systems. To address this gap, this study develops a federated MI-EEG classification framework and evaluates privacy leakage across four complementary MIAs: record-level, feature-level, gradient-level, and client-identity inference. Two neural networks were trained using per-subject FL, and differential privacy (DP) with epsilon (ε) ∈ {1, 5, 10} was applied to client updates. Results showed that standard FL alone provides limited intrinsic protection, while adding DP substantially reduces attack success particularly for gradient and identity-level attacks. Strong privacy settings (ε = 1) offered the greatest leakage reduction but degraded classification accuracy, whereas a moderate privacy budget (ε = 5) achieved the most favourable privacy–utility balance. Overall, the findings demonstrate that FL alone is insufficient as a privacy safeguard for EEG-BCI systems. Explicit privacy mechanisms such as DP are required to mitigate multi-level leakage, supporting the design of trustworthy and secure neural-learning technologies.",
+  "tldr": "A federated MI-EEG classification framework is developed and privacy leakage is evaluated across four complementary MIAs: record-level, feature-level, gradient-level, and client-identity inference, demonstrating that FL alone is insufficient as a privacy safeguard for EEG-BCI systems.",
+  "year": 2026,
+  "venue": "Brain Informatics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Taslima Khanam",
+   "S. Siuly",
+   "Kate Wang",
+   "F. Whittaker",
+   "Hua Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f60d09403164173da7afacede5012687f57ea698",
+  "paper_id": "dblp:journals/braininf/KhanamSWWW26",
+  "doi": "10.1186/s40708-026-00313-1",
+  "arxiv_id": "",
+  "dblp_key": "journals/braininf/KhanamSWWW26",
+  "paper_url": "https://doi.org/10.1186/s40708-026-00313-1",
+  "published_iso": "2026-06-21",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Traceable and Delegatable Inner-Product Functional Encryption for Privacy-Preserving Data Sharing in Smart Healthcare",
+  "title_norm": "traceable and delegatable inner product functional encryption for privacy preser",
+  "abstract": "With the proliferation of IoT-based smart healthcare systems (SHSs), secure and accountable medical data sharing has become a critical challenge. In practice, hospitals, doctors, and specialists often need to collaborate across institutions, requiring fine-grained access to encrypted data while strictly protecting patient privacy and ensuring accountability in case of misuse. Existing inner-product functional encryption (IPFE) schemes, however, fall short in delegated access control and traceability of leaked keys. To address these gaps, we propose traceable–delegatable IPFE (TD-IPFE). Built on bilinear groups and employing the dual system encryption (DSE) technique, our scheme achieves selective chosen-ciphertext security [IND-td-chosen-ciphertext attack (CCA)]. By embedding user-specific trace identifiers (TIDs) and random exponents into the key structure, TD-IPFE enables flexible delegation with identity- and time-binding, as well as efficient key traceability. Security analysis and experiments demonstrate that TD-IPFE ensures strong IND-td-CCA security with practical efficiency, making it well-suited for privacy-preserving medical data sharing in SHS.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Internet of Things Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yanting Ye",
+   "Changgen Peng",
+   "Weijie Tan",
+   "Xiaoran Zhao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "024d2b4c1c349acaf73522699f929e710580bb2c",
+  "paper_id": "dblp:journals/iotj/YePTZ26",
+  "doi": "10.1109/JIOT.2026.3667564",
+  "arxiv_id": "",
+  "dblp_key": "journals/iotj/YePTZ26",
+  "paper_url": "https://www.semanticscholar.org/paper/024d2b4c1c349acaf73522699f929e710580bb2c",
+  "published_iso": "2026-05-15",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Formal Privacy Guarantee in Predictive Autoscaling by Differentially Private Federated Training",
+  "title_norm": "formal privacy guarantee in predictive autoscaling by differentially private fed",
+  "abstract": "Modern resource management in networks and cloud systems increasingly relies on machine learning. Predictive autoscaling often centralizes fine-grained logs, exposing membership and traffic-profile risks. We study trainingtime privacy and robustness for autoscaling forecasters without raw-log sharing by combining client-side differentially private stochastic gradient descent (DP-SGD) with federated aggregation. We report composed privacy at the end of training ($\\varepsilon=13.76$, $\\delta=10^{-5}$) and at the best-validation checkpoint ($\\varepsilon=9.69$, $\\delta=10^{-5}$). We audit membership inference using loss-threshold and confidence attacks, analyze heterogeneity with shard-size weighting, shard filtering, and advanced baselines (FedProx, SCAFFOLD), and quantify robustness to adversaries, including $\\rho=0.3$ Byzantine clients (median, trimmed mean, Krum) and multiple malicious-aggregator variants. Runtime privacy is addressed in a companion systems paper [1]. On GCT v3, a DPLSTM remains operationally useful at moderate privacy budgets, reducing membership-inference advantage to about $\\mathbf{2 - 3 \\%}$ on machines excluded from training.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "International Conference on Computing, Networking and Communications",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Alan Chuang",
+   "M. Moh",
+   "Teng-Sheng Moh"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "50490e9b859204a964e6187b65386aa1f08489b4",
+  "paper_id": "dblp:conf/iccnc/ChuangMM26",
+  "doi": "10.1109/ICNC68183.2026.11416864",
+  "arxiv_id": "",
+  "dblp_key": "conf/iccnc/ChuangMM26",
+  "paper_url": "https://www.semanticscholar.org/paper/50490e9b859204a964e6187b65386aa1f08489b4",
+  "published_iso": "2026-02-16",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Explainable Hybrid CNN-XGBoost Framework for Endometrial Cancer Detection from Histopathological Whole Slide Images",
+  "title_norm": "explainable hybrid cnn xgboost framework for endometrial cancer detection from h",
+  "abstract": "Whole slide images (WSIs) of histopathological slides play a vital role in the early diagnosis of endometrial cancer. However, the automatic interpretation of these images is complicated by morphological heterogeneity and inter-expert variability. While deep learning networks have proved useful across many areas of computational pathology, most end-to-end architectures demand large amounts of training data and lack interpretability. To address this, proposed a hybrid framework integrating the convolutional neural network (CNN) and extreme gradient boosting (XGBoost) with explainable artificial intelligence (XAI) to automate prediction of endometrial cancer from histopathological images. The proposed model identifying tissue patches with good feature embedding separation of classes using a CNN and an optimized XGBoost classifier. To better visualize the classification, Grad-CAM is applied to demonstrate what areas in the image were important for the models decision and some features that had a strong effect on the classification. Additionally, to avoid data leakage and ensure proper evaluation used patient level k-fold cross-validation. The experimental outcomes reveal that our model gets an accuracy of 92.8 % and AUC of 0.94, showing a competitive performance with efficient interpretability. The framework provides a trustable and explainable decision support, which can help pathologists in digital pathology applications.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 International Conference on Signal, Systems, and Computing for Next-Gen Automation (ICSSCNA)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "B. Niharika",
+   "Mohit Arora"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "aac202b1b7c491df51b327491e8bf97cfef73ec3",
+  "paper_id": "doi:10.1109/ICSSCNA68616.2026.11546793",
+  "doi": "10.1109/ICSSCNA68616.2026.11546793",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/aac202b1b7c491df51b327491e8bf97cfef73ec3",
+  "published_iso": "2026-05-04",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+  "title_norm": "lrmil efficient low resolution multiple instance learning via high resolution kn",
+  "abstract": "Multiple instance learning (MIL) has become a standard paradigm for whole slide image (WSI) analysis in digital pathology, as it enables slide-level prediction without dense annotations. Existing MIL methods typically rely on exhaustive extraction and encoding of high-resolution patches. However, this practice suffers from two critical limitations in real-world clinical settings: it struggles to capture global visual cues at lower magnifications, and incurs substantial computational overhead due to the massive number of high-resolution patches per slide. To address these limitations, we propose an efficient low-resolution multiple instance learning (LRMIL) framework that transfers high-resolution knowledge to low-resolution representations. LRMIL adopts a two-stage distillation strategy. First, patch-level cross-resolution distillation aligns low-resolution patch embeddings with high-resolution representations. Second, slide-level knowledge distillation trains a low-resolution student MIL model under both slide-level supervision and teacher guidance. At inference time, LRMIL operates exclusively on low-resolution patches, substantially reducing data preprocessing and computational cost. Extensive experiments on multiple WSI benchmarks demonstrate that LRMIL consistently outperforms state-of-the-art MIL methods while achieving more efficient inference. These results highlight LRMIL as a practical and scalable solution for WSI analysis in clinical pathology.",
+  "tldr": "An efficient low-resolution multiple instance learning (LRMIL) framework that transfers high-resolution knowledge to low-resolution representations that consistently outperforms state-of-the-art MIL methods while achieving more efficient inference.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Y. Shin",
+   "Won-Ki Jeong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "637116d7b417b239606b65a98a07d21ffabe879c",
+  "paper_id": "dblp:journals/corr/abs-2606-06864",
+  "doi": "10.48550/arXiv.2606.06864",
+  "arxiv_id": "2606.06864",
+  "dblp_key": "journals/corr/abs-2606-06864",
+  "paper_url": "https://www.semanticscholar.org/paper/637116d7b417b239606b65a98a07d21ffabe879c",
+  "published_iso": "2026-06-05",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Privacy Preserving Federated Learning for Myocardial Infarction Detection from ECG Signals",
+  "title_norm": "privacy preserving federated learning for myocardial infarction detection from e",
+  "abstract": "Myocardial infarction (MI) detection from 12-lead ECG signals is a critical clinical task, yet two key barriers limit the deployment of deep learning models: data privacy regulations that restrict cross-institutional patient data sharing, and severe class imbalance across heterogeneous hospital populations. This paper proposes a privacy-preserving federated learning framework that addresses both challenges simultaneously. The framework integrates a novel MultimodalMITransformer architecture that encodes 12-lead ECG signals using temporal patch embeddings and a three-layer Transformer encoder, and fuses the resulting global ECG representation with patient clinical metadata (age, sex, height, weight) via late fusion for joint MI classification. Training is coordinated across five simulated hospital clients, each with clinically heterogeneous, non-IID data distributions, using a weighted Federated Averaging (FedAvg) protocol, without sharing any raw patient data. To systematically combat class imbalance under non-IID federated conditions, we propose a quadruple mitigation strategy comprising: (i) per-client positive-class weighting, (ii) balanced mini-batch oversampling, (iii) adaptive focal loss, and (iv) per-client optimal decision threshold calibration derived from the validation precision-recall curve. Experimental evaluation on the PTB-XL dataset demonstrates that the proposed framework achieves an average AUROC of 0.8847, an accuracy of 0.8310, and a recall of 0.7266 among five non-IID clients, representing an absolute improvement in F1 of 21.8% over the baseline of FedAvg and closing 63% of the gap to a fully centralized model, while preserving complete data privacy. The results demonstrate that principled, per-client imbalance correction within a federated setting can substantially recover performance lost to data heterogeneity, offering a clinically viable and privacy-compliant pathway for collaborative multi-site cardiac AI.",
+  "tldr": "The results demonstrate that principled, per-client imbalance correction within a federated setting can substantially recover performance lost to data heterogeneity, offering a clinically viable and privacy-compliant pathway for collaborative multi-site cardiac AI.",
+  "year": 2026,
+  "venue": "Sohar University Journal of Engineering and Information Technology Innovations",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Misbah Bibi",
+   "Mamoona Nisar",
+   "Rashid Ahmad"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "fa0797a18d96b8a3447c851192ffd2b426349d0b",
+  "paper_id": "doi:10.69983/sujeiti/2243",
+  "doi": "10.69983/sujeiti/2243",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/fa0797a18d96b8a3447c851192ffd2b426349d0b",
+  "published_iso": "2026-06-14",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "ASMIL: Attention-Stabilized Multiple Instance Learning for Whole Slide Imaging",
+  "title_norm": "asmil attention stabilized multiple instance learning for whole slide imaging",
+  "abstract": "Attention-based multiple instance learning (MIL) has emerged as a powerful framework for whole slide image (WSI) diagnosis, leveraging attention to aggregate instance-level features into bag-level predictions. Despite this success, we find that such methods exhibit a new failure mode: unstable attention dynamics. Across four representative attention-based MIL methods and two public WSI datasets, we observe that attention distributions oscillate across epochs rather than converging to a consistent pattern, degrading performance. This instability adds to two previously reported challenges: overfitting and over-concentrated attention distribution. To simultaneously overcome these three limitations, we introduce attention-stabilized multiple instance learning (ASMIL), a novel unified framework. ASMIL uses an anchor model to stabilize attention, replaces softmax with a normalized sigmoid function in the anchor to prevent over-concentration, and applies token random dropping to mitigate overfitting. Extensive experiments demonstrate that ASMIL achieves up to a 6.49\\% F1 score improvement over state-of-the-art methods. Moreover, integrating the anchor model and normalized sigmoid into existing attention-based MIL methods consistently boosts their performance, with F1 score gains up to 10.73\\%. All code and data are publicly available at https://github.com/Linfeng-Ye/ASMIL.",
+  "tldr": "Attention-stabilized multiple instance learning (ASMIL), a novel unified framework that uses an anchor model to stabilize attention, replaces softmax with a normalized sigmoid function in the anchor to prevent over-concentration, and applies token random dropping to mitigate overfitting.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Linfeng Ye",
+   "Shayan Mohajer Hamidi",
+   "Zhixiang Chi",
+   "Guang Li",
+   "Mert Pilanci",
+   "Takahiro Ogawa"
+  ],
+  "citations": 7,
+  "source": "semanticscholar",
+  "source_id": "ece84c44ddd3b1f1926ff2902ec496dae578157f",
+  "paper_id": "dblp:journals/corr/abs-2603-06658",
+  "doi": "10.48550/arXiv.2603.06658",
+  "arxiv_id": "2603.06658",
+  "dblp_key": "journals/corr/abs-2603-06658",
+  "paper_url": "https://www.semanticscholar.org/paper/ece84c44ddd3b1f1926ff2902ec496dae578157f",
+  "published_iso": "2026-03-01",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "PathSelect: Sequential Token Selection for Whole Slide Pathology",
+  "title_norm": "pathselect sequential token selection for whole slide pathology",
+  "abstract": "Gigapixel Whole-Slide Images (WSIs) present a fundamental computational bottleneck for vision-language models (VLMs) due to extreme sequence lengths. Existing approaches predominantly rely on spatial sampling or training-free pruning, which risk diluting weak but informative signals, leading to the loss of critical diagnostic evidence due to the spatially diffuse nature of pathological cues. We reformulate WSI token pruning as a sequential selection process, enabling the model to autonomously learn an optimal routing strategy rather than relying on static heuristics. We herein propose a decoupled routing framework integrated as an active plugin into the fully pre-trained SlideChat base model, leaving both the slide encoder and large language model frozen. To provide continuous gradients for the non-differentiable pruning operation during training, we introduce PathSelect. PathSelect employs a variance-preserving noise gate to modulate each patch's information flow via a differentiable Soft Top-K operator, paired with a diagonal-attention Denoiser that recovers the perturbed representations without semantic leakage. At inference, the PathSelect module is entirely detached. Relying solely on the trained Scorer, a deterministic Hard Top-K operator executes adaptive, data-dependent trajectory termination, significantly accelerating downstream generative processing with exceptionally low sequential token selection latency. Driven by an empirical average of only 44.86 tokens under a maximum constraint of K = 128, our framework achieves 74.00% overall accuracy on SlideBench (TCGA), representing an approximate 36.6x spatial token reduction relative to the uncompressed baseline average while consistently outperforming sampling-based counterparts.",
+  "tldr": "This work reformulate WSI token pruning as a sequential selection process, enabling the model to autonomously learn an optimal routing strategy rather than relying on static heuristics.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Jingzhi Chen",
+   "Lan He",
+   "Zehong Chen",
+   "Peihang Wu",
+   "Lijian Xu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "4dec4ad34346947e690a5c173ee21e1b89c14824",
+  "paper_id": "arxiv:2607.23631",
+  "doi": "",
+  "arxiv_id": "2607.23631",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/4dec4ad34346947e690a5c173ee21e1b89c14824",
+  "published_iso": "2026-07-26",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Reconstruct Private Embeddings: An Interaction-Level Membership Inference Attack Against Federated Social Matching",
+  "title_norm": "reconstruct private embeddings an interaction level membership inference attack ",
+  "abstract": "Social matching is a task that recommends potential friends to users based on their existing friendships. This user-to-user recommendation setting extends general recommender systems by shifting the focus from user-item interactions to interactions among users themselves, and general recommendation methods are often directly applied to this setting. However, we argue that in federated learning, directly applying existing federated recommendation methods to social matching can result in privacy leakage, due to the specificity of social matching: the mutual nature of friendships. We theoretically and quantitatively reveal these security vulnerabilities and propose a novel interaction-level membership inference attack targeting federated social matching. Our attack employs a reconstruction model combining affine transformations with an MLP to capture both linear and non-linear mappings between users’ public and private embeddings. Trained on a portion of leaking user data, it can reconstruct benign users’ private embeddings and infer their true friends. We conduct numerous experiments on multiple datasets under various experimental settings to verify the effectiveness and robustness of our attack method. Experimental results show that: (i) Our attack approach exhibits strong robustness and effectiveness across diverse experimental setups; (ii) Existing defense methods fail to effectively resist our attack while maintaining satisfactory recommendation performance. Our findings highlight the need for new privacy-preserving techniques specifically designed for federated social matching.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Dependable and Secure Computing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Lingqin Jiang",
+   "Dazhong Rong",
+   "Guoyao Yu",
+   "Jianhai Chen",
+   "Qinming He",
+   "Zhenguang Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "92944721e76fedbf685ac3cafd8f934d8158150b",
+  "paper_id": "dblp:journals/tdsc/JiangRYCHL26",
+  "doi": "10.1109/TDSC.2026.3677224",
+  "arxiv_id": "",
+  "dblp_key": "journals/tdsc/JiangRYCHL26",
+  "paper_url": "https://www.semanticscholar.org/paper/92944721e76fedbf685ac3cafd8f934d8158150b",
+  "published_iso": "2026-07-01",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Provably Communication-Efficient and Privacy-Preserving Federated Graph Neural Networks",
+  "title_norm": "provably communication efficient and privacy preserving federated graph neural n",
+  "abstract": "Graph neural networks (GNNs) achieve strong performance on relational data, but real-world graphs are often distributed across organizations that cannot share raw data due to privacy and policy constraints. Existing federated GNN methods either ignore cross-client links, leading to degraded accuracy, or require frequent embedding exchanges, incurring substantial communication and privacy costs. We propose CE-FedGNN, a communication-efficient and privacy-preserving federated GNN framework for learning over such coupled graphs. Our approach avoids sharing raw data or per-round embeddings by infrequently exchanging aggregated node representations. To handle cross-client dependency and staleness, we introduce a moving-average estimator that continuously tracks node representations and enables their stable reuse across rounds. To provide formal privacy guarantees for the released representations, we adopt the metric differential privacy (metric-DP) framework, which measures privacy with respect to distances in the learned embedding space rather than worst-case input perturbations. This yields meaningful guarantees at noise levels where standard differential privacy becomes overly conservative. We establish convergence to a stationary point at a rate of $O(1/\\sqrt{T})$ with $O(T^{3/4})$ communication complexity. In addition, we derive $(\\varepsilon,\\delta)$-metric-DP guarantees via R\\'enyi differential privacy composition under a public-cohort threat model. Experiments on synthetic interbank anti-money laundering benchmarks and citation networks demonstrate that CE-FedGNN achieves strong performance while significantly reducing communication and maintaining robustness under privacy-preserving noise.",
+  "tldr": "CE-FedGNN is proposed, a communication-efficient and privacy-preserving federated GNN framework for learning over coupled graphs that avoids sharing raw data or per-round embeddings by infrequently exchanging aggregated node representations and derives formal privacy guarantees via R\\'enyi differential privacy composition under a public-cohort threat model.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zhishuai Guo",
+   "Wenhan Wu",
+   "Chen Chen",
+   "Lei Zhang",
+   "O. Kotevska",
+   "Ravi Madduri"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e7234712fdadbee03a04dd42ac5c51e4380c5767",
+  "paper_id": "dblp:journals/corr/abs-2605-26243",
+  "doi": "10.48550/arXiv.2605.26243",
+  "arxiv_id": "2605.26243",
+  "dblp_key": "journals/corr/abs-2605-26243",
+  "paper_url": "https://www.semanticscholar.org/paper/e7234712fdadbee03a04dd42ac5c51e4380c5767",
+  "published_iso": "2026-05-25",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Mixture of Mini Experts: Overcoming the Linear Layer Bottleneck in Multiple Instance Learning",
+  "title_norm": "mixture of mini experts overcoming the linear layer bottleneck in multiple insta",
+  "abstract": "Multiple Instance Learning (MIL) is the predominant framework for classifying gigapixel whole-slide images in computational pathology. MIL follows a sequence of 1) extracting patch features, 2) applying a linear layer to obtain task-specific patch features, and 3) aggregating the patches into a slide feature for classification. While substantial efforts have been devoted to optimizing patch feature extraction and aggregation, none have yet addressed the second point, the critical layer which transforms general-purpose features into task-specific features. We hypothesize that this layer constitutes an overlooked performance bottleneck and that stronger representations can be achieved with a low-rank transformation tailored to each patch's phenotype, yielding synergistic effects with any of the existing MIL approaches. To this end, we introduce MAMMOTH, a parameter-efficient, multi-head mixture of experts module designed to improve the performance of any MIL model with minimal alterations to the total number of parameters. Across eight MIL methods and 19 different classification tasks, we find that such task-specific transformation has a larger effect on performance than the choice of aggregation method. For instance, when equipped with MAMMOTH, even simple methods such as max or mean pooling attain higher average performance than any method with the standard linear layer. Overall, MAMMOTH improves performance in 130 of the 152 examined configurations, with an average $+3.8\\%$ change in performance. Code is available at https://github.com/mahmoodlab/mammoth.",
+  "tldr": "MAMMOTH is introduced, a parameter-efficient, multi-head mixture of experts module designed to improve the performance of any MIL model with minimal alterations to the total number of parameters, finding that such task-specific transformation has a larger effect on performance than the choice of aggregation method.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Daniel Shao",
+   "Joel Runevic",
+   "Richard J. Chen",
+   "Drew F. K. Williamson",
+   "Ahrong Kim",
+   "Andrew H. Song"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "6a274d25192e4c1eeb2e9b1469ce98ea35f8c011",
+  "paper_id": "dblp:journals/corr/abs-2603-22198",
+  "doi": "10.48550/arXiv.2603.22198",
+  "arxiv_id": "2603.22198",
+  "dblp_key": "journals/corr/abs-2603-22198",
+  "paper_url": "https://www.semanticscholar.org/paper/6a274d25192e4c1eeb2e9b1469ce98ea35f8c011",
+  "published_iso": "2026-03-23",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "MergeSurv: Merging-Based Continual Learning for Survival Analysis on Whole-Slide Images",
+  "title_norm": "mergesurv merging based continual learning for survival analysis on whole slide ",
+  "abstract": "Survival analysis on Whole Slide Images (WSIs) is important in computational pathology for prognosis estimation and treatment planning. However, existing survival models are typically trained independently for each cancer cohort, making continual adaptation computationally expensive for gigapixel-scale WSIs. In this study, we propose MergeSurv, a merging-based continual learning framework for WSI survival analysis. A pathology vision-language foundation model is independently fine-tuned on each task, and the learned parameters are sequentially merged into a unified model without storing previous training data. We further investigate two inference strategies: One-for-All (OFA) and Voting-Expert Aggregation (VEA). Experiments on four TCGA cohorts demonstrate that MergeSurv outperforms naive fine-tuning as well as representative regularization-based and rehearsal-based continual learning methods, while effectively reducing catastrophic forgetting. The results suggest that model merging is a promising direction for scalable and privacy-preserving continual learning in computational pathology.",
+  "tldr": "Experiments demonstrate that MergeSurv outperforms naive fine-tuning as well as representative regularization-based and rehearsal-based continual learning methods, while effectively reducing catastrophic forgetting.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Vu Minh Tran",
+   "D. C. Bui",
+   "Mai K Nguyen",
+   "Khang Nguyen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f9b4b8eb59fa3ee6cbdb56b6b354113ba07a0e3c",
+  "paper_id": "arxiv:2607.04747",
+  "doi": "",
+  "arxiv_id": "2607.04747",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/f9b4b8eb59fa3ee6cbdb56b6b354113ba07a0e3c",
+  "published_iso": "2026-07-06",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "LiteMIL: a computationally efficient cross-attention multiple instance learning for cancer subtyping on whole-slide images",
+  "title_norm": "litemil a computationally efficient cross attention multiple instance learning f",
+  "abstract": "Abstract. Purpose Accurate cancer subtyping is essential for precision medicine but challenged by the computational demands of gigapixel whole-slide images (WSIs). Although transformer-based multiple instance learning (MIL) methods achieve strong performance, their quadratic complexity limits clinical deployment. We introduce LiteMIL, a computationally efficient cross-attention MIL, optimized for WSIs classification. Approach LiteMIL employs a single learnable query with multi-head cross-attention for bag-level aggregation from extracted features. We evaluated LiteMIL against five baselines (mean/max pooling, ABMIL, MAD-MIL, and TransMIL) on four TCGA datasets (breast: n=875, kidney: n=906, lung: n=958, and TUPAC16: n=821) using nested cross-validation with patient-level splitting. Systematic ablation studies evaluated multi-query variants, attention heads, dropout rates, and architectural components. Results LiteMIL achieved competitive accuracy (average 83.5%), matching TransMIL, while offering substantial efficiency gains: 4.8× fewer parameters (560K versus 2.67M), 2.9× faster inference (1.6s versus 4.6s per fold), and 6.7× lower Graphics Processing Unit (GPU) memory usage (1.15 GB versus 7.77 GB). LiteMIL excelled on lung (86.3% versus 85.0%), TUPAC16 (72% versus 71.4%), and matched kidney performance (89.9% versus 89.7%). Ablation studies revealed task-dependent multi-query performance benefits: Q=4 versus Q=1 improved morphologically heterogeneous tasks (breast/lung +1.3% each, p<0.05) but degraded on grading tasks (TUPAC16: −1.6%), validating single-query optimality for focused attention scenarios. Conclusions LiteMIL provides a resource-efficient solution for WSI classification. The cross-attention architecture matches complex transformer performance while enabling deployment on consumer GPUs. Task-dependent design insights, single query for sparse discriminating features, multi-query for heterogeneous patterns, guide practical implementation. The architecture’s efficiency, combined with compact features, makes LiteMIL suitable for clinical integration in settings with limited computational infrastructure.",
+  "tldr": "The architecture’s efficiency, combined with compact features, makes LiteMIL suitable for clinical integration in settings with limited computational infrastructure, and provides a resource-efficient solution for WSI classification.",
+  "year": 2026,
+  "venue": "Journal of Medical Imaging",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Haitham Kussaibi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "887ebd5563f2b3fbedebb4bb6cf11c3e554c9d6d",
+  "paper_id": "doi:10.1117/1.JMI.13.1.017501",
+  "doi": "10.1117/1.JMI.13.1.017501",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12772520/",
+  "published_iso": "2026-01-01",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Design and Implementation of a Cross-Domain Privacy-Preserving Recommendation System Based on Federated Learning",
+  "title_norm": "design and implementation of a cross domain privacy preserving recommendation sy",
+  "abstract": "With the rapid development of multi-platform digital services, cross-domain recommendation can effectively alleviate data sparsity and user cold-start problems, but data sharing between different platforms also brings serious privacy leakage risks. To address this, this paper designs a cross-domain privacy-preserving recommendation model based on federated learning, built on existing models such as federated matrix factorization, neural collaborative filtering, and cross-domain transfer recommendation. The model locally constructs user-item interaction encoders in each participating domain to learn intra-domain user preference representations, and achieves cross-domain knowledge collaboration through federated parameter aggregation. At the same time, a shared semantic embedding space is introduced to align latent user interests across different domains. To enhance the model's expressive ability, domain-level attention and feature-level attention mechanisms are further designed to measure the relevance between different domains and to filter effective behavioral features, respectively. Experimental results show that this model outperforms comparative methods in recommendation accuracy, privacy protection capability, and communication efficiency.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 6th International Conference on Artificial Intelligence, Big Data and Algorithms (CAIBDA)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Hongyu Zhou"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "80f4d51bcb9ed733be0967274c6bf5df6be8021c",
+  "paper_id": "doi:10.1109/CAIBDA70336.2026.11621657",
+  "doi": "10.1109/CAIBDA70336.2026.11621657",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/80f4d51bcb9ed733be0967274c6bf5df6be8021c",
+  "published_iso": "2026-06-01",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Beyond Attention Heatmaps: How to Get Better Explanations for Multiple Instance Learning Models in Histopathology",
+  "title_norm": "beyond attention heatmaps how to get better explanations for multiple instance l",
+  "abstract": "Multiple instance learning (MIL) has enabled substantial progress in computational histopathology, where a large amount of patches from gigapixel whole slide images are aggregated into slide-level predictions. Heatmaps are widely used to validate MIL models and to discover tissue biomarkers. Yet, the validity of these heatmaps has barely been investigated. In this work, we introduce a general framework for evaluating the quality of MIL heatmaps without requiring additional labels. We conduct a large-scale benchmark experiment to assess six explanation methods across histopathology task types (classification, regression, survival), MIL model architectures (Attention-, Transformer-, Mamba-based), and patch encoder backbones (UNI2, Virchow2). Our results show that explanation quality mostly depends on MIL model architecture and task type, with perturbation (\"Single\"), layer-wise relevance propagation (LRP), and integrated gradients (IG) consistently outperforming attention-based and gradient-based saliency heatmaps, which often fail to reflect model decision mechanisms. We further demonstrate the advanced capabilities of the best-performing explanation methods: (i) We provide a proof-of-concept that MIL heatmaps of a bulk gene expression prediction model can be correlated with spatial transcriptomics for biological validation, and (ii) showcase the discovery of distinct model strategies for predicting human papillomavirus (HPV) infection from head and neck cancer slides. Our work highlights the importance of validating MIL heatmaps and establishes that improved explainability can enable more reliable model validation and yield biological insights, making a case for a broader adoption of explainable AI in digital pathology. Our code is provided in a public GitHub repository: https://github.com/bifold-pathomics/xMIL.",
+  "tldr": "This work highlights the importance of validating MIL heatmaps and establishes that improved explainability can enable more reliable model validation and yield biological insights, making a case for a broader adoption of explainable AI in digital pathology.",
+  "year": 2026,
+  "venue": "Medical Image Anal.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. J. Idaji",
+   "Julius Hense",
+   "Tom Neuhäuser",
+   "Augustin Krause",
+   "Yan Luo",
+   "Oliver Eberle"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "46a77c7e3bc6b3c47b2d39d58aa9b5672be3309f",
+  "paper_id": "dblp:journals/corr/abs-2603-08328",
+  "doi": "10.1016/j.media.2026.104148",
+  "arxiv_id": "2603.08328",
+  "dblp_key": "journals/corr/abs-2603-08328",
+  "paper_url": "https://doi.org/10.1016/j.media.2026.104148",
+  "published_iso": "2026-03-09",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "WSI-InteractBench: Network-Aware and Privacy-Conscious WSI Access for Remote Pathology Education",
+  "title_norm": "wsi interactbench network aware and privacy conscious wsi access for remote path",
+  "abstract": "Remote pathology education increasingly depends on whole-slide imaging (WSI), but remote teaching can become fragmented when learners experience delayed slide response, lose alignment with the instructor, or struggle to revisit regions of interest (ROIs) under heterogeneous network conditions. We present WSI-InteractBench, a network-aware and privacy-conscious interactive WSI (whole-slide image) access tool designed to support sustainable and equitable digital pathology education. The system integrates offline multi-resolution tile pyramids, browser-based zoom and pan navigation, automatic ROI detection, nearest-region snapping, quality-of-experience (QoE) benchmarking, and role-based access control with audit logging. These features are designed to support shared spatial context, reduce ambiguity in slide-based discussion, and improve the reproducibility of guided review. In controlled experiments across Good, Variable, and Bad network profiles, viewport-adjacent prefetch reduced p95 tail latency and increased cache hit rate compared with on-demand access, suggesting smoother and more robust interaction under degraded conditions. In addition, preliminary pilot feedback from nine participants indicated that ROI highlighting and the overall interface were useful for target localization, alignment, and guided exploration. Although preliminary, these results suggest that WSI-InteractBench can support instructional usability and help make remote pathology teaching more reliable and equitable across diverse learner environments.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE International Conference on Healthcare Informatics",
+  "publication_types": [
+   "Conference",
+   "Review"
+  ],
+  "authors": [
+   "Tianrui Wang",
+   "Liuyi Chen",
+   "Shirong Zheng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b5753b79096ec1283316617ba66f511f4d1bc482",
+  "paper_id": "doi:10.1109/ICHI69079.2026.00245",
+  "doi": "10.1109/ICHI69079.2026.00245",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b5753b79096ec1283316617ba66f511f4d1bc482",
+  "published_iso": "2026-06-01",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "LeakBoost: Perceptual-Loss-Based Membership Inference Attack",
+  "title_norm": "leakboost perceptual loss based membership inference attack",
+  "abstract": "Membership inference attacks (MIAs) aim to determine whether a sample was part of a model's training set, posing serious privacy risks for modern machine-learning systems. Existing MIAs primarily rely on static indicators, such as loss or confidence, and do not fully leverage the dynamic behavior of models when actively probed. We propose LeakBoost, a perceptual-loss-based interrogation framework that actively probes a model's internal representations to expose hidden membership signals. Given a candidate input, LeakBoost synthesizes an interrogation image by optimizing a perceptual (activation-space) objective, amplifying representational differences between members and non-members. This image is then analyzed by an off-the-shelf membership detector, without modifying the detector itself. When combined with existing membership inference methods, LeakBoost achieves substantial improvements at low false-positive rates across multiple image classification datasets and diverse neural network architectures. In particular, it raises AUC from near-chance levels (0.53-0.62) to 0.81-0.88, and increases TPR at 1 percent FPR by over an order of magnitude compared to strong baseline attacks. A detailed sensitivity analysis reveals that deeper layers and short, low-learning-rate optimization produce the strongest leakage, and that improvements concentrate in gradient-based detectors. LeakBoost thus offers a modular and computationally efficient way to assess privacy risks in white-box settings, advancing the study of dynamic membership inference.",
+  "tldr": "LeakBoost is proposed, a perceptual-loss-based interrogation framework that actively probes a model's internal representations to expose hidden membership signals, and offers a modular and computationally efficient way to assess privacy risks in white-box settings, advancing the study of dynamic membership inference.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Amit Kravchik Taub",
+   "Fred M. Grabovski",
+   "Guy Amit",
+   "Yisroel Mirsky"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "dd36e7e0da7ac682f52939f9744666ecff8392f1",
+  "paper_id": "dblp:journals/corr/abs-2602-05748",
+  "doi": "10.48550/arXiv.2602.05748",
+  "arxiv_id": "2602.05748",
+  "dblp_key": "journals/corr/abs-2602-05748",
+  "paper_url": "https://www.semanticscholar.org/paper/dd36e7e0da7ac682f52939f9744666ecff8392f1",
+  "published_iso": "2026-02-05",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ }
+]

@@ -1,0 +1,1152 @@
+[
+ {
+  "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+  "title_norm": "lrmil efficient low resolution multiple instance learning via high resolution kn",
+  "abstract": "Multiple instance learning (MIL) has become a standard paradigm for whole slide image (WSI) analysis in digital pathology, as it enables slide-level prediction without dense annotations. Existing MIL methods typically rely on exhaustive extraction and encoding of high-resolution patches. However, this practice suffers from two critical limitations in real-world clinical settings: it struggles to capture global visual cues at lower magnifications, and incurs substantial computational overhead due to the massive number of high-resolution patches per slide. To address these limitations, we propose an efficient low-resolution multiple instance learning (LRMIL) framework that transfers high-resolution knowledge to low-resolution representations. LRMIL adopts a two-stage distillation strategy. First, patch-level cross-resolution distillation aligns low-resolution patch embeddings with high-resolution representations. Second, slide-level knowledge distillation trains a low-resolution student MIL model under both slide-level supervision and teacher guidance. At inference time, LRMIL operates exclusively on low-resolution patches, substantially reducing data preprocessing and computational cost. Extensive experiments on multiple WSI benchmarks demonstrate that LRMIL consistently outperforms state-of-the-art MIL methods while achieving more efficient inference. These results highlight LRMIL as a practical and scalable solution for WSI analysis in clinical pathology.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yonghan Shin",
+   "Won-Ki Jeong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06864v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06864v1",
+  "published_iso": "2026-06-05T03:21:24Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Topology-Aware Query Selection for Surgical Instrument Instance Segmentation",
+  "title_norm": "topology aware query selection for surgical instrument instance segmentation",
+  "abstract": "Accurate foreground masks can still form an incorrect surgical-instrument instance set: duplicate, fragmented, merged, missed, or empty-frame predictions may preserve favorable pixel overlap while violating object identity and count. Final query selection is therefore a relational, variable-cardinality problem rather than a collection of independent candidate decisions. We evaluate topology-aware query selection, which represents the nonempty candidates of a fixed Mask2Former as a complete graph, learns relational candidate and pair representations, predicts set cardinality, and solves an exact structured subset problem. The formal comparison is the complete relational path versus a node-feature-matched path; it evaluates the combined effect of pairwise geometry, message passing, and the additional relational-path capacity, not an isolated component. On the sealed 22-case source test, all three discovery seeds supported instance-set performance improvement with segmentation fidelity and predefined technical-safety preservation: instance F1 increased by 0.0504--0.0612 and positive-frame set-failure rate decreased by 0.0848--0.1060. Direct ROBUST-MIPS transfer reproduced the complete result in all three seeds. Endoscapes supported only one of three seeds and therefore did not establish stable direct transfer. Taken together, the results support a bounded conclusion: the evaluated complete path improved coherent instance-set construction from fixed Mask2Former candidates in specified native-instance contracts, while stable cross-domain transfer and component-specific effects remain unestablished.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ze Zhang",
+   "Yang Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.11607v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.11607v1",
+  "published_iso": "2026-08-12T03:29:47Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "AGE-MIL: Anchor-Guided Evidence Learning for Patient-Level Prediction",
+  "title_norm": "age mil anchor guided evidence learning for patient level prediction",
+  "abstract": "Existing computational pathology methods predominantly operate within whole-slide image (WSI)-level multiple instance learning (MIL) paradigms, while patient-level modeling remains underexplored. In routine pathological practice, however, pathologists derive diagnostic and prognostic conclusions by integrating evidence across multiple WSIs rather than relying on any single slide. This discrepancy creates a fundamental misalignment when patient-level supervision is directly imposed on conventional MIL frameworks, often leading to unstable optimization and degraded predictive reliability. To address this issue, we propose Anchor-Guided Evidence MIL (AGE-MIL), a weakly supervised framework for patient-level prediction. AGE-MIL constructs a patient-level anchor from slide representations to capture global pathological context and guide the retrieval and integration of diagnostically relevant local patches, enabling robust patient-level modeling. Patient-level risk is further modeled as an evidence accumulation process, promoting stable optimization under weak supervision. AGE-MIL is evaluated on six clinically relevant patient-level prediction tasks from two independent cohorts. Experimental results show that the proposed framework consistently outperforms eight state-of-the-art MIL methods. Code is available at https://github.com/wodeniua/AGE-MIL.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiawei Niu",
+   "Jian Chen",
+   "Di Zhang",
+   "Junbo Lu",
+   "Zhangcheng Liao",
+   "Xuhao Liu",
+   "Honglin Zhong",
+   "Mireia Crispin-Ortuzar",
+   "Chen Li",
+   "Zeyu Gao",
+   "Yi Cai"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.12126v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.12126v1",
+  "published_iso": "2026-06-10T14:19:37Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "AS2 -- Attention-Based Soft Answer Sets: An End-to-End Differentiable Neuro-Soft-Symbolic Reasoning Architecture",
+  "title_norm": "as2 attention based soft answer sets an end to end differentiable neuro soft sym",
+  "abstract": "Neuro-symbolic artificial intelligence (AI) systems typically couple a neural perception module to a discrete symbolic solver through a non-differentiable boundary, preventing constraint-satisfaction feedback from reaching the perception encoder during training. We introduce AS2 (Attention-Based Soft Answer Sets), a fully differentiable neuro-symbolic architecture that replaces the discrete solver with a soft, continuous approximation of the Answer Set Programming (ASP) immediate consequence operator $T_P$. AS2 maintains per-position probability distributions over a finite symbol domain throughout the forward pass and trains end-to-end by minimizing the fixed-point residual of a probabilistic lift of $T_P$, thereby differentiating through the constraint check without invoking an external solver at either training or inference time. The architecture is entirely free of conventional positional embeddings. Instead, it encodes problem structure through constraint-group membership embeddings that directly reflect the declarative ASP specification, making the model agnostic to arbitrary position indexing. On Visual Sudoku, AS2 achieves 99.89% cell accuracy and 100% constraint satisfaction (verified by Clingo) across 1,000 test boards, using a greedy constrained decoding procedure that requires no external solver. On MNIST Addition with $N \\in \\{2, 4, 8\\}$ addends, AS2 achieves digit accuracy above 99.7% across all scales. These results demonstrate that a soft differentiable fixpoint operator, combined with constraint-aware attention and declarative constraint specification, can match or exceed pipeline and solver-based neuro-symbolic systems while maintaining full end-to-end differentiability.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wael AbdAlmageed"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.18436v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.18436v1",
+  "published_iso": "2026-03-19T02:51:18Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+  "title_norm": "leveraging whole slide difficulty in multiple instance learning to improve prost",
+  "abstract": "Multiple Instance Learning (MIL) has been widely applied in histopathology to classify Whole Slide Images (WSIs) with slide-level diagnoses. While the ground truth is established by expert pathologists, the slides can be difficult to diagnose for non-experts and lead to disagreements between the annotators. In this paper, we introduce the notion of Whole Slide Difficulty (WSD), based on the disagreement between an expert and a non-expert pathologist. We propose two different methods to leverage WSD, a multi-task approach and a weighted classification loss approach, and we apply them to Gleason grading of prostate cancer slides. Results show that integrating WSD during training consistently improves the classification performance across different feature encoders and MIL methods, particularly for higher Gleason grades (i.e. worse diagnosis).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marie Arrivat",
+   "Rémy Peyret",
+   "Elsa Angelini",
+   "Pietro Gori"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09953v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09953v1",
+  "published_iso": "2026-03-10T17:49:29Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "QG-MIL: A Gated Transformer Aggregator for Domain-Agnostic Multiple Instance Learning in Medical Imaging",
+  "title_norm": "qg mil a gated transformer aggregator for domain agnostic multiple instance lear",
+  "abstract": "Attention-based Multiple Instance Learning aggregators in medical imaging are prone to attention concentration, producing overconfident and unstable predictions. We introduce QG-MIL, a gated transformer aggregator that addresses this through four synergistic architectural components: RMSNorm-based pre-normalization, per-head QK normalization, fine-grained attention output gating, and SwiGLU-style feed-forward modules. Together, these design choices stabilize training and distribute attention more uniformly across instances without auxiliary losses, masking, or multi-stage regularization. We evaluate QG-MIL across six benchmarks spanning whole-slide pathology and cell-level hematology, covering two fundamentally different MIL scales. The best-performing QG-MIL variants outperform leading baselines on all six benchmarks, with an average improvement of +6.1 mean macro F1 points. Attention overlays and attention mass analysis confirm more distributed instance weighting. Ablation studies show that while individual components can match the full model on specific datasets, the QG-MIL design provides the most consistent cross-domain performance and tightest variance when compared to selected baselines. We release a configurable implementation to support reproducibility at: https://github.com/unica-visual-intelligence-lab/QG-MIL",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Luca Zedda",
+   "Davide Antonio Mura",
+   "Cecilia Di Ruberto",
+   "Maurizio Atzori",
+   "Muhammed Furkan Dasdelen",
+   "Carsten Marr",
+   "Andrea Loddo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20027v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20027v1",
+  "published_iso": "2026-06-18T09:58:50Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology",
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "MIL-PF: Multiple Instance Learning on Precomputed Features for Mammography Classification",
+  "title_norm": "mil pf multiple instance learning on precomputed features for mammography classi",
+  "abstract": "Modern foundation models provide highly expressive visual representations, yet adapting them to high-resolution medical imaging remains challenging due to limited annotations and weak supervision. Mammography, in particular, is characterized by large images, variable multi-view studies and predominantly breast-level labels, making end-to-end fine-tuning computationally expensive and often impractical. We propose Multiple Instance Learning on Precomputed Features (MIL-PF), a scalable framework that combines frozen foundation encoders with a lightweight MIL head for mammography classification. By precomputing the semantic representations and training only a small task-specific aggregation module (40k parameters), the method enables efficient experimentation and adaptation without retraining large backbones. The architecture explicitly models the global tissue context and the sparse local lesion signals through attention-based aggregation. MIL-PF achieves state-of-the-art classification performance at clinical scale while substantially reducing training complexity. We release the code for full reproducibility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nikola Jovišić",
+   "Milica Škipina",
+   "Nicola Dall'Asen",
+   "Dubravko Ćulibrk"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09374v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09374v1",
+  "published_iso": "2026-03-10T08:49:33Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "A Calculus-Based Framework for Determining Vocabulary Size in End-to-End ASR",
+  "title_norm": "a calculus based framework for determining vocabulary size in end to end asr",
+  "abstract": "In hybrid automatic speech recognition (ASR) systems, the vocabulary size is unambiguous, typically determined by the number of phones, bi-phones, or tri-phones present in the language. In contrast, end-to-end ASR systems derive their vocabulary, often referred to as tokens from the text corpus used for training. The choice and, more importantly, the size of this vocabulary is a critical hyper-parameter in training end-to-end ASR systems. Tokenization algorithms such as Byte Pair Encoding (BPE), WordPiece, and Unigram Language Model (ULM) use the vocabulary size as an input hyper-parameter to generate the sub-words employed during ASR training. Popular toolkits like ESPNet provide a fixed vocabulary size in their training recipes, but there is little documentation or discussion in the literature regarding how these values are determined. Recent work [1] has formalized an approach to identify the vocabulary size best suited for end-to-end ASR, introducing a cost function framework that treats the tokenization process as a black box. In this paper, we build upon that foundation by curve fitting the training data and using the principle of first and second derivative tests in calculus to formally estimate the vocabulary size hyper-parameter. We demonstrate the utility and usefulness of our approach by applying it on a standard Librispeech corpus and show that the optimal choice of vocabulary size hyper-parameter improves the performance of the ASR. The main contribution of this paper in formalizing an approach to identify the vocabulary size best suited for training an end-to-end ASR system.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sunil Kumar Kopparapu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.14427v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.14427v1",
+  "published_iso": "2026-05-14T06:19:42Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+  "title_norm": "test time instance selection for improved whole slide image analysis",
+  "abstract": "Whole Slide Image (WSI) analysis has been widely studied for cancer diagnosis. Conventionally, a gigapixel WSI is divided into small patches and processed by Multiple Instance Learning (MIL) models. However, existing MIL models typically process all patches, many of which contain redundant or non-informative tissue patterns. Although recent approaches have focused on instance selection to identify discriminative patches and reduce redundancy, these selection modules still require additional training. In this work, we propose Test-Time Instance Selection (TTIS), a training-free, plug-and-play framework that selects compact yet representative patches during inference. TTIS further incorporates a multi-view ensemble strategy to integrate distinct facets of tissue morphology, enhancing robustness. Importantly, TTIS can be seamlessly integrated into existing MIL models without retraining or architectural changes, enabling flexible deployment. Extensive evaluations across multiple benchmarks demonstrate that our approach improves or matches baseline MIL performance across a range of classification and subtyping tasks. Our implementation code is available at https://github.com/QuIIL/TTIS",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Quoc Anh Nguyen",
+   "Sunhong Park",
+   "Jin Tae Kwak"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.14759v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.14759v1",
+  "published_iso": "2026-08-14T09:05:50Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Bridging the Modality Bottleneck in Pathology MIL through Virtual Molecular Staining",
+  "title_norm": "bridging the modality bottleneck in pathology mil through virtual molecular stai",
+  "abstract": "Multiple instance learning (MIL) is the dominant framework for whole-slide image analysis in computational pathology, typically combining a frozen patch encoder, a projection layer, and a slide-level aggregator. While encoders and aggregators have been extensively studied, the projection layer remains a largely morphology-only bottleneck. This limits endpoints such as biomarker status and survival, which are governed by a molecular state that is not fully captured by H&E morphology. We introduce Molecularly Informed Staining Transform (MIST), a plug-in replacement for the MIL projection layer that uses paired spatial transcriptomics only during training to construct virtual molecular stains. MIST clusters gene expression profiles into cross-modal prototypes, anchors them in the frozen foundation model feature space, and uses them to reorganize H&E patch features along molecularly guided axes. It requires no transcriptomics at inference and can be inserted before standard MIL aggregators. We evaluate MIST across 23 downstream tasks and 8 MIL aggregators. MIST improves 240 of 256 configurations over the standard projection layer, with an average gain of +3.5%, observed consistently across endpoint types: +5.2% on survival prediction, +3.3% on tissue subtyping, and +2.6% on biomarker prediction. Ablations confirm that gene-derived prototypes are the primary source of the gains, while spatial, biological, and pathological analyses show that cross-modal prototype affinities capture spatially coherent molecular programs from H&E alone.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yucheng Xing",
+   "Pei Liu",
+   "Jingying Ma",
+   "Ruping Hong",
+   "Jiangdong Qiu",
+   "Tianyu Liu",
+   "Kai He",
+   "Ling Huang",
+   "Mengling Feng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.16392v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.16392v1",
+  "published_iso": "2026-05-12T06:49:35Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Simultaneous Latent Budget Trees for Stratified Classification",
+  "title_norm": "simultaneous latent budget trees for stratified classification",
+  "abstract": "In the era of Explainable Artificial Intelligence, there is a renewed focus on single trees for their ease of interpretation. This paper introduces Simultaneous Latent Budget Trees, a probabilistic machine learning framework for classification trees in the presence of a stratification factor such as a temporal, spatial, or demographic variable, acting as a control variable or potential confounder. Standard tree growth procedures are not designed to optimize a conditional split rule. A model-based split rule is proposed in which child nodes are interpreted as latent components of a simultaneous mixture model, such as the Simultaneous Latent Budget Model and its constrained versions, fitted to the parent node. Mixing parameters drive the observations, differently for each group, to the child nodes whereas latent budgets parameters update the response classes profile of each level of the control variable. Parameters are estimated by least squares considering a neural network perspective of the model. An informative tree structure can be interactively visualized with interpretation aids on the node and the paths, including visual pruning and decision tree selection procedure. Suitable measures are proposed to handle an unbalanced response class distribution. The proposed methodology is applied to investigate gender-related differences in disease progression of Amyotrophic Lateral Sclerosis. The SLBT library with the various tree-based algorithms is available in the linked GitHub repository.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Simultaneous Latent Budget Trees for Stratified Classification Cristian Buoncompagni",
+   "Stefano Pellegrino",
+   "Giulia Vannucci",
+   "Raffaele Dubbioso",
+   "Roberta Siciliano"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.13295v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.13295v2",
+  "published_iso": "2026-06-11T12:48:30Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "BAG: Budget-Aware Gating for Diffusion Caching",
+  "title_norm": "bag budget aware gating for diffusion caching",
+  "abstract": "Diffusion caching is a lightweight strategy that accelerates Diffusion Transformers (DiTs) by reusing intermediate features across denoising steps, but existing paradigms face a fundamental trade-off: online heuristics lack global budget awareness, whereas static schedules lack instance adaptivity and fail to flexibly adapt to varying runtime budget constraints. To bridge this gap, we present BAG (Budget-Aware Gating), a novel caching policy that unifies global budget pacing with dynamic, instance-adaptive feature reuse. Rather than relying on hand-crafted rules, BAG employs a lightweight gating network that dynamically decides whether to execute a full computation or reuse cached features at each step by jointly conditioning on the budget state and local trajectory feedback. We train this policy via offline-to-online schedule distillation, transferring the decision-making of offline-searched schedules into a compact online gate. Extensive experiments on FLUX.1-dev, Wan2.1, and Qwen-Image-2512 demonstrate that BAG consistently outperforms state-of-the-art caching methods across various speedup tiers while remaining robust across different resolutions, seeds, and guidance scales. Code will be released.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tong Zhao",
+   "Mingkun Lei",
+   "Yucheng Han",
+   "Chi Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.09231v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.09231v2",
+  "published_iso": "2026-08-10T07:54:28Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning",
+  "title_norm": "detecting breast carcinoma metastasis on whole slide images by partially subsamp",
+  "abstract": "Breast cancer is the most prevalent cancer in women worldwide. Histopathology image analysis serves as the gold standard for cancer diagnosis. In this regard, whole-slide imaging (WSI), a revolutionary technology in digital pathology, allows for ultrahigh-resolution tissue analysis. Despite its promise, WSI analysis faces significant computational challenges due to its massive data size and tissue heterogeneity. To address this issue, we present a Gaussian mixture based multiple instance learning (MIL) framework for WSI analysis with partially subsampled instances. Our approach models a WSI as a bag of instances (i.e., randomly cropped sub-images), leveraging a bag-based maximum likelihood estimator (BMLE) to predict metastases. Furthermore, we introduce a subsampling-based maximum likelihood estimator (SMLE) to refine predictions by selectively labeling a subset of instances. Extensive evaluations of the breast carcinoma metastasis prediction demonstrate that BMLE surpasses state-of-the-art methods, while the SMLE further improves the prediction accuracy at both bag and instance levels. We find that our method is fairly robust against various plausible model mis-specifications. Theoretical analyses and simulation studies validate the performance and robustness of our methods.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Baichen Yu",
+   "Xuetong Li",
+   "Jing Zhou",
+   "Hansheng Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.17254v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.17254v1",
+  "published_iso": "2026-04-19T04:40:20Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "GD-MIL: Grade-Disentangled Multiple Instance Learning for Multimodal Biochemical Recurrence Prediction in Prostate Cancer",
+  "title_norm": "gd mil grade disentangled multiple instance learning for multimodal biochemical ",
+  "abstract": "Biochemical recurrence (BCR) after radical prostatectomy is a critical endpoint in prostate cancer, yet risk stratification relies almost entirely on variables dominated by Gleason grade. Whether H&E whole slide images (WSIs) carry prognostic signal beyond grade, and whether multiple instance learning (MIL) can recover it, remains unsettled. A key obstacle is that many pipelines select model checkpoints on the evaluation fold, artificially inflating concordance. We construct a rigorous benchmark on TCGA-PRAD (487 patients, 101 BCR events) using strict out-of-fold scoring over five-fold cross-validation repeated across five seeds. The choice of MIL aggregator (ABMIL, CLAM, TransMIL, PatchGCN) has little effect (C-index 0.61-0.64 with UNI2-h), while the feature extractor is the dominant factor (ResNet50 0.566 versus pathology foundation models up to 0.639). A clinical Cox model on grade, stage, and age reaches 0.687; no imaging-only model significantly outperforms it (p > 0.10). We introduce Grade-Disentangled MIL (GD-MIL), a gated-attention MIL encoder trained with a gradient-reversal grade adversary that encourages the slide representation to be invariant to Gleason grade before late fusion with clinical variables. GD-MIL achieves C-index 0.704, significantly outperforming both the clinical baseline (delta-c = +0.029, p = 0.0005) and the best imaging-only model (delta-c = +0.062, p = 0.039), suggesting H&E morphology contains prognostic information complementary to grade. A median risk split yields log-rank p < 0.0001 separation in BCR-free survival (~20% vs ~70% at five years).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dasari Naga Raju"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.09453v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.09453v1",
+  "published_iso": "2026-06-08T12:59:40Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Peak-End-Net: A Peak-End Rule Inspired Framework for Generalizable Video Aesthetic Assessment",
+  "title_norm": "peak end net a peak end rule inspired framework for generalizable video aestheti",
+  "abstract": "Video aesthetic assessment (VAA) aims to predict how aesthetically pleasing a video is, yet remains far less explored than other visual assessment tasks. Its progress is hindered not only by the scarcity of large-scale benchmarks, but also by the intrinsic subjectivity of aesthetic judgment, which is shaped by human perception. In this paper, we revisit VAA from a psychological perspective and propose \\textit{Peak-End-Net}, a lightweight and interpretable framework inspired by the \\textit{peak-end rule}, which suggests that people tend to judge a temporal experience mainly according to its salient moments and the ending. Building on this intuition, we first transfer knowledge from image aesthetic assessment (IAA) to VAA by introducing a pretrained IAA head to produce frame-wise aesthetic priors, which serve as surrogate signals for identifying aesthetically salient moments and guiding \\textit{peak-end rule}-based temporal aggregation. To further capture how a video evolves aesthetically over time, we design an aesthetic rhythm encoder that models temporal progression beyond isolated moments. Additionally, we refine the overall assessment through a dynamic gated fusion mechanism to improve robustness under distribution shift. Our method is built on a frozen vision transformer (ViT) and requires only a small number of trainable parameters, making it scalable and parameter-efficient. Extensive experiments on two existing VAA benchmarks, including in-domain evaluation on VADB and cross-domain testing on DIVIDE-3K, demonstrate that our approach achieves state-of-the-art performance, affirming the value of psychologically grounded modeling for VAA. Our code and models are available at https://github.com/AMAP-ML/Peak-End-Net.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Geng Li",
+   "Haiwen Li",
+   "Rui Chen",
+   "Jing Tang",
+   "Lei Sun",
+   "Xiangxiang Chu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.13941v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.13941v1",
+  "published_iso": "2026-07-15T15:24:19Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Decomposing Whole Slide Image Report Generation with Graph-Constrained Multiple Instance Learning Workflows",
+  "title_norm": "decomposing whole slide image report generation with graph constrained multiple ",
+  "abstract": "Whole-slide image (WSI) report generation requires recognizing spatially distributed pathological features and organizing them into a coherent diagnostic narrative. Although direct vision-to-text models can yield fluent reports, they obscure the contributions and failure modes of visual recognition, structured reasoning, and language generation. We propose a decomposed framework in which frozen Virchow2 tile embeddings are aggregated by multiple-instance learning (MIL) classification heads that answer organ-specific diagnostic questions. An organ-conditioned graph constrains the assembly of these answers into a structured reasoning chain, which a language model realizes as a pathology report. On the REG2026 held-out set of 2,028 slides, the proposed workflow achieved a chain-Jaccard score of 0.702. Performance fell to 0.420 without graph-based chain construction, 0.398 when the organ-specific graphs were replaced by a single organ-agnostic graph, and 0.371 when the language model constructed the chain freely from MIL predictions. Using the same report generator, graph-structured chains improved the report score from 0.330 to 0.495. On 350 external TCGA WSIs spanning the seven REG organs without fine-tuning, the expected organ graph was selected in 64.0% of cases and ranked among the top three in 86.6%. Providing the correct organ graph increased agreement with coarse TCGA primary-diagnosis labels from 61.8% to 92.6%, identifying organ routing as a main bottleneck under domain shift. Overall, organ-conditioned, graph-constrained chain assembly improves structured reasoning and report generation while enabling stage-specific error localization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Antony Gitau",
+   "Martyna Borak",
+   "Bjørn-Jostein Singstad",
+   "Martin Paulson",
+   "Karl Thomas Hjelmervik",
+   "Ola Marius Lysaker",
+   "Veralia Gabriela Sanchez"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.15353v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.15353v1",
+  "published_iso": "2026-08-15T18:16:38Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+  "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+  "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiangyu Li",
+   "Ran Su"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.17456v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.17456v1",
+  "published_iso": "2026-05-17T13:56:30Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification",
+   "soft attention group aggregation multiple instance learning whole slide image",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "HOLISMOKES XXI: Detecting strongly lensed type Ia supernovae from time series of multi-band LSST-like imaging data -- Part II",
+  "title_norm": "holismokes xxi detecting strongly lensed type ia supernovae from time series of ",
+  "abstract": "Strong gravitationally lensed supernovae (LSNe) are rare but extremely valuable probes of cosmology and astrophysics. Prompt identification within the alert streams of time-domain surveys such as the Rubin Legacy Survey of Space and Time (LSST) is essential for timely follow-up observations. In our previous study, Bag et al. (2026), we introduced a deep-learning framework for detecting LSNe Ia directly from multi-band, multi-epoch image cutouts. The model employs a convolutional LSTM architecture to capture spatiotemporal correlations in time-series imaging data, enabling classification updates as new observations arrive. In this work, we extend that framework by incorporating greater realism into the simulations. In particular, we present a method to construct realistic image time series from single-epoch observations by introducing epoch-to-epoch point spread function variations with corresponding variance-map corrections. The dataset is based on HSC PDR3 observations and includes simulated lensed host-galaxy arcs, SN light-curve variations, and Poisson noise. We also introduce an additional negative class consisting of SN Ia occurring in the foreground lens galaxy, representing a challenging source of false positives. Despite these additional complexities, the model retains strong performance. The receiver operating characteristic improves rapidly during the first few observations, reaching a true-positive rate of $\\sim60\\%$ at a false-positive rate of $\\mathcal{O}(10^{-4})$ by the seventh observation and $\\sim80\\%$ by the tenth. We also investigate potential confusion with sibling SNe occurring in LRGs and identify the configurations that best mimic lensed systems. These results demonstrate that the image-time-series approach remains robust under more realistic observing conditions, and is well suited for real-time LSN searches in LSST and other time-domain surveys.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Satadru Bag",
+   "Raoul Canameras",
+   "Sherry H. Suyu",
+   "Stefan Schuldt",
+   "Stefan Taubenberger",
+   "Irham Taufik Andika",
+   "Alejandra Melo",
+   "Ming Kei Chan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.05318v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.05318v1",
+  "published_iso": "2026-05-06T18:00:10Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+  "title_norm": "learning to select not relearn hard routed mixtures of reasoning loras",
+  "abstract": "Composing independently trained LoRA adapters into a single large language model is useful for multi-domain adaptation, especially when the original training data cannot be shared. A common approach is to use MoE-style routing over LoRA experts, but for frozen pretrained adapters, soft weighted combinations can change the unit-scale additive update under which each LoRA module was originally trained. We propose \\textbf{Hard-Routed MoR-LoRA}, a two-stage framework for composing frozen reasoning LoRA experts through unit-scale hard selection. First, domain-specific LoRA adapters are trained independently using reinforcement learning from verifiable feedback to obtain reasoning experts. Then, all experts are frozen, reasoning traces are distilled from them, and only a lightweight shared router together with a small attention LoRA is trained for integration. The router selects exactly one expert per token using hard top-1 routing, while a straight-through estimator enables gradient-based training. Experiments across five benchmarks, multiple model scales, and additional model families show that Hard-Routed MoR-LoRA preserves expert behavior while requiring substantially fewer trainable parameters than soft-routing mixture baselines. Our analysis further shows that normalized soft mixtures often concentrate most routing mass on a single expert, suggesting that hard unit-scale routing provides a simple and efficient abstraction for frozen LoRA expert composition.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Seyed Alireza Molavi",
+   "Zhan Su",
+   "Yan Hu",
+   "Peyman Sheikholharam Mashhadi",
+   "Stefan Byttner",
+   "Prayag Tiwari"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31413v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31413v2",
+  "published_iso": "2026-06-30T09:40:38Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Robust Deepfake Detection: Mitigating Spatial Attention Drift via Calibrated Complementary Ensembles",
+  "title_norm": "robust deepfake detection mitigating spatial attention drift via calibrated comp",
+  "abstract": "Current deepfake detection models achieve state-of-the-art performance on pristine academic datasets but suffer severe spatial attention drift under real-world compound degradations, such as blurring and severe lossy compression. To address this vulnerability, we propose a foundation-driven forensic framework that integrates an extreme compound degradation engine with a structurally constrained, multi-stream architecture. During training, our degradation pipeline systematically destroys high-frequency artifacts, optimizing the DINOv2-Giant backbone to extract invariant geometric and semantic priors. We then process images through three specialized pathways: a Global Texture stream, a Localized Facial stream, and a Hybrid Semantic Fusion stream incorporating CLIP. Through analyzing spatial attribution via Score-CAM and feature stability using Cosine Similarity, we quantitatively demonstrate that these streams extract non-redundant, complementary feature representations and stabilize attention entropy. By aggregating these predictions via a calibrated, discretized voting mechanism, our ensemble successfully suppresses background attention drift while acting as a robust geometric anchor. Our approach yields highly stable zero-shot generalization, achieving Fourth Place in the NTIRE 2026 Robust Deepfake Detection Challenge at CVPR. Code is available at https://github.com/khoalephanminh/ntire26-deepfake-challenge.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Minh-Khoa Le-Phan",
+   "Minh-Hoang Le",
+   "Trong-Le Do",
+   "Minh-Triet Tran"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.25889v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.25889v1",
+  "published_iso": "2026-04-28T17:32:48Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "RoSE: A Robotic Soft Esophagus for Endoprosthetic Stent Testing",
+  "title_norm": "rose a robotic soft esophagus for endoprosthetic stent testing",
+  "abstract": "Soft robotic systems are well suited for developing devices for biomedical applications. A bio-mimicking robotic soft esophagus (RoSE) is developed as an in vitro testing device of endoprosthetic stents for dysphagia management. Endoprosthetic stent placement is an immediate and cost-effective therapy for dysphagia caused by malignant esophageal strictures from esophageal cancer. However, later stage complications, like stent migration, could weaken swallow efficacy in the esophagus. The stent radial force (RF) on the esophageal wall is pivotal in avoiding stent migration. Due to limited randomized controlled trials in patients, stent design and stenting guidelines remain incomplete. To address this knowledge deficit, we investigate RoSE by implanting two stents (A and B) of different radial stiffness characteristics, to measure stent RF and its effect on migration. Endoscopic manometry under peristalsis is also performed to study the impact of stenting and stent dysfunction on intra-bolus pressure signatures (IBPSs) and swallowing efficacy. Each implanted stent undergoes experiments with varied peristalsis velocity, wavelength, and bolus concentrations. The results show that stiffer stent B has a higher RF, whereas stent A maintains a lower RF profile due to lesser stiffness. High RF is necessary to minimize migration under prolonged peristaltic contractions in RoSE. For manometry, stent A slightly increases IBPS, but stiffer stent B significantly decreases IBPS, especially for higher-concentration boluses. If a stiffer stent buckles, it can reduce swallow efficacy and cause recurrent dysphagia. RoSE is therefore an innovative soft robotic platform for testing endoprosthetic stents and addressing clinical challenges in stent evaluation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dipankar Bhattacharya",
+   "Sherine Jesna V. A.",
+   "Leo K. Cheng",
+   "Weiliang Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.09891v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.09891v1",
+  "published_iso": "2026-08-10T17:40:17Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Federated Learning by Utility-Constrained Stochastic Aggregation for Improving Rational Participation",
+  "title_norm": "federated learning by utility constrained stochastic aggregation for improving r",
+  "abstract": "Federated Learning (FL) algorithms implicitly assume that clients passively comply with server-side orchestration by sharing local model updates upon server request. However, this overlooks an important aspect in real-world cross-silo environments: clients are often rational agents who may prioritize their utilities such as local model performance over that of the global model. In settings with significant statistical heterogeneity, rational clients may opt out of the federation if the perceived benefits of collaboration fail to meet their local utility thresholds. Such attrition degrades the global model performance and can lead to the collapse of the federated training process. In this work, we introduce FedUCA, (Federated Learning by Utility-Constrained Stochastic Aggregation for Improving Rational Participation), a framework that formalizes the server's role as an optimizer seeking to maximize global model performance by sustaining client participation. We substantiate our framework through extensive experiments on standard datasets demonstrating that by prioritizing participation feasibility, FedUCA achieves significantly higher client retention and, consequently, a superior global model performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "M Yashwanth",
+   "Arunabh Singh",
+   "Ashok Nayak",
+   "Sai Kiran Bulusu",
+   "Anirban Chakraborty"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.18020v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.18020v1",
+  "published_iso": "2026-05-18T08:12:36Z",
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image",
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+  "title_norm": "admil attention distilled multiple instance learning for selective foundation mo",
+  "abstract": "Attention-based multiple instance learning (ABMIL) using pathology foundation model embeddings is effective for slide-level tasks, but exhaustive inference requires applying a large image encoder to every foreground tile despite the subsequent attention distribution often concentrating over a small subset of informative regions. We introduce ADMIL (Attention-Distilled Multiple Instance Learning), a selective-compute framework that distills an ABMIL teacher's attention into a lightweight tile-selection model, PriorNet. Using an EfficientNet architecture, PriorNet learns the teacher attention distribution from raw tile pixels with KL divergence; at inference, it scores the foreground pool, selects the top-K tiles, and invokes the expensive foundation model only on that subset before a selected-bag ABMIL student predicts the slide label. Across BRACS, PANDA, and CAMELYON16, ADMIL matches full-teacher headline performance at K=4, 8, and 128 tiles, respectively, avoiding >98% of foundation model (Virchow2) tile embeddings and model inference FLOPs. Random and teacher-attention oracle controls show that this result depends on task-relevant selection rather than tile-count reduction alone. Quantitative and qualitative analyses suggest that PriorNet recovers the teacher's tile ordering with high fidelity while focusing on task-relevant morphological regions. ADMIL shows that nearly all expensive tile encodings can be removed without sacrificing slide-level performance, providing a potential path for more efficient deployment in clinical settings where latency and compute costs are key considerations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Duncan Stothers",
+   "Ren-Chin Wu",
+   "William Lotter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.22066v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.22066v1",
+  "published_iso": "2026-08-22T18:15:04Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "BagShift: Measuring How Patch Selection Changes the Evidence Seen by Whole-Slide MIL",
+  "title_norm": "bagshift measuring how patch selection changes the evidence seen by whole slide ",
+  "abstract": "Whole-slide multiple-instance learning (MIL) observes only the patches admitted by its selector. Deployment can alter this selector through compute limits, tissue masking, or regional workflows, even when the patch count is unchanged. We introduce BagShift, a paired protocol that changes the selector for the same case while holding its features and predictor fixed, thereby isolating selector response from case mix. With equal 128-patch budgets, sampling across the tissue or concentrating around one coordinate exposes markedly different evidence: on PANDA, the two views reduce quadratic weighted kappa by 1.57 and 17.96 points, respectively (QWK reported on the $\\times100$ scale). On CAMELYON16, lesion annotations withheld from model development show that localized views retain tumor in only 10.0\\% of micrometastatic observations, and matched exposure does not consistently recover the loss. The same fixed-count stressor produces a much smaller response on external lung subtyping, although differences in relative coverage make cross-task severity descriptive. When repeated localized observations are available, unioning their patches before one nonlinear MIL pass improves PANDA QWK by 7.87 points over averaging regional predictions. Patch count specifies computation, not observed evidence; deployment evaluations should report both what a selector preserves and how repeated observations are aggregated.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruicheng Yuan",
+   "Zhenxuan Zhang",
+   "Liwei Hu",
+   "Anbang Wang",
+   "Haijie Xu",
+   "Jiawei Luo",
+   "Guang Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.15970v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.15970v1",
+  "published_iso": "2026-08-16T23:53:11Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+  "title_norm": "hide seek learning to explain in an end to end differentiable network",
+  "abstract": "Instance-wise feature selection is a valuable tool for interpreting labeled data and the predictions of black-box models. In contrast to global feature selection techniques, instance-wise methods dynamically identify important features for each instance. A growing number of methods learn a selector, which identifies important features, and a predictor, which uses these to make predictions. However, these pioneering methods face challenges including information leakage and lack of differentiability, which can slow training. In this paper, we present Hide&Seek, an end-to-end differentiable model for instance-wise feature selection. We jointly learn feature selection and prediction under a single objective without information leakage. Hide&Seek outperforms existing state-of-the-art models across a range of experiments and is fast to train. We achieve this by reformulating feature removal as a differentiable operation where instead of discretely removing features, we replace a proportion of each feature. Training is further stabilized via a parsimony-weight annealing framework.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tal Ellinson",
+   "Hadi Mohasel Afshar",
+   "Sally Cripps"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16689v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16689v1",
+  "published_iso": "2026-08-17T15:10:05Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Are Compact Rationales Free? Measuring Tile Selection Headroom in Frozen WSI-MIL",
+  "title_norm": "are compact rationales free measuring tile selection headroom in frozen wsi mil",
+  "abstract": "Whole-slide image (WSI) multiple instance learning (MIL) classifiers can achieve strong slide-level AUC while leaving the full-bag prediction opaque. Attention scores are widely reused as post-hoc explanations, but high attention can reflect aggregation preference rather than a compact, model-sufficient rationale. We study post-hoc rationale highlighting for frozen WSI-MIL: given a trained classifier, can its slide-level prediction be recovered from a compact, output-consistent tile subset without retraining the backbone? We instantiate this with Finding Optimal Contextual Instances (FOCI), a lightweight rationale-readout layer over a frozen MIL backbone. FOCI is trained with model-output sufficiency and exclusion objectives over keep/drop tile subsets, evaluated with an insertion-style Sequential Reveal Protocol (SRP) adapted to WSI-MIL, and summarized by the Selection Headroom Index (SHI). Across three WSI benchmarks and seven MIL backbones, FOCI reveals that compact rationales are selection-headroom dependent: transformer and multi-branch attention aggregators can admit compact rationales, near-minimal attention-pooling baselines enter a selection-saturation regime, and hard-selection backbones can conflict with an external readout. For TransMIL, relative to its documented CLS-proxy ranking, FOCI reduces the Minimum Sufficient K (MSK) tile count by 32-56% across benchmarks, while ACMIL+FOCI attains the highest mean SHI (+0.465). Deletion-based perturbation and selected-only downstream evaluation provide complementary checks. These results position FOCI as a model-level interpretability and audit layer: selected tiles are not claims of clinical or pathologist-level diagnostic sufficiency, but candidate rationales that offer a compact, reviewable view of when a frozen MIL prediction can be localized to a small output-consistent subset.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hyun Do Jung",
+   "Jungwon Choi",
+   "Soojung Choi",
+   "Yujin Oh",
+   "Hwiyoung Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12575v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12575v1",
+  "published_iso": "2026-05-12T12:15:41Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology",
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "From Patches to Evidence Balls: Class-Conditioned Evidence Retrieval for Few-Shot Whole Slide Image Classification",
+  "title_norm": "from patches to evidence balls class conditioned evidence retrieval for few shot",
+  "abstract": "Whole slide image (WSI) classification is an evidence-driven task, where diagnostic cues are often sparse, spatially organized, and class-dependent. Existing MIL and vision-language methods aggregate a large pool of patch features into a single global slide representation. Under few-shot supervision, limited slide-level labels make it difficult to learn a reliable aggregation mechanism that organizes sparse local cues into compact and coherent diagnostic evidence. Moreover, a shared slide representation compresses evidence supporting a candidate class and its alternatives into the same feature, limiting class-specific reasoning and interpretability. To address these issues, we propose EviBall, a class-conditioned evidence retrieval framework for few-shot WSI classification. EviBall organizes local patches into Evidence Balls through semantic-spatial assignment and center refinement, yielding compact and spatially coherent evidence units under weak supervision. It then uses task-specific class queries, including language-guided queries for morphology-oriented tasks and molecular-guided queries for molecular endpoint prediction, to retrieve supporting evidence balls and produce class-conditioned evidence representations for direct class-wise prediction. By introducing structured evidence units and task-relevant semantic guidance, EviBall reduces the reliance on learning an unconstrained global aggregation mechanism from scarce slide-level labels. It therefore reformulates few-shot WSI classification as structured evidence retrieval and competition among candidate classes. Extensive experiments across four morphology-oriented and molecular endpoint WSI tasks demonstrate that EviBall consistently outperforms conventional and vision-language MIL baselines under diverse few-shot settings, while providing spatially localized and class-specific evidence for each prediction.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Di Zhang",
+   "Li Zhang",
+   "Jiashuai Liu",
+   "Junbo Lu",
+   "Zhi Zeng",
+   "Jiusong Ge",
+   "Chunze Yang",
+   "Yi Niu",
+   "Jian Chen",
+   "Kai He",
+   "Zeyu Gao",
+   "Chen Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.01104v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.01104v1",
+  "published_iso": "2026-08-02T09:06:22Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "End-to-end differentiable network traffic simulation with dynamic route choice",
+  "title_norm": "end to end differentiable network traffic simulation with dynamic route choice",
+  "abstract": "Optimization using network traffic models requires computing gradients of objective functions with respect to model parameters. However, derivation of such gradients has often been considered difficult or impractical due to their complexity and size. Conventional approaches rely on numerical differentiation or derivative-free methods that do not scale well with the parameter dimension, or on adjoint methods that require manual derivation for each specific model. This study proposes a novel end-to-end differentiable network traffic flow simulator based on automatic differentiation (AD), employing the Link Transmission Model (LTM) and a Dynamic User Optimum (DUO) route choice model. The LTM operates on continuous aggregate state variables through piecewise-linear min/max operations, which admit subgradients almost everywhere and thus require no smooth relaxation for AD. The DUO is also suitable for AD: although the shortest path search is itself discrete, the resulting diverge ratios at each node are continuous functions of per-destination vehicle counts and are thus differentiable. In order to demonstrate the capability of the proposed model, we solved a dynamic congestion toll optimization problem on the Chicago-Sketch dataset with approximately 2500 links, 1 million vehicles, a 3-hour duration, and 15000 decision variables. The proposed model successfully derived a high-quality solution in 3000 iterations, taking about 40 minutes. The simulator, implemented in Python and JAX, is released as open-source software named UNsim (https://github.com/toruseo/UNsim).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Toru Seo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.11380v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.11380v3",
+  "published_iso": "2026-04-13T12:19:48Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Dictionary-based Pathology Mining with Hard-instance-assisted Classifier Debiasing for Genetic Biomarker Prediction from WSIs",
+  "title_norm": "dictionary based pathology mining with hard instance assisted classifier debiasi",
+  "abstract": "Prediction of genetic biomarkers, e.g., microsatellite instability in colorectal cancer is crucial for clinical decision making. But, two primary challenges hamper accurate prediction: (1) It is difficult to construct a pathology-aware representation involving the complex interconnections among pathological components. (2) WSIs contain a large proportion of areas unrelated to genetic biomarkers, which make the model easily overfit simple but irrelative instances. We hereby propose a Dictionary-based hierarchical pathology mining with hard-instance-assisted classifier Debiasing framework to address these challenges, dubbed as D2Bio. Our first module, dictionary-based hierarchical pathology mining, is able to mine diverse and very fine-grained pathological contextual interaction without the limit to the distances between patches. The second module, hard-instance-assisted classfier debiasing, learns a debiased classifier via focusing on hard but task-related features, without any additional annotations. Experimental results on five cohorts show the superiority of our method, with over 4% improvement in AUROC compared with the second best on the TCGA-CRC-MSI cohort. Our analysis further shows the clinical interpretability of D2Bio in genetic biomarker diagnosis and potential clinical utility in survival analysis. Code will be available at https://github.com/DeepMed-Lab-ECNU/D2Bio.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ling Zhang",
+   "Boxiang Yun",
+   "Ting Jin",
+   "Qingli Li",
+   "Xinxing Li",
+   "Yan Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.26809v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.26809v1",
+  "published_iso": "2026-03-26T14:23:28Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Equilibrium singular dividend control under ambiguity aggregation of heterogeneous discount rates",
+  "title_norm": "equilibrium singular dividend control under ambiguity aggregation of heterogeneo",
+  "abstract": "This paper studies a singular dividend control problem for a firm with heterogeneous shareholders whose discount rates follow a given distribution. The central planner aggregates expected discounted payoffs using an ambiguity aggregation function $phi$, which captures shareholder heterogeneity and ambiguity attitudes but also leads to time inconsistency. To address this issue, we seek a time-homogeneous equilibrium dividend law characterized by a partition of the state space into waiting and dividend-paying regions. We provide a rigorous mathematical characterization by proving a verification theorem and deriving necessary conditions for the equilibrium law. We then analyze barrier-type equilibria, showing non-existence for a class of aggregation functions that includes power-type and logarithmic aggregation functions, and establishing existence and uniqueness under linear and exponential aggregation. In the linear case, the bounded-rate equilibrium is shown to converge to the singular barrier-type equilibrium as the dividend rate bound tends to infinity. Numerical examples illustrate the effects of discount-rate heterogeneity and ambiguity aversion on the equilibrium barrier.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yue Cao",
+   "Guohui Guan",
+   "Zongxia Liang",
+   "Xiaodong Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.25461v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.25461v1",
+  "published_iso": "2026-06-24T06:43:40Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "DDCL: Deep Dual Competitive Learning: A Differentiable End-to-End Framework for Unsupervised Prototype-Based Representation Learning",
+  "title_norm": "ddcl deep dual competitive learning a differentiable end to end framework for un",
+  "abstract": "A persistent structural weakness in deep clustering is the disconnect between feature learning and cluster assignment. Most architectures invoke an external clustering step, typically k-means, to produce pseudo-labels that guide training, preventing the backbone from directly optimising for cluster quality. This paper introduces Deep Dual Competitive Learning (DDCL), the first fully differentiable end-to-end framework for unsupervised prototype-based representation learning. The core contribution is architectural: the external k-means is replaced by an internal Dual Competitive Layer (DCL) that generates prototypes as native differentiable outputs of the network. This single inversion makes the complete pipeline, from backbone feature extraction through prototype generation to soft cluster assignment, trainable by backpropagation through a single unified loss, with no Lloyd iterations, no pseudo-label discretisation, and no external clustering step. To ground the framework theoretically, the paper derives an exact algebraic decomposition of the soft quantisation loss into a simplex-constrained reconstruction error and a non-negative weighted prototype variance term. This identity reveals a self-regulating mechanism built into the loss geometry: the gradient of the variance term acts as an implicit separation force that resists prototype collapse without any auxiliary objective, and leads to a global Lyapunov stability theorem for the reduced frozen-encoder system. Six blocks of controlled experiments validate each structural prediction. The decomposition identity holds with zero violations across more than one hundred thousand training epochs; the negative feedback cycle is confirmed with Pearson -0.98; with a jointly trained backbone, DDCL outperforms its non-differentiable ablation by 65% in clustering accuracy and DeepCluster end-to-end by 122%.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Giansalvo Cirrincione"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.01740v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.01740v1",
+  "published_iso": "2026-04-02T08:02:27Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Energy-Gated Attention and Wavelet Positional Encoding: Complementary Inductive Biases for Transformer Attention",
+  "title_norm": "energy gated attention and wavelet positional encoding complementary inductive b",
+  "abstract": "Standard transformer attention computes pairwise token similarity but treats all tokens as equally salient and all positions as equally local, regardless of the informational structure of the input. We identify two complementary inductive biases that standard attention lacks: energy salience (which tokens concentrate informational energy, learned end-to-end without explicit frequency decomposition) and scale-selective locality (how far positional influence extends at each frequency, implemented via Morlet wavelet encoding). We address both with two simple components. Energy-Gated Attention (EGA) gates value aggregation by a learned energy estimate of key token embeddings, computed via a single linear projection; it selects what to attend to. Morlet Positional Encoding (MoPE) replaces fixed sinusoidal encodings with learned Gaussian-windowed wavelets that adapt the joint position-frequency localization to the corpus; it specifies where attention operates at each scale. On TinyShakespeare, EGA alone achieves +0.092 validation loss improvement over standard attention (+0.103 over Phase 1-3 baseline); MoPE alone is -0.032 (below baseline as a standalone encoding); but their combination achieves +0.119 -- more than the sum of parts. This superadditivity, observed across two independent training runs, is the central empirical finding: salience and locality are complementary inductive biases, each addressing a gap the other cannot fill alone. Ablations confirm that structured spectral priors (Morlet wavelet gates, scale-initialized heads, fixed sinusoidal PE) consistently underperform their unconstrained learned counterparts, while complementary learned components interact superadditively. All experiments are at small scale (<=6M parameters, character-level benchmarks, single seed); larger-scale multi-seed validation is the most important direction for future work.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Athanasios Zeris"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.26355v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.26355v1",
+  "published_iso": "2026-05-25T22:04:31Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "End-to-End Simulation of 5G NR Integrated Access and Backhaul Networks for Remote Maritime Connectivity",
+  "title_norm": "end to end simulation of 5g nr integrated access and backhaul networks for remot",
+  "abstract": "Millimeter wave (mmWave) 5th generation (5G) networks offer high data rates but face coverage challenges due to severe path loss and blockage. These problems motivate the use of Integrated Access and Backhaul (IAB) as a flexible wireless backhaul solution that extends connectivity to cell boundaries and unfibered areas, including maritime environments. This paper overviews the latest 3GPP specifications for IAB networks in Releases 16 through 18. Then, it presents an ns-3 module for IAB, featuring a complete end-to-end protocol stack, including the backhaul adaptation protocol (BAP) layer, flexible slot and control configurations, and multiplexing schemes based on both time and frequency division. We test the IAB module via extensive system-level simulations in a custom maritime scenario where vessels, equipped with IAB-nodes, can simultaneously act as access points and relays, forming dynamic multi-hop networks that maintain connectivity via wireless backhaul to shore-based stations. We evaluate different topologies and channel conditions, providing insights into the design and deployment of mmWave IAB networks in offshore environments.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Alessandro Traspadini",
+   "Matteo Pagin",
+   "Raphaël Ihamouine",
+   "Rupert Lucas",
+   "Andrew Noren",
+   "Michele Zorzi",
+   "Marco Giordani"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.16531v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.16531v1",
+  "published_iso": "2026-05-15T18:28:58Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "PC-MIL: Decoupling Feature Resolution from Supervision Scale in Whole-Slide Learning",
+  "title_norm": "pc mil decoupling feature resolution from supervision scale in whole slide learn",
+  "abstract": "Whole-slide image (WSI) classification in computational pathology is commonly formulated as slide-level Multiple Instance Learning (MIL) with a single global bag representation. However, slide-level MIL is fundamentally underconstrained: optimizing only global labels encourages models to aggregate features without learning anatomically meaningful localization. This creates a mismatch between the scale of supervision and the scale of clinical reasoning. Clinicians assess tumor burden, focal lesions, and architectural patterns within millimeter-scale regions, whereas standard MIL is trained only to predict whether \"somewhere in the slide there is cancer.\" As a result, the model's inductive bias effectively erases anatomical structure. We propose Progressive-Context MIL (PC-MIL), a framework that treats the spatial extent of supervision as a first-class design dimension. Rather than altering magnification, patch size, or introducing pixel-level segmentation, we decouple feature resolution from supervision scale. Using fixed 20x features, we vary MIL bag extent in millimeter units and anchor supervision at a clinically motivated 2mm scale to preserve comparable tumor burden and avoid confounding scale with lesion density. PC-MIL progressively mixes slide- and region-level supervision in controlled proportions, enabling explicit train-context x test-context analysis. On 1,476 prostate WSIs from five public datasets for binary cancer detection, we show that anatomical context is an independent axis of generalization in MIL, orthogonal to feature resolution: modest regional supervision improves cross-context performance, and balanced multi-context training stabilizes accuracy across slide and regional evaluation without sacrificing global performance. These results demonstrate that supervision extent shapes MIL inductive bias and support anatomically grounded WSI generalization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Syed Fahim Ahmed",
+   "Gnanesh Rasineni",
+   "Florian Koehler",
+   "Abu Zahid Bin Aziz",
+   "Mei Wang",
+   "Attila Gyulassy",
+   "Brian Summa",
+   "J. Quincy Brown",
+   "Valerio Pascucci",
+   "Shireen Y. Elhabian"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.12100v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.12100v1",
+  "published_iso": "2026-04-13T22:19:28Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology",
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A solver-in-the-loop framework for end-to-end differentiable coastal hydrodynamics",
+  "title_norm": "a solver in the loop framework for end to end differentiable coastal hydrodynami",
+  "abstract": "Numerical simulation of wave propagation and run-up is a cornerstone of coastal engineering and tsunami hazard assessment. However, applying these forward models to inverse problems, such as bathymetry estimation, source inversion, and structural optimization, remains notoriously difficult due to the rigidity and high computational cost of deriving discrete adjoints. In this paper, we introduce AegirJAX, a fully differentiable hydrodynamic solver based on the depth-integrated, non-hydrostatic shallow-water equations. By implementing the solver entirely within a reverse-mode automatic differentiation framework, AegirJAX treats the time-marching physics loop as a continuous computational graph. We demonstrate the framework's versatility across a suite of scientific machine learning tasks: (1) discovering regime-specific neural corrections for model misspecifications in highly dispersive wave propagation; (2) performing continuous topology optimization for breakwater design; (3) training recurrent neural networks in-the-loop for active wave cancellation; and (4) inverting hidden bathymetry and submarine landslide kinematics directly from downstream sensor data. The proposed differentiable paradigm fundamentally blurs the line between forward simulation and inverse optimization, offering a unified, end-to-end framework for coastal hydrodynamics.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Elsa Cardoso-Bihlo",
+   "Alex Bihlo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.07129v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.07129v1",
+  "published_iso": "2026-04-08T14:21:47Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Brain-Adapter: A Dual-Stream Vision-Language MIL Framework for Comprehensive 3D CT Diagnosis of Acute Intracranial Pathologies",
+  "title_norm": "brain adapter a dual stream vision language mil framework for comprehensive 3d c",
+  "abstract": "Automated diagnosis of 3D brain CT scans is essential for critical care, yet it remains challenging due to the heavy reliance on manual annotations and the limited semantic understanding of conventional models. While 2D foundation vision-language models (VLMs) have shown remarkable generalization, effectively transferring their representational power to 3D volumes remains an open problem. In this paper, we propose Brain-Adapter, a novel dual-stream multiple instance learning (MIL) framework that leverages pre-trained 2D biomedical VLMs and raw diagnostic reports for robust scan-level multi-label classification. Specifically, we introduce a Text-Conditioned Attention (TCA) mechanism, utilizing raw diagnostic sentences as semantic queries to dynamically align visual cues with specific disease concepts. Concurrently, a parallel visual MIL stream captures global scan characteristics, supervised by structured labels extracted via a Large Language Model (LLM). To ensure representation coherence, a consistency constraint enforces synergy between the two streams. During inference, an Uncertainty-Aware Refinement (UAR) module dynamically calibrates and fuses these dual-stream predictions to resolve ambiguous cases. Extensive experiments demonstrate that our method significantly outperforms state-of-the-art 3D models and standard MIL approaches. By eliminating the reliance on dense annotations, Brain-Adapter provides a highly scalable and clinically viable solution for 3D acute intracranial pathology analysis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhenyu Yi",
+   "Zhiyun Song",
+   "Yusong Sun",
+   "Zelin Liu",
+   "Manman Fei",
+   "Zhenhao Li",
+   "Jiaxuan Zhao",
+   "Xu Han",
+   "Lichi Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.23494v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.23494v1",
+  "published_iso": "2026-06-22T15:41:16Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "End-to-end differentiable retrieval of molecular spectra using hydrodynamics, chemistry, and radiative transfer",
+  "title_norm": "end to end differentiable retrieval of molecular spectra using hydrodynamics che",
+  "abstract": "We aim to reproduce observed molecular line emission using a pipeline that couples hydrodynamics, chemistry, and radiative transfer, capable of simultaneously optimizing all relevant physical and chemical parameters. We developed an end-to-end differentiable Jax pipeline consisting of a custom hydrodynamical code, a modified version of the differentiable chemical code Carbox, and a custom radiative transfer code. We tested the framework using controlled synthetic data. We demonstrate that the framework can recover the parameters of hydrodynamical shock models directly from molecular line spectra and optimize selected chemical reaction rate coefficients through gradient-based optimization. The differentiable formulation enables efficient optimization of the coupled physical and chemical model while preserving the full time-dependent evolution.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "T. Grassi",
+   "G. Vermariën",
+   "J. E. Pineda",
+   "S. Spezzano",
+   "S. Bovino",
+   "P. Caselli"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.28727v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.28727v1",
+  "published_iso": "2026-07-30T18:00:02Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Pretraining Multiple Instance Learning Networks with Multi-Teacher Distillation from Pathology Slide Foundation Models",
+  "title_norm": "pretraining multiple instance learning networks with multi teacher distillation ",
+  "abstract": "Multiple instance learning (MIL) has become the main paradigm for whole-slide image (WSI) analysis in computational pathology. However, existing MIL aggregators are still typically trained from scratch for each downstream task, relying on limited slide-level labels to learn both aggregation mechanisms and downstream discriminative representations simultaneously. As a result, they often suffer from unstable optimization, overfitting, and limited transferability. Similar to pretrained ResNet and Vision Transformer models in natural image learning, MIL also requires reusable pretrained initialization. However, high-quality slide-level pretraining data remain scarce, and MIL models are usually lightweight and weakly supervised, making large-scale pretraining difficult in practice. To address this challenge, we propose a distillation-based pretraining framework for MIL, which leverages two slide-level foundation models, TITAN and CARE, as teachers to transfer their representational knowledge into a diverse set of MIL architectures. To effectively balance supervision from different teachers, we further introduce an angular dispersion normalized distillation loss. The distilled weights are then used as initialization for downstream adaptation. We conduct systematic evaluations on 15 benchmark datasets under both linear probing and full-parameter fine-tuning, and further validate its advantages in few-shot scenarios. Experimental results show that pretraining generally improves MIL aggregators over from scratch training, especially in linear-probing and few-shot settings, while maintaining the computational efficiency of lightweight MIL models. Code is available at https://github.com/fu0201/MIL_Pretrained.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mingxi Fu",
+   "Jiawen Li",
+   "Renao Yan",
+   "Jiali Hu",
+   "Qiehe Sun",
+   "Tian Guan",
+   "Yonghong He"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.14703v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.14703v1",
+  "published_iso": "2026-07-16T08:04:25Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Enhancing Game Review Sentiment Classification on Steam Platform with Attention-Based BiLSTM",
+  "title_norm": "enhancing game review sentiment classification on steam platform with attention ",
+  "abstract": "This paper investigates sentiment classification of Steam game reviews using an attention-based Bidirectional Long Short-Term Memory (BiLSTM) model. Using a dataset of 50,000 reviews sampled from a larger Steam review corpus, the authors compare a traditional machine learning baseline based on TF-IDF and PyCaret AutoML with a deep learning approach implemented in PyTorch. The proposed BiLSTM+Attention model is trained with class-weighted cross-entropy to address class imbalance and achieves 83% accuracy and 85% weighted F1-score on the test set, with 90% recall for negative reviews. The paper also presents attention visualizations to show interpretability by highlighting sentiment-bearing words. The study concludes that the BiLSTM+Attention model is effective for analyzing user sentiment in Steam reviews and useful for helping developers understand player feedback.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Abit Ahmad Oktarian",
+   "Fadhil Fitra Wijaya",
+   "Dhafin Razaqa Luthfi",
+   "Luluk Muthoharoh",
+   "Ardika Satria",
+   "Martin Clinton Tosima Manullang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.01315v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.01315v1",
+  "published_iso": "2026-05-02T08:17:06Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "TokaGrad: End-to-end differentiable tokamak simulator for L-to-H full scenario optimization",
+  "title_norm": "tokagrad end to end differentiable tokamak simulator for l to h full scenario op",
+  "abstract": "As fusion energy moves from theoretical feasibility toward commercialization, design of new reactor concepts, autonomous tokamak control, and high-performance scenario optimization are becoming increasingly important. Traditionally, such optimization tasks have relied on costly trial-and-error or brute-force parameter searches, based on black-box experiments or simulations. Recently, advances in differentiable programming are changing the paradigm of numerical simulation. Unlike conventional simulations, which are typically executed as locally connected step-by-step procedures, differentiable simulation represents the entire simulation pipeline as a connected computational graph. In such a framework, machine parameters, actuator waveforms, and plasma responses are linked through differentiable operations, allowing Jacobians to propagate across the full simulation. This enables direct gradient-based control and optimization using the internal sensitivities of the simulator, rather than treating the simulator as a black box. Here, we present TokaGrad, an end-to-end differentiable tokamak transport simulator for full-scenario modeling, including ramp-up, L-mode operation, and H-mode access. TokaGrad self-consistently integrates differentiable models for plasma equilibrium, transport, heating, L-H transition, and pedestal formation. To our knowledge, this is the first differentiable tokamak simulator capable of self-consistently modeling dynamic full-discharge scenarios where actuators and plasma evolve together with equilibrium, pedestal, and confinement-regime transitions. We demonstrate that, when coupled to gradient-based optimizers, TokaGrad enables reactor-design optimization, actuator control, and full-scenario waveform optimization. This framework provides a pathway toward automated, differentiable optimization of burning-plasma scenarios and reactor concepts.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jaemin Seo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.09088v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.09088v1",
+  "published_iso": "2026-07-10T04:09:03Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Aggregation of Statistical Evidence under Exchangeability",
+  "title_norm": "aggregation of statistical evidence under exchangeability",
+  "abstract": "We study aggregation of statistical evidence under unknown and potentially complex dependence using group-invariance. Building on permutation-based constructions that treat transformed datasets as exchangeable units, we aggregate evidence across statistics for each transformed dataset and calibrate the resulting aggregates across transformations. We develop a finite-sample power and adaptivity theory for this framework, together with extensions to sequential and data-dependent aggregation that preserve validity. For single-batch aggregation, which uses one collection of transformed datasets for both standardization and calibration, we show that the critical values uniformly improve on deterministic calibrations valid under arbitrary dependence, including Bonferroni correction, while adapting to the unknown dependence structure. We also introduce a sequential alpha-spending version that permits early rejection when evidence is strong, and a two-batch extension that separates standardization from calibration to accommodate learned aggregation rules and reduce computation. Applications to adaptive nonparametric testing and conformal prediction illustrate how these results sharpen existing aggregation methods.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Antonin Schrab",
+   "Rajen Shah",
+   "Arthur Gretton",
+   "Ilmun Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.15823v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.15823v1",
+  "published_iso": "2026-07-17T10:32:05Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "An End-to-End PyTorch Interface for Differentiable PDE Solvers: A RANS Model-Correction Study",
+  "title_norm": "an end to end pytorch interface for differentiable pde solvers a rans model corr",
+  "abstract": "This work presents an end-to-end strategy for solving inverse problems constrained by Partial Differential Equations within a fully differentiable Machine Learning framework. The proposed formulation provides a unified and user-friendly methodology applicable to a wide range of problems, from data assimilation to closure modeling. Our approach combines a baseline differentiable PDE solver, which predicts the state w from the nonlinear system $R(w) = 0$, with a generic additive, parametrized, and differentiable correction $f_φ(w)$, with trainable parameters $φ$. We show how to optimize phi within a fully differentiable Python workflow by reformulating the PDE as an implicit layer, enabling its integration into arbitrary objective functions, while leveraging PyTorch's automatic differentiation graph. The method is demonstrated on the Reynolds-Averaged Navier-Stokes equations for compressible flows, where the closure term, or a portion of it, is modeled using trainable parameters or a Neural Network. The first application considers the 2D NASA Wall-Mounted Hump test case, where a production-term parameter is optimized against time-averaged LES data. A second application is carried out on the VKI LS-59 turbine blade, where the Spalart-Allmaras eddy viscosity field is reconstructed through the optimization of a trainable spatial field. A dataset is generated starting from the VKI LS-59 turbine blade geometry using the differentiable BROADCAST solver with the Spalart-Allmaras turbulence model. The results highlight the flexibility of the framework, showing its applicability beyond turbulence modeling to a broader class of physics-informed PDE-constrained problems with data-driven components.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Luca Saverio",
+   "Michele Alessandro Bucci",
+   "Gianmarco Farro",
+   "Cédric Content",
+   "Denis Sipp"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.28858v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.28858v1",
+  "published_iso": "2026-05-19T07:38:50Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Designing AI for Real Users -- Accessibility Gaps in Retail AI Front-End",
+  "title_norm": "designing ai for real users accessibility gaps in retail ai front end",
+  "abstract": "As AI becomes embedded in customer-facing systems, ethical scrutiny has largely focused on models, data, and governance. Far less attention has been paid to how AI is experienced through user-facing design. This commentary argues that many AI front-ends implicitly assume an 'ideal user body and mind', and that this becomes visible and ethically consequential when examined through the experiences of differently abled users. We explore this through retail AI front-ends for customer engagement - i.e., virtual assistants, virtual try-on systems, and hyper-personalised recommendations. Despite intuitive and inclusive framing, these systems embed interaction assumptions that marginalise users with vision, hearing, motor, cognitive, speech and sensory differences, as well as age-related variation in digital literacy and interaction norms. Drawing on practice-led insights, we argue that these failures persist not primarily due to technical limits, but due to the commercial, organisational, and procurement contexts in which AI front-ends are designed and deployed, where accessibility is rarely contractual. We propose front-end assurance as a practical complement to AI governance, aligning claims of intelligence and multimodality with the diversity of real users.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Neha Puri",
+   "Tim Dixon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.28196v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.28196v1",
+  "published_iso": "2026-03-30T09:04:17Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "MORI-Seg: Learning Morphological Geometry for Instance Segmentation without Instance Annotations",
+  "title_norm": "mori seg learning morphological geometry for instance segmentation without insta",
+  "abstract": "Instance-level quantification of kidney functional units is essential for morphometric analysis, yet most publicly available pathology datasets provide only semantic segmentation annotations, where adjacent structures of the same class are merged into single regions. This prevents reliable instance-level analysis and limits downstream quantitative studies. Existing heuristic post-processing methods often yield suboptimal instance separation, particularly in crowded and adherent regions, while deep learning-based instance segmentation approaches typically require intensive instance-level annotations that are costly and labor-intensive to obtain. We propose MORI-Seg, a deep learning framework that enables instance segmentation without requiring instance-level annotations. Instead of heuristic splitting or instance supervision, MORI-Seg learns morphology-aware geometric representations directly from semantic masks by jointly modeling object-centric distance fields and boundary-band representations to encode interior structure and contact interfaces. A class-conditioned feature disentanglement module further promotes intra-instance coherence and inter-instance separation. Under semantic-only supervision, MORI-Seg decomposes connected semantic regions into distinct instance masks in an end-to-end manner. Experiments demonstrate improved instance separation accuracy and more reliable morphometric quantification compared with classical post-processing pipelines and representative semantic-to-instance learning approaches. The official implementation is publicly available at https://github.com/ddrrnn123/MORI-Seg.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Leiyue Zhao",
+   "Tianyu Shi",
+   "Daniel Reisenbuchler",
+   "Xinzi He",
+   "Junchao Zhu",
+   "Tianyuan Yao",
+   "Yuechen Yang",
+   "Yanfan Zhu",
+   "Junlin Guo",
+   "Gelei Xu",
+   "Haichun Yang",
+   "Yuankai Huo",
+   "Mert R. Sabuncu",
+   "Yihe Yang",
+   "Ruining Deng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.28261v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.28261v1",
+  "published_iso": "2026-05-27T10:11:30Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "LOGER: Local--Global Ensemble for Robust Deepfake Detection in the Wild",
+  "title_norm": "loger local global ensemble for robust deepfake detection in the wild",
+  "abstract": "Robust deepfake detection in the wild remains challenging due to the ever-growing variety of manipulation techniques and uncontrolled real-world degradations. Forensic cues for deepfake detection reside at two complementary levels: global-level anomalies in semantics and statistics that require holistic image understanding, and local-level forgery traces concentrated in manipulated regions that are easily diluted by global averaging. Since no single backbone or input scale can effectively cover both levels, we propose LOGER, a LOcal--Global Ensemble framework for Robust deepfake detection. The global branch employs heterogeneous vision foundation model backbones at multiple resolutions to capture holistic anomalies with diverse visual priors. The local branch performs patch-level modeling with a Multiple Instance Learning top-$k$ aggregation strategy that selectively pools only the most suspicious regions, mitigating evidence dilution caused by the dominance of normal patches; dual-level supervision at both the aggregated image level and individual patch level keeps local responses discriminative. Because the two branches differ in both granularity and backbone, their errors are largely decorrelated, a property that logit-space fusion exploits for more robust prediction. LOGER achieves 2nd place in the NTIRE 2026 Robust Deepfake Detection Challenge, and further evaluation on multiple public benchmarks confirms its strong robustness and generalization across diverse manipulation methods and real-world degradation conditions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fei Wu",
+   "Dagong Lu",
+   "Mufeng Yao",
+   "Xinlei Xu",
+   "Fengjun Guo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.03558v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.03558v1",
+  "published_iso": "2026-04-04T02:56:11Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "The Imbalanced User-AI Relationships as an Ethical Failure of Front-End Design in Healthcare AI",
+  "title_norm": "the imbalanced user ai relationships as an ethical failure of front end design i",
+  "abstract": "Ethical discourse on AI in healthcare has focused predominantly on back-end concerns such as bias, fairness and explainability, while the front-end interface, where patients and clinicians actually encounter AI outputs, remains under explored. This paper identifies imbalanced user-AI relationships as a distinct class of front-end ethical failure: patients are rendered highly visible to AI systems through data inference, yet cannot understand, question or influence how they are represented. Through the concept of asymmetric legibility and a chat-based telemedicine case, we show how design choices e.g., default recommendations, restricted inputs and suppressed uncertainty, undermine agency, clinician judgment and human oversight even where systems are technically accurate. We propose reciprocity as a design orientation and offer interventions for more balanced, participatory user-AI relationships in healthcare.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Maureen Mghambi Mwadime"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.22767v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.22767v1",
+  "published_iso": "2026-03-24T17:15:57Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Efficient Long-Horizon Learning for Learned Optimization",
+  "title_norm": "efficient long horizon learning for learned optimization",
+  "abstract": "Learned optimization aims to improve upon hand-designed optimizers (e.g., Adam and Muon) by meta-learning small neural network optimizers over a distribution of tasks. While recent work has greatly advanced the architectural design and inductive biases of learned optimizers (LOs), their meta-training remains biased toward short-unroll learning on particular tasks, resulting in redundant computation and leaving LOs often unable to compete with hand-designed optimizers. We introduce Efficient Long-hOrizon (ELO) learning, an efficient meta-training algorithm that (1) reallocates wasted meta-training compute to longer failure regimes, achieving efficient long-horizon learning, and (2) enforces decoupled progressive expert supervision, providing stable meta-learning signals that additionally improve the generalization of LOs. Our empirical study evaluates ELO for meta-training both element-wise and matrix-based LOs. Across downstream language modeling (GPT-2-124M/350M on FineWeb) and image classification (ViT-B/16, ResNet-50 on ImageNet-1K) tasks, ELO substantially improves the long-unroll performance and out-of-distribution generalization of the base LOs. In particular, ELO-Celo2 consistently outperforms well-tuned AdamW across all evaluated tasks, while remaining competitive with Muon on language modeling. \\textit{Notably, all ELO baselines require less than 7 H100 GPU-hours for meta-training.}",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaolong Huang",
+   "Benjamin Thérien",
+   "James Harrison",
+   "Eugene Belilovsky"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.06772v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.06772v4",
+  "published_iso": "2026-07-07T20:05:22Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "DINOv3-MIL: Per-Kidney Multi-Label Tumour and Cyst Detection from Foundation-Model Patch Tokens on KiTS23",
+  "title_norm": "dinov3 mil per kidney multi label tumour and cyst detection from foundation mode",
+  "abstract": "Foundation vision models trained on natural images transfer to medical tasks without domain pre-training, but volumetric classification requires aggregating tens of thousands of patch tokens per study, and the aggregator constrains how the resulting model can be interpreted. We compare three aggregators on identical frozen DINOv3 ViT-H/16+ features for renal tumour/cyst detection on KiTS23 (966 kidneys; n=97 test): a CLS-token linear probe, gated attention multiple instance learning (MIL) over 55,296 patch tokens, and a prototype head following ProtoViT. Attention MIL achieves the highest AUROC for tumour (0.74, 95% CI 0.64-0.83) and cyst (0.80, 0.70-0.88), with attention enriched 7.5-9.8x over chance within annotated lesions. The prototype head does not transfer to cyst detection (AUROC 0.51), exposing an interpretability-performance trade-off at this token scale.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Vishalakshi M",
+   "Sahil Sharma",
+   "Pramod Kumar P"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.22687v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.22687v2",
+  "published_iso": "2026-07-16T14:50:22Z",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Vision-Based End-to-End Learning for UAV Traversal of Irregular Gaps via Differentiable Simulation",
+  "title_norm": "vision based end to end learning for uav traversal of irregular gaps via differe",
+  "abstract": "-Navigation through narrow and irregular gaps is an essential skill in autonomous drones for applications such as inspection, search-and-rescue, and disaster response. However, traditional planning and control methods rely on explicit gap extraction and measurement, while recent end-to-end approaches often assume regularly shaped gaps, leading to poor generalization and limited practicality. In this work, we present a fully vision-based, end-to-end framework that maps depth images directly to control commands, enabling drones to traverse complex gaps within unseen environments. Operating in the Special Euclidean group SE(3), where position and orientation are tightly coupled, the framework leverages differentiable simulation, a Stop-Gradient operator, and a Bimodal Initialization Distribution to achieve stable traversal through consecutive gaps. Two auxiliary prediction modules-a gap-crossing success classifier and a traversability predictor-further enhance continuous navigation and safety. Extensive simulation and real-world experiments demonstrate the approach's effectiveness, generalization capability, and practical robustness.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Linzuo Zhang",
+   "Yu Hu",
+   "Feng Yu",
+   "Yang Deng",
+   "Wenxian Yu",
+   "Danping Zou"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.02779v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.02779v2",
+  "published_iso": "2026-04-03T06:44:10Z",
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "In-Context Multiple Instance Learning",
+  "title_norm": "in context multiple instance learning",
+  "abstract": "Multiple Instance Learning (MIL) addresses problems where supervision is available at the level of bags of instances and has been successfully applied in fields ranging from computational pathology to satellite imagery. Nevertheless, existing algorithms struggle in the low-label regime that characterizes many real-world applications. Flexible models overfit and rigid ones fail to adapt to the task at hand. We show that pretraining an in-context learner with a Perceiver-style architecture on synthetic data yields a model that can solve new tasks from a handful of labeled bags. At inference time, classification happens in a single forward pass and requires no gradient updates. We propose and investigate different synthetic data generators for bag-structured data and find that they capture complementary inductive biases. A model pretrained on a mixture of these generators inherits their per-task strengths and achieves the best average performance across twelve MIL benchmarks, outperforming supervised baselines that require task-specific training.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Alexander Möllers",
+   "Marvin Sextro",
+   "Julius Hense",
+   "Gabriel Dernbach",
+   "Klaus-Robert Müller"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06458v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06458v1",
+  "published_iso": "2026-06-04T17:50:32Z",
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ }
+]

@@ -1,0 +1,923 @@
+[
+ {
+  "title": "Federated learning with differential privacy for breast cancer diagnosis enabling secure data sharing and model integrity",
+  "title_norm": "federated learning with differential privacy for breast cancer diagnosis enablin",
+  "abstract": "In the digital age, privacy preservation is of paramount importance while processing health-related sensitive information. This paper explores the integration of Federated Learning (FL) and Differential Privacy (DP) for breast cancer detection, leveraging FL's decentralized architecture to enable collaborative model training across healthcare organizations without exposing raw patient data. To enhance privacy, DP injects statistical noise into the updates made by the model. This mitigates adversarial attacks and prevents data leakage. The proposed work uses the Breast Cancer Wisconsin Diagnostic dataset to address critical challenges such as data heterogeneity, privacy-accuracy trade-offs, and computational overhead. From the experimental results, FL combined with DP achieves 96.1% accuracy with a privacy budget of ε = 1.9, ensuring strong privacy preservation with minimal performance trade-offs. In comparison, the traditional non-FL model achieved 96.0% accuracy, but at the cost of requiring centralized data storage, which poses significant privacy risks. These findings validate the feasibility of privacy-preserving artificial intelligence models in real-world clinical applications, effectively balancing data protection with reliable medical predictions.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Shubhi Shukla",
+   "Suraksha Rajkumar",
+   "Aditi Sinha",
+   "Mohamed Esha",
+   "Konguvel Elango",
+   "Vidhya Sampath"
+  ],
+  "citations": 82,
+  "source": "openalex",
+  "source_id": "W4409481859",
+  "doi": "10.1038/s41598-025-95858-2",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-95858-2.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage",
+   "differentially private multiple instance learning aggregator",
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Deep learning model inversion attacks and defenses: a comprehensive survey",
+  "title_norm": "deep learning model inversion attacks and defenses a comprehensive survey",
+  "abstract": "Abstract The rapid adoption of deep learning in sensitive domains has brought tremendous benefits. However, this widespread adoption has also given rise to serious vulnerabilities, particularly model inversion (MI) attacks, posing a significant threat to the privacy and integrity of personal data. The increasing prevalence of these attacks in applications such as biometrics, healthcare, and finance has created an urgent need to understand their mechanisms, impacts, and defense methods. This survey aims to fill the gap in the literature by providing a structured and in-depth review of MI attacks and defense strategies. Our contributions include a systematic taxonomy of MI attacks, extensive research on attack techniques and defense mechanisms, and a discussion about the challenges and future research directions in this evolving field. By exploring the technical and ethical implications of MI attacks, this survey aims to offer insights into the impact of AI-powered systems on privacy, security, and trust. In conjunction with this survey, we have developed a comprehensive repository to support research on MI attacks and defenses. The repository includes state-of-the-art research papers, datasets, evaluation metrics, and other resources to meet the needs of both novice and experienced researchers interested in MI attacks and defenses, as well as the broader field of AI security and privacy. The repository will be continuously maintained to ensure its relevance and utility. It is accessible at https://github.com/overgter/Deep-Learning-Model-Inversion-Attacks-and-Defenses .",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Wencheng Yang",
+   "Song Wang",
+   "Di Wu",
+   "Taotao Cai",
+   "Yanming Zhu",
+   "Shicheng Wei"
+  ],
+  "citations": 50,
+  "source": "openalex",
+  "source_id": "W4410290121",
+  "doi": "10.1007/s10462-025-11248-0",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11248-0.pdf",
+  "published_iso": "2025-05-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "A foundation model for clinician-centered drug repurposing",
+  "title_norm": "a foundation model for clinician centered drug repurposing",
+  "abstract": "Drug repurposing—identifying new therapeutic uses for approved drugs—is often a serendipitous and opportunistic endeavour to expand the use of drugs for new diseases. The clinical utility of drug-repurposing artificial intelligence (AI) models remains limited because these models focus narrowly on diseases for which some drugs already exist. Here we introduce TxGNN, a graph foundation model for zero-shot drug repurposing, identifying therapeutic candidates even for diseases with limited treatment options or no existing drugs. Trained on a medical knowledge graph, TxGNN uses a graph neural network and metric learning module to rank drugs as potential indications and contraindications for 17,080 diseases. When benchmarked against 8 methods, TxGNN improves prediction accuracy for indications by 49.2% and contraindications by 35.1% under stringent zero-shot evaluation. To facilitate model interpretation, TxGNN’s Explainer module offers transparent insights into multi-hop medical knowledge paths that form TxGNN’s predictive rationales. Human evaluation of TxGNN’s Explainer showed that TxGNN’s predictions and explanations perform encouragingly on multiple axes of performance beyond accuracy. Many of TxGNN’s new predictions align well with off-label prescriptions that clinicians previously made in a large healthcare system. TxGNN’s drug-repurposing predictions are accurate, consistent with off-label drug use, and can be investigated by human experts through multi-hop interpretable rationales. Trained on a medical knowledge graph, a foundation model is used to rank drugs as potential indications and contraindications across 17,080 diseases, identifying therapeutic candidates in a zero-shot framework even for diseases with limited treatment options or no existing drugs and outperforming existing models by a large margin.",
+  "year": 2024,
+  "venue": "Nature Medicine",
+  "authors": [
+   "Kexin Huang",
+   "Payal Chandak",
+   "Qianwen Wang",
+   "Shreyas Havaldar",
+   "Akhil Vaid",
+   "Jure Leskovec"
+  ],
+  "citations": 213,
+  "source": "openalex",
+  "source_id": "W4402827768",
+  "doi": "10.1038/s41591-024-03233-x",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41591-024-03233-x.pdf",
+  "published_iso": "2024-09-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "FEDERATED LEARNING FOR PRIVACY-PRESERVING HEALTHCARE DATA SHARING: ENABLING GLOBAL AI COLLABORATION",
+  "title_norm": "federated learning for privacy preserving healthcare data sharing enabling globa",
+  "abstract": "This study provides a comprehensive systematic review of federated learning as a framework for privacy-preserving healthcare data sharing and its potential to enable global artificial intelligence collaboration. In total, 124 peer-reviewed articles were examined following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to ensure transparency, rigor, and reproducibility. The review highlights how federated learning has evolved from conceptual discussions to practical applications across multiple healthcare domains, including medical imaging, electronic health records, biosignals, and genomic analysis. Key findings indicate that federated architectures, particularly server–client models, have become the dominant deployment strategy, while peer-to-peer approaches are gaining attention for their resilience and decentralization. Privacy-preserving mechanisms—such as differential privacy, secure aggregation, and cryptographic computation—emerged as central to ensuring compliance with regulatory and ethical standards, with adaptive strategies allowing for an effective balance between confidentiality and model utility. Evidence from multi-institutional collaborations shows that federated learning not only improves predictive performance but also enhances inclusivity, enabling smaller or resource-limited institutions to contribute meaningfully without relinquishing data ownership. At the same time, empirical studies identified adversarial risks such as gradient inversion, membership inference, and poisoning attacks, underscoring the necessity for layered safeguards and strong governance structures. Collectively, the findings demonstrate that federated learning is more than a technical innovation; it represents a socio-technical paradigm that integrates privacy, equity, and collaboration into the development of global healthcare AI. This review positions federated learning as a cornerstone for building secure, ethical, and scalable artificial intelligence systems that address the dual imperatives of advancing medical innovation while safeguarding patient confidentiality.",
+  "year": 2025,
+  "venue": "American Journal of Scholarly Research and Innovation",
+  "authors": [
+   "Sai Srinivas Matta",
+   "Manish Bolli"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4413847375",
+  "doi": "10.63125/jga18304",
+  "arxiv_id": null,
+  "paper_url": "https://researchinnovationjournal.com/index.php/AJSRI/article/download/63/52",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Federated learning: Overview, strategies, applications, tools and future directions",
+  "title_norm": "federated learning overview strategies applications tools and future directions",
+  "abstract": "Federated learning (FL) is a distributed machine learning process, which allows multiple nodes to work together to train a shared model without exchanging raw data. It offers several key advantages, such as data privacy, security, efficiency, and scalability, by keeping data local and only exchanging model updates through the communication network. This review paper provides a comprehensive overview of federated learning, including its principles, strategies, applications, and tools along with opportunities, challenges, and future research directions. The findings of this paper emphasize that federated learning strategies can significantly help overcome privacy and confidentiality concerns, particularly for high-risk applications.",
+  "year": 2024,
+  "venue": "Heliyon",
+  "authors": [
+   "Betul Yurdem",
+   "Murat Kuzlu",
+   "M. Kemal Güllü",
+   "Ferhat Özgür Çatak",
+   "Maliha Tabassum"
+  ],
+  "citations": 228,
+  "source": "openalex",
+  "source_id": "W4402666098",
+  "doi": "10.1016/j.heliyon.2024.e38137",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4402666098",
+  "published_iso": "2024-09-20",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Generative AI model privacy: a survey",
+  "title_norm": "generative ai model privacy a survey",
+  "abstract": "Abstract The rapid progress of generative AI models has yielded substantial breakthroughs in AI, facilitating the generation of realistic synthetic data across various modalities. However, these advancements also introduce significant privacy risks, as the models may inadvertently expose sensitive information from their training data. Currently, there is no comprehensive survey work investigating privacy issues, e.g., attacking and defending privacy in generative AI models. We strive to identify existing attack techniques and mitigation strategies and to offer a summary of the current research landscape. Our survey encompasses a wide array of generative AI models, including language models, Generative Adversarial Networks, diffusion models, and their multi-modal counterparts. It indicates the critical need for continued research and development in privacy-preserving techniques for generative AI models. Furthermore, we offer insights into the challenges and discuss the open problems in the intersection of privacy and generative AI models.",
+  "year": 2024,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Yihao Liu",
+   "Jinhe Huang",
+   "Yanjie Li",
+   "Dong Wang",
+   "Bin Xiao"
+  ],
+  "citations": 51,
+  "source": "openalex",
+  "source_id": "W4405021351",
+  "doi": "10.1007/s10462-024-11024-6",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-11024-6.pdf",
+  "published_iso": "2024-12-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Robustness in deep learning models for medical diagnostics: security and adversarial challenges towards robust AI applications",
+  "title_norm": "robustness in deep learning models for medical diagnostics security and adversar",
+  "abstract": "The current study investigates the robustness of deep learning models for accurate medical diagnosis systems with a specific focus on their ability to maintain performance in the presence of adversarial or noisy inputs. We examine factors that may influence model reliability, including model complexity, training data quality, and hyperparameters; we also examine security concerns related to adversarial attacks that aim to deceive models along with privacy attacks that seek to extract sensitive information. Researchers have discussed various defenses to these attacks to enhance model robustness, such as adversarial training and input preprocessing, along with mechanisms like data augmentation and uncertainty estimation. Tools and packages that extend the reliability features of deep learning frameworks such as TensorFlow and PyTorch are also being explored and evaluated. Existing evaluation metrics for robustness are additionally being discussed and evaluated. This paper concludes by discussing limitations in the existing literature and possible future research directions to continue enhancing the status of this research topic, particularly in the medical domain, with the aim of ensuring that AI systems are trustworthy, reliable, and stable.",
+  "year": 2024,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Haseeb Javed",
+   "Shaker El–Sappagh",
+   "Tamer Abuhmed"
+  ],
+  "citations": 166,
+  "source": "openalex",
+  "source_id": "W4404127725",
+  "doi": "10.1007/s10462-024-11005-9",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-11005-9.pdf",
+  "published_iso": "2024-11-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "In-context learning enables multimodal large language models to classify cancer pathology images",
+  "title_norm": "in context learning enables multimodal large language models to classify cancer ",
+  "abstract": "Medical image classification requires labeled, task-specific datasets which are used to train deep learning networks de novo, or to fine-tune foundation models. However, this process is computationally and technically demanding. In language processing, in-context learning provides an alternative, where models learn from within prompts, bypassing the need for parameter updates. Yet, in-context learning remains underexplored in medical image analysis. Here, we systematically evaluate the model Generative Pretrained Transformer 4 with Vision capabilities (GPT-4V) on cancer image processing with in-context learning on three cancer histopathology tasks of high importance: Classification of tissue subtypes in colorectal cancer, colon polyp subtyping and breast tumor detection in lymph node sections. Our results show that in-context learning is sufficient to match or even outperform specialized neural networks trained for particular tasks, while only requiring a minimal number of samples. In summary, this study demonstrates that large vision language models trained on non-domain specific data can be applied out-of-the box to solve medical image-processing tasks in histopathology. This democratizes access of generalist AI models to medical experts without technical background especially for areas where annotated data is scarce.",
+  "year": 2024,
+  "venue": "Nature Communications",
+  "authors": [
+   "Dyke Ferber",
+   "Georg Wölflein",
+   "Isabella C. Wiest",
+   "Marta Ligero",
+   "Srividhya Sainath",
+   "Narmin Ghaffari Laleh"
+  ],
+  "citations": 149,
+  "source": "openalex",
+  "source_id": "W4404584849",
+  "doi": "10.1038/s41467-024-51465-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41467-024-51465-9.pdf",
+  "published_iso": "2024-11-21",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Vision-language models for medical report generation and visual question answering: a review",
+  "title_norm": "vision language models for medical report generation and visual question answeri",
+  "abstract": "Medical vision-language models (VLMs) combine computer vision (CV) and natural language processing (NLP) to analyze visual and textual medical data. Our paper reviews recent advancements in developing VLMs specialized for healthcare, focusing on publicly available models designed for medical report generation and visual question answering (VQA). We provide background on NLP and CV, explaining how techniques from both fields are integrated into VLMs, with visual and language data often fused using Transformer-based architectures to enable effective learning from multimodal data. Key areas we address include the exploration of 18 public medical vision-language datasets, in-depth analyses of the architectures and pre-training strategies of 16 recent noteworthy medical VLMs, and comprehensive discussion on evaluation metrics for assessing VLMs' performance in medical report generation and VQA. We also highlight current challenges facing medical VLM development, including limited data availability, concerns with data privacy, and lack of proper evaluation metrics, among others, while also proposing future directions to address these obstacles. Overall, our review summarizes the recent progress in developing VLMs to harness multimodal medical data for improved healthcare applications.",
+  "year": 2024,
+  "venue": "Frontiers in Artificial Intelligence",
+  "authors": [
+   "Iryna Hartsock",
+   "Ghulam Rasool"
+  ],
+  "citations": 207,
+  "source": "openalex",
+  "source_id": "W4404509535",
+  "doi": "10.3389/frai.2024.1430984",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1430984/pdf",
+  "published_iso": "2024-11-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Exploring privacy mechanisms and metrics in federated learning",
+  "title_norm": "exploring privacy mechanisms and metrics in federated learning",
+  "abstract": "Abstract The federated learning (FL) principle ensures multiple clients jointly develop a machine learning model without exchanging their local data. Various government enacted prohibition policies on data exchange between organizations have led to the need for privacy-preserved federated learning. Many industries have cultivated this idea of model development through federated learning to enhance performance and accuracy. This paper offers a detailed overview of the background of FL, highlighting existing aggregation algorithms, frameworks, implementation aspects, and dataset repositories, establishing itself as an essential reference for researchers in the field. The paper thoroughly reviews existing centralized and decentralized FL approaches proposed in the literature and gives an overview about the methodology, privacy techniques implemented and limitations to guide other researchers to advance their research in the field of federated learning. The paper discusses the critical role of privacy-enhancing technologies like differential privacy (DP), homomorphic encryption (HE), and secure multiparty computation (SMPC) in federated learning highlighting their effectiveness in safeguarding sensitive data while optimizing the balance between privacy, communication efficiency, and computational cost. The paper explores the applications of federated learning in privacy-sensitive areas like natural language processing (NLP), healthcare, and Internet of Things (IoT) with edge computing. We believe our work provides a novel addition by identifying privacy evaluation metrics and spotlighting the measures in terms of data privacy and correctness, communication cost, computational cost and scalability. Furthermore, it identifies emerging challenges and suggests promising research directions in the federated learning domain.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "D. Shweta Shenoy",
+   "Radhakrishna Bhat",
+   "Krishna Prakash"
+  ],
+  "citations": 46,
+  "source": "openalex",
+  "source_id": "W4410062040",
+  "doi": "10.1007/s10462-025-11170-5",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11170-5.pdf",
+  "published_iso": "2025-05-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage",
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "DDoS attack detection in intelligent transport systems using adaptive neuro-fuzzy inference system",
+  "title_norm": "ddos attack detection in intelligent transport systems using adaptive neuro fuzz",
+  "abstract": "An intelligent transportation system consists of a variety of applications that analyze and exchange information to reduce traffic, enhance traffic management, lessen the impact on the environment, and boost the advantages of transportation for both business users and the general public. Moreover, Intelligent Transportation Systems is different from the standard vehicular ad hoc network design since it functions in a highly dynamic environment brought on by the quick mobility between the nodes in short connection times. These traits make various threats, weaknesses, and denial-of-service assaults possible. The protection of the intelligent transportation system from attacks and continual maintenance is crucial. In this research work, a Distributed Denial of Service attack detection scheme is proposed to protect the Intelligent Transportation System ecosystem, making use of the Adaptive Neuro-Fuzzy Inference System. By resolving the flaws in the DDoS attack detection methods that are currently in use, the security needs of the Intelligent Transportation Systems ecosystem are taken into account. The learning approach of artificial neural networks and the fuzzy logic model is integrated into the Fuzzy System. Based on the experimental results, the proposed model achieved 94.3% accuracy, outperforming traditional classifiers such as Support Vector Machine, Random Forest, Extreme Gradient Boosting, and Convolutional Neural Network. The system demonstrated low false positive rates and high detection reliability, ensuring suitability for real-world Intelligent Transportation Systems security. The proposed scheme attained better results in terms of accuracy, precision, recall, and F1 score.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "G. Usha",
+   "H. Karthikeyan",
+   "Kumar Gautam",
+   "Nikhil Pachauri"
+  ],
+  "citations": 16,
+  "source": "openalex",
+  "source_id": "W4411977900",
+  "doi": "10.1038/s41598-025-06719-x",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-06719-x.pdf",
+  "published_iso": "2025-07-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Pathology Foundation Models",
+  "title_norm": "pathology foundation models",
+  "abstract": "Pathology plays a crucial role in diagnosing and evaluating patient tissue samples obtained via surgeries and biopsies. The advent of whole slide scanners and the development of deep learning technologies have considerably advanced this field, promoting extensive research and development in pathology artificial intelligence (AI). These advancements have contributed to reduced workload of pathologists and supported decision-making in treatment plans. Large-scale AI models, known as foundation models (FMs), are more accurate and applicable to various tasks than traditional AI. Such models have recently emerged and expanded their application scope in healthcare. Numerous FMs have been developed in pathology, with reported applications in various tasks, such as disease and rare cancer diagnoses, patient survival prognosis prediction, biomarker expression prediction, and scoring of the immunohistochemical expression intensity. However, several challenges persist in the clinical application of FMs, which healthcare professionals, as users, must be aware of. Research to address these challenges is ongoing. In the future, the development of generalist medical AI, which integrates pathology FMs with FMs from other medical domains, is expected to progress, effectively utilizing AI in real clinical settings to promote precision and personalized medicine.",
+  "year": 2025,
+  "venue": "JMA Journal",
+  "authors": [
+   "Mieko Ochi",
+   "Daisuke Komura",
+   "Shumpei Ishikawa"
+  ],
+  "citations": 27,
+  "source": "openalex",
+  "source_id": "W4406186620",
+  "doi": "10.31662/jmaj.2024-0206",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406186620",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Artificial intelligence in healthcare and medicine: clinical applications, therapeutic advances, and future perspectives",
+  "title_norm": "artificial intelligence in healthcare and medicine clinical applications therape",
+  "abstract": "Healthcare systems worldwide face growing challenges, including rising costs, workforce shortages, and disparities in access and quality, particularly in low- and middle-income countries. Artificial intelligence (AI) has emerged as a transformative tool capable of addressing these issues by enhancing diagnostics, treatment planning, patient monitoring, and healthcare efficiency. AI's role in modern medicine spans disease detection, personalized care, drug discovery, predictive analytics, telemedicine, and wearable health technologies. Leveraging machine learning and deep learning, AI can analyze complex data sets, including electronic health records, medical imaging, and genomic profiles, to identify patterns, predict disease progression, and recommend optimized treatment strategies. AI also has the potential to promote equity by enabling cost-effective, resource-efficient solutions in low-resource and remote settings, such as mobile diagnostics, wearable biosensors, and lightweight algorithms. Successful deployment requires addressing critical challenges, including data privacy, algorithmic bias, model interpretability, regulatory oversight, and maintaining human clinical oversight. Emphasizing scalable, ethical, and evidence-driven implementation, key strategies include clinician training in AI literacy, adoption of resource efficient tools, global collaboration, and robust regulatory frameworks to ensure transparency, safety, and accountability. By complementing rather than replacing healthcare professionals, AI can reduce errors, optimize resources, improve patient outcomes, and expand access to quality care. This review emphasizes the responsible integration of AI as a powerful catalyst for innovation, sustainability, and equity in healthcare delivery worldwide.",
+  "year": 2025,
+  "venue": "European journal of medical research",
+  "authors": [
+   "Yosri A. Fahim",
+   "Ibrahim W. Hasani",
+   "Samer Kabba",
+   "Waleed Mahmoud Ragab"
+  ],
+  "citations": 223,
+  "source": "openalex",
+  "source_id": "W4414413410",
+  "doi": "10.1186/s40001-025-03196-w",
+  "arxiv_id": null,
+  "paper_url": "https://eurjmedres.biomedcentral.com/counter/pdf/10.1186/s40001-025-03196-w",
+  "published_iso": "2025-09-23",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Federated Learning in Smart Healthcare: A Comprehensive Review on Privacy, Security, and Predictive Analytics with IoT Integration",
+  "title_norm": "federated learning in smart healthcare a comprehensive review on privacy securit",
+  "abstract": "Federated learning (FL) is revolutionizing healthcare by enabling collaborative machine learning across institutions while preserving patient privacy and meeting regulatory standards. This review delves into FL's applications within smart health systems, particularly its integration with IoT devices, wearables, and remote monitoring, which empower real-time, decentralized data processing for predictive analytics and personalized care. It addresses key challenges, including security risks like adversarial attacks, data poisoning, and model inversion. Additionally, it covers issues related to data heterogeneity, scalability, and system interoperability. Alongside these, the review highlights emerging privacy-preserving solutions, such as differential privacy and secure multiparty computation, as critical to overcoming FL's limitations. Successfully addressing these hurdles is essential for enhancing FL's efficiency, accuracy, and broader adoption in healthcare. Ultimately, FL offers transformative potential for secure, data-driven healthcare systems, promising improved patient outcomes, operational efficiency, and data sovereignty across the healthcare ecosystem.",
+  "year": 2024,
+  "venue": "Healthcare",
+  "authors": [
+   "Syed Raza Abbas",
+   "Zeeshan Abbas",
+   "Arifa Zahir",
+   "Seung Won Lee"
+  ],
+  "citations": 193,
+  "source": "openalex",
+  "source_id": "W4405701133",
+  "doi": "10.3390/healthcare12242587",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2227-9032/12/24/2587/pdf?version=1734869782",
+  "published_iso": "2024-12-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "AI-Driven Optimization of Blockchain Scalability, Security, and Privacy Protection",
+  "title_norm": "ai driven optimization of blockchain scalability security and privacy protection",
+  "abstract": "With the continuous development of technology, blockchain has been widely used in various fields by virtue of its decentralization, data integrity, traceability, and anonymity. However, blockchain still faces many challenges, such as scalability and security issues. Artificial intelligence, with its powerful data processing capability, pattern recognition ability, and adaptive optimization algorithms, can improve the transaction processing efficiency of blockchain, enhance the security mechanism, and optimize the privacy protection strategy, thus effectively alleviating the limitations of blockchain in terms of scalability and security. Most of the existing related reviews explore the application of AI in blockchain as a whole but lack in-depth classification and discussion on how AI can empower the core aspects of blockchain. This paper explores the application of artificial intelligence technologies in addressing core challenges of blockchain systems, specifically in terms of scalability, security, and privacy protection. Instead of claiming a deep theoretical integration, we focus on how AI methods, such as machine learning and deep learning, have been effectively adopted to optimize blockchain consensus algorithms, improve smart contract vulnerability detection, and enhance privacy-preserving mechanisms like federated learning and differential privacy. Through comprehensive classification and discussion, this paper provides a structured overview of the current research landscape and identifies potential directions for further technical collaboration between AI and blockchain technologies.",
+  "year": 2025,
+  "venue": "Algorithms",
+  "authors": [
+   "Fujiang Yuan",
+   "Zihao Zuo",
+   "Yang Jiang",
+   "Wenzhou Shu",
+   "Zhen Tian",
+   "Chenxi Ye"
+  ],
+  "citations": 36,
+  "source": "openalex",
+  "source_id": "W4410040324",
+  "doi": "10.3390/a18050263",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1999-4893/18/5/263/pdf?version=1746179288",
+  "published_iso": "2025-05-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Progress and opportunities of foundation models in bioinformatics",
+  "title_norm": "progress and opportunities of foundation models in bioinformatics",
+  "abstract": "Bioinformatics has undergone a paradigm shift in artificial intelligence (AI), particularly through foundation models (FMs), which address longstanding challenges in bioinformatics such as limited annotated data and data noise. These AI techniques have demonstrated remarkable efficacy across various downstream validation tasks, effectively representing diverse biological entities and heralding a new era in computational biology. The primary goal of this survey is to conduct a general investigation and summary of FMs in bioinformatics, tracing their evolutionary trajectory, current research landscape, and methodological frameworks. Our primary focus is on elucidating the application of FMs to specific biological problems, offering insights to guide the research community in choosing appropriate FMs for tasks like sequence analysis, structure prediction, and function annotation. Each section delves into the intricacies of the targeted challenges, contrasting the architectures and advancements of FMs with conventional methods and showcasing their utility across different biological domains. Further, this review scrutinizes the hurdles and constraints encountered by FMs in biology, including issues of data noise, model interpretability, and potential biases. This analysis provides a theoretical groundwork for understanding the circumstances under which certain FMs may exhibit suboptimal performance. Lastly, we outline prospective pathways and methodologies for the future development of FMs in biological research, facilitating ongoing innovation in the field. This comprehensive examination not only serves as an academic reference but also as a roadmap for forthcoming explorations and applications of FMs in biology.",
+  "year": 2024,
+  "venue": "Briefings in Bioinformatics",
+  "authors": [
+   "Qing Li",
+   "Zhihang Hu",
+   "Yixuan Wang",
+   "Lei Li",
+   "Yimin Fan",
+   "Irwin King"
+  ],
+  "citations": 58,
+  "source": "openalex",
+  "source_id": "W4403789768",
+  "doi": "10.1093/bib/bbae548",
+  "arxiv_id": null,
+  "paper_url": "https://academic.oup.com/bib/article-pdf/25/6/bbae548/60105244/bbae548.pdf",
+  "published_iso": "2024-09-23",
+  "oa_field": "Biochemistry, Genetics and Molecular Biology",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Federated Learning for Medical Image Analysis: Privacy-Preserving Paradigms and Clinical Challenges",
+  "title_norm": "federated learning for medical image analysis privacy preserving paradigms and c",
+  "abstract": "Federated Learning (FL) has emerged as a transformative paradigm in medical image analysis, addressing the critical challenges of data scarcity and patient privacy. By enabling collaborative model training across decentralized datasets without requiring data sharing, FL aligns with stringent privacy regulations like HIPAA and GDPR. However, existing surveys on FL for medical image analysis often focus narrowly on aspects like privacy and security or fail to categorize methods within a clear taxonomy. Our survey bridges these gaps by systematically organizing FL methodologies for medical image analysis around three core pillars: training, architecture, and unlearning. We emphasize the unique demands of the medical domain, such as handling heterogeneous imaging modalities and annotations. Unlike prior works, our survey strikes a balance between technical rigor and clinical practicality, covering approaches not only for privacy and security but also for accuracy and efficiency. By synthesizing insights from various studies, we provide a comprehensive roadmap to guide researchers and practitioners in leveraging FL's potential to advance AI-driven healthcare.",
+  "year": 2025,
+  "venue": "Transactions on Artificial Intelligence",
+  "authors": [
+   "Juntao Hu",
+   "Zhengjie Yang",
+   "Peng Wang",
+   "Guanyi Zhao",
+   "Hong Huang",
+   "Zhimin Zong"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4413291117",
+  "doi": "10.53941/tai.2025.100010",
+  "arxiv_id": null,
+  "paper_url": "https://media.sciltp.com/articles/2508001101/2508001101.pdf",
+  "published_iso": "2025-08-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Advances in Medical Image Segmentation: A Comprehensive Review of Traditional, Deep Learning and Hybrid Approaches",
+  "title_norm": "advances in medical image segmentation a comprehensive review of traditional dee",
+  "abstract": "Medical image segmentation plays a critical role in accurate diagnosis and treatment planning, enabling precise analysis across a wide range of clinical tasks. This review begins by offering a comprehensive overview of traditional segmentation techniques, including thresholding, edge-based methods, region-based approaches, clustering, and graph-based segmentation. While these methods are computationally efficient and interpretable, they often face significant challenges when applied to complex, noisy, or variable medical images. The central focus of this review is the transformative impact of deep learning on medical image segmentation. We delve into prominent deep learning architectures such as Convolutional Neural Networks (CNNs), Fully Convolutional Networks (FCNs), U-Net, Recurrent Neural Networks (RNNs), Adversarial Networks (GANs), and Autoencoders (AEs). Each architecture is analyzed in terms of its structural foundation and specific application to medical image segmentation, illustrating how these models have enhanced segmentation accuracy across various clinical contexts. Finally, the review examines the integration of deep learning with traditional segmentation methods, addressing the limitations of both approaches. These hybrid strategies offer improved segmentation performance, particularly in challenging scenarios involving weak edges, noise, or inconsistent intensities. By synthesizing recent advancements, this review provides a detailed resource for researchers and practitioners, offering valuable insights into the current landscape and future directions of medical image segmentation.",
+  "year": 2024,
+  "venue": "Bioengineering",
+  "authors": [
+   "Yan Xu",
+   "Rixiang Quan",
+   "Weiting Xu",
+   "Yi‐Wen Huang",
+   "Xiaolong Chen",
+   "Fengyuan Liu"
+  ],
+  "citations": 284,
+  "source": "openalex",
+  "source_id": "W4403456736",
+  "doi": "10.3390/bioengineering11101034",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2306-5354/11/10/1034/pdf?version=1729073909",
+  "published_iso": "2024-10-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "HFed-MIL: Patch Gradient-Based Attention Distillation Federated Learning for Heterogeneous Multi-Site Ovarian Cancer Whole-Slide Image Analysis",
+  "title_norm": "hfed mil patch gradient based attention distillation federated learning for hete",
+  "abstract": "Ovarian cancer remains a significant global health concern, and its diagnosis heavily relies on whole-slide images (WSIs). Due to their gigapixel spatial resolution, WSIs must be split into patches and are usually modeled via multi-instance learning (MIL). Although previous studies have achieved remarkable performance comparable to that of humans, in clinical practice WSIs are distributed across multiple hospitals with strict privacy restrictions, necessitating secure, efficient, and effective federated MIL. Moreover, heterogeneous data distributions across hospitals lead to model heterogeneity, requiring a framework flexible to both data and model variations. This paper introduces HFed-MIL, a heterogeneous federated MIL framework that leverages gradient-based attention distillation to tackle these challenges. Specifically, we extend the intuition of Grad-CAM to the patch level and propose Patch-CAM, which computes gradient-based attention scores for each patch embedding, enabling structural knowledge distillation without explicit attention modules while minimizing privacy leakage. Beyond conventional logit distillation, we designed a dual-level objective that enforces both class-level and structural-level consistency, preventing the vanishing effect of naive averaging and enhancing the discriminative power and interpretability of the global model. Importantly, Patch-CAM scores provide a balanced solution between privacy, efficiency, and heterogeneity: they contain sufficient information for effective distillation (with minimal membership inference risk, MIA AUC ≈ 0.6) while significantly reducing communication cost (0.32 MB per round), making HFed-MIL practical for real-world federated pathology. Extensive experiments on multiple cancer subtypes and cross-domain datasets (Camelyon16, BreakHis) demonstrate that HFed-MIL achieves state-of-the-art performance with enhanced robustness under heterogeneity conditions. Moreover, the global attention visualizations yield sharper and clinically meaningful heatmaps, offering pathologists transparent insights into model decisions. By jointly balancing privacy, efficiency, and interpretability, HFed-MIL improves the practicality and trustworthiness of deep learning for ovarian cancer WSI analysis, thereby increasing its clinical significance.",
+  "year": 2025,
+  "venue": "Electronics",
+  "authors": [
+   "Xiaoyang Zeng",
+   "Awais Ahmed",
+   "Muhammad Hanif Tunio"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4414114794",
+  "doi": "10.3390/electronics14183600",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4414114794",
+  "published_iso": "2025-09-10",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Adaptive anomaly detection for identifying attacks in cyber-physical systems: A systematic literature review",
+  "title_norm": "adaptive anomaly detection for identifying attacks in cyber physical systems a s",
+  "abstract": "Modern cyberattacks in cyber-physical systems (CPS) rapidly evolve and cannot be deterred effectively with most current methods, which focus on characterizing past threats. Adaptive anomaly detection (AAD) is among the most promising techniques to detect evolving cyberattacks, with an emphasis on fast data processing and model adaptation. AAD has been researched extensively; however, to the best of our knowledge, our work is the first systematic literature review (SLR) on current research in this field. We present a comprehensive SLR, gathering 397 relevant papers and systematically analyzing 65 of them (47 research and 18 survey papers) on AAD in CPS from 2013 to November 2023. We introduce a novel taxonomy considering attack types, CPS application, learning paradigm, data management, and algorithms. Our findings show that most studies addressed either model adaptation or data processing, but rarely both simultaneously. This indicates a research gap in fully adaptive solutions. We also categorize algorithms, datasets, and attack characteristics, and summarize strengths and weaknesses across the literature. Our review provides a structured and accessible reference for researchers and practitioners, offering insights into key trends and highlighting limitations in current approaches. Finally, we outline several future research directions, including the need for integrated real-time processing and adaptive learning, explainability, and uncertainty quantification in AAD for CPS.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Pablo Moriano",
+   "Steven C. Hespeler",
+   "Mingyan Li",
+   "Maria Mahbub"
+  ],
+  "citations": 37,
+  "source": "openalex",
+  "source_id": "W4404652934",
+  "doi": "10.1007/s10462-025-11292-w",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11292-w.pdf",
+  "published_iso": "2025-06-23",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Immune digital twins for complex human pathologies: applications, limitations, and challenges",
+  "title_norm": "immune digital twins for complex human pathologies applications limitations and ",
+  "abstract": "Digital twins represent a key technology for precision health. Medical digital twins consist of computational models that represent the health state of individual patients over time, enabling optimal therapeutics and forecasting patient prognosis. Many health conditions involve the immune system, so it is crucial to include its key features when designing medical digital twins. The immune response is complex and varies across diseases and patients, and its modelling requires the collective expertise of the clinical, immunology, and computational modelling communities. This review outlines the initial progress on immune digital twins and the various initiatives to facilitate communication between interdisciplinary communities. We also outline the crucial aspects of an immune digital twin design and the prerequisites for its implementation in the clinic. We propose some initial use cases that could serve as \"proof of concept\" regarding the utility of immune digital technology, focusing on diseases with a very different immune response across spatial and temporal scales (minutes, days, months, years). Lastly, we discuss the use of digital twins in drug discovery and point out emerging challenges that the scientific community needs to collectively overcome to make immune digital twins a reality.",
+  "year": 2024,
+  "venue": "npj Systems Biology and Applications",
+  "authors": [
+   "Anna Niarakis",
+   "Reinhard Laubenbacher",
+   "Gary An",
+   "Yaron Ilan",
+   "Jasmin Fisher",
+   "Åsmund Flobak"
+  ],
+  "citations": 83,
+  "source": "openalex",
+  "source_id": "W4404874089",
+  "doi": "10.1038/s41540-024-00450-5",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41540-024-00450-5.pdf",
+  "published_iso": "2024-11-30",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Lightweight self supervised learning framework for domain generalization in histopathology",
+  "title_norm": "lightweight self supervised learning framework for domain generalization in hist",
+  "abstract": "The emergence of large foundation models (FMs) in histopathology, trained on extensive image datasets using high-performance graphics processing unit (GPU) clusters, has demonstrated significant potential in advancing computational pathology. FMs have potential to overcome the domain gap between training and testing datasets, which creates more translation opportunities. However, the reliance on vast computational resources and large-scale data often limits accessibility and widespread adoption of FMs. To address this limitation, we present HistoLite, a lightweight self-supervised learning framework designed to enable domain-invariant representation learning in histopathology. HistoLite utilizes customizable auto-encoders within a self-supervised learning paradigm that learns generalized and transferable features in an efficient manner. We evaluated the proposed framework using breast Whole Slide Images (WSIs) and benchmarked performance with state-of-the-art FMs for domain generalization. A novel dataset was curated that is of the same tissue slides, scanned by two different scanning platforms, which allows for specific analysis of covariate shifts due to scanner bias. Aspects evaluated include the difference in embeddings across scanners using novel representation shift metrics, including a robustness index, and accuracy, which looks at performance on downstream tasks. The top performing models were UNI, Virchow2 and Prov-GigaPath, likely due to large model sizes and training datasets. In general, most FMs were found to be susceptible to scanner-bias, as shown by differences in embeddings and drop in performance on the held-out scanner. This has significant implications for real-world deployment of FMs in histopathology. HistoLite offered low representation shift in embeddings, the lowest performance drop on out-of-domain data with modest classification accuracy, indicating the smaller model may exhibit a tradeoff between accuracy and generalization.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Abubakr Shafique",
+   "Amanda Dy",
+   "Xiaoli Qin",
+   "Najd Alshamlan",
+   "Dimitrios Androutsos",
+   "Susan J. Done"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4415384710",
+  "doi": "10.1038/s41598-025-20411-0",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-20411-0.pdf",
+  "published_iso": "2025-10-21",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Federated Learning for IoT: A Survey of Techniques, Challenges, and Applications",
+  "title_norm": "federated learning for iot a survey of techniques challenges and applications",
+  "abstract": "Federated Learning (FL) has emerged as a pivotal approach for decentralized Machine Learning (ML), addressing the unique demands of the Internet of Things (IoT) environments where data privacy, bandwidth constraints, and device heterogeneity are paramount. This survey provides a comprehensive overview of FL, focusing on its integration with the IoT. We delve into the motivations behind adopting FL for IoT, the underlying techniques that facilitate this integration, the unique challenges posed by IoT environments, and the diverse range of applications where FL is making an impact. Finally, this submission also outlines future research directions and open issues, aiming to provide a detailed roadmap for advancing FL in IoT settings.",
+  "year": 2025,
+  "venue": "Journal of Sensor and Actuator Networks",
+  "authors": [
+   "Ηλίας Δρίτσας",
+   "Μαρία Τρίγκα"
+  ],
+  "citations": 130,
+  "source": "openalex",
+  "source_id": "W4406697365",
+  "doi": "10.3390/jsan14010009",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2224-2708/14/1/9/pdf?version=1737539048",
+  "published_iso": "2025-01-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "A Survey on Privacy and Security in Distributed Cloud Computing: Exploring Federated Learning and Beyond",
+  "title_norm": "a survey on privacy and security in distributed cloud computing exploring federa",
+  "abstract": "The increasing need to process large, high-dimensional datasets and the substantial computational power required have made the use of distributed cloud servers essential. These servers provide cost-effective solutions that make storage and computing accessible to ordinary users. However, they might face significant vulnerabilities, including data leakage, metadata spoofing, insecure programming interfaces, malicious insiders, and denial of service. To gain public trust in distributed computing, addressing concerns related to privacy and security while ensuring high performance and efficiency is crucial. Multiparty computation, differential privacy, trusted execution environments, and federated learning are the four major approaches developed to address these issues. This survey paper reviews and compares these four approaches based on a structured framework, by highlighting recent top-tier research papers published in prestigious journals and conferences. Particular attention is given to progress in federated learning, which trains a model across multiple devices without sharing the actual data, keeping data private and secure. The survey also highlights federated learning techniques, including secure federated learning, by detecting malicious updates and privacy-preserving federated learning via data encryption, data perturbation, and anonymization, as new paradigms for building responsible computing systems. Finally, the survey discusses future research directions for connecting academic innovations with real-world industrial applications.",
+  "year": 2025,
+  "venue": "IEEE Open Journal of the Communications Society",
+  "authors": [
+   "Ahmad Rahdari",
+   "Elham Keshavarz",
+   "Ehsan Nowroozi",
+   "Rahim Taheri",
+   "Mehrdad Hajizadeh",
+   "Mohammadreza Mohammadi"
+  ],
+  "citations": 28,
+  "source": "openalex",
+  "source_id": "W4409356896",
+  "doi": "10.1109/ojcoms.2025.3560034",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4409356896",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Large Language Models in Healthcare and Medical Applications: A Review",
+  "title_norm": "large language models in healthcare and medical applications a review",
+  "abstract": "This paper provides a systematic and in-depth examination of large language models (LLMs) in the healthcare domain, addressing their significant potential to transform medical practice through advanced natural language processing capabilities. Current implementations demonstrate LLMs' promising applications across clinical decision support, medical education, diagnostics, and patient care, while highlighting critical challenges in privacy, ethical deployment, and factual accuracy that require resolution for responsible integration into healthcare systems. This paper provides a comprehensive understanding of the background of healthcare LLMs, the evolution and architectural foundation, and the multimodal capabilities. Key methodological aspects-such as domain-specific data acquisition, large-scale pre-training, supervised fine-tuning, prompt engineering, and in-context learning-are explored in the context of healthcare use cases. The paper highlights the trends and categorizes prominent application areas in medicine. Additionally, it critically examines the prevailing technical and social challenges of healthcare LLMs, including issues of model bias, interpretability, ethics, governance, fairness, equity, data privacy, and regulatory compliance. The survey concludes with an outlook on emerging research directions and strategic recommendations for the development and deployment of healthcare LLMs.",
+  "year": 2025,
+  "venue": "Bioengineering",
+  "authors": [
+   "Subhankar Maity",
+   "Manob Jyoti Saikia"
+  ],
+  "citations": 193,
+  "source": "openalex",
+  "source_id": "W4411184968",
+  "doi": "10.3390/bioengineering12060631",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2306-5354/12/6/631/pdf?version=1749547513",
+  "published_iso": "2025-06-10",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "MedGemma 1.5 Technical Report",
+  "title_norm": "medgemma 1 5 technical report",
+  "abstract": "Artificial intelligence (AI) has significant potential in healthcare applications, but its training and deployment faces challenges due to healthcare's diverse data, complex tasks, and the need to preserve privacy. Foundation models that perform well on medical tasks and require less task-specific tuning data are critical to accelerate the development of healthcare AI applications. We introduce MedGemma, a collection of medical vision-language foundation models based on Gemma 3 4B and 27B. MedGemma demonstrates advanced medical understanding and reasoning on images and text, significantly exceeding the performance of similar-sized generative models and approaching the performance of task-specific models, while maintaining the general capabilities of the Gemma 3 base models. For out-of-distribution tasks, MedGemma achieves 2.6-10% improvement on medical multimodal question answering, 15.5-18.1% improvement on chest X-ray finding classification, and 10.8% improvement on agentic evaluations compared to the base models. Fine-tuning MedGemma further improves performance in subdomains, reducing errors in electronic health record information retrieval by 50% and reaching comparable performance to existing specialized state-of-the-art methods for pneumothorax classification and histopathology patch classification. We additionally introduce MedSigLIP, a medically-tuned vision encoder derived from SigLIP. MedSigLIP powers the visual understanding capabilities of MedGemma and as an encoder achieves comparable or better performance than specialized medical image encoders. Taken together, the MedGemma collection provides a strong foundation of medical image and text capabilities, with potential to significantly accelerate medical research and development of downstream applications. The MedGemma collection, including tutorials and model weights, can be found at https://goo.gle/medgemma.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Andrew Sellergren",
+   "Sahar Kazemzadeh",
+   "Tiam Jaroensri",
+   "Atilla P. Kiraly",
+   "Madeleine Traverse",
+   "Timo Kohlberger"
+  ],
+  "citations": 38,
+  "source": "openalex",
+  "source_id": "W4414687708",
+  "doi": "10.48550/arxiv.2507.05201",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2507.05201",
+  "published_iso": "2025-07-07",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Artificial intelligence and machine learning in cybersecurity: a deep dive into state-of-the-art techniques and future paradigms",
+  "title_norm": "artificial intelligence and machine learning in cybersecurity a deep dive into s",
+  "abstract": "Abstract The integration of artificial intelligence (AI) and machine learning (ML) into cybersecurity has driven a transformational shift, significantly enhancing the ability to detect, respond to, and mitigate complex cyber threats. Traditional defense mechanisms are increasingly inadequate against sophisticated attacks, necessitating the adoption of AI-driven security solutions. This review paper presents a novel, in-depth analysis of state-of-the-art AI and ML techniques applied to intrusion detection, malware classification, behavioral analysis, and threat intelligence. Unlike existing studies, this work not only synthesizes current advancements but also identifies key limitations and emerging research gaps in AI-powered cybersecurity. A key novelty of this paper lies in its comprehensive evaluation of adversarial defense mechanisms, addressing how AI models can be hardened against adversarial attacks and data manipulation techniques. Additionally, we explore the growing role of federated learning in collaborative threat intelligence, offering privacy-preserving security models that enhance real-time cyber defense across decentralized networks. Another major contribution is our discussion on the integration of AI with quantum computing for cryptographic resilience, as well as its convergence with IoT security, shaping the next generation of adaptive cybersecurity frameworks. Furthermore, this paper proposes a forward-looking roadmap for sustainable AI-driven cybersecurity, emphasizing the need for adaptive adversarial defense systems, federated learning for global threat mitigation, and AI-enhanced cyber resilience frameworks. By bridging the gap between current AI-driven security solutions and future paradigms, this work serves as a valuable resource for researchers, cybersecurity professionals, and policymakers aiming to develop intelligent, scalable, and resilient cybersecurity architectures. While AI and ML are reshaping modern cybersecurity, their effectiveness hinges on continuous innovation, adversarial robustness, and interdisciplinary collaboration to combat an ever-evolving threat landscape.",
+  "year": 2025,
+  "venue": "Knowledge and Information Systems",
+  "authors": [
+   "Nachaat Mohamed"
+  ],
+  "citations": 190,
+  "source": "openalex",
+  "source_id": "W4409974568",
+  "doi": "10.1007/s10115-025-02429-y",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10115-025-02429-y.pdf",
+  "published_iso": "2025-04-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Multimodal AI model for preoperative prediction of axillary lymph node metastasis in breast cancer using whole slide images",
+  "title_norm": "multimodal ai model for preoperative prediction of axillary lymph node metastasi",
+  "abstract": "In breast cancer management, predicting axillary lymph node (ALN) metastasis using whole-slide images (WSIs) of primary tumor biopsies is a challenging and underexplored task for pathologists. We developed METACANS, an multimodal artificial intelligence (AI) model that integrates WSIs with clinicopathological features to predict ALN metastasis. METACANS was trained on 1991 cases and externally validated across five cohorts with a total of 2166 cases. Across all validation cohorts, METACANS achieved an area under the curve (AUC) of 0.733 (95% CI, 0.711-0.755), with an overall negative predictive value of 0.846, sensitivity of 0.820, specificity of 0.504, and balanced accuracy of 0.662. Without additional annotations, METACANS identified pathological imaging patterns linked to metastatic status, such as micropapillary growth, infiltrative patterns, and necrosis. While its predictive performance may not yet support immediate clinical application, METACANS addresses the task of predicting ALN metastasis using WSIs and clinicopathological features, and demonstrates the feasibility of multimodal AI approaches for preoperative axillary staging in breast cancer.",
+  "year": 2025,
+  "venue": "npj Precision Oncology",
+  "authors": [
+   "Doohyun Park",
+   "Yong‐Moon Lee",
+   "Taejoon Eo",
+   "Hee Jung An",
+   "Haeyoun Kang",
+   "Eunhyang Park"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4410111755",
+  "doi": "10.1038/s41698-025-00914-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41698-025-00914-9.pdf",
+  "published_iso": "2025-05-06",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Fuzzy Logic Concepts, Developments and Implementation",
+  "title_norm": "fuzzy logic concepts developments and implementation",
+  "abstract": "Over the past few decades, the field of fuzzy logic has evolved significantly, leading to the development of diverse techniques and applications. Fuzzy logic has been successfully combined with other artificial intelligence techniques such as artificial neural networks, deep learning, robotics, and genetic algorithms, creating powerful tools for complex problem-solving applications. This article provides an informative description of some of the main concepts in the field of fuzzy logic. These include the types and roles of membership functions, fuzzy inference system (FIS), adaptive neuro-fuzzy inference system and fuzzy c-means clustering. The processes of fuzzification, defuzzification, implication, and determining fuzzy rules’ firing strengths are described. The article outlines some recent developments in the field of fuzzy logic, including its applications for decision support, industrial processes and control, data and telecommunication, and image and signal processing. Approaches to implementing fuzzy logic models are explained and, as an illustration, Matlab (version R2024b) is used to demonstrate implementation of a FIS. The prospects for future fuzzy logic developments are explored and example applications of hybrid fuzzy logic systems are provided. There remain extensive opportunities in further developing fuzzy logic-based techniques, including their further integration with various machine learning algorithms, and their adaptation into consumer products and industrial processes.",
+  "year": 2024,
+  "venue": "Information",
+  "authors": [
+   "Reza Saatchi"
+  ],
+  "citations": 71,
+  "source": "openalex",
+  "source_id": "W4403601431",
+  "doi": "10.3390/info15100656",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2078-2489/15/10/656/pdf?version=1729513086",
+  "published_iso": "2024-10-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Interleukin-15-armoured GPC3 CAR T cells for patients with solid cancers",
+  "title_norm": "interleukin 15 armoured gpc3 car t cells for patients with solid cancers",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Nature",
+  "authors": [
+   "David Steffin",
+   "Nisha Ghatwai",
+   "Antonino Montalbano",
+   "Purva Rathi",
+   "Amy N. Courtney",
+   "Azlann Arnett"
+  ],
+  "citations": 237,
+  "source": "openalex",
+  "source_id": "W4404754574",
+  "doi": "10.1038/s41586-024-08261-8",
+  "arxiv_id": null,
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12704925/pdf/nihms-2122299.pdf",
+  "published_iso": "2024-11-27",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "A clinical benchmark of public self-supervised pathology foundation models",
+  "title_norm": "a clinical benchmark of public self supervised pathology foundation models",
+  "abstract": "The use of self-supervised learning to train pathology foundation models has increased substantially in the past few years. Notably, several models trained on large quantities of clinical data have been made publicly available in recent months. This will significantly enhance scientific research in computational pathology and help bridge the gap between research and clinical deployment. With the increase in availability of public foundation models of different sizes, trained using different algorithms on different datasets, it becomes important to establish a benchmark to compare the performance of such models on a variety of clinically relevant tasks spanning multiple organs and diseases. In this work, we present a collection of pathology datasets comprising clinical slides associated with clinically relevant endpoints including cancer diagnoses and a variety of biomarkers generated during standard hospital operation from three medical centers. We leverage these datasets to systematically assess the performance of public pathology foundation models and provide insights into best practices for training foundation models and selecting appropriate pretrained models. To enable the community to evaluate their models on our clinical datasets, we make available an automated benchmarking pipeline for external use.",
+  "year": 2025,
+  "venue": "Nature Communications",
+  "authors": [
+   "Gabriele Campanella",
+   "Shengjia Chen",
+   "Manbir Singh",
+   "Ruchika Verma",
+   "Silke Muehlstedt",
+   "Jennifer Zeng"
+  ],
+  "citations": 98,
+  "source": "openalex",
+  "source_id": "W4409488923",
+  "doi": "10.1038/s41467-025-58796-1",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41467-025-58796-1.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Multistain Pretraining for Slide Representation Learning in Pathology",
+  "title_norm": "multistain pretraining for slide representation learning in pathology",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Guillaume Jaume",
+   "Anurag Vaidya",
+   "Andrew Zhang",
+   "Andrew H. Song",
+   "Richard J. Chen",
+   "Sharifa Sahai"
+  ],
+  "citations": 24,
+  "source": "openalex",
+  "source_id": "W4403726636",
+  "doi": "10.1007/978-3-031-73414-4_2",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403726636",
+  "published_iso": "2024-10-24",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Re-identification from histopathology images",
+  "title_norm": "re identification from histopathology images",
+  "abstract": "scores of up to 80.1% and 77.19% on the LSCC and LUAD datasets, respectively, and with 77.09% on our meningioma dataset. Based on our findings, we formulated a risk assessment scheme to estimate the risk to the patient's privacy prior to publication.",
+  "year": 2024,
+  "venue": "Medical Image Analysis",
+  "authors": [
+   "Jonathan Ganz",
+   "Jonas Ammeling",
+   "Samir Jabari",
+   "Katharina Breininger",
+   "Marc Aubreville"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4402621536",
+  "doi": "10.1016/j.media.2024.103335",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4402621536",
+  "published_iso": "2024-09-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "AutoEncoder-Based Feature Transformation with Multiple Foundation Models in Computational Pathology",
+  "title_norm": "autoencoder based feature transformation with multiple foundation models in comp",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Woojin Chung",
+   "Yujun Park",
+   "Yonnho Nam"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4403048067",
+  "doi": "10.1007/978-3-031-73471-7_5",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403048067",
+  "published_iso": "2024-09-28",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Multi-granular inter-frame relation exploration and global residual embedding for video-based person re-identification",
+  "title_norm": "multi granular inter frame relation exploration and global residual embedding fo",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Signal Processing Image Communication",
+  "authors": [
+   "Zhiqin Zhu",
+   "Sixin Chen",
+   "Guanqiu Qi",
+   "Huafeng Li",
+   "Xinbo Gao"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4404878767",
+  "doi": "10.1016/j.image.2024.117240",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4404878767",
+  "published_iso": "2024-11-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Enhancing Automated De-identification of Pathology Text Notes Using Pre-trained Language Models",
+  "title_norm": "enhancing automated de identification of pathology text notes using pre trained ",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Communications in computer and information science",
+  "authors": [
+   "Yong-Zhen Huang",
+   "T.-C. Peng",
+   "Haiguan Lin",
+   "Eugene Sy",
+   "Yung‐Chun Chang"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4406816084",
+  "doi": "10.1007/978-981-97-7966-6_2",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406816084",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ }
+]

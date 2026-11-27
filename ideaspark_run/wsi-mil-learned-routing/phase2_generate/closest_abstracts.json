@@ -1,0 +1,89 @@
+[
+  {
+    "title": "MoEMambaMIL: Structure-Aware Selective State Space Modeling for Whole-Slide Image Analysis",
+    "title_norm": "moemambamil structure aware selective state space modeling for whole slide image",
+    "abstract": "Whole-slide image (WSI) analysis is challenging due to the gigapixel scale of slides and their inherent hierarchical multi-resolution structure. Existing multiple instance learning (MIL) approaches often model WSIs as unordered collections of patches, which limits their ability to capture structured dependencies between global tissue organization and local cellular patterns. Although recent State Space Models (SSMs) enable efficient modeling of long sequences, how to structure WSI tokens to fully exploit their spatial hierarchy remains an open problem.We propose MoEMambaMIL, a structure-aware SSM framework for WSI analysis that integrates region-nested selective scanning with mixture-of-experts (MoE) modeling. Leveraging multi-resolution preprocessing, MoEMambaMIL organizes patch tokens into region-aware sequences that preserve spatial containment across resolutions. On top of this structured sequence, we decouple resolution-aware encoding and region-adaptive contextual modeling via a combination of static, resolution-specific experts and dynamic sparse experts with learned routing. This design enables efficient long-sequence modeling while promoting expert specialization across heterogeneous diagnostic patterns. Experiments demonstrate that MoEMambaMIL achieves the best performance across 9 downstream tasks.",
+    "tldr": "MoEMambaMIL is proposed, a structure-aware SSM framework for WSI analysis that integrates region-nested selective scanning with mixture-of-experts (MoE) modeling and organizes patch tokens into region-aware sequences that preserve spatial containment across resolutions.",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Dongqing Xie",
+      "Yonghuang Wu"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "8c42b0c0a74b6ba9df27c7ceb14be4d289512066",
+    "paper_id": "dblp:journals/corr/abs-2603-06378",
+    "doi": "10.48550/arXiv.2603.06378",
+    "arxiv_id": "2603.06378",
+    "dblp_key": "journals/corr/abs-2603-06378",
+    "paper_url": "https://www.semanticscholar.org/paper/8c42b0c0a74b6ba9df27c7ceb14be4d289512066",
+    "published_iso": "2026-03-06",
+    "retrieved_via": "host_recall",
+    "host_why": "Recent (2026-03) Mamba MIL that injects MoE-style routing into SSM dynamics — the closest existing realization of learned routing in the candidate's exact Mamba-MIL setting.",
+    "relevance": "core"
+  },
+  {
+    "title": "Cluster-Level Sparse Multi-Instance Learning for Whole-Slide Images",
+    "title_norm": "cluster level sparse multi instance learning for whole slide images",
+    "abstract": "Multi-Instance Learning (MIL) is pivotal for analyzing complex, weakly labeled datasets, such as whole-slide images (WSIs) in computational pathology, where bags comprise unordered collections of instances with sparse diagnostic relevance. Traditional MIL approaches, including early statistical methods and recent attention-based frameworks, struggle with instance redundancy and lack explicit mechanisms for discarding non-informative instances, limiting their robustness and interpretability. We propose Cluster-level Sparse MIL (csMIL), a novel framework that integrates global-local instance clustering, within-cluster attention, and cluster-level sparsity induction to address these challenges. Our csMIL first performs global clustering across all bags to establish $K$ cluster centers, followed by local clustering within each bag to assign cluster labels. Attention scores are computed within each cluster, and sparse regularization is applied to cluster weights, enabling the selective retention of diagnostically relevant clusters while discarding irrelevant ones. This approach enhances robustness to noisy instances, improves interpretability by identifying critical regions, and reduces computational complexity. Theoretical analysis demonstrates that csMIL requires $O(s log K)$ bags to recover $s$ relevant clusters, aligning with compressed sensing principles. Empirically, csMIL achieves state-of-the-art performance on two public histopathology benchmarks (CAMELYON16, TCGA-NSCLC).",
+    "tldr": "This work proposes Cluster-level Sparse MIL (csMIL), a novel framework that integrates global-local instance clustering, within-cluster attention, and cluster-level sparsity induction to address challenges of multi-Instance Learning.",
+    "year": 2025,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yuedi Zhang",
+      "Zhixiang Xia",
+      "Guosheng Yin",
+      "Bin Liu"
+    ],
+    "citations": 1,
+    "source": "semanticscholar",
+    "source_id": "a486f9a628415cf668ae8206de1d838a673d8ab1",
+    "paper_id": "dblp:journals/corr/abs-2509-11034",
+    "doi": "10.48550/arXiv.2509.11034",
+    "arxiv_id": "2509.11034",
+    "dblp_key": "journals/corr/abs-2509-11034",
+    "paper_url": "https://www.semanticscholar.org/paper/a486f9a628415cf668ae8206de1d838a673d8ab1",
+    "published_iso": "2025-09-14",
+    "retrieved_via": "host_recall",
+    "host_why": "Recent (2025-09) sparse group/cluster-level selection MIL — directly on the group-selection axis the learned router targets.",
+    "relevance": "core"
+  },
+  {
+    "title": "AEM: Attention Entropy Maximization for Multiple Instance Learning Based Whole Slide Image Classification",
+    "title_norm": "aem attention entropy maximization for multiple instance learning based whole sl",
+    "abstract": "Multiple Instance Learning (MIL) effectively analyzes whole slide images but faces overfitting due to attention over-concentration. While existing solutions rely on complex architectural modifications or additional processing steps, we introduce Attention Entropy Maximization (AEM), a simple yet effective regularization technique. Our investigation reveals the positive correlation between attention entropy and model performance. Building on this insight, we integrate AEM regularization into the MIL framework to penalize excessive attention concentration. To address sensitivity to the AEM weight parameter, we implement Cosine Weight Annealing, reducing parameter dependency. Extensive evaluations demonstrate AEM's superior performance across diverse feature extractors, MIL frameworks, attention mechanisms, and augmentation techniques. Here is our anonymous code: https://github.com/dazhangyu123/AEM.",
+    "tldr": "This investigation reveals the positive correlation between attention entropy and model performance and integrates AEM regularization into the MIL framework to penalize excessive attention concentration and addresses sensitivity to the AEM weight parameter.",
+    "year": 2024,
+    "venue": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Yunlong Zhang",
+      "Honglin Li",
+      "Yunxuan Sun",
+      "Zhongyi Shui",
+      "Jingxiong Li",
+      "Chenglu Zhu"
+    ],
+    "citations": 14,
+    "source": "semanticscholar",
+    "source_id": "3158fc7f68b3b22545d90f87b6350c450e11026c",
+    "paper_id": "dblp:conf/miccai/ZhangLSSLZY25",
+    "doi": "10.1007/978-3-032-04981-0_5",
+    "arxiv_id": "2406.15303",
+    "dblp_key": "conf/miccai/ZhangLSSLZY25",
+    "paper_url": "https://www.semanticscholar.org/paper/3158fc7f68b3b22545d90f87b6350c450e11026c",
+    "published_iso": "2024-06-17",
+    "retrieved_via": "host_recall",
+    "host_why": "Explicitly treats attention entropy as the object to maximize in MIL — the strongest prior art on the entropy-vs-importance assumption the user's anti-alignment finding attacks.",
+    "relevance": "adjacent"
+  }
+]

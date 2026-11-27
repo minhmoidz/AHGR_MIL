@@ -1,0 +1,1571 @@
+{
+  "title": "Jointly-Optimized Differentiable Group Selection for Hierarchical Mamba MIL",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "<TODO[method_name]: short handle for the proposed method, e.g. 'Persistent Baseline GRPO (PB-GRPO)'>",
+  "hook": "A group's marginal importance is not a property of the group but of the joint surviving set: the user's entropy router is anti-aligned with true group importance (rho=-0.257) and a separately-trained surrogate fails (rho~0.079), yet an oracle that removes groups jointly recovers +0.025 AUROC. We show this headroom is reachable by making group selection end-to-end differentiable through the survivor-conditioned CSS aggregation itself, so the selection signal is read from the joint surviving-set configuration rather than from isolated per-group content statistics.",
+  "abstract_draft": "<TODO[abstract_draft]: 150-250 words. Order: problem → bottleneck (cite ≥ 1 Phase 0 paper) → contribution (one sentence) → falsification prediction → expected outcome.>",
+  "motivation": {
+    "problem_framing": "<TODO[motivation.problem_framing]: 2-3 paragraphs framing the user's problem. Reference the bottleneck_statement from Phase 1 and the closest_adjacent papers. NOT a category label.>",
+    "why_now": "<TODO[motivation.why_now]: one paragraph on what makes this gap timely. Cite the most recent Phase 0 papers (within last 4-12 months) that get close but stop short.>",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+        "venue_year": "arXiv 2026-05",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[0].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[0].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[0].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[1].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[1].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[1].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2608.14719v1",
+        "venue_year": "arXiv 2026-08",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[2].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[2].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[2].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      }
+    ],
+    "what_changes_when_gap_closes": "<TODO[motivation.what_changes_when_gap_closes]: 2-3 sentences naming downstream consequences. NOT \"better numbers\" — name the specific capability or theoretical statement that becomes available>"
+  },
+  "core_claim": "<TODO[core_claim]: one sentence; should mirror the candidate's hook stripped to its load-bearing assertion>",
+  "sub_claims": "<TODO[sub_claims]: list of {id, statement, supports_which_aspect}; 2-4 entries>",
+  "key_equations": "<TODO[key_equations]: optional 3-6 equations; each {id, linked_step_id, latex, description, description_zh}. Emit [] (literal empty list) for a pure-prose candidate.>",
+  "method_flow": {
+    "high_level_pipeline": "<TODO[method_flow.high_level_pipeline]: 3-5 sentences narrating the method end-to-end as a story: input → key transformation → output>",
+    "steps": "<TODO[method_flow.steps]: derive from candidate.core_mechanism_steps; emit a list where each entry is {step_id, title, what_changes, why_this_step, linked_component, linked_falsification, input, output}. Each step_id MUST be S1, S2, ... in reading order. linked_component ∈ {theory, engineering, both}; linked_falsification ∈ {metric_specification, mechanism_distinguisher, both}.>",
+    "design_reasoning_echo": "<TODO[method_flow.design_reasoning_echo]: one paragraph echoing or condensing candidate.core_mechanism_reasoning>"
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "The minimal experiment runs on the user's GMMamba setup (5-fold, slide-level, single RTX 4090): train with the differentiable joint selection operator (Fast LapSum top-k over leave-soft-out marginals, k=3) and on the same folds train (i) a per-unit differentiable top-k over isolated content stats and (ii) the AHGR entropy router, comparing slide-level AUROC. If the candidate works, the within-slide Spearman rho between router score and oracle LOO-marginal flips from the user-measured anti-aligned rho=-0.257 (entropy) and near-zero rho~0.079 (surrogate) to strongly positive, and slide-level AUROC at k=3 rises above the user-measured random-k level (0.9266) toward the user-measured oracle LOO upper bound (0.9432). The load-bearing variable is the leave-soft-out marginal score s_g(pi): the single quantity whose joint-dependence carries the mechanism claim. Negative control: randomize s_g within each slide (permute the scores) and re-run — the predicted effect is that downstream slide-level AUROC falls back toward the random-k/per-unit region (measured 0.9266 / surrogate-retrain 0.871), i.e. the control's predicted effect is the downstream task metric, not the score's own alignment (anti-tautology guard: 'intervene on X -> X becomes 0' only tests a definition). Oracle-replace positive control: feed the oracle LOO marginals as s_g (full-observation oracle) — it must bound the headroom near the measured 0.9432, converting the falsifier into a constructive identification of the recoverable gap.",
+  "compute_budget": "~5-9 GPU-days on the user's single RTX 4090 (24GB-class): 5-fold GMMamba re-training with the joint selection operator (0.8-1.5 GPU-day per fold), plus the one-time oracle audit and control runs (~1 GPU-day); no paid-API dollars. Calibration: method on a small benchmark, 5-40 GPU-days -> comfortable, comfortably inside the user's ~2-week window.",
+  "almost_prior_paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "almost_prior_venue_year": "arXiv 2026-05",
+  "what_step_was_missed": "GCE-MIL couples the selector to a fixed submodular noisy-OR coverage prior over frozen anchors and never reads the selection signal from the true learned aggregation conditioned on the surviving set; the missing step is defining the score as the differentiable leave-soft-out marginal of the survivor-conditioned aggregation and letting the task gradient flow from the loss through the selection into the aggregation — the property that makes selection joint and jointly-optimized rather than prior-fixed.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "feasible",
+      "rationale": "GPU line ≈ 9 vs 150 GPU-day (6%) → feasible. Overall (worse line) → feasible."
+    },
+    "data": {
+      "verdict": "<TODO[feasibility_validation.data.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.data.rationale]: one sentence: required data sources accessible; if any closed/private, name a public substitute>"
+    },
+    "theoretical": {
+      "verdict": "<TODO[feasibility_validation.theoretical.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no theoretical contribution)>",
+      "rationale": "<TODO[feasibility_validation.theoretical.rationale]: one sentence; if tight, name the missing prerequisite>"
+    },
+    "engineering": {
+      "verdict": "<TODO[feasibility_validation.engineering.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no engineering contribution)>",
+      "rationale": "<TODO[feasibility_validation.engineering.rationale]: one sentence; if tight, name the binding implementation cost>"
+    },
+    "falsification": {
+      "verdict": "<TODO[feasibility_validation.falsification.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.falsification.rationale]: one sentence: the falsification_prediction experiment is concrete enough to run with available tooling>"
+    },
+    "overall": "<TODO[feasibility_validation.overall]: feasible | tight | infeasible>"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+      "venue_year": "arXiv 2026-05",
+      "delta": "GCE-MIL couples a trainable continuous selector to a FIXED submodular noisy-OR coverage utility over frozen semantic anchors (recovery by marginal-guided repair), so the interaction defining evidence value is a frozen prior; we derive the selection signal as the leave-soft-out marginal of the survivor-conditioned CSS aggregation itself, so the interaction is the learned classifier's own re-normalization and the selection is jointly optimized via gradient flow through the aggregation."
+    },
+    {
+      "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+      "venue_year": "arXiv 2026-06",
+      "delta": "Learnable Token Sparsification makes Soft Top-K differentiable (VP noise gate + denoiser) but its Scorer scores each token INDEPENDENTLY, so no cross-unit interaction enters the score; we make the score a function of the joint surviving set (each group's marginal under re-normalization over the current survivors) at GROUP level in a hierarchical Mamba MIL, which is exactly the regime where the CSS re-normalization makes jointness load-bearing."
+    },
+    {
+      "paper_id": "arxiv:2608.14719v1",
+      "venue_year": "arXiv 2026-08",
+      "delta": "DeCo-MIL computes group-level counterfactual marginal contributions by replacing a morphology anchor with a matched normal prototype using a frozen judge, so the counterfactual signal is offline and frozen; we compute the marginal ONLINE inside the differentiable forward graph (leave-soft-out, gradient flows through the selection into the aggregation), so the selection co-adapts with the classifier instead of being fixed by a frozen counterfactual judge."
+    },
+    {
+      "paper_id": "semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+      "venue_year": "",
+      "delta": "HFS proposes a holistic query-aware set-quality objective that makes selection a differentiable function of the joint frame configuration, but the score is conditioned on an SLM query vector in the video domain and the jointness is encoded as a generic separately-parameterized set-level differentiable objective; we derive the selection signal as the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation itself (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share), so the jointness is a structural property of the aggregation's re-normalization over survivors at group level in hierarchical Mamba MIL rather than a separately parameterized set-quality objective."
+    },
+    {
+      "paper_id": "semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75",
+      "venue_year": "",
+      "delta": "Stepwise Token Selection conditions each selection decision on previously selected tokens, creating a sequential survivor-dependence analogous to our group-level survivor-conditioning, but the conditioning is autoregressive (each decision sees the selected set so far) and operates at token level in a transformer requiring sequential forward passes; we compute the marginal in closed form from the survivor-conditioned CSS aggregation in one forward pass (no sequential decisions, no separate per-group forwards), and the conditioning is at group level in the hierarchical Mamba MIL regime where the CSS re-normalization makes jointness load-bearing."
+    },
+    {
+      "paper_id": "semanticscholar:747098e079efd3a40426ea170968c0b52ed66837",
+      "venue_year": "",
+      "delta": "GroupFS discovers and selects groups jointly via a learnable group assignment and differentiable selection, but the jointness is in the discovery-clustering step (which groups emerge) rather than in the selection mechanism itself, which scores each group from its isolated content statistics; we make the selection score itself a function of the joint surviving set by deriving it from the survivor-conditioned CSS aggregation, so the group interaction is encoded in the marginal via the closed-form leave-soft-out identity rather than only in the upstream grouping."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d (collision_hits). HFS: Holistic Query-Aware Frame Selection explicitly argues that 'key frame selection is essentially a set-level optimization problem: the quality of the selected subset depends on the interactions among frames, rather than the score of any single frame' and then ships an end-to-end trainable, task-adaptive framework with an explicit differentiable set-quality objective — i.e., it already demonstrates, in the video domain, exactly the candidate's two headline claims: per-unit scoring is insufficient, and the selection must be a differentiable function of the joint configuration jointly optimized with the downstream task. The candidate's jointness + joint-optimization claim is therefore subsumed at the generic level; what remains standing is only the specific score construction — the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share) — and its deployment at group level in hierarchical Mamba MIL. Same-family reinforcement comes from Stepwise Token Selection (semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75, which conditions each selection decision on previously selected units — a survivor-conditioning analogue), GroupFS (semanticscholar:747098e079efd3a40426ea170968c0b52ed66837, group-level joint discovery + selection), and the alias channel (Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection, arxiv:2210.11033v1, 2022; PrunePert perturbed top-k pruning), confirming that 'differentiable subset selection' is a mature lineage — a reviewer who knows HFS will not find the jointness hook surprising and will ask what the survivor-conditioned CSS score adds beyond a set-level differentiable objective.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[0].response]: 2-3 sentences: explain where in the candidate (which field) the defense is anchored; reference the Phase 3.2 verdict_rationale when relevant>",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): The retrieved pool covered the differentiable-subset-selection lineage (neural submodular, perturbed top-k, greedy submodular family) but did not surface the older amortized per-instance feature-selection family, nor differentiable marginal-contribution (leave-one-out / Shapley-value-style) attribution used as a selector. Before investing, run a scoop-check on: 'amortized instance-wise differentiable feature/variable selection jointly optimized with a classifier (L2X/INVASE lineage, per-instance gating)' and 'differentiable leave-one-out / marginal-contribution scoring as a learned subset selector' — two vocabulary families the candidate's leave-soft-out score could be described as. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[1].response]: 1-2 sentences: state what a scoop-check on the named family must establish for the candidate's delta to survive (do NOT claim the check already passed)>",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 1 (C22 (Relax Discrete Search to Continuous)): Single-run results on toy-scale benchmarks let reviewers dismiss genuine gains as unverified — multi-seed, at-scale validation is the price of entry at a top venue.; Failing to position against the closest amortization, transfer, and compression neighbors leaves the practical advantage unproven, which is fatal even when the core idea is novel.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[2].response]: 2-3 sentences: anchor the defense in a specific candidate field>",
+      "fields_changed_to_address": [
+        "differentiation_from_lit"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 41,
+    "pattern_distribution": [
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 12,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 7,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 7,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 6,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 5,
+        "share": 0.12,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 4,
+        "share": 0.1,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 4,
+        "share": 0.1,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 3,
+        "share": 0.07,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 2,
+        "share": 0.05,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 1,
+        "share": 0.02,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C22 (Relax Discrete Search to Continuous)",
+        "saturation_in_domain": "mid_frequency"
+      }
+    ],
+    "position_note": "<TODO[domain_landscape.position_note]: one sentence describing how the candidate's chosen patterns sit relative to the area's pattern usage; descriptive, not prescriptive>"
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 52,
+      "n_phase0_on_topic": 42,
+      "n_phase0_outside_taxonomy": 10,
+      "n_phase3_collision": 170
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "openalex:W4404427871",
+            "title": "A moment-based pooling approach in convolutional neural networks for breast cancer histopathology image classification",
+            "venue_year": "Neural Computing and Applications 2024",
+            "bottleneck_targeted": "Pooling operators in CNNs for histopathology classification"
+          },
+          {
+            "paper_id": "openalex:W4406887898",
+            "title": "Km-Unet Kan Mamba Unet for Medical Image Segmentation",
+            "venue_year": "SSRN Electronic Journal 2025",
+            "bottleneck_targeted": "Medical image segmentation efficiency/quality"
+          },
+          {
+            "paper_id": "openalex:W4406497480",
+            "title": "D-Net: Dynamic Large Kernel with Dynamic Feature Fusion for Volumetric Medical Image Segmentation",
+            "venue_year": "SSRN Electronic Journal 2025",
+            "bottleneck_targeted": "Volumetric medical image segmentation"
+          },
+          {
+            "paper_id": "openalex:W4406321370",
+            "title": "Focus Your Attention: Multiple Instance Learning With Attention Modification for Whole Slide Pathological Image Classification",
+            "venue_year": "IEEE Transactions on Circuits and Systems for Video Technology 2025",
+            "bottleneck_targeted": "Weak supervision + imbalanced instance distribution cause inaccurate attention localization"
+          },
+          {
+            "paper_id": "openalex:W7104031300",
+            "title": "SSR-Mam2MIL: Spatial sequence reordering Mamba2 based multiple instance learning for computational pathology",
+            "venue_year": "Biomedical Signal Processing and Control 2025",
+            "bottleneck_targeted": "Long-sequence MIL aggregation in computational pathology"
+          },
+          {
+            "paper_id": "arxiv:2603.15774v1",
+            "title": "Domain Adaptation Without the Compute Burden for Efficient Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Pre-trained extractors lack task-specificity; in-domain pre-training is computationally expensive"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "pattern_name": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:e1c4c02e22b2bb21cfe100667c3969a05e5fa6fe",
+            "title": "How Effective Can Dropout Be in Multiple Instance Learning ?",
+            "venue_year": "International Conference on Machine Learning 2025",
+            "bottleneck_targeted": "Two-stage MIL suffers noisy backbone features + weak supervision; standard dropout unexplored"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "pattern_name": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.12100v1",
+            "title": "PC-MIL: Decoupling Feature Resolution from Supervision Scale in Whole-Slide Learning",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Slide-level MIL underconstrained; supervision scale mismatches clinical mm-scale reasoning"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, controlled_diagnostic_design, relax_discrete_search_to_continuous",
+        "pattern_name": "assumption_audit_and_pivot, controlled_diagnostic_design, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+            "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "Attention-as-evidence assumption conflates classification with evidence selection; continuous attention scores disagree with discrete subsets at inference"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, relax_discrete_search_to_continuous",
+        "pattern_name": "assumption_audit_and_pivot, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.20044v1",
+            "title": "End-to-end Early Classification of Time Series in Non-Stationary Environments",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "ECTS assumes stationarity and separable classification/triggering designs; poor drift adaptation"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "pattern_name": "controlled_diagnostic_design, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.15970v1",
+            "title": "BagShift: Measuring How Patch Selection Changes the Evidence Seen by Whole-Slide MIL",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Patch count specifies computation, not evidence; deployment selectors alter evidence seen by fixed MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "pattern_name": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.09953v1",
+            "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Slide-level labels hide annotator disagreement; non-expert difficulty varies per slide"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.22066v1",
+            "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Exhaustive foundation-model inference on every tile is wasteful; attention concentrates on few regions"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.26809v1",
+            "title": "Dictionary-based Pathology Mining with Hard-instance-assisted Classifier Debiasing for Genetic Biomarker Prediction from WSIs",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Pathology-aware representation hard to build; many biomarker-irrelevant instances cause overfit"
+          },
+          {
+            "paper_id": "arxiv:2606.15554v2",
+            "title": "RaLMPH: Reliability-aware Learning for Multi-Pathologist Harmonization in Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Single gold-label assumption conflicts with inter-pathologist variability; global reliability estimates ill-suited to MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "pattern_name": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.14719v1",
+            "title": "DeCo-MIL: Debiased Counterfactual Reasoning for Long-Tailed Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Nested dual long-tail (inter-slide + intra-slide) biases MIL toward head classes"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, decompose_and_delegate, structural_prior_encoding",
+        "pattern_name": "heterogeneous_decomposition, decompose_and_delegate, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.07298v1",
+            "title": "Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Unconstrained softmax routing collapses MoE to near-single-pathway; imbalanced expert utilization"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.11607v1",
+            "title": "Topology-Aware Query Selection for Surgical Instrument Instance Segmentation",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Foreground masks may form incorrect instance sets; final selection is relational, variable-cardinality"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, relax_discrete_search_to_continuous",
+        "pattern_name": "reframe_as_solvable_object, relax_discrete_search_to_continuous",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.07433v2",
+            "title": "Data Agent: Learning to Select Data via End-to-End Dynamic Optimization",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Data selection relies on handcrafted/static importance metrics; hard to scale across paradigms"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, structural_prior_encoding",
+        "pattern_name": "reframe_as_solvable_object, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.31100v1",
+            "title": "TaxoMIL: Taxonomy-Constrained Learning for Hierarchical Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Flat classification contradicts hierarchical coarse-to-fine clinical reasoning; VLM text generation hallucinates taxonomy"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "pattern_name": "Relax Discrete Search to Continuous",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a70ce7dde563051a11893e4a5f96a773e5ba297e",
+            "title": "Learning tree-based models with gradient descent",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Decision tree learning is combinatorial/non-differentiable; greedy CART gives locally optimal suboptimal structures"
+          },
+          {
+            "paper_id": "openalex:W4415311629",
+            "title": "One-Shot Neural Architecture Search with Network Similarity Directed Initialization for Pathological Image Classification",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Direct application of CV models to pathology neglects domain traits; one-shot NAS instability"
+          },
+          {
+            "paper_id": "arxiv:2608.06912v1",
+            "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Hard top-k blocks gradients; existing soft relaxations costly at million scale or break exact k mass"
+          },
+          {
+            "paper_id": "arxiv:2608.16689v1",
+            "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Instance-wise feature selection suffers information leakage and non-differentiability"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, architectural_operator_substitution",
+        "pattern_name": "relax_discrete_search_to_continuous, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47",
+            "title": "Differentiable Fast Top-K Selection for Large-Scale Recommendation",
+            "venue_year": "arXiv 2025-10",
+            "bottleneck_targeted": "Top-K operator non-differentiable; differentiable sorting-based relaxations introduce gradient conflicts and O(n log n) cost"
+          },
+          {
+            "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+            "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Excessive visual tokens in gigapixel WSIs; spatial downsampling/heuristic pruning discards scattered diagnostic evidence"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, assumption_audit_and_pivot",
+        "pattern_name": "relax_discrete_search_to_continuous, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.06676v1",
+            "title": "LKV: End-to-End Learning of Head-wise Budgets and Token Selection for LLM KV Cache Eviction",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "KV cache compression limited by heuristics for budgeting and selection"
+          }
+        ]
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous, decompose_and_delegate",
+        "pattern_name": "relax_discrete_search_to_continuous, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:6c1096e0a179076dc1317bfb4506a277b30c5ef0",
+            "title": "TSPO: Temporal Sampling Policy Optimization for Long-form Video Language Understanding",
+            "venue_year": "AAAI Conference on Artificial Intelligence 2025",
+            "bottleneck_targeted": "Sparse frame sampling for Video-MLLMs is unsupervised and non-differentiable"
+          },
+          {
+            "paper_id": "arxiv:2606.31413v2",
+            "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Soft weighted composition of frozen LoRA experts changes unit-scale additive updates; soft mixtures concentrate mass on one expert"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "openalex:W4412722182",
+            "title": "Using Variational Autoencoders for Out of Distribution Detection in Histological Multiple Instance Learning",
+            "venue_year": "IEEE Access 2025",
+            "bottleneck_targeted": "MIL deployment requires detecting unseen tissues/artifacts (OOD)"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, decompose_and_delegate",
+        "pattern_name": "self_supervised_signal_engineering, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.06864v1",
+            "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "High-resolution patch extraction/encoding is costly; low-mag global cues missed"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "openalex:W4403780638",
+            "title": "SAM-MIL: A Spatial Contextual Aware Multiple Instance Learning Approach for Whole Slide Image Classification",
+            "venue_year": "arXiv 2024-10",
+            "bottleneck_targeted": "MIL aggregates independent local patches, losing global spatial context; class imbalance"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, architectural_operator_substitution",
+        "pattern_name": "structural_prior_encoding, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.14757v1",
+            "title": "KHiM-Mamba: Injecting Pathology Knowledge into Mamba via Hidden-State Modulation for Whole Slide Image Analysis",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "Vision-driven SSM state misallocates updates over long WSI trajectories; dilutes diagnostic cues"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, targeted_self_supervised_objective",
+        "pattern_name": "structural_prior_encoding, targeted_self_supervised_objective",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.20386v1",
+            "title": "Jigsaw Regularization in Whole-Slide Image Classification",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "MIL treats patches as exchangeable, discarding spatial/topological structure"
+          }
+        ]
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective, self_supervised_signal_engineering",
+        "pattern_name": "targeted_self_supervised_objective, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4406880716",
+            "title": "Efficient Self-Supervised Grading of Prostate Cancer Pathology",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "ISUP grading needs patch-level Gleason features from slide-level labels; stain variability"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "openalex:W4405887088",
+            "title": "Aligning knowledge concepts to whole slide images for precise histopathology image analysis",
+            "venue_year": "npj Digital Medicine 2024",
+            "bottleneck_targeted": "MIL learns only from training data, ignoring human expert histopathologic knowledge concepts"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, adapt_via_conditioning",
+        "pattern_name": "unify_into_shared_representation, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "openalex:W4403795263",
+            "title": "Interpretable Vision-Language Survival Analysis with Ordinal Inductive Bias for Computational Pathology",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "Survival analysis from WSIs limited by coarse patient-level labels, scarce data, standard MIL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, heterogeneous_decomposition",
+        "pattern_name": "unify_into_shared_representation, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "openalex:W4414360603",
+            "title": "Multimodal Cancer Survival Analysis via Hypergraph Learning with Cross-Modality Rebalance",
+            "venue_year": "arXiv 2025-09",
+            "bottleneck_targeted": "MIL aggregation loses contextual/hierarchical detail; pathology-genomics modality imbalance"
+          },
+          {
+            "paper_id": "openalex:W4413280192",
+            "title": "A survival prediction network based on multi-scale hypergraph enhancement and cross-modal refinement",
+            "venue_year": "Journal of King Saud University - Computer and Information Sciences 2025",
+            "bottleneck_targeted": "Joint modeling of pathology + multi-omics with modality conflicts and redundancy"
+          },
+          {
+            "paper_id": "openalex:W7106783149",
+            "title": "Together, Then Apart: Balancing Alignment and Distinctiveness for Multimodal Survival Analysis",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Strong cross-modal alignment removes modality-specific evidence critical for survival"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, self_supervised_signal_engineering",
+        "pattern_name": "unify_into_shared_representation, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W7131732013",
+            "title": "Mixed Magnification Aggregation for Generalizable Region-Level Representations in Computational Pathology",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "Foundation models trained only at 20x miss multi-resolution features; 224px crops yield huge tile counts"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, structural_prior_encoding",
+        "pattern_name": "unify_into_shared_representation, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416045943",
+            "title": "Few-Shot Learning from Gigapixel Images via Hierarchical Vision-Language Alignment and Modeling",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "Few-shot VLM-MIL lacks cross-scale intra-modality modeling and per-scale V-T alignment"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "semanticscholar:d4f70b270c70ce0288afe9f09380c6db0dc6e108",
+        "title": "Optimizing Field-of-View for Type-1 Retinopathy of Prematurity via Multiple Instance Learning",
+        "venue_year": "Translational Vision Science & Technology 2026",
+        "bottleneck_targeted": "Clinical screening time/cost for type-1 ROP; which FOV combinations work under MIL"
+      },
+      {
+        "paper_id": "openalex:W4404303192",
+        "title": "Lymph Node Metastasis Prediction From In Situ Lung Squamous Cell Carcinoma Histopathology Images Using Deep Learning",
+        "venue_year": "Laboratory Investigation 2024",
+        "bottleneck_targeted": "Clinical application: lymph node metastasis prediction from in-situ lung SCC histopathology"
+      },
+      {
+        "paper_id": "openalex:W7133190961",
+        "title": "Benchmarking multiple instance learning architectures from patches to pathology for prostate cancer detection and grading using attention-based weak supervision",
+        "venue_year": "Scientific Reports 2026",
+        "bottleneck_targeted": "Clinical usefulness limited by need for pixel-level annotations; need large-scale weakly supervised benchmark"
+      },
+      {
+        "paper_id": "openalex:W4406231113",
+        "title": "GRAPHITE: Graph-Based Interpretable Tissue Examination for Enhanced Explainability in Breast Cancer Histopathology",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "Black-box histopathology models limit clinical trust"
+      },
+      {
+        "paper_id": "openalex:W4410215777",
+        "title": "Harnessing the Power of Multiple-Instance Learning for Conversion Therapy Outcome Prediction from Pretreatment CT images of Patients with Gastric Cancer",
+        "venue_year": "Research Square 2025",
+        "bottleneck_targeted": "Clinical application: conversion therapy outcome prediction from pretreatment CT"
+      },
+      {
+        "paper_id": "openalex:W7134094489",
+        "title": "Adaptive Prototype-based Interpretable Grading of Prostate Cancer",
+        "venue_year": "arXiv (Cornell University) 2026",
+        "bottleneck_targeted": "Prostate grading deep models lack interpretability; coarse explanations do not justify regions"
+      },
+      {
+        "paper_id": "openalex:W7082158811",
+        "title": "A Spatially-Aware Multiple Instance Learning Framework for Digital Pathology",
+        "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2025",
+        "bottleneck_targeted": "Spatial awareness in MIL for digital pathology"
+      },
+      {
+        "paper_id": "openalex:W7125959140",
+        "title": "MoMIL: Multi-order enhanced multiple instance learning for computational pathology",
+        "venue_year": "Image and Vision Computing 2026",
+        "bottleneck_targeted": "Higher-order (multi-order) interactions in MIL for computational pathology"
+      },
+      {
+        "paper_id": "arxiv:2605.02614v1",
+        "title": "Validation of an AI-based end-to-end model for prostate pathology using long-term archived routine samples",
+        "venue_year": "arXiv 2026-05",
+        "bottleneck_targeted": "Generalization of AI grading across long-term archival sample-preparation variation"
+      },
+      {
+        "paper_id": "arxiv:2608.14759v1",
+        "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+        "venue_year": "arXiv 2026-08",
+        "bottleneck_targeted": "Instance selection modules require additional training to prune redundant patches"
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "semanticscholar:4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+        "title": "A novel bridge crack detection framework based on a differentiable Canny-guided Dynamic Edge Gating U-Net",
+        "venue_year": "International Journal of Structural Stability and Dynamics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0f17bbb3fc55576a1511faae29d70e894c308fe7",
+        "title": "Byzantine-Resilient Federated Learning via QUBO-Based Client Selection on Quantum Annealers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:fd36b69bccc89e70a11bb5cbba27b93c5fb3a1ea",
+        "title": "Learning to Curate Context: Jointly Optimizing Retrieval and Prediction for Multimodal Social Media Popularity",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:233a8cae466f6f43532bdf470ddb0bc45d75c537",
+        "title": "PrepRet: Automated Data Preparation Pipeline Selection for Neural Retrieval",
+        "venue_year": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1af9ad51b4e6d11314dbcdfff5fcb269eb6da411",
+        "title": "GLOBE: Trajectory-Aligned Gradient Matching with Structured SparseOptimization for Coreset Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:271b74872aa2c28d97dbfae5c59dcc3635109bfb",
+        "title": "An Enhanced Cooperative Population-Based Iterated Greedy Algorithm for the Distributed Heterogeneous Flowshop Group Scheduling Problem",
+        "venue_year": "Cybersecurity and Cyberforensics Conference 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bd818f38c347102d053eaf04923549c15178e318",
+        "title": "A recommender system-based decision support model for sustainable supplier selection in manufacturing",
+        "venue_year": "Modern Innovations Systems and Technologies 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ef050809d2d340f47b4bd3e72c775bd1d1302199",
+        "title": "B-GRTO: Bootstrapped Group Relative Tool Optimization for Referring Segmentation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+        "title": "HFS: Holistic Query-Aware Frame Selection for Efficient Video Understanding",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "semanticscholar:054c07f0c20929497c4b7e8edc0169cc563cc268",
+        "title": "Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dynamics",
+        "venue_year": "International Conference on Machine Learning 2025"
+      },
+      {
+        "paper_id": "arxiv:2512.24757v2",
+        "title": "Generalization Capability of Deep Learning for Predicting Drag Reduction in Pulsating Turbulent Pipe Flow with Arbitrary Acceleration and Deceleration",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4417111448",
+        "title": "Prediction and Uncertainty Quantification of Flow Rate Through Rectangular Top-Hinged Gate Using Hybrid Gradient Boosting Models",
+        "venue_year": "Water 2025"
+      },
+      {
+        "paper_id": "openalex:W4415977612",
+        "title": "Revisiting the Evolution of Lactase Persistence: Insights from South Asian Genomes",
+        "venue_year": "bioRxiv (Cold Spring Harbor Laboratory) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:4446a3ec92905f4da97aacd228bed5955c2a60c1",
+        "title": "An Effective Framework for Optimized Group Selection under Uncertainty: Identification and Modeling of Effective Edge Dominating Sets in Fermatean Fuzzy Graphs",
+        "venue_year": "2025 International Conference on Information, Implementation, and Innovation in Technology (I2ITCON) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:747098e079efd3a40426ea170968c0b52ed66837",
+        "title": "Unsupervised Feature Selection Through Group Discovery",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:84f99cbc55d5f8e48025b2fb4c36fcc9d9b4434f",
+        "title": "High-risk pregnancy prediction using Taguchi-optimized machine learning methods and TOPSIS-based model selection",
+        "venue_year": "Scientific Reports 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8173a9eb5f3415a7f1eb472118b8a8aabab22f63",
+        "title": "Optimized Architectures for Kolmogorov-Arnold Networks",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:b9e9b90f21314d4b5e636d950fbc5174640f8ed3",
+        "title": "Differentiable architecture search for adversarially robust quantum computer vision",
+        "venue_year": "Quantum Machine Intelligence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b3fba21e64bae28031a3ce5dfeeb40accd396e88",
+        "title": "Semantic Information Assignment and Relay Selection for Green Cooperative RSMA Networks",
+        "venue_year": "IEEE Internet of Things Journal 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d62266eab4266bb64e6ecb3e3e6c46a8fc780186",
+        "title": "Adaptive Band Selection for Hyperspectral Classification with Spatially Disjoint Evaluation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0516c8d1e08ee6f953cc8a9bace26b242f4212ce",
+        "title": "Instancewise Feature Selection for UAV Classification Based on Radar Micro-Doppler Signatures",
+        "venue_year": "IEEE Sensors Journal 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7a13edf6cef6e91a4ab6887164929dc9c868b85c",
+        "title": "Ballet in Sky: Online Satellite Downlink with Joint ISL Balancing and GS Selection under Uncertainty",
+        "venue_year": "Annual IEEE Communications Society Conference on Sensor, Mesh and Ad Hoc Communications and Networks 2026"
+      },
+      {
+        "paper_id": "semanticscholar:205b6f568deb270ba89300547404a71a28675187",
+        "title": "Adaptive Group-Based Counterfactual Explanations for Time-Series Rehabilitation Data",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:f4fb3deef99c9ac94671e025089018a0aaa540ff",
+        "title": "Joint AP Selection and Power Allocation for Unicast–Multicast Cell-Free Massive MIMO",
+        "venue_year": "IEEE Internet of Things Journal 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75",
+        "title": "Stepwise Token Selection for Efficient Multimodal Large Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:00049984b41e0c0d122884e2077c1d807dc5f20a",
+        "title": "Fisher-Information-Based Cooperative Sensor Node Pre-Selection for UWB-Aided GNSS-Denied UAV Swarm Localization Under Heterogeneous Ranging Noise",
+        "venue_year": "Italian National Conference on Sensors 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.16689v1",
+        "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.11114v1",
+        "title": "Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7125826324",
+        "title": "Global Recognition of Traumatic Brain Injury as a Chronic and Notifiable Condition: A Post-WHA78 Advocacy Commentary",
+        "venue_year": "Brain Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W4414633578",
+        "title": "Machine-Learned Renormalization-Group-Improved Gauge Actions and Classically Perfect Gradient Flows",
+        "venue_year": "Physical Review Letters 2025"
+      },
+      {
+        "paper_id": "openalex:W4416337223",
+        "title": "Assessment of the Impact of k-ε and k-ω Turbulence Models on the Compatibility of CFD Simulations with PIV Measurements for Flow Through a Measuring Orifice",
+        "venue_year": "Applied Sciences 2025"
+      },
+      {
+        "paper_id": "openalex:W7122529321",
+        "title": "Explainable attrition risk scoring for managerial retention decisions in human resource analytics",
+        "venue_year": "Frontiers in Big Data 2026"
+      },
+      {
+        "paper_id": "openalex:W7137836479",
+        "title": "TSPO: Temporal Sampling Policy Optimization for Long-form Video Language Understanding",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2026"
+      },
+      {
+        "paper_id": "openalex:W7123929340",
+        "title": "Drilling Rate Prediction Based on Bayesian Optimization LSTM Algorithm with Fusion Feature Selection",
+        "venue_year": "Processes 2026"
+      },
+      {
+        "paper_id": "openalex:W7152996831",
+        "title": "Mixed-Effects XGBoost with Group-Aware Permutation Importance and Cross-Validation for Multilevel Cross-Classified Continuous Outcomes",
+        "venue_year": "Psychometrika 2026"
+      },
+      {
+        "paper_id": "openalex:W7139956584",
+        "title": "Normative age-related structural brain deviations underlying psychopathology, cognitive impairment and neurological soft signs in schizophrenia spectrum disorders",
+        "venue_year": "Translational Psychiatry 2026"
+      },
+      {
+        "paper_id": "openalex:W4415158358",
+        "title": "GFT: Gradient Focal Transformer",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7126173547",
+        "title": "Optimizing feature selection in cancer microarray data using a heap-driven evolutionary framework for high-dimensional spaces",
+        "venue_year": "Scientific Reports 2026"
+      },
+      {
+        "paper_id": "openalex:W7124282657",
+        "title": "Comparison study of microfluidic sperm selection chips with density gradient centrifugation and upstream methods in sperm selection",
+        "venue_year": "African Journal of Reproductive Health 2026"
+      },
+      {
+        "paper_id": "openalex:W4417183354",
+        "title": "End-to-end large portfolio optimization for variance minimization with neural networks through covariance cleaning",
+        "venue_year": "The Journal of Finance and Data Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7134243652",
+        "title": "The population structure in the Baltic herring reflects natural selection and local adaptation",
+        "venue_year": "Proceedings of the National Academy of Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W7133656007",
+        "title": "Bioinspired Optimization for Feature Selection in Post-Compliance Risk Prediction",
+        "venue_year": "Biomimetics 2026"
+      },
+      {
+        "paper_id": "openalex:W4417156412",
+        "title": "Environmental gradients drive convergence in life history strategies among disparate but coevolved taxonomic groups",
+        "venue_year": "Ecology 2025"
+      },
+      {
+        "paper_id": "semanticscholar:6786b284d24bc0e0a3593ee14f6932c516c73f7c",
+        "title": "Sacred suffering and stigma: Cultural pathways to mental health in Ethiopia.",
+        "venue_year": "Explore 2025"
+      },
+      {
+        "paper_id": "semanticscholar:8e6a6c25e32a56a0efc34992d5f15c0e886c1e79",
+        "title": "Advanced bearing fault detection at varying rotational speeds using PSO-optimized SVM and CDET feature selection",
+        "venue_year": "Journal of engineering and applied sciences 2025"
+      },
+      {
+        "paper_id": "semanticscholar:57e37c4ba405073a1dc0f3f8bb6fcdcbca07c76b",
+        "title": "Experiences of fistula survivors, a case study of Bungoma, Kilifi and Kiambu Counties, Kenya",
+        "venue_year": "International Journal of Community Medicine and Public Health 2026"
+      },
+      {
+        "paper_id": "semanticscholar:434641245d4f60c907fd0e73897b5f212af96aa1",
+        "title": "A multicomponent behavior change intervention to promote walking in adults after traumatic brain injury: A Pilot Randomized Control Trial",
+        "venue_year": "medRxiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6341766ad22e4831880503e49d50fae4d969d9be",
+        "title": "An improved consistency-driven consensus model under interval-valued neutrosophic preference relations for drone transit station selection in group decision-making",
+        "venue_year": "Intelligent Data Analysis 2026"
+      },
+      {
+        "paper_id": "semanticscholar:dc107d2f6608eddc792dab4f390259e32e319491",
+        "title": "Climate and biological factors jointly shape microbial community structure in the Yarlung Zangbo River during the dry season.",
+        "venue_year": "Science of the Total Environment 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e01a760630ca3c7a2fd1b3a29a43052e5ed029b0",
+        "title": "Genome-wide selection signal analysis reveals the adaptability of Tibetan sheep to high altitudes",
+        "venue_year": "Frontiers in Veterinary Science 2025"
+      },
+      {
+        "paper_id": "semanticscholar:659c6ec067fa0ce78bdfbfdd5774ab5fe1aeb66f",
+        "title": "Feature Selection for Wind Power Forecasting Using Modified mRMR and Metadata-Based Pruning",
+        "venue_year": "International Youth Conference on Energy 2025"
+      },
+      {
+        "paper_id": "semanticscholar:02379e15ff6f4f7791cab81d164f9b8ea358ac6b",
+        "title": "Diversifying Differentiable Graph Retrieval with Topic-Adaptive Multi-Intent Learning",
+        "venue_year": "The Web Conference 2026"
+      },
+      {
+        "paper_id": "semanticscholar:96b373e28639af748b6c3838f53a31eb9ebb1c7e",
+        "title": "Attention-Guided Differentiable Channel Pruning for Efficient Deep Networks",
+        "venue_year": "Machine Learning and Knowledge Extraction 2025"
+      },
+      {
+        "paper_id": "semanticscholar:b82d931d5bdf876acb6447e40b5ccda2d5301125",
+        "title": "Node Selection and Path Optimization for Passive Target Localization via UAVs",
+        "venue_year": "Italian National Conference on Sensors 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3fa3f7c5e36c76a8197854a883f3f33ab61f4b54",
+        "title": "Deep Neural Network Parameter Selection via Dataset Similarity Under Meta-Learning Framework",
+        "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bdc906df0e969a85231c10fe4c6961142ddca87c",
+        "title": "Strategic Costs of Perceived Bias in Fair Selection",
+        "venue_year": "Neural Information Processing Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e638a4e06ec500054b661433b3dcb4e11e2d7d10",
+        "title": "Design and Implementation of Heterogeneous Route Selection Algorithm for Delay Minimization in VANET",
+        "venue_year": "International Journal of Communication Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:66824307c5ac52651214deefcba4bbad1759a9a2",
+        "title": "Auxiliary Gene Learning: Spatial Gene Expression Estimation by Auxiliary Gene Selection",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2025"
+      },
+      {
+        "paper_id": "semanticscholar:0f83ef4f23b0c0ca29fedf0f1bd6d5ea394c70bc",
+        "title": "LLM-Based Port Selection and Beamforming for Multiuser MISO With Fluid Antenna Systems",
+        "venue_year": "IEEE Transactions on Network Science and Engineering 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c741a5432777b3e7729cf89a823b56612494373b",
+        "title": "Shaping the Sound of the Zhuang Ethnic Group: Factors Influencing Maguhu Craftsmanship Improvement and Its Comparative Analysis with Erhu",
+        "venue_year": "International Journal of Sociologies and Anthropologies Science Reviews 2025"
+      },
+      {
+        "paper_id": "semanticscholar:cdc38c5310cec7f229c2667f25cc45fad882a5b8",
+        "title": "Hybrid Quantum-Classical Transformers for Port Selection and Beamforming in Multiuser Fluid Antenna Systems",
+        "venue_year": "IEEE Transactions on Cognitive Communications and Networking 2026"
+      },
+      {
+        "paper_id": "semanticscholar:22324b5c25f19acf1add9911bb2ecdae925316cb",
+        "title": "Adaptive Transmission Performance of Underwater Autoencoder Group Based on DNN Channel Estimation",
+        "venue_year": "Photonics 2025"
+      },
+      {
+        "paper_id": "semanticscholar:ee9d7f4633b5c6fc891555827c112aab28d0c127",
+        "title": "Unsupervised Multi-kernel Learning for Automated Algorithm Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:c8a6dbac83f8a80d1855433f615f1ae231a6b78f",
+        "title": "Role Differentiation in a Coupled Resource Ecology under Multi-Level Selection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:462f932b6070f94171df97acad86506ced8ff1fa",
+        "title": "Submodular Ground-Set Pruning: Monotone Tightness and a Non-Monotone Separation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.18754v3",
+        "title": "GIST: Greedy Independent Set Thresholding for Max-Min Diversification with Submodular Utility",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.07902v1",
+        "title": "Curvature Beyond Positivity: Greedy Guarantees for Arbitrary Submodular Functions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.24779v1",
+        "title": "Complement Submodular Information Measures for Balanced and Robust Data Selection",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2210.11033v1",
+        "title": "Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2301.00557v2",
+        "title": "Learning to Maximize Mutual Information for Dynamic Feature Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "openalex:W4307311582",
+        "title": "Greedy Modality Selection via Approximate Submodular Maximization",
+        "venue_year": "arXiv (Cornell University) 2022"
+      },
+      {
+        "paper_id": "semanticscholar:170423c1d7410d1fec9625f36b3f215d0a7fe943",
+        "title": "Differentiable learning of sparse lossless Fourier filters",
+        "venue_year": "AIP Advances 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e6df98313257cafaa5ae5c1e359706c17a4268ab",
+        "title": "Soft Tuy-Completeness for Robust Projection Selection in Cone-Beam CT",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:de2107d5f674e3e65cb619b74ab4526696fcc000",
+        "title": "Efficient Feature Selection Algorithm Based on Counterfactuals",
+        "venue_year": "2024 6th International Conference on Communications, Information System and Computer Engineering (CISCE) 2024"
+      },
+      {
+        "paper_id": "semanticscholar:360cd0837ebbad4a4b5d15d66491e97164207a38",
+        "title": "MILO: Model-Agnostic Subset Selection Framework for Efficient Model Training and Tuning",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "semanticscholar:f884b92a7fda37180cccf1f002e76728a84af947",
+        "title": "Which Directions Matter? Sparse Design for Affine Robust Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2311.18239v2",
+        "title": "A unified continuous greedy algorithm for $k$-submodular maximization under a down-monotone constraint",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2302.13221v4",
+        "title": "Beyond Discrete Selection: Continuous Embedding Space Optimization for Generative Feature Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2601.03493v1",
+        "title": "Submodular Evaluation Subset Selection in Automatic Prompt Optimization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.10930v3",
+        "title": "Submodular Information Selection for Hypothesis Testing with Misclassification Penalties",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "openalex:W4324393045",
+        "title": "Submodularity of optimal sensor placement for traffic networks",
+        "venue_year": "Transportation Research Part B Methodological 2023"
+      },
+      {
+        "paper_id": "openalex:W4381747981",
+        "title": "Greedy Sensor Selection: Leveraging Submodularity Based on Volume Ratio of Information Ellipsoid",
+        "venue_year": "IEEE Transactions on Signal Processing 2023"
+      },
+      {
+        "paper_id": "openalex:W4385767906",
+        "title": "Linear Query Approximation Algorithms for Non-monotone Submodular Maximization under Knapsack Constraint",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4306706453",
+        "title": "A Consistent and Differentiable Lp Canonical Calibration Error Estimator",
+        "venue_year": "arXiv (Cornell University) 2022"
+      },
+      {
+        "paper_id": "openalex:W4416429948",
+        "title": "Read Between the Tokens: Differentiable Text Pruning via Perturbed Top-k Selection",
+        "venue_year": "IEEE Transactions on Audio Speech and Language Processing 2025"
+      },
+      {
+        "paper_id": "openalex:W4401159050",
+        "title": "Revisiting matching pursuit: Beyond approximate submodularity",
+        "venue_year": "Signal Processing 2024"
+      },
+      {
+        "paper_id": "openalex:W4307574231",
+        "title": "Submodular maximization of concave utility functions composed with a set-union operator with applications to maximal covering location problems",
+        "venue_year": "Mathematical Programming 2022"
+      },
+      {
+        "paper_id": "openalex:W4393159547",
+        "title": "Combinatorial Stochastic-Greedy Bandit",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2024"
+      },
+      {
+        "paper_id": "openalex:W4406844638",
+        "title": "Play it Straight: An Intelligent Data Pruning Technique for Green-AI",
+        "venue_year": "Lecture notes in computer science 2025"
+      },
+      {
+        "paper_id": "semanticscholar:c7bcd906443ce6e664f502874d2b2e55b6bac2ba",
+        "title": "Three-Objective Integral R2 Subset Selection: NP-Hardness and Submodular Approximation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d63330762742b3dc39b20d59217a5ee1ab793016",
+        "title": "Enhancing Vector Quantization with Distributional Matching: A Theoretical and Empirical Study",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:ecd600573ea50b05332b1c518fccff94bcdee2c8",
+        "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:eefeb4015613d8f4e744bc3e61227653c80a7af1",
+        "title": "Robust Subset Selection by Greedy and Evolutionary Pareto Optimization",
+        "venue_year": "International Joint Conference on Artificial Intelligence 2022"
+      },
+      {
+        "paper_id": "semanticscholar:00280b001ab60ad3031d71d079ac9700be816904",
+        "title": "Layerwise Progressive Freezing Enables STE-Free Training of Deep Binary Neural Networks",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:650671c1c725c6d56b25be81e30f67bf0536d287",
+        "title": "Submodular Optimization with Applications to Decision and Control",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4df037c7c1332a3537317b3e20aa697d1771a1e5",
+        "title": "Wire Escalation And De-escalation Techniques in Antegrade and Retrograde Approaches to Chronic Total Occlusion Percutaneous Coronary Interventions",
+        "venue_year": "Interventional Cardiology 2024"
+      },
+      {
+        "paper_id": "semanticscholar:c66b25f452c171c49fb1e16c97c5ff71e78f7df8",
+        "title": "Robust Information Selection for Hypothesis Testing with Misclassification Penalties",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:3283738a53cbe4a726dd6c5ec78ce3da7e22f425",
+        "title": "Combinatorial Stochastic-Greedy Bandit",
+        "venue_year": "AAAI Conference on Artificial Intelligence 2023"
+      },
+      {
+        "paper_id": "semanticscholar:e9a5b2785daa049e090ab4eba6b20e6b3b23d59b",
+        "title": "sparsesurv: a Python package for fitting sparse survival models via knowledge distillation",
+        "venue_year": "Bioinform. 2024"
+      },
+      {
+        "paper_id": "semanticscholar:f242ff286a3dd94fdbc6785ea1ffb60a5a762e25",
+        "title": "Compacting Binary Neural Networks by Sparse Kernel Selection",
+        "venue_year": "Computer Vision and Pattern Recognition 2023"
+      },
+      {
+        "paper_id": "semanticscholar:709dc9bcf1112a8be5a10d22162ad9fa66c129b7",
+        "title": "Revisiting column subset selection through the lens of submodularity",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:e8609cc81b7513e2cec9e645688dd38a609b293b",
+        "title": "Top-$k$ Pareto Bandits: Hypervolume Regret for Multi-Objective Slate Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:84ebb5d879084673e6b81dee9cb50898bb11cf3c",
+        "title": "Coverage-Based Calibration for Post-Training Quantization via Weighted Set Cover over Outlier Channels",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:33a2c6b7dd01b7e5179bd2bcc8f70e7800cd8cdd",
+        "title": "Harnessing the n+1 dimensions of single‑cell omics data for the prediction and prevention of human diseases",
+        "venue_year": "Seminars in Immunopathology 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a54bf1e089548819b9009906dfa4b26fb07f4f34",
+        "title": "An Analysis of Discretization Methods for Communication Learning with Multi-Agent Reinforcement Learning",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "semanticscholar:64bbbc0d815d1c2fbfb67b3805422f30f7b397f2",
+        "title": "Scalable Link Recommendation for Influence Maximization",
+        "venue_year": "Knowledge Discovery and Data Mining 2025"
+      },
+      {
+        "paper_id": "semanticscholar:e3ae591c7d524d0005a07c62d3eeb2cefba6f884",
+        "title": "Directed Information γ-covering: An Information-Theoretic Framework for Context Engineering",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:d1c88733950427026f10028ecbc9d20eb7521bb2",
+        "title": "Revisiting Matching Pursuit: Beyond Approximate Submodularity",
+        "venue_year": "Signal Processing 2023"
+      },
+      {
+        "paper_id": "semanticscholar:c5931a0a47288e55717e55350ccb35c39093d9c2",
+        "title": "Usher: Utility-based Scheduling Algorithms for Polymorphic Applications",
+        "venue_year": "IEEE International Conference on Mobile Adhoc and Sensor Systems 2023"
+      },
+      {
+        "paper_id": "semanticscholar:af027f0c6609895aa236932c5bb02aaf6b23b9b6",
+        "title": "Information-theoretic coordinate subset and partition selection of multivariate Markov chains via submodular optimization",
+        "venue_year": "Journal of combinatorial optimization 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bcd2f2c45904515f0425d32ea59df9c226f97f97",
+        "title": "Bandit Guided Submodular Curriculum for Adaptive Subset Selection",
+        "venue_year": "Neural Information Processing Systems 2025"
+      },
+      {
+        "paper_id": "semanticscholar:22716ad016c905e15f26d705a8eed63ea5ed3830",
+        "title": "ENTROPY BASED GREEDY UNSUPERVISED FEATURE SELECTION METHOD USING ROUGH SET THEORY FOR CLASSIFICATION",
+        "venue_year": "ICTACT Journal on Soft Computing 2022"
+      },
+      {
+        "paper_id": "semanticscholar:aca2d2c1f829836dcd38837c7fbf2f3c73cfc338",
+        "title": "Localized Distributional Robustness in Submodular Multi-Task Subset Selection",
+        "venue_year": "IEEE Transactions on Signal Processing 2024"
+      },
+      {
+        "paper_id": "arxiv:2410.13331v2",
+        "title": "Improving Discrete Optimisation Via Decoupled Straight-Through Estimator",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.09746v2",
+        "title": "Sequential Feature Selection for Efficient Landslide Segmentation from Multi-Spectral Data",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.00651v1",
+        "title": "Exploring 3D Dataset Pruning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2405.05171v3",
+        "title": "Custom Gradient Estimators are Straight-Through Estimators in Disguise",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2404.03740v2",
+        "title": "Randomized Greedy Methods for Weak Submodular Sensor Selection with Robustness Considerations",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2602.16240v3",
+        "title": "Submodular Maximization under Supermodular Constraint: Greedy Guarantees",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2510.10693v1",
+        "title": "High-Dimensional Learning Dynamics of Quantized Models with Straight-Through Estimator",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2511.01592v2",
+        "title": "Defining Energy Indicators for Impact Identification on Aerospace Composites: A Structured Feature Selection Approach Guided by Domain Knowledge",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2608.20447v1",
+        "title": "Mutual information and sensitivity analysis for feature selection in customer targeting: a comparative study",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2307.00840v2",
+        "title": "Greedy Selection for Heterogeneous Sensors",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2505.18113v2",
+        "title": "Beyond Discreteness: Sample Complexity Analysis of Straight-Through Estimator for 1-bit Quantization",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2504.17356v3",
+        "title": "Comprehend, Divide, and Conquer: Feature Subspace Exploration via Multi-Agent Hierarchical Reinforcement Learning",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2508.11940v1",
+        "title": "Extending Straight-Through Estimation for Robust Neural Networks on Analog CIM Hardware",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2603.16001v1",
+        "title": "Mostly Text, Smart Visuals: Asymmetric Text-Visual Pruning for Large Vision-Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.25631v1",
+        "title": "Propensity Straight-Through Gradients for Discrete Stochastic Systems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2504.03890v1",
+        "title": "Handling the Selection Monad (Full Version)",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2603.25325v1",
+        "title": "How Pruning Reshapes Features: Sparse Autoencoder Analysis of Weight-Pruned Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2210.01941v2",
+        "title": "SIMPLE: A Gradient Estimator for $k$-Subset Sampling",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2302.11477v1",
+        "title": "An Interpretable Determinantal Choice Model for Subset Selection",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2608.06912v1",
+        "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2504.01690v2",
+        "title": "Token Pruning in Audio Transformers: Optimizing Performance and Decoding Patch Importance",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W4390105424",
+        "title": "Addressing Heterogeneity in Federated Learning with Client Selection via Submodular Optimization",
+        "venue_year": "ACM Transactions on Sensor Networks 2023"
+      },
+      {
+        "paper_id": "openalex:W4310885449",
+        "title": "Explainability as statistical inference",
+        "venue_year": "HAL (Le Centre pour la Communication Scientifique Directe) 2022"
+      },
+      {
+        "paper_id": "openalex:W7164182032",
+        "title": "Explaining Black-Box Language Models: Learning to Optimize Linguistically-Structured Word Subsets",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4408358411",
+        "title": "Greedy Selection for Heterogeneous Sensors",
+        "venue_year": "IEEE Transactions on Signal Processing 2025"
+      },
+      {
+        "paper_id": "openalex:W4315471905",
+        "title": "Approximate Submodularity of Maximizing Anticoordination in Network Games",
+        "venue_year": "2022 IEEE 61st Conference on Decision and Control (CDC) 2022"
+      },
+      {
+        "paper_id": "openalex:W4297380388",
+        "title": "Robust Adaptive Submodular Maximization",
+        "venue_year": "INFORMS journal on computing 2022"
+      },
+      {
+        "paper_id": "openalex:W4403662478",
+        "title": "Multilinear Extensions in Submodular Optimization for Optimal Sensor Scheduling in Nonlinear Networks",
+        "venue_year": "arXiv (Cornell University) 2024"
+      },
+      {
+        "paper_id": "openalex:W4402830534",
+        "title": "Leader Selection in Impulsive Multiagent Systems With Switching Topologies",
+        "venue_year": "IEEE Transactions on Cybernetics 2024"
+      },
+      {
+        "paper_id": "openalex:W4309795480",
+        "title": "DGRec: Graph Neural Network for Recommendation with Diversified Embedding Generation",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4378195107",
+        "title": "Measures and Optimization for Robustness and Vulnerability in Disconnected Networks",
+        "venue_year": "IEEE Transactions on Information Forensics and Security 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a19429e24017bab217644e79070b08bb097c535e",
+        "title": "Scalable variational inference for multinomial probit models under large choice sets and sample sizes",
+        "venue_year": "Statistics and computing 2025"
+      },
+      {
+        "paper_id": "semanticscholar:dc9aea5986b3a287f0c26c3954cda71be9e7193d",
+        "title": "First is Not Really Better Than Last: Evaluating Layer Choice and Aggregation Strategies in Language Model Data Influence Estimation",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:40dfc3410039c514747260d74da67435619b2edb",
+        "title": "Tü-CL at SIGMORPHON 2023: Straight-Through Gradient Estimation for Hard Attention",
+        "venue_year": "Special Interest Group on Computational Morphology and Phonology Workshop 2023"
+      },
+      {
+        "paper_id": "semanticscholar:a0380d13c5ede41f82ce36ff77ef946ece135f31",
+        "title": "QuZO: Quantized Zeroth-Order Fine-Tuning for Large Language Models",
+        "venue_year": "Conference on Empirical Methods in Natural Language Processing 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5772531b6459887962aad4ce5167a81e65f9aa10",
+        "title": "Knowledge Dependency Estimation for Reliable Question Answering",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d1aa56ca64c106bd7e2fafe7b3d822d4362e8a76",
+        "title": "StableQAT: Stable Quantization-Aware Training at Ultra-Low Bitwidths",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6ecac4b1450de70ee41bc85477a9b7f478cd8e12",
+        "title": "Maximizing Rollout Informativeness under a Fixed Budget: A Submodular View of Tree Search for Tool-Use Agentic Reinforcement Learning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bd59d7e8975356e9a9579a39a051564c53ab900e",
+        "title": "Provably Efficient Personalized Multi-Objective Bandits with Proactive Conversational Queries",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c560a9422f85ffe41651eb01f28bf31be0da4bd1",
+        "title": "TriageRA-CCF: Source-Side Clinical Confidence and Coverage Signals for Adaptive Rank Budgeting in Medical LLMs",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1a46f47ee41e2bcfeb0147fb03dcecb208eff896",
+        "title": "Iterative image reconstruction algorithm analysis for optical CT radiochromic gel dosimetry",
+        "venue_year": "Biomedical engineering and physics express 2024"
+      },
+      {
+        "paper_id": "semanticscholar:b48ba961a059eaf36dc3747f5e41437924e0b6f7",
+        "title": "Quasar photometric redshifts beyond the spectroscopic coverage: Uncertainty models and redshift distributions in the Kilo-Degree Survey DR5",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:f5373da80c9c05eb367fc9c4fdc025629b930767",
+        "title": "A Principled Bayesian Framework for Training Binary and Spiking Neural Networks",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:99fcb2c9e1d6976cb67fee33a05653369a82f073",
+        "title": "Optimal Skill Selection for LLM Agents with Provable Bicriteria Guarantees",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:6dfae380ecadeac64815a9cb0fe7d1e14c4f7eb7",
+        "title": "A General Set-Based Framework for Cognitive State Estimation: Theory and Application to Conditionally Automated Driving",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:98b44d85a3d0afccbb1385ae68126ec35a36103f",
+        "title": "On Leader Selection for Strong Structural Controllability in Matrix-Weighted Networks",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:ed444939c864c4cffb7f4b375c2712ba7dd84c95",
+        "title": "Field-Level Inference of Primordial Non-Gaussianity with the Quijote Simulation Suite",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:eac57b6917ff0d954f233b46c3d53477f261262b",
+        "title": "Effect of the Period of the Fourier Series Approximation for Binarized Neural Network",
+        "venue_year": "Digital Signal Processing and Signal Processing Education Workshop 2022"
+      },
+      {
+        "paper_id": "semanticscholar:44feadba34955c0367907de54b3274b09a617b2a",
+        "title": "ResampleCraft: Modular Pipelines for Robust Learning on Skewed Data",
+        "venue_year": "International Journal of Intelligent Systems and Data Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bfe62714d3250da138f281dc39ecb7dc4dc5270e",
+        "title": "Multi-Strategy Based Information Spread Maximization in Social Networks",
+        "venue_year": "2025 IEEE 6th International Conference on Computer, Big Data, Artificial Intelligence (ICCBD+AI) 2025"
+      },
+      {
+        "paper_id": "semanticscholar:6a365aa8a8d1250eb515409e2b2a4a525683798f",
+        "title": "Structure-Aware Abstraction of Hierarchical Time Series",
+        "venue_year": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a47ccdaa8709edbdcd87dfe58c8096af9b8c3d4e",
+        "title": "Covering the Unseen: Information Demand Coverage Optimization for Retrieval-Augmented Generation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0bbaa942c2227594f4999b2f274ccaded17427f1",
+        "title": "Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics",
+        "venue_year": "Annual Conference on Genetic and Evolutionary Computation 2024"
+      },
+      {
+        "paper_id": "semanticscholar:91c7340228a060d4a18699c0bb67363becd5cf9f",
+        "title": "A Greedy Approximation for Minimum Cardinality Multiple Quasi-submodular Cover with Applications",
+        "venue_year": "INNO-PRESS: Journal of Emerging Applied AI 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5757ccec09f115f6ed466186ac3a0d8617d2e498",
+        "title": "Subcarrier Selection for WiFi CSI Sensing via Submodular Optimization",
+        "venue_year": "IEEE Conference on Decision and Control 2025"
+      },
+      {
+        "paper_id": "semanticscholar:129469faa5ae27363dfc35469383a4311a094af7",
+        "title": "AdaGReS:Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:858c20013e3f1ce6075ef56c22521bb3828bf8ec",
+        "title": "Efficient Greedy Decremental Hypervolume Subset Selection Using Space Partition Tree",
+        "venue_year": "IEEE Transactions on Evolutionary Computation 2025"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+How should privacy leakage be audited and benchmarked in weakly-supervised whole-slide-image MIL pipelines, where a frozen pathology foundation model produces patch features and only a lightweight aggregator is trained, so that private training of the aggregator is not where the leakage lives?

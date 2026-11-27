@@ -1,0 +1,153 @@
+{
+  "title_zh": "面向层级 Mamba WSI-MIL 的基于留一袋贡献的组选择",
+  "plain_motivation_en": "Pathology slides are enormous scanned tissue images, and whole-slide image (WSI) classification asks one question per slide: does this tissue show the disease? Because a slide is too large for a model to look at all at once, multiple instance learning (MIL) treats it as a \"bag\" of small image patches (\"instances\"); only the whole slide carries a label, so the model must decide which patches matter. In hierarchical Mamba-based MIL, patches are grouped into tissue groups and a Mamba layer scans the instances to produce the slide-level score. Some designs \"hard-select\" groups before the scan: a small scoring function keeps only a few groups and discards the rest, so discarded groups never reach the aggregator at all.\n\nThe current generation of these scoring functions computes each group's score from the model's own internal state — its attention, its gating weights, or its entropy. The problem is that a model can be uncertain about a group for two opposite reasons: the group contains nothing informative, or it holds decisive but contested evidence. A score derived from the model's uncertainty cannot tell those two apart, so decisive groups get discarded. The user's GMMamba baseline shows this sharply: its entropy-based group score is anti-aligned with true group importance (Spearman ρ≈-0.255; the correlation is negative on 69.6% of slides), its top-k selection by entropy is worse than random, and an oracle that picks groups by their true measured contribution recovers ≈+0.02 in area under the receiver operating characteristic curve (AUROC). The root cause is a measurement gap: none of these selectors ever defines what \"group importance\" means causally. The natural definition is the leave-one-out (LOO) marginal contribution δ_g = |l(x) − l(x_{−g})| — the absolute change in the slide-level score l(x) when group g's instances are removed. Related methods in the same family — AEM's entropy objective, MoEMambaMIL's utilization-balanced gating, Cluster-Level Sparse MIL's group lasso — all score groups from within-model statistics, so the anti-alignment is a property of the shared assumption (\"the model's weight equals the group's importance\"), not a bug of any single implementation.\n\nWhy now: within the past year the family moved to explicit learned routers (MoEMambaMIL; Region-Graph Optimal Transport routing for mixture-of-experts (MoE) WSI), and those routers confirm the failure mode — unconstrained learned routing collapses to near-single-pathway, and balancing expert usage is orthogonal to importance — without ever constructing a contribution-grounded label. Adjacent WSI work (Rényi attention-entropy patch pruning; BagShift) established that patch/group-selection statistics can be audited against their effect on the bag decision — exactly the audit the router is trained on. And the user's codebase makes the target measurable: frozen pre-extracted embeddings and a measured oracle ceiling (top-3 by LOO margins ≈ +0.02 AUROC) mean the labels are available at negligible extra compute, and the whole campaign fits on a single GPU.\n\nWhy previous work stopped: MoEMambaMIL never defined or computed a ground truth for group importance, and its utilization-balancing objective is structurally orthogonal to importance. AEM assumed — but never tested — that higher attention entropy correlates with better classification, a premise the ρ≈-0.255 measurement falsifies at the group level. Cluster-Level Sparse MIL grounds selection in a sparsity prior with a fixed number of clusters, which has no channel for a group's causal effect on the decision.\n\nWhat changes when the gap closes: the field gains a group selector whose discard decision is grounded in the group's measured effect on the slide decision, independent of the model's uncertainty — a defensible answer to \"why was this tissue discarded\". It also gains a reusable primitive — leave-one-out bag-logit margins as supervised routing labels — that contribution-routing and evidence-auditing work can adopt.",
+  "plain_motivation_zh": "全切片图像（whole-slide image, WSI）是扫描得到的大型病理切片，WSI 分类要对每张切片回答一个问题：这片组织是否含有该疾病。切片太大，模型无法一次性看完所有内容，因此多实例学习（multiple instance learning, MIL）把一张切片看作一个\"包\"（bag），包里有大量小图像块（实例, instance）；只有整张切片有标签，模型必须自行决定哪些图像块重要。在层级 Mamba 的多实例学习中，图像块先被划分成组织组（group），再由 Mamba 层扫描组内实例，得到整张切片的打分。有些设计在扫描之前就\"硬选择\"组：一个小的评分函数只保留少数几组、丢弃其余组，被丢弃的组完全不会进入聚合器。\n\n当前这类评分函数都是用模型自身的内部状态——注意力、门控权重、熵——来计算每个组的得分。问题在于，模型对一组感到\"不确定\"可能有两种相反的原因：这一组本身没有信息量，或者这一组含有决定性但争议很大的证据。凡是取自模型不确定性的分数都无法区分这两种情况，于是携带关键证据的组也可能被丢掉。用户给出的 GMMamba 基线正好暴露了这个毛病：它的基于熵的组得分与真实组重要性是反相关的（Spearman ρ≈-0.255，在 69.6% 的切片上为负），按熵做 top-k 选择还不如随机，而一个按真实贡献选择组的上界（oracle）能带来约 +0.02 的 AUROC（area under the receiver operating characteristic curve）提升。根本原因是测量上的缺失：这些选择器从来没有对\"组重要性\"给出因果定义。自然的定义是留一（leave-one-out, LOO）边际贡献 δ_g = |l(x) − l(x_{−g})|，即移除组 g 的实例后整张切片得分 l(x) 变化的绝对值。同类方法——AEM 的熵目标、MoEMambaMIL 的利用率均衡门控、Cluster-Level Sparse MIL 的组 lasso——都用模型内部统计量来打分，因此反对齐是整个家族共同假设（\"模型权重等于组的重要性\"）的性质，而不是某一个实现的 bug。\n\n为什么是现在：近一年内，该家族转向显式的学习型路由（MoEMambaMIL；Region-Graph 最优传输路由的 MoE WSI），这些路由也确认了上述失败模式（不加约束的学习路由会坍缩成近单一路径；均衡专家利用率与重要性无关），却没有构造任何基于贡献的标签。相邻的 WSI 工作（Rényi 注意力熵剪枝；BagShift）已经建立了\"选择统计量可以被审计\"的做法——把选择统计量与它对包决策的影响对照，这正是本路由器训练所用的审计方式。此外，用户代码库已经让目标可测：冻结的预提取嵌入和实测的上界（按 LOO 边际取 top-3 约 +0.02 AUROC）意味着标签几乎不增加额外算力即可获得，整个实验在单块 GPU 上即可完成。\n\n前人为什么止步：MoEMambaMIL 从未定义或计算组重要性的真值，其利用率均衡目标在结构上与重要性无关。AEM 假设——但从未检验——注意力熵越高分类越好，而 ρ≈-0.255 的实测在组层面否定了这一前提。Cluster-Level Sparse MIL 把选择建立在固定簇数的稀疏性先验上，没有通道表达组对决策的因果影响。\n\n弥合缺口后会带来什么：领域将获得一种组选择器，其丢弃决策以组对切片决策的实测影响为依据，与模型自身的不确定性无关——对\"为什么丢弃这片组织\"给出可辩护的回答；同时提供一个可复用的测量原语——以留一袋级边际作为有监督路由标签——供贡献路由和证据审计类工作采用。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Train the base GMMamba aggregator with AHGR (entropy-guided hard group reweighting) per fold on frozen pre-extracted instance embeddings h_i. This fixes the reference model l(·), the per-slide group partition G, and the gold leave-one-out oracle (top-3 by LOO margins ≈ +0.02 AUROC) against which every router is measured.",
+      "why_this_makes_sense": "Every later label, feature, and estimate is defined relative to this model, and the oracle ceiling is the target the router must approach; the reference must be stable before labels are manufactured."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "For each slide x, compute the leave-one-out marginal contribution δ_g = |l(x) − l(x_{−g})| by re-running the bag forward pass once per group removal (m+1 passes per slide; if a slide has more than 32 groups, sample them uniformly at random and cap at `m_cap = 32`). Also compute δ_g on held-out and test folds, to be used for the alignment diagnostic.",
+      "why_this_makes_sense": "This is the missing measurement primitive that prior routers lacked: a supervised target that turns group selection into a regression problem. Without a contribution ground truth, no router can be contribution-grounded."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "For each group g, build the group-content feature z_g = [mean, max, std] of the frozen instance embeddings h_i inside the group. Deliberately exclude attention entropy, gating sharpness, and every other uncertainty statistic from the input space.",
+      "why_this_makes_sense": "This causal separation is the mechanism claim: an entropy-based input would impose the anti-alignment the method is fixing, so the input is restricted to content statistics that the model's uncertainty does not contaminate."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Train a small MLP (multi-layer perceptron) φ — 2 hidden layers, width 256, ReLU activations, dropout 0.1 — with L2 loss on the pairs (z_g, δ_g). Standardize δ_g per fold by its maximum (labels are all zero if the fold maximum is 0). The trained φ is the router.",
+      "why_this_makes_sense": "This closes the gap by regressing selection on the causally-grounded target rather than on a within-model statistic, replacing the anti-aligned entropy score with a learned, contribution-aligned score."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Compute the Spearman rank correlation ρ(s_g, δ_g) between the predicted scores s_g = φ(z_g) and the true LOO margins on held-out/test group labels, with a bootstrap 95% lower confidence bound gate on ρ > 0. Continue to S6–S8 regardless, so downstream AUROC is reported even under negative alignment.",
+      "why_this_makes_sense": "This diagnostic reports whether φ ranks groups consistently with true contribution. It carries no falsification weight by itself (the correlation is non-negative by construction for any trained φ), but it anchors the empirical claim and keeps downstream AUROC as the decisive signal."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Replace the AHGR entropy score E_g with s_g = φ(z_g) in the router. Keep the top-k groups (default k = 3, clamped to k ≤ m, swept over 1..m) and hard-discard the rest, so the Mamba scan — and hence the slide logit l'(x) — runs only over the contribution-selected instances.",
+      "why_this_makes_sense": "This is the intervention under test: it changes what the aggregator sees at inference, exactly the point where entropy-based selection was measured to be worse than random while the oracle recovered +0.02 AUROC."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Re-train the aggregator head (classifier + Mamba layers) with the φ-router in the loop per fold, keeping φ frozen. Then regenerate fresh LOO labels δ'_g under the re-trained head on training folds (m+1 passes per slide), re-train φ on (z_g, δ'_g) with embeddings frozen, and freeze φ for final evaluation.",
+      "why_this_makes_sense": "The oracle is non-stationary: once the router changes bag composition at inference, the pre-router margins shift, so φ must be re-calibrated against the deployed model's fresh oracle to keep the alignment and AUROC estimates faithful to the actual system."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Run four controls: (a) the label-permutation negative control — φ trained on permuted δ_g, downstream AUROC must return to the entropy-AHGR baseline; (b) the entropy-input control — φ trained on E_g with identical labels, AUROC must fail to escape baseline; (c) the oracle positive control — true δ_g at inference, the ≈+0.02 AUROC ceiling; (d) the random-k floor — uniform random groups. Report 5-fold mean ± std AUROC, alignment ρ, and the k-sweep per dataset.",
+      "why_this_makes_sense": "The sole falsification signal is downstream AUROC under these controls: the label-permutation arm tests the score's grounding rather than the architecture, and the entropy-input arm isolates causal separation of the input as the mechanism."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "用冻结的预提取实例嵌入 h_i，按折训练基础 GMMamba 聚合器（含 AHGR，即熵引导硬组加权）。由此固定参照模型 l(·)、每张切片的组划分 G，以及作为一切路由衡量基准的留一法上界（按 LOO 边际取 top-3 约 +0.02 AUROC）。",
+      "why_this_makes_sense": "后续所有标签、特征与估计都相对该模型定义，且上界是路由器要逼近的目标；制造标签之前必须先稳定参照模型。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "对每张切片 x，通过\"每移除一组就跑一次袋前向传播\"计算留一边际贡献 δ_g = |l(x) − l(x_{−g})|（每张切片 m+1 次前向；若切片组数超过 32，均匀随机抽样并封顶到 `m_cap = 32`）。同时为留出折与测试折也计算 δ_g，供对齐诊断使用。",
+      "why_this_makes_sense": "这正是此前路由器缺失的测量原语——一个把组选择变成回归问题的监督目标；没有贡献真值，任何路由器都不可能做到\"基于贡献\"。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "对每个组 g，构造组内容特征 z_g = [组内冻结实例嵌入 h_i 的均值、最大值、标准差]，并刻意把注意力熵、门控锐度等一切不确定性统计量排除在输入之外。",
+      "why_this_makes_sense": "这一因果分离就是机制主张：基于熵的输入会带来方法想要修复的反对齐，因此输入被限制为模型不确定性污染不到的内容统计量。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "训练一个轻量 MLP（多层感知机）φ——2 个隐藏层、宽度 256、ReLU 激活、dropout 0.1——在 (z_g, δ_g) 上用 L2 损失回归。δ_g 按折用最大值归一化（若该折最大值为 0，则标签全为 0）。训练好的 φ 就是路由器。",
+      "why_this_makes_sense": "这一步用因果上有依据的目标代替模型内部统计量来回归选择，把反对齐的熵分数替换为学习得到的、与贡献对齐的分数，从而弥合缺口。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "在留出/测试折的组标签上，计算预测得分 s_g = φ(z_g) 与真实 LOO 边际之间的 Spearman 秩相关 ρ(s_g, δ_g)，并用 bootstrap 给出 ρ > 0 的 95% 下置信界作为门槛。无论结果如何都继续执行 S6–S8，以保证即使在负对齐下也报告下游 AUROC。",
+      "why_this_makes_sense": "该诊断报告 φ 是否与真实贡献一致地为组排序。它本身不承载证伪权重（对任何训练过的 φ，该相关按构造非负），但为经验主张提供锚点，并让下游 AUROC 成为决定性信号。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "用 s_g = φ(z_g) 替换路由中的 AHGR 熵分数 E_g；保留 top-k 组（默认 k = 3，夹取到 k ≤ m，并在 1..m 上扫描），硬性丢弃其余组，使 Mamba 扫描——即切片 logit l'(x)——只在贡献选出的实例上运行。",
+      "why_this_makes_sense": "这是被检验的干预本身：它改变聚合器在推理时看到的内容，正是在这里熵选择被实测为不如随机、而上界能恢复 +0.02 AUROC。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "按折在路由回路内重训聚合器头部（分类器 + Mamba 层），φ 保持冻结；随后在训练折上用重训后的头部重新生成 LOO 标签 δ'_g（每张切片 m+1 次前向），在嵌入冻结下用 (z_g, δ'_g) 重训 φ，最后冻结 φ 用于最终评估。",
+      "why_this_makes_sense": "上界是非平稳的：一旦路由器改变了推理时的包组成，路由前的边际就会偏移，因此必须用部署后模型的新鲜上界重新校准 φ，才能让对齐与 AUROC 的估计忠于实际系统。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "运行四个对照：(a) 标签置换负对照——用打乱的 δ_g 训练 φ，下游 AUROC 必须回到熵-AHGR 基线；(b) 熵输入对照——用相同的标签但以 E_g 作为输入训练 φ，AUROC 必须无法逃离基线；(c) 上界正对照——推理时使用真实 δ_g，即约 +0.02 AUROC 上限；(d) 随机 k 底线——均匀随机选组。报告每个数据集的 5 折均值 ± 标准差 AUROC、对齐 ρ 与 k 扫描。",
+      "why_this_makes_sense": "唯一的证伪信号是这些对照下的下游 AUROC：标签置换臂检验分数是否真正基于贡献（而非架构），熵输入臂把\"输入的因果分离\"隔离为机制来源。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "M1_background",
+      "purpose_oneline": "Train the base GMMamba aggregator with AHGR and fix the reference model and gold leave-one-out oracle against which every later label, feature, and estimate is defined.",
+      "step_ids": ["S1"]
+    },
+    {
+      "module_id": "M2_loo_labels",
+      "purpose_oneline": "Manufacture the supervised labels — the leave-one-out marginal contribution δ_g of each group to the bag logit — for every (slide, group) pair.",
+      "step_ids": ["S2"]
+    },
+    {
+      "module_id": "M3_content_features",
+      "purpose_oneline": "Build causally-separated group-content features z_g (mean/max/std of each group's frozen embeddings), excluding all uncertainty statistics.",
+      "step_ids": ["S3"]
+    },
+    {
+      "module_id": "M4_predictor",
+      "purpose_oneline": "Train the lightweight MLP φ to regress z_g → δ_g; the trained φ is the contribution-grounded router.",
+      "step_ids": ["S4"]
+    },
+    {
+      "module_id": "M5_topk_router",
+      "purpose_oneline": "Replace the entropy score with s_g = φ(z_g), hard-select the top-k groups before the Mamba scan, and re-train/re-calibrate so the margins stay faithful to the deployed model.",
+      "step_ids": ["S6", "S7"]
+    },
+    {
+      "module_id": "M6_validation",
+      "purpose_oneline": "Validate alignment on held-out groups and run the causal controls (label-permutation, entropy-input, oracle, random-k) to attribute any AUROC gain to contribution grounding.",
+      "step_ids": ["S5", "S8"]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "M1_background",
+      "purpose_oneline": "训练带 AHGR 的基础 GMMamba 聚合器，固定参照模型与留一法上界，后续所有标签、特征与估计都以它为基准。",
+      "step_ids": ["S1"]
+    },
+    {
+      "module_id": "M2_loo_labels",
+      "purpose_oneline": "制造监督标签——每组对袋 logit 的留一边际贡献 δ_g——对应每个 (切片, 组) 对。",
+      "step_ids": ["S2"]
+    },
+    {
+      "module_id": "M3_content_features",
+      "purpose_oneline": "构造因果分离的组内容特征 z_g（每组冻结嵌入的均值/最大值/标准差），排除一切不确定性统计量。",
+      "step_ids": ["S3"]
+    },
+    {
+      "module_id": "M4_predictor",
+      "purpose_oneline": "训练轻量 MLP φ 回归 z_g → δ_g；训练好的 φ 即基于贡献的路由器。",
+      "step_ids": ["S4"]
+    },
+    {
+      "module_id": "M5_topk_router",
+      "purpose_oneline": "用 s_g = φ(z_g) 替换熵分数，在 Mamba 扫描前硬选 top-k 组，并重训/重校准以保持边际忠于部署后的模型。",
+      "step_ids": ["S6", "S7"]
+    },
+    {
+      "module_id": "M6_validation",
+      "purpose_oneline": "在留出组上验证对齐，并运行因果对照（标签置换、熵输入、上界、随机 k），把 AUROC 增益归因到基于贡献的接地。",
+      "step_ids": ["S5", "S8"]
+    }
+  ]
+}

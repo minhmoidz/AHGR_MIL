@@ -76,16 +76,31 @@ def auroc(y, p):
 # inference pass
 # ----------------------------------------------------------------------------
 def main():
+    global OUT, BETA_N
     ap = argparse.ArgumentParser()
     ap.add_argument("--fold", type=int, default=-1)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--out", default=OUT,
+                    help="Output directory (use a separate directory for smoke runs).")
+    ap.add_argument("--analyze-only", action="store_true",
+                    help="Recompute tables from existing _raw_*.csv files.")
+    ap.add_argument("--bootstrap-reps", type=int, default=BETA_N,
+                    help="Patient bootstrap replicates (default: 2000).")
     args = ap.parse_args()
+
+    OUT = os.path.abspath(args.out)
+    if args.bootstrap_reps < 1:
+        raise SystemExit("--bootstrap-reps must be positive")
+    BETA_N = args.bootstrap_reps
+    os.makedirs(OUT, exist_ok=True)
+    if args.analyze_only:
+        analyze()
+        return
 
     import torch
     torch.set_grad_enabled(False)
     device = torch.device(args.device)
-    os.makedirs(OUT, exist_ok=True)
 
     from datasets.pre_input_data import grouping as _g
     import h5py
@@ -198,11 +213,18 @@ def analyze():
                           frac_lt_03=_f(np.mean(v < -0.3)), frac_lt_05=_f(np.mean(v < -0.5)),
                           mag_mean=_f(m.mean()))
     S["signed_pooled"] = pooled
+    # Patient-cluster bootstrap: multi-slide patients are one sampling unit.
     for k, (us, _um) in sel.items():
-        v = df_cor[us].dropna().values
-        bs = [np.mean(RNG.choice(v, v.size)) for _ in range(200)]
+        patient_values = (
+            df_cor[["patient", us]].dropna()
+            .groupby("patient", as_index=False)[us].mean()[us].values
+        )
+        bs = [np.mean(RNG.choice(patient_values, patient_values.size))
+              for _ in range(BETA_N)]
         S.setdefault("signed_boot95", {})[k] = [_f(np.percentile(bs, 2.5)),
                                                _f(np.percentile(bs, 97.5))]
+    S["signed_bootstrap_unit"] = "patient"
+    S["signed_bootstrap_replicates"] = BETA_N
 
     pfold = []
     for fo, g in df_cor.groupby("fold"):

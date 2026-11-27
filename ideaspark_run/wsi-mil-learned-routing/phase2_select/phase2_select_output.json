@@ -1,0 +1,39 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved mechanism computes a group-importance signal grounded in instances' contribution to the bag decision, independent of the model's internal uncertainty — every router (AEM entropy, MoEMambaMIL gating, Cluster-Level sparsity) derives selection from the same model state it regulates, so uncertainty becomes grounds for discarding the evidence needed to resolve it. — stakes: practitioners deploying hard group-selection MIL on heterogeneous WSIs discard diagnostically valuable tissue groups (micro-metastases, tumor-stroma interfaces) because the model's entropy there is high, reducing clinical sensitivity.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": ["self_supervised_signal_engineering", "architectural_operator_substitution"],
+      "companion_pattern": "self_supervised_signal_engineering",
+      "companion_rationale": "Step 2a chain adopted: A = reframe_as_solvable_object produces O = a supervised regression formulation where each group's target is its leave-one-out marginal contribution to the bag decision (δ_g = |l(x) - l(x_{-g})|), recasting the intractable 'how important is this group' problem as a well-studied regression object; B = self_supervised_signal_engineering consumes O by manufacturing the δ_g training labels from the model's own bag-level outputs via leave-one-out forward passes and training a lightweight importance predictor φ(z_g), yielding the deliverable mechanism — a contribution-grounded router that replaces the entropy-based AHGR.",
+      "selection_rationale": "Most load-bearing gap for the bottleneck: no existing mechanism grounds group importance in causal contribution to the bag decision rather than the model's uncertainty about that group — the user's own audit (ρ≈-0.255, 69.6% negative) shows entropy-based selection is anti-aligned, so the gap directly blocks the whole router family. Reframing group importance as a supervised regression over leave-one-out marginal contributions ('what does removing this group do to the bag decision?') produces the missing mechanism; the self-supervised companion manufactures the training labels without external annotation, and the predictor's input features (instance-embedding aggregates) are causally separated from the model's uncertainty by construction."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → reframe_as_solvable_object yields the reformulated marginal-contribution estimator (the definitional object); companion self_supervised_signal_engineering ships the runnable trained importance router (manufactured LOO labels + trained predictor φ(z_g) that replaces the entropy operator at inference)",
+  "user_direction_disposition": {
+    "verdict": "adopted",
+    "user_wanted": "Learned group selection router for hierarchical Mamba-based multiple instance learning in whole-slide image classification, addressing the anti-alignment of entropy-guided hard group reweighting (AHGR) with actual group importance",
+    "chosen": "Learned group-importance predictor trained on leave-one-out marginal contributions, replacing the entropy-based AHGR router with a contribution-grounded router in hierarchical Mamba WSI-MIL",
+    "why_departed": ""
+  },
+  "composition_note": "",
+  "pattern_saturation": {
+    "reframe_as_solvable_object": {
+      "share": 0.25,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "self_supervised_signal_engineering": {
+      "share": 0.14,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved paper tests whether the group-importance signal must come from a source causally separated from the model's current uncertainty — every leaf descends from ABMIL's assumption that importance is measurable from within-model attention weights, gating logits, or entropy, never questioned. — stakes: if this assumption is wrong, the whole family of attention-, gating-, entropy-, and sparsity-based selection in MIL selects anti-correlated to evidence, so published gains may be improvements despite, not because of, the mechanism; the field adds architectural complexity to mask a broken foundation, blocking principled design.",
+      "reason": "fails removal test — anchor stands without it; the anchor's falsification (contribution-trained router vs entropy-trained router on identical predictor architecture, measuring downstream AUROC and alignment) already subsumes the causal-separation comparison the audit would run, and the user's own audit (ρ≈-0.255) has already measured the assumption's failure"
+    }
+  ]
+}

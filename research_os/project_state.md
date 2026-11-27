@@ -313,3 +313,61 @@ next_safe_action: >
 - DEC-20260720-004: Use ResearchStudio-Idea as read-only ideation/prior-art scouting layer before rebuilding a Q1 method direction. (2026-07-20)
 - DEC-20260720-003: Restructure project before further experiments; cleanup archive and new Research OS/report/script structure created. (2026-07-20)
 - DEC-20260720-002: Pivot to protocol-aware reliability/selective-prediction analysis. (2026-07-20)
+
+---
+
+## Parallel line: SOICT 2026 site/label-confounding paper (added 2026-09-04)
+
+scope_note: >
+  This line is INDEPENDENT of the ATC/Candidate-E manuscript above. It reuses no
+  ATC table, result or contribution. All of its artifacts live under
+  `soict_siteconfound/`.
+
+working_title: "When Patient-Disjoint Is Not Site-Independent: Certifying
+  Empirical Support in Foundation-Feature Pathology Benchmarks"
+target_venue: SOICT 2026 (Springer CCIS; <=12 pages excluding references;
+  single-blind; deadline 2026-09-16)
+status: FULL_DRAFT_WRITTEN_AND_COMPILED
+
+artifacts:
+  - soict_siteconfound/manuscript/paper.tex        # 12 body pages + refs 13-15
+  - soict_siteconfound/partial_identification.py   # Corollary 3, omega + model bounds
+  - soict_siteconfound/inference_supplement.py     # Holm, absolute acc, saturation checks
+  - soict_siteconfound/results/partial_identification.json
+  - soict_siteconfound/results/inference_supplement.json
+  - soict_siteconfound/manuscript/paper.pdf
+  - soict_siteconfound/manuscript/references.bib   # 31 verified entries
+  - soict_siteconfound/manuscript/citation_audit.md
+  - soict_siteconfound/manuscript/claim_evidence_matrix.md
+  - soict_siteconfound/manuscript/tables/          # generated from artifacts
+  - soict_siteconfound/build_tables.py             # table generator (new)
+
+blockers:
+  - TODO_BIBINFO_NEEDED in paper.tex: authors, ORCIDs, affiliations, funding.
+  - No external cohort (CPTAC/NLST) available; no clinical-generalisation claim.
+
+session_note_20260905: >
+  Ran a ten-pass adversarial review (7 Critical, 18 Major) and rewrote the
+  manuscript against it. The substantive change is Corollary 3: when positivity
+  fails the site-standardized risk is partially identified, and the interval
+  width omega is computable from metadata. That gives the positivity finding a
+  real-data consequence it previously lacked -- omega = 0.500 (lung) and 0.667
+  (kidney), with the audited classifiers' site-standardized accuracy pinned only
+  to [0.464, 0.964] against pooled point estimates of 0.906 and 0.897. Also:
+  absolute accuracies and a patient-level metadata-only baseline (0.883, i.e.
+  the models clear metadata by 2.3 and 1.5 points) now appear; adaptive ECE was
+  removed after verifying it equals mean confidence minus accuracy under
+  confidence saturation; Holm correction added (all primary findings survive at
+  p = 0.0010); Proposition 1 restated as an iff with a corrected necessity
+  construction; the motivating premise is now cited to CLAM/TransMIL/Patho-Bench
+  with CLAM's generalization sentence quoted verbatim. One numeric error was
+  found and fixed (MIL-B margin 1.4 -> 1.5, from rounding). Test suite 19 passed.
+
+session_note_20260904: >
+  Verified every citation against a primary record (Crossref/arXiv/EuropePMC/
+  PMLR/NeurIPS/official repos) and corrected two misattributions carried in this
+  repo's own notes (PMC10189924 is Dehkharghanian et al., not Schmitt et al.;
+  10.1038/s41467-025-66300-y is FLEX, an information-bottleneck adaptation
+  method, not a site-preserved-validation + CPTAC study). OpenReview Ty0ZlJOZQ0
+  could not be verified and is not cited. Regenerated
+  results/identifiability_certificates.json so artifact and code agree.

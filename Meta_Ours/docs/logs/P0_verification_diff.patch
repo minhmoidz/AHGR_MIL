@@ -1,0 +1,1437 @@
+diff --git a/core_ours.py b/core_ours.py
+index 23d9671..9585db6 100644
+--- a/core_ours.py
++++ b/core_ours.py
+@@ -1,7 +1,32 @@
++"""
++core_ours.py — Training and validation loop for HIER-MIL.
++
++Pipeline (per slide):
++    KMeans grouping → [for each group g]:
++        IERPatch (optional) → patch reweighting BEFORE IMM
++        IMM_block           → group embedding h_g  [1,1,512]
++        AHGRModule (option) → group reweighting h_g'
++    CSS aggregation → ClassMultiMILTransformer → logits
++
++Loss:
++    L_total = L_slide
++            + γ_patch_eff · L_patch_aux
++            + γ_group_eff · L_group_aux
++            + λ · L_entropy_reg   (optional)
++
++    L_patch_aux:  CE(mean_G(pooled_patch_logits_g), slide_label)
++    L_group_aux:  CE(mean_G(z_g), slide_label)
++    Both use POOLED logits — NOT per-group CE — to avoid label noise on
++    groups covering non-tumour tissue in a positive slide.
++
++    Warmup: γ_eff = 0 for epoch < aux_warmup_epochs, then ramp to target γ.
++
++Logging (printed to console each slide batch):
++    entropy stats for patches and groups, routing weight stats, loss components.
++"""
+ import os
+ import sys
+ 
+-# Independent folder structure - imports will be handled via PYTHONPATH or local directory
+ current_dir = os.path.dirname(os.path.abspath(__file__))
+ if current_dir not in sys.path:
+     sys.path.insert(0, current_dir)
+@@ -9,192 +34,393 @@ if current_dir not in sys.path:
+ from datasets.pre_input_data import grouping
+ import torch.nn as nn
+ import torch
+-from utils.utils import calculate_error, calculate_metrics_two, calculate_metrics_overtwo, f1_score, split_array, save_checkpoint, cosine_scheduler
++from utils.utils import (calculate_error, calculate_metrics_two,
++                         calculate_metrics_overtwo, f1_score, split_array,
++                         save_checkpoint, cosine_scheduler)
+ import numpy as np
+ from tqdm import tqdm
+ import torch.nn.functional as F
+ from datetime import datetime
+ import csv
+ import joblib
++from models.IER_patch import IERPatch
+ 
+ 
++# ──────────────────────────────────────────────────────────────────────────────
++# Helpers
++# ──────────────────────────────────────────────────────────────────────────────
++
++def _safe_item(t):
++    """Return .item() if tensor, else float(t)."""
++    return t.item() if hasattr(t, 'item') else float(t)
++
++
++def _collect_stats(tensor_list, name: str) -> dict:
++    """Aggregate a list of scalar/0-d tensors into mean/std/min/max dict."""
++    if not tensor_list:
++        return {}
++    vals = np.array([_safe_item(v) for v in tensor_list], dtype=np.float32)
++    return {
++        f"{name}_mean": float(vals.mean()),
++        f"{name}_std":  float(vals.std()),
++        f"{name}_min":  float(vals.min()),
++        f"{name}_max":  float(vals.max()),
++    }
++
++
++def _gamma_eff(target_gamma: float, epoch: int, warmup_epochs: int) -> float:
++    """Return effective gamma with linear warmup."""
++    if warmup_epochs <= 0 or target_gamma == 0.0:
++        return target_gamma
++    if epoch < warmup_epochs:
++        return target_gamma * (epoch / warmup_epochs)
++    return target_gamma
++
++
++# ──────────────────────────────────────────────────────────────────────────────
++# Validation
++# ──────────────────────────────────────────────────────────────────────────────
++
+ @torch.no_grad()
+ def val_function(args, basedmodel, super_token_model, classifymodel, memory,
+-                 valid_loader, device, epoch, currenttype='valid', ahgr_module=None):
++                 valid_loader, device, epoch, currenttype='valid',
++                 ahgr_module=None, ier_patch_module=None):
+ 
+     basedmodel.eval()
+     classifymodel.eval()
+     super_token_model.eval()
+     if ahgr_module is not None:
+         ahgr_module.eval()
++    if ier_patch_module is not None:
++        ier_patch_module.eval()
+ 
+     use_amp = device.type == 'cuda'
+-    valid_error = 0.
++    use_ier  = (ier_patch_module is not None) and ier_patch_module.enabled
++    use_ahgr = (ahgr_module is not None)      and ahgr_module.enabled
++
++    valid_error    = 0.
+     val_label_list = []
+     val_Y_prob_list = []
+ 
+     for idx, (coords, data, label, data_dir) in enumerate(valid_loader):
+-        update_coords, update_data, label = coords.to(device), data.to(device), label.to(device).long()
++        update_coords, update_data, label = (
++            coords.to(device), data.to(device), label.to(device).long()
++        )
+ 
+         file_path = f'{data_dir[0]}_{args.num_subbags}.pkl'
+         if os.path.exists(file_path):
+-            model_data = joblib.load(file_path)
++            model_data    = joblib.load(file_path)
+             features_group = [fg.to(device) for fg in model_data['features_group']]
+         else:
+-            grouping_instance = grouping(args.num_subbags)
+-            features_group = grouping_instance.coords_grouping(update_coords, update_data)
++            grp_inst = grouping(args.num_subbags)
++            features_group = grp_inst.coords_grouping(update_coords, update_data)
+ 
+         with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_amp):
+-            for patch_step in range(len(features_group)):
+-                h = basedmodel(features_group[patch_step], first=True)
+-                if ahgr_module is not None:
++            for feat in features_group:
++                # IER-Patch: reweight BEFORE IMM, no aux needed at val time
++                if use_ier:
++                    feat = ier_patch_module(feat, return_aux=False)
++
++                h = basedmodel(feat, first=True)               # [1,1,512]
++
++                if use_ahgr:
+                     h = ahgr_module(h, return_logits=False)
++
+                 memory.msg_states.append(h)
+ 
+-            x = torch.stack(memory.msg_states[:], dim=1).view(1, -1, 1, 512)
++            x = torch.stack(memory.msg_states, dim=1).view(1, -1, 1, 512)
+             group_super_features = super_token_model.stoken_forward(x)
+-            W_results_dict = classifymodel(group_super_features)
++            W_dict = classifymodel(group_super_features)
+ 
+-        W_logits = W_results_dict['logits']
+-        W_Y_prob = W_results_dict['Y_prob']
+-        W_Y_hat = W_results_dict['Y_hat']
+-
+-        error = calculate_error(W_Y_hat, label)
+-        valid_error += error
++        W_logits = W_dict['logits']
++        W_Y_prob = W_dict['Y_prob']
++        W_Y_hat  = W_dict['Y_hat']
+ 
++        valid_error += calculate_error(W_Y_hat, label)
+         memory.clear_memory()
+         val_label_list.append(label)
+         val_Y_prob_list.append(W_Y_prob.float())
+ 
+     valid_acc = 1.0 - valid_error / len(valid_loader)
+-    targets = np.asarray(torch.cat(val_label_list, dim=0).cpu().numpy()).reshape(-1)
+-    probs = np.asarray(torch.cat(val_Y_prob_list, dim=0).cpu().numpy())
++    targets   = np.asarray(
++        torch.cat(val_label_list, dim=0).cpu().numpy()
++    ).reshape(-1)
++    probs     = np.asarray(
++        torch.cat(val_Y_prob_list, dim=0).cpu().numpy()
++    )
+ 
+     if args.n_classes == 2:
+-        valid_auc, valid_acc, valid_f1, valid_precision, valid_recall = calculate_metrics_two(targets, probs)
++        valid_auc, valid_acc, valid_f1, valid_precision, valid_recall = \
++            calculate_metrics_two(targets, probs)
+     else:
+-        valid_auc, valid_acc, valid_f1, valid_precision, valid_recall = calculate_metrics_overtwo(targets, probs)
++        valid_auc, valid_acc, valid_f1, valid_precision, valid_recall = \
++            calculate_metrics_overtwo(targets, probs)
+ 
+-    print(f'{currenttype} Accuracy: {valid_acc:.4f} ," Precision: {valid_precision:.4f},Recall: {valid_recall:.4f},F1 Score: {valid_f1:.4f},AUC: {valid_auc:.4f}')
+-    save_result(args, epoch, currenttype, valid_acc, valid_auc, valid_f1, valid_precision, valid_recall)
++    print(
++        f'[{currenttype}] Acc={valid_acc:.4f} Prec={valid_precision:.4f} '
++        f'Rec={valid_recall:.4f} F1={valid_f1:.4f} AUC={valid_auc:.4f}',
++        flush=True,
++    )
++    save_result(args, epoch, currenttype,
++                valid_acc, valid_auc, valid_f1, valid_precision, valid_recall)
+     return valid_auc, valid_acc, valid_f1, valid_precision, valid_recall
+ 
+ 
+-def save_result(args, epoch, run_type, test_acc, test_auc, test_f1, test_precision, test_recall):
+-    current_time = datetime.now().strftime("%Y-%m-%d")
++# ──────────────────────────────────────────────────────────────────────────────
++
++def save_result(args, epoch, run_type,
++                test_acc, test_auc, test_f1, test_precision, test_recall):
++    current_time  = datetime.now().strftime("%Y-%m-%d")
+     save_csv_path = os.path.join(args.save_dir, f'metrics_{current_time}.csv')
+     if not os.path.exists(save_csv_path):
+-        with open(save_csv_path, mode='w', newline='') as file:
+-            writer = csv.writer(file)
+-            writer.writerow(['epoch', 'type', 'acc', 'auc', 'f1', 'precision', 'recall'])
+-    with open(save_csv_path, mode='a', newline='') as file:
+-        writer = csv.writer(file)
+-        writer.writerow([epoch, run_type, test_acc, test_auc, test_f1, test_precision, test_recall])
++        with open(save_csv_path, mode='w', newline='') as f:
++            csv.writer(f).writerow(
++                ['epoch', 'type', 'acc', 'auc', 'f1', 'precision', 'recall']
++            )
++    with open(save_csv_path, mode='a', newline='') as f:
++        csv.writer(f).writerow(
++            [epoch, run_type, test_acc, test_auc, test_f1, test_precision, test_recall]
++        )
+ 
+ 
+-def train_function(args, basedmodel, super_token_model, classifymodel, memory, epoch,
+-                   train_loader, device, classify_loss_fn, optimizer_classify_loss,
+-                   ahgr_module=None):
++# ──────────────────────────────────────────────────────────────────────────────
++# Training
++# ──────────────────────────────────────────────────────────────────────────────
++
++def train_function(args, basedmodel, super_token_model, classifymodel, memory,
++                   epoch, train_loader, device, classify_loss_fn,
++                   optimizer_classify_loss,
++                   ahgr_module=None, ier_patch_module=None):
+ 
+     basedmodel.train()
+     classifymodel.train()
+     super_token_model.train()
+     if ahgr_module is not None:
+         ahgr_module.train()
+-
+-    use_amp = device.type == 'cuda'
+-    use_ahgr = (ahgr_module is not None) and ahgr_module.enabled
+-    group_weight = getattr(args, 'group_entropy_weight', 0.0)
+-
+-    # Collect all params once for gradient clipping
++    if ier_patch_module is not None:
++        ier_patch_module.train()
++
++    use_amp  = device.type == 'cuda'
++    use_ahgr = (ahgr_module is not None)      and ahgr_module.enabled
++    use_ier  = (ier_patch_module is not None)  and ier_patch_module.enabled
++
++    # ── effective gammas with warmup ──────────────────────────────────
++    warmup_ep      = getattr(args, 'aux_warmup_epochs', 5)
++    target_gamma_p = getattr(args, 'patch_aux_gamma', 0.01)
++    target_gamma_g = getattr(args, 'group_aux_gamma', 0.01)
++    gamma_patch    = _gamma_eff(target_gamma_p, epoch, warmup_ep)
++    gamma_group    = _gamma_eff(target_gamma_g, epoch, warmup_ep)
++    entropy_weight = getattr(args, 'entropy_reg_weight', 0.0)
++
++    # ── grad clipping param list ──────────────────────────────────────
+     all_params = (
+         list(basedmodel.parameters())
+         + list(super_token_model.parameters())
+         + list(classifymodel.parameters())
+-        + (list(ahgr_module.parameters()) if ahgr_module is not None else [])
++        + (list(ahgr_module.parameters())      if ahgr_module is not None      else [])
++        + (list(ier_patch_module.parameters()) if ier_patch_module is not None else [])
+     )
+ 
+-    train_loss = 0.
++    # ── epoch-level accumulators ──────────────────────────────────────
++    train_loss  = 0.
+     train_error = 0.
+-    train_bag_Y_prob = []
+-    train_bag_label = []
++    train_bag_Y_prob  = []
++    train_bag_label   = []
++
++    # Stats accumulators (per-slide, reset each slide)
++    epoch_patch_ent  = []   # mean patch entropy per slide
++    epoch_patch_wmax = []   # max patch scale per slide
++    epoch_group_ent  = []   # mean group entropy per slide
++    epoch_group_w    = []   # group weight per slide
+ 
+     progress_bar = tqdm(train_loader, desc="Training", position=0, leave=True)
+ 
+     for idx, (coords, data, label, data_dir) in enumerate(progress_bar):
+-        update_coords, update_data, label = coords.to(device), data.to(device), label.to(device).long()
++        update_coords, update_data, label = (
++            coords.to(device), data.to(device), label.to(device).long()
++        )
+ 
+         file_path = f'{data_dir[0]}_{args.num_subbags}.pkl'
+         if os.path.exists(file_path):
+-            model_data = joblib.load(file_path)
++            model_data    = joblib.load(file_path)
+             features_group = [fg.to(device) for fg in model_data['features_group']]
+         else:
+-            grouping_instance = grouping(args.num_subbags)
+-            features_group = grouping_instance.coords_grouping(update_coords, update_data)
++            grp_inst = grouping(args.num_subbags)
++            features_group = grp_inst.coords_grouping(update_coords, update_data)
++
++        # Per-slide collection lists
++        patch_aux_list    = []   # list of aux dicts from IERPatch (one per group)
++        group_logits_list = []   # list of [1,C] group logits from AHGR
++        slide_group_ents  = []   # group entropy scalars for logging
++        slide_group_ws    = []   # group weight scalars for logging
+ 
+-        group_logits_list = []
+         with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_amp):
+-            for patch_step in range(len(features_group)):
+-                h = basedmodel(features_group[patch_step], first=True)
++            for feat in features_group:
++                # ── IER-Patch: reweight patches BEFORE IMM ───────────
++                if use_ier:
++                    feat, aux = ier_patch_module(feat, return_aux=True)
++                    if aux is not None:
++                        patch_aux_list.append(aux)
++
++                h = basedmodel(feat, first=True)   # [1,1,512]
++
++                # ── AHGR: reweight group embedding ────────────────────
+                 if use_ahgr:
+-                    h, z_i = ahgr_module(h, return_logits=True)
+-                    group_logits_list.append(z_i)
++                    h, ahgr_aux = ahgr_module(h, return_aux=True)
++                    if ahgr_aux is not None:
++                        group_logits_list.append(ahgr_aux['logits'])   # [1,C]
++                        slide_group_ents.append(ahgr_aux['entropy'])
++                        slide_group_ws.append(ahgr_aux['weight'])
++
+                 memory.msg_states.append(h)
+ 
+-            x = torch.stack(memory.msg_states[:], dim=1).view(1, -1, 1, 512)
++            x = torch.stack(memory.msg_states, dim=1).view(1, -1, 1, 512)
+             group_super_features = super_token_model.stoken_forward(x)
+-            W_results_dict = classifymodel(group_super_features)
+-            W_logits = W_results_dict['logits']
+-            W_Y_prob = W_results_dict['Y_prob']
+-            W_Y_hat = W_results_dict['Y_hat']
++            W_dict   = classifymodel(group_super_features)
++            W_logits = W_dict['logits']
++            W_Y_prob = W_dict['Y_prob']
++            W_Y_hat  = W_dict['Y_hat']
+ 
+-            # Loss in fp32 for stability
++            # ── slide classification loss ─────────────────────────────
+             classify_loss = classify_loss_fn(W_logits.float(), label)
+ 
+-            # Entropy regularization: penalize overconfident predictions (Pereyra et al. 2017)
+-            # Maximizes classifier entropy → soft probabilities → better AUC ranking
+-            entropy_weight = getattr(args, 'entropy_reg_weight', 0.0)
++            # ── entropy regularization ────────────────────────────────
+             if entropy_weight > 0:
+-                probs = F.softmax(W_logits.float(), dim=-1)
+-                entropy_bonus = -(probs * torch.log(probs + 1e-8)).sum(dim=-1).mean()
+-                entropy_reg = -entropy_weight * entropy_bonus
++                p_sm        = F.softmax(W_logits.float(), dim=-1)
++                ent_bonus   = -(p_sm * torch.log(p_sm + 1e-8)).sum(-1).mean()
++                entropy_reg = -entropy_weight * ent_bonus
+             else:
+-                entropy_reg = 0.0
+-
+-            if use_ahgr and group_weight > 0 and group_logits_list:
+-                group_loss = sum(
+-                    F.cross_entropy(z.float(), label) for z in group_logits_list
+-                ) / len(group_logits_list)
+-                total_loss = classify_loss + group_weight * group_loss + entropy_reg
++                entropy_reg = torch.tensor(0.0, device=device)
++
++            # ── AHGR group-level pooled aux loss ─────────────────────
++            # Pool G group logits → single CE (no per-group label noise)
++            if use_ahgr and gamma_group > 0 and group_logits_list:
++                # group_logits_list: G × [1, C]
++                stacked_g = torch.cat(group_logits_list, dim=0)   # [G, C]
++                pooled_g  = stacked_g.mean(dim=0, keepdim=True)   # [1, C]
++                group_loss = F.cross_entropy(pooled_g.float(), label)
+             else:
+-                total_loss = classify_loss + entropy_reg
+-
+-        train_loss += classify_loss.item()
+-        error = calculate_error(W_Y_hat, label)
++                group_loss = torch.tensor(0.0, device=device)
++
++            # ── IER patch-level pooled aux loss ──────────────────────
++            # Each group contributes one pooled_patch_logits [1, C].
++            # Mean across groups → single CE.
++            if use_ier and gamma_patch > 0 and patch_aux_list:
++                group_pooled = [
++                    a['pooled_patch_logits'] for a in patch_aux_list
++                    if a is not None
++                ]
++                if group_pooled:
++                    stacked_p = torch.stack(group_pooled, dim=0)       # [G, 1, C]
++                    pooled_p  = stacked_p.mean(dim=0).squeeze(0)       # [C]  or [1,C]
++                    if pooled_p.dim() == 1:
++                        pooled_p = pooled_p.unsqueeze(0)               # [1, C]
++                    patch_loss = F.cross_entropy(pooled_p.float(), label)
++                else:
++                    patch_loss = torch.tensor(0.0, device=device)
++            else:
++                patch_loss = torch.tensor(0.0, device=device)
++
++            total_loss = (
++                classify_loss
++                + gamma_group * group_loss
++                + gamma_patch * patch_loss
++                + entropy_reg
++            )
++
++        # ── backward ─────────────────────────────────────────────────
++        train_loss  += classify_loss.item()
++        error        = calculate_error(W_Y_hat, label)
+         train_error += error
+ 
+         optimizer_classify_loss.zero_grad()
+         total_loss.backward()
+         torch.nn.utils.clip_grad_norm_(all_params, max_norm=1.0)
+         optimizer_classify_loss.step()
+-
+         memory.clear_memory()
+-        progress_bar.set_description(f"Training (epoch = {epoch},loss={classify_loss.item():.4f}, error={error:.4f})")
++
++        # ── per-slide stats for logging ───────────────────────────────
++        if patch_aux_list:
++            ep_mean = np.mean([
++                _safe_item(a['patch_entropy'].mean())
++                for a in patch_aux_list if a is not None
++            ])
++            es_max  = np.max([
++                _safe_item(a['patch_scale'].max())
++                for a in patch_aux_list if a is not None
++            ])
++            epoch_patch_ent.append(ep_mean)
++            epoch_patch_wmax.append(es_max)
++
++        if slide_group_ents:
++            epoch_group_ent.append(np.mean([_safe_item(e) for e in slide_group_ents]))
++        if slide_group_ws:
++            epoch_group_w.append(np.mean([_safe_item(w) for w in slide_group_ws]))
++
++        progress_bar.set_description(
++            f"Ep{epoch} "
++            f"L={classify_loss.item():.4f} "
++            f"Lg={_safe_item(group_loss):.4f} "
++            f"Lp={_safe_item(patch_loss):.4f} "
++            f"γg={gamma_group:.4f} γp={gamma_patch:.4f}"
++        )
+ 
+         train_bag_Y_prob.append(W_Y_prob.float())
+         train_bag_label.append(label)
+ 
+-    probs = np.asarray(torch.cat(train_bag_Y_prob, dim=0).detach().cpu().numpy())
+-    targets = np.asarray(torch.cat(train_bag_label, dim=0).cpu().numpy()).reshape(-1)
++    # ── epoch-end metrics ─────────────────────────────────────────────
++    probs   = np.asarray(
++        torch.cat(train_bag_Y_prob, dim=0).detach().cpu().numpy()
++    )
++    targets = np.asarray(
++        torch.cat(train_bag_label, dim=0).cpu().numpy()
++    ).reshape(-1)
+ 
+     if args.n_classes == 2:
+-        train_auc, train_acc, train_f1, train_precision, train_recall = calculate_metrics_two(targets, probs)
++        train_auc, train_acc, train_f1, train_precision, train_recall = \
++            calculate_metrics_two(targets, probs)
+     else:
+-        train_auc, train_acc, train_f1, train_precision, train_recall = calculate_metrics_overtwo(targets, probs)
++        train_auc, train_acc, train_f1, train_precision, train_recall = \
++            calculate_metrics_overtwo(targets, probs)
+ 
+     train_error /= len(train_loader)
+-    train_loss /= len(train_loader)
+-    print('train_loss: {:.4f}'.format(train_loss))
++    train_loss  /= len(train_loader)
+     progress_bar.close()
+-    print(f'Epoch {epoch}: Train_Accuracy: {train_acc:.4f}, Precision: {train_precision:.4f}, Recall: {train_recall:.4f}, F1: {train_f1:.4f}, AUC: {train_auc:.4f}')
++
++    # ── epoch-level entropy / weight stats ────────────────────────────
++    ep_log = {
++        'epoch':          epoch,
++        'train_loss':     train_loss,
++        'L_slide':        train_loss,
++        'L_patch_aux':    _safe_item(patch_loss),
++        'L_group_aux':    _safe_item(group_loss),
++        'gamma_patch_eff': gamma_patch,
++        'gamma_group_eff': gamma_group,
++    }
++    if epoch_patch_ent:
++        ep_log.update(_collect_stats(epoch_patch_ent, 'patch_entropy'))
++    if epoch_patch_wmax:
++        ep_log.update(_collect_stats(epoch_patch_wmax, 'patch_scale_max'))
++    if epoch_group_ent:
++        ep_log.update(_collect_stats(epoch_group_ent, 'group_entropy'))
++    if epoch_group_w:
++        ep_log.update(_collect_stats(epoch_group_w, 'group_weight'))
++
++    # Print concise stats line
++    stats_parts = []
++    for k in ('patch_entropy_mean', 'group_entropy_mean',
++              'patch_entropy_std',  'group_entropy_std',
++              'group_weight_mean'):
++        if k in ep_log:
++            stats_parts.append(f"{k.split('_',2)[-1][:6]}={ep_log[k]:.3f}")
++    if stats_parts:
++        print(f"[HIER-stats epoch={epoch}] " + " ".join(stats_parts), flush=True)
++
++    print(
++        f'Epoch {epoch}: '
++        f'Acc={train_acc:.4f} F1={train_f1:.4f} AUC={train_auc:.4f} '
++        f'Loss={train_loss:.4f} Lp={_safe_item(patch_loss):.4f} '
++        f'Lg={_safe_item(group_loss):.4f}',
++        flush=True,
++    )
+     return train_auc, train_acc, train_f1, train_precision, train_recall
+diff --git a/models/AHGR_module.py b/models/AHGR_module.py
+index 91e1dfe..b72096e 100644
+--- a/models/AHGR_module.py
++++ b/models/AHGR_module.py
+@@ -1,67 +1,158 @@
++"""
++AHGR-Group: Adaptive Hard Group Reweighting (group-level).
++Part of HIER-MIL.
++
++Reweights each group embedding h_g by its predictive entropy AFTER IMM,
++before CSS aggregation.
++
++Reweighting formula (linear ramp, validated on ESCA v1_temp2):
++    H_norm = normalized_shannon_entropy(softmax(phi(h) / tau))  ∈ [0, 1]
++    w_g    = clamp(1 + (alpha+beta)*H_norm - beta, w_min, w_max)
++    h_g'   = w_g · h_g
++
++    H=0 (easy/confident group) → w = 1 - beta  < 1  (suppress)
++    H=1 (hard/uncertain group) → w = 1 + alpha  > 1  (amplify)
++
++Auxiliary loss (pooled, NOT per-group CE):
++    Collect z_g = phi(h_g) for all G groups in a slide.
++    Pool: pooled_group_logits = mean_g(z_g)   [1, C]
++    Loss: CE(pooled_group_logits, slide_label)
++    → Avoids broadcasting slide_label to every group individually,
++      which is label noise for groups covering normal tissue in a tumour slide.
++
++Changes vs previous version:
++    - Added return_aux=True option → rich dict for logging/loss
++    - Added entropy_mode ("linear" ramp | "parabola") for g(H) ablation
++    - Backward-compatible: return_logits=True still returns (h_prime, z) as before
++"""
++from __future__ import annotations
++
++import math
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
++from models.entropy_routing import MultiClassEntropyHead
+ 
+-class AHGRModule(nn.Module):
+-    """Attention-Guided Hard Group Reweighting (AHGR-v2).
+-
+-    Reweights each group representation h_i by its predictive entropy
+-    before CSS aggregation. Hard groups (high entropy) are upweighted;
+-    easy groups (low entropy) are downweighted.
+ 
+-    This shifts the CSS max-pool query away from easy groups toward
+-    diagnostically informative hard groups.
++class AHGRModule(nn.Module):
++    """Adaptive Hard Group Reweighting.
+ 
+     Args:
+-        embed_dim:   dimension of h_i (default 512)
+-        n_classes:   number of slide-level classes
+-        alpha:       hard-group upweight magnitude  (w_hard = 1 + alpha)
+-        beta:        easy-group downweight magnitude (w_easy = 1 - beta)
+-        w_min/w_max: clamp bounds to prevent degenerate weights
+-        temperature: softmax temperature for entropy sharpening
+-        enabled:     if False, module is a pass-through (for ablation)
++        embed_dim:    dimension of group embedding h_g (512 in GMMamba pipeline)
++        n_classes:    C — must match dataset task
++        alpha:        hard-group upweight  (w_hard = 1 + alpha)
++        beta:         easy-group downweight (w_easy = 1 - beta)
++        w_min, w_max: clamp bounds
++        temperature:  τ for entropy head softmax
++        entropy_mode: "linear" (default, validated) or "parabola"
++        enabled:      False → strict pass-through
+     """
+ 
+-    def __init__(self, embed_dim=512, n_classes=2,
+-                 alpha=0.5, beta=0.3, w_min=0.5, w_max=2.0,
+-                 temperature=1.0, enabled=True):
++    def __init__(
++        self,
++        embed_dim:    int   = 512,
++        n_classes:    int   = 2,
++        alpha:        float = 0.5,
++        beta:         float = 0.3,
++        w_min:        float = 0.5,
++        w_max:        float = 2.0,
++        temperature:  float = 1.0,
++        entropy_mode: str   = "linear",
++        enabled:      bool  = True,
++    ):
+         super().__init__()
+-        self.enabled = enabled
+-        self.alpha = alpha
+-        self.beta = beta
+-        self.w_min = w_min
+-        self.w_max = w_max
+-        self.temperature = temperature
+-        self.n_classes = n_classes
+-        # Auxiliary classification head: shared across all groups
+-        self.phi = nn.Linear(embed_dim, n_classes)
+-
+-    def forward(self, h, return_logits=False):
++        self.enabled      = enabled
++        self.alpha        = alpha
++        self.beta         = beta
++        self.w_min        = w_min
++        self.w_max        = w_max
++        self.entropy_mode = entropy_mode
++        self.n_classes    = n_classes
++
++        # Uses MultiClassEntropyHead — not binary sigmoid.
++        # phi: Linear(embed_dim, n_classes) inside the head.
++        self.entropy_head = MultiClassEntropyHead(embed_dim, n_classes, temperature)
++
++    # ------------------------------------------------------------------
++    def _compute_weight(self, H_norm: torch.Tensor) -> torch.Tensor:
++        """Map H_norm ∈ [0,1] to scalar weight.
++
++        linear  : w = clamp(1 + (α+β)·H − β,  w_min, w_max)
++        parabola: g(H) = 4H(1−H), then same ramp formula applied to g(H)
+         """
+-        h: [1, 1, embed_dim]
+-        Returns:
+-            h_prime: [1, 1, embed_dim]  reweighted group representation
+-            z:       [1, n_classes]     auxiliary logits (only if return_logits=True)
++        if self.entropy_mode == "parabola":
++            H_eff = 4.0 * H_norm * (1.0 - H_norm)
++        else:
++            H_eff = H_norm
++
++        w = 1.0 + (self.alpha + self.beta) * H_eff - self.beta
++        return w.clamp(self.w_min, self.w_max)
++
++    # ------------------------------------------------------------------
++    def forward(
++        self,
++        h:            torch.Tensor,   # [1, 1, embed_dim]  (one group embedding)
++        return_logits: bool = False,  # compat: return (h_prime, z)
++        return_aux:    bool = False,  # new:    return (h_prime, aux_dict)
++    ):
++        """
++        Args:
++            h: [1, 1, embed_dim]
++
++        Returns (default):
++            h_prime [1, 1, embed_dim]
++
++        Returns (return_logits=True):
++            h_prime, z [1, C]   — backward-compatible
++
++        Returns (return_aux=True):
++            h_prime, aux dict:
++                logits     [1, C]
++                probs      [1, C]
++                entropy    [1]     H_norm scalar
++                weight     [1]     w_g scalar
+         """
+         if not self.enabled:
++            if return_aux:
++                return h, None
+             if return_logits:
+                 return h, None
+             return h
+ 
+-        h_flat = h.squeeze(1)                                        # [1, embed_dim]
+-        z = self.phi(h_flat)                                         # [1, n_classes]
++        h_flat = h.squeeze(1)              # [1, embed_dim]
++
++        # MultiClassEntropyHead: input [1, D] → auto-squeezed [1, 1, D] internally
++        # We handle the squeeze ourselves here since h_flat is [1, D] not [B,N,D]
++        h_3d = h_flat.unsqueeze(1)         # [1, 1, embed_dim]
++        logits, probs, entropy = self.entropy_head(h_3d)
++        # logits:  [1, 1, C]
++        # entropy: [1, 1, 1]
++        logits  = logits.squeeze(1)        # [1, C]
++        probs   = probs.squeeze(1)         # [1, C]
++        H_norm  = entropy.squeeze()        # scalar
++
++        w = self._compute_weight(H_norm)   # scalar
+ 
+-        p = F.softmax(z / self.temperature, dim=-1)                  # [1, n_classes]
+-        entropy = -(p * torch.log(p + 1e-8)).sum(dim=-1)             # [1]
+-        log_C = torch.log(torch.tensor(float(self.n_classes), device=h.device))
+-        H_norm = entropy / log_C                                     # [1], in [0, 1]
++        # h: [1, 1, embed_dim]
++        h_prime = w.view(1, 1, 1) * h     # [1, 1, embed_dim]
+ 
+-        # Linear interpolation: w = 1 + (alpha+beta)*H_norm - beta
+-        # H_norm=0 (easy): w = 1-beta;  H_norm=1 (hard): w = 1+alpha
+-        w = (1.0 + (self.alpha + self.beta) * H_norm - self.beta).clamp(self.w_min, self.w_max)
+-        h_prime = w.view(1, 1, 1) * h                               # [1, 1, embed_dim]
++        if return_aux:
++            aux = dict(
++                logits=logits,     # [1, C]
++                probs=probs,       # [1, C]
++                entropy=H_norm,    # scalar
++                weight=w,          # scalar
++            )
++            return h_prime, aux
+ 
+         if return_logits:
+-            return h_prime, z
++            return h_prime, logits   # backward-compatible
++
+         return h_prime
++
++    # ------------------------------------------------------------------
++    def extra_repr(self) -> str:
++        return (f"n_classes={self.n_classes}, enabled={self.enabled}, "
++                f"alpha={self.alpha}, beta={self.beta}, "
++                f"w=[{self.w_min},{self.w_max}], mode={self.entropy_mode!r}")
+diff --git a/run_ours.py b/run_ours.py
+index 1108c14..12b585f 100644
+--- a/run_ours.py
++++ b/run_ours.py
+@@ -1,17 +1,20 @@
+ """
+-Ours-GMMamba runner with AHGR (Attention-Guided Hard Group Reweighting).
+-
+-Usage:
+-    python run_ours.py \
+-        --fold 0 \
+-        --split_csv /workspace/splits/TCGA-ESCA/fold_0.csv \
+-        --feature_dir /data/TCGA_FEATURES/TCGA-ESCA/TCGA-ESCA/features \
+-        --output_dir /workspace/results/Ours-GMMamba/TCGA-ESCA/fold_0 \
+-        --n_classes 2 --epoch 100 --seed 42 \
+-        --use_hard_group_reweight \
+-        --reweight_alpha 0.5 --reweight_beta 0.3 \
+-        --reweight_min 0.5 --reweight_max 2.0 \
+-        --group_entropy_weight 0.01
++run_ours.py — HIER-MIL runner (IERPatch + AHGR on GMMamba backbone).
++
++Ablation flags:
++    Baseline:         (no flags)
++    +AHGR only:       --use_ahgr
++    +IER only:        --use_ier_patch
++    +IER + AHGR:      --use_ier_patch --use_ahgr
++
++Quick example:
++    python run_ours.py \\
++        --fold 0 \\
++        --split_csv /data/splits/TCGA-ESCA/fold_0.csv \\
++        --feature_dir /data/features/TCGA-ESCA \\
++        --output_dir  /results/HIER-MIL/ESCA/fold_0 \\
++        --n_classes 2 --epoch 100 --seed 42 \\
++        --use_ahgr --use_ier_patch
+ """
+ 
+ import os
+@@ -21,7 +24,6 @@ import h5py
+ import yaml
+ import argparse
+ import random
+-import copy
+ from datetime import datetime
+ 
+ import numpy as np
+@@ -31,7 +33,6 @@ import torch.nn as nn
+ from torch.utils.data import DataLoader
+ from torch.optim.lr_scheduler import CosineAnnealingLR
+ 
+-# Independent folder structure
+ current_dir = os.path.dirname(os.path.abspath(__file__))
+ if current_dir not in sys.path:
+     sys.path.insert(0, current_dir)
+@@ -41,40 +42,41 @@ from utils.createmode import create_model
+ from utils.utils import make_parse, calculate_metrics_two
+ from core_ours import train_function, val_function
+ from models.AHGR_module import AHGRModule
++from models.IER_patch import IERPatch
+ 
+ 
+-def seed_everything(seed):
++# ──────────────────────────────────────────────────────────────────────────────
++
++def seed_everything(seed: int):
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+     torch.cuda.manual_seed_all(seed)
+     torch.backends.cudnn.deterministic = False
+-    torch.backends.cudnn.benchmark = True
++    torch.backends.cudnn.benchmark     = True
+ 
+ 
+ def convert_split_csv_to_gmmamba(split_csv_path, feature_dir, output_csv_path):
+-    df = pd.read_csv(split_csv_path)
+-    train_df = df[df["split"] == "train"].reset_index(drop=True)
+-    val_df = df[df["split"] == "val"].reset_index(drop=True)
+-    test_df = df[df["split"] == "test"].reset_index(drop=True)
+-    max_len = max(len(train_df), len(val_df), len(test_df))
++    """Convert Format-B CSV → Format-A CSV expected by h5file_Dataset."""
++    df      = pd.read_csv(split_csv_path)
++    splits  = {s: df[df["split"] == s].reset_index(drop=True)
++               for s in ("train", "val", "test")}
++    max_len = max(len(v) for v in splits.values())
+ 
+-    def get_path(row):
++    def get_stem(row):
+         if "path" in row and pd.notna(row["path"]):
+             return row["path"].replace(".h5", "")
+         return row["slide_id"]
+ 
+     out = pd.DataFrame(index=range(max_len))
+-    out["train"] = pd.Series(train_df.apply(get_path, axis=1).values)
+-    out["train_label"] = pd.Series(train_df["label"].values)
+-    out["val"] = pd.Series(val_df.apply(get_path, axis=1).values)
+-    out["val_label"] = pd.Series(val_df["label"].values)
+-    out["test"] = pd.Series(test_df.apply(get_path, axis=1).values)
+-    out["test_label"] = pd.Series(test_df["label"].values)
++    for sp in ("train", "val", "test"):
++        sub = splits[sp]
++        out[sp]              = pd.Series(sub.apply(get_stem, axis=1).values)
++        out[f"{sp}_label"]   = pd.Series(sub["label"].values)
+ 
+     os.makedirs(os.path.dirname(output_csv_path) or ".", exist_ok=True)
+     out.to_csv(output_csv_path, index=False)
+-    return len(train_df), len(val_df), len(test_df)
++    return len(splits["train"]), len(splits["val"]), len(splits["test"])
+ 
+ 
+ class ArgsWrapper:
+@@ -83,30 +85,39 @@ class ArgsWrapper:
+             setattr(self, k, v)
+ 
+ 
++# ──────────────────────────────────────────────────────────────────────────────
++
+ def run_fold(args):
+     seed_everything(args.seed)
+     os.makedirs(args.output_dir, exist_ok=True)
+ 
++    # ── convert CSV format ────────────────────────────────────────────
+     gm_csv = os.path.join(args.output_dir, "gmmamba_split.csv")
+-    n_tr, n_val, n_te = convert_split_csv_to_gmmamba(args.split_csv, args.feature_dir, gm_csv)
++    n_tr, n_val, n_te = convert_split_csv_to_gmmamba(
++        args.split_csv, args.feature_dir, gm_csv
++    )
+ 
++    # ── auto-detect feature dim ───────────────────────────────────────
+     sample_files = [f for f in os.listdir(args.feature_dir) if f.endswith(".h5")]
+     if not sample_files:
+         raise FileNotFoundError(f"No .h5 files in {args.feature_dir}")
+     with h5py.File(os.path.join(args.feature_dir, sample_files[0]), "r") as f:
+-        feature_dim = f["features"].shape[-1]
++        feature_dim = f["features"].shape[-1]   # e.g. 1536 for UNI2-h, 512 for ResNet
+ 
+     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+ 
++    # ── datasets ─────────────────────────────────────────────────────
+     train_dataset = h5file_Dataset(gm_csv, args.feature_dir, "train")
+-    val_dataset = h5file_Dataset(gm_csv, args.feature_dir, "val")
+-    test_dataset = h5file_Dataset(gm_csv, args.feature_dir, "test")
++    val_dataset   = h5file_Dataset(gm_csv, args.feature_dir, "val")
++    test_dataset  = h5file_Dataset(gm_csv, args.feature_dir, "test")
+ 
+-    print(f"[Ours-GMMamba] Dataset: train={len(train_dataset)}, val={len(val_dataset)}, test={len(test_dataset)}", flush=True)
+-    print(f"[Ours-GMMamba] feature_dim={feature_dim}, device={device}", flush=True)
+-    print(f"[Ours-GMMamba] AHGR enabled={args.use_hard_group_reweight}, alpha={args.reweight_alpha}, beta={args.reweight_beta}, gamma={args.group_entropy_weight}", flush=True)
+-    print(f"[Ours-GMMamba] Calibration: label_smoothing={args.label_smoothing}, entropy_reg_weight={args.entropy_reg_weight}", flush=True)
++    print(f"[HIER-MIL] Dataset: train={n_tr}, val={n_val}, test={n_te}", flush=True)
++    print(f"[HIER-MIL] feature_dim={feature_dim}, device={device}", flush=True)
++    print(f"[HIER-MIL] IER={args.use_ier_patch}  AHGR={args.use_ahgr}", flush=True)
++    print(f"[HIER-MIL] γ_patch={args.patch_aux_gamma}  γ_group={args.group_aux_gamma}"
++          f"  warmup={args.aux_warmup_epochs}", flush=True)
+ 
++    # ── inner args for create_model ───────────────────────────────────
+     inner_args = ArgsWrapper(
+         in_chans=feature_dim,
+         embed_dim=512,
+@@ -128,67 +139,92 @@ def run_fold(args):
+         cls=True,
+         num_msg=1,
+         ape=True,
+-        group_entropy_weight=args.group_entropy_weight,
++        # loss weights (passed to core_ours via args)
++        patch_aux_gamma=args.patch_aux_gamma,
++        group_aux_gamma=args.group_aux_gamma,
++        aux_warmup_epochs=args.aux_warmup_epochs,
+         entropy_reg_weight=args.entropy_reg_weight,
++        # reweight temperature for AHGR (for log_group_entropy_stats compat)
++        reweight_temperature=args.group_tau,
+     )
+ 
++    # ── data loaders ─────────────────────────────────────────────────
+     train_loader = DataLoader(train_dataset, batch_size=1, shuffle=True,
+                               num_workers=args.num_workers, pin_memory=True)
+-    val_loader = DataLoader(val_dataset, batch_size=1, shuffle=False,
+-                            num_workers=args.num_workers, pin_memory=True)
+-    test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False,
+-                             num_workers=args.num_workers, pin_memory=True)
++    val_loader   = DataLoader(val_dataset,   batch_size=1, shuffle=False,
++                              num_workers=args.num_workers, pin_memory=True)
++    test_loader  = DataLoader(test_dataset,  batch_size=1, shuffle=False,
++                              num_workers=args.num_workers, pin_memory=True)
+ 
++    # ── model ─────────────────────────────────────────────────────────
+     basedmodel, classifymodel, memory, super_token_model = create_model(inner_args)
+ 
++    # AHGR: group-level reweighting (toggle with --use_ahgr)
+     ahgr_module = AHGRModule(
+         embed_dim=512,
+         n_classes=args.n_classes,
+-        alpha=args.reweight_alpha,
+-        beta=args.reweight_beta,
+-        w_min=args.reweight_min,
+-        w_max=args.reweight_max,
+-        temperature=args.reweight_temperature,
+-        enabled=args.use_hard_group_reweight,
++        alpha=args.group_alpha,
++        beta=args.group_beta,
++        w_min=args.group_w_min,
++        w_max=args.group_w_max,
++        temperature=args.group_tau,
++        entropy_mode=args.group_entropy_mode,
++        enabled=args.use_ahgr,
++    ).to(device)
++
++    # IER-Patch: patch-level reweighting BEFORE IMM (toggle with --use_ier_patch)
++    ier_patch_module = IERPatch(
++        in_dim=feature_dim,           # must match actual H5 feature dim
++        n_classes=args.n_classes,
++        alpha=args.patch_alpha,
++        temperature=args.patch_tau,
++        entropy_mode=args.patch_entropy_mode,
++        w_min=args.patch_w_min,
++        w_max=args.patch_w_max,
++        enabled=args.use_ier_patch,
+     ).to(device)
+ 
+-    print(f"[Ours-GMMamba] AHGR module params: {sum(p.numel() for p in ahgr_module.parameters())}", flush=True)
++    print(f"[HIER-MIL] AHGR params: {sum(p.numel() for p in ahgr_module.parameters())}", flush=True)
++    print(f"[HIER-MIL] IER  params: {sum(p.numel() for p in ier_patch_module.parameters())}", flush=True)
+ 
+     criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing).to(device)
+     optimizer = torch.optim.AdamW(
+         list(basedmodel.parameters())
+         + list(classifymodel.parameters())
+         + list(super_token_model.parameters())
+-        + list(ahgr_module.parameters()),
+-        lr=1e-4, weight_decay=1e-5
++        + list(ahgr_module.parameters())
++        + list(ier_patch_module.parameters()),
++        lr=1e-4, weight_decay=1e-5,
+     )
+-
+     scheduler = CosineAnnealingLR(optimizer, T_max=args.epoch, eta_min=1e-6)
+ 
+-    best_state = {"epoch": -1, "val_auc": 0, "val_f1": 0,
+-                  "test_acc": 0, "test_auc": 0, "test_f1": 0}
++    best_state = {"epoch": -1, "val_auc": 0.0, "val_f1": 0.0,
++                  "test_acc": 0.0, "test_auc": 0.0, "test_f1": 0.0}
+     patience, counter = 20, 0
+ 
+     log_path = os.path.join(args.output_dir, "train.log")
+     with open(log_path, "w") as logf:
+-        logf.write(f"Ours-GMMamba (AHGR) {args.dataset} fold={args.fold} seed={args.seed}\n")
+-        logf.write(f"feature_dim={feature_dim}, n_classes={args.n_classes}\n")
+-        logf.write(f"train={n_tr}, val={n_val}, test={n_te}\n")
+-        logf.write(f"AHGR: enabled={args.use_hard_group_reweight}, alpha={args.reweight_alpha}, beta={args.reweight_beta}, gamma={args.group_entropy_weight}\n\n")
++        logf.write(f"HIER-MIL  dataset={args.dataset}  fold={args.fold}  seed={args.seed}\n")
++        logf.write(f"feature_dim={feature_dim}  n_classes={args.n_classes}\n")
++        logf.write(f"IER={args.use_ier_patch}  AHGR={args.use_ahgr}\n")
++        logf.write(f"gamma_patch={args.patch_aux_gamma}  gamma_group={args.group_aux_gamma}"
++                   f"  warmup={args.aux_warmup_epochs}\n\n")
+ 
++    # ── training loop ─────────────────────────────────────────────────
+     for epoch in range(args.epoch):
+         train_auc, train_acc, train_f1, _, _ = train_function(
+             inner_args, basedmodel, super_token_model, classifymodel, memory,
+             epoch, train_loader, device, criterion, optimizer,
+-            ahgr_module=ahgr_module
++            ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
+         )
+         val_auc, val_acc, val_f1, _, _ = val_function(
+             inner_args, basedmodel, super_token_model, classifymodel, memory,
+             val_loader, device, epoch,
+-            ahgr_module=ahgr_module
++            ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
+         )
+ 
+-        log_line = f"[Ours] Epoch {epoch:03d}/{args.epoch} | val_acc={val_acc:.4f} | val_auc={val_auc:.4f} | val_f1={val_f1:.4f}\n"
++        log_line = (f"[Epoch {epoch:03d}/{args.epoch}] "
++                    f"val_acc={val_acc:.4f} val_auc={val_auc:.4f} val_f1={val_f1:.4f}\n")
+         print(log_line.strip(), flush=True)
+         with open(log_path, "a") as logf:
+             logf.write(log_line)
+@@ -198,29 +234,29 @@ def run_fold(args):
+             test_auc, test_acc, test_f1, _, _ = val_function(
+                 inner_args, basedmodel, super_token_model, classifymodel, memory,
+                 test_loader, device, epoch, currenttype="test",
+-                ahgr_module=ahgr_module
++                ahgr_module=ahgr_module, ier_patch_module=ier_patch_module,
+             )
+-            best_state.update({
+-                "epoch": epoch, "val_auc": val_auc, "val_f1": val_f1,
+-                "test_acc": test_acc, "test_auc": test_auc, "test_f1": test_f1,
+-            })
++            best_state.update(dict(
++                epoch=epoch, val_auc=val_auc, val_f1=val_f1,
++                test_acc=test_acc, test_auc=test_auc, test_f1=test_f1,
++            ))
+             torch.save({
+-                "basedmodel": basedmodel.state_dict(),
++                "basedmodel":        basedmodel.state_dict(),
+                 "super_token_model": super_token_model.state_dict(),
+-                "classifymodel": classifymodel.state_dict(),
+-                "ahgr_module": ahgr_module.state_dict(),
+-                "epoch": epoch,
++                "classifymodel":     classifymodel.state_dict(),
++                "ahgr_module":       ahgr_module.state_dict(),
++                "ier_patch_module":  ier_patch_module.state_dict(),
++                "epoch":             epoch,
+             }, os.path.join(args.output_dir, "best_model.pth"))
+         elif epoch > 5:
+             counter += 1
+ 
+         scheduler.step()
+-
+         if counter >= patience and epoch > 50:
+-            print(f"[Ours] Early stop at epoch {epoch}", flush=True)
++            print(f"[HIER-MIL] Early stop at epoch {epoch}", flush=True)
+             break
+ 
+-    # Reload best checkpoint before prediction
++    # ── reload best checkpoint for final test ─────────────────────────
+     ckpt_path = os.path.join(args.output_dir, "best_model.pth")
+     if os.path.exists(ckpt_path):
+         ckpt = torch.load(ckpt_path, map_location=device)
+@@ -228,121 +264,177 @@ def run_fold(args):
+         super_token_model.load_state_dict(ckpt["super_token_model"])
+         classifymodel.load_state_dict(ckpt["classifymodel"])
+         ahgr_module.load_state_dict(ckpt["ahgr_module"])
+-        print(f"[Ours] Reloaded best checkpoint from epoch {ckpt.get('epoch', '?')}", flush=True)
++        if "ier_patch_module" in ckpt:
++            ier_patch_module.load_state_dict(ckpt["ier_patch_module"])
++        print(f"[HIER-MIL] Reloaded best ckpt from epoch {ckpt.get('epoch','?')}", flush=True)
+     else:
+-        print("[Ours] WARNING: best_model.pth not found, using last-epoch weights", flush=True)
++        print("[HIER-MIL] WARNING: best_model.pth not found, using last-epoch weights", flush=True)
+ 
+-    # Generate predictions.csv
+-    print("[Ours] Testing best checkpoint...", flush=True)
+-    basedmodel.eval()
+-    classifymodel.eval()
+-    super_token_model.eval()
+-    ahgr_module.eval()
++    # ── generate predictions.csv ──────────────────────────────────────
++    print("[HIER-MIL] Testing best checkpoint...", flush=True)
++    for m in (basedmodel, classifymodel, super_token_model, ahgr_module, ier_patch_module):
++        m.eval()
+ 
+-    split_df = pd.read_csv(args.split_csv)
++    split_df   = pd.read_csv(args.split_csv)
+     test_split = split_df[split_df["split"] == "test"].reset_index(drop=True)
+ 
+-    from datasets.pre_input_data import grouping
+-    import torch.nn.functional as F
++    from datasets.pre_input_data import grouping as _grouping
+ 
+     pred_rows = []
+     with torch.no_grad():
+         for _, row in test_split.iterrows():
+-            if "path" in row and pd.notna(row["path"]):
+-                h5_path = row["path"]
+-            else:
+-                h5_path = os.path.join(args.feature_dir, row["slide_id"] + ".h5")
+-
++            h5_path = (row["path"] if "path" in row and pd.notna(row["path"])
++                       else os.path.join(args.feature_dir, row["slide_id"] + ".h5"))
+             with h5py.File(h5_path, "r") as hf:
+                 features = torch.from_numpy(hf["features"][:]).float().to(device)
+-                coords = torch.from_numpy(hf["coords"][:]).to(device)
++                coords   = torch.from_numpy(hf["coords"][:]).to(device)
+ 
+-            grp = grouping(inner_args.num_subbags)
+-            feat_groups = grp.coords_grouping(coords, features)
++            grp_inst   = _grouping(inner_args.num_subbags)
++            feat_groups = grp_inst.coords_grouping(coords, features)
+ 
+             for fg in feat_groups:
+-                h = basedmodel(fg, first=True)
+-                h = ahgr_module(h, return_logits=False)
++                if ier_patch_module.enabled:
++                    fg = ier_patch_module(fg, return_aux=False)
++                h  = basedmodel(fg, first=True)
++                h  = ahgr_module(h, return_logits=False)
+                 memory.msg_states.append(h)
+ 
+-            x = torch.stack(memory.msg_states, dim=1).view(1, -1, 1, 512)
+-            sf = super_token_model.stoken_forward(x)
++            x   = torch.stack(memory.msg_states, dim=1).view(1, -1, 1, 512)
++            sf  = super_token_model.stoken_forward(x)
+             res = classifymodel(sf)
+             memory.clear_memory()
+ 
+             prob = float(res["Y_prob"][0, 1].cpu())
+-            pred = int(prob >= 0.5)
+             pred_rows.append({
+                 "slide_id": row["slide_id"],
+-                "label": int(row["label"]),
+-                "prob": prob,
+-                "pred": pred,
+-                "fold": args.fold,
+-                "split": "test",
++                "label":    int(row["label"]),
++                "prob":     prob,
++                "pred":     int(prob >= 0.5),
++                "fold":     args.fold,
++                "split":    "test",
+             })
+ 
+-    pred_df = pd.DataFrame(pred_rows)
++    pred_df  = pd.DataFrame(pred_rows)
+     pred_path = os.path.join(args.output_dir, "predictions.csv")
+     pred_df.to_csv(pred_path, index=False)
+-    print(f"[Ours] Saved predictions to {pred_path}", flush=True)
++    print(f"[HIER-MIL] Predictions → {pred_path}", flush=True)
+ 
+     from sklearn.metrics import accuracy_score, roc_auc_score, f1_score
+     labels = pred_df["label"].values
+-    probs = pred_df["prob"].values
+-    preds = pred_df["pred"].values
++    probs  = pred_df["prob"].values
++    preds  = pred_df["pred"].values
+     metrics = {
+         "accuracy": float(accuracy_score(labels, preds)),
+-        "auc": float(roc_auc_score(labels, probs)),
+-        "f1": float(f1_score(labels, preds)),
++        "auc":      float(roc_auc_score(labels, probs)),
++        "f1":       float(f1_score(labels, preds, zero_division=0)),
++        "best_val_auc": best_state["val_auc"],
++        "best_epoch":   best_state["epoch"],
+     }
+-    print(f"[Ours] Test metrics: {metrics}", flush=True)
++    print(f"[HIER-MIL] Test metrics: {metrics}", flush=True)
+ 
+-    metric_path = os.path.join(args.output_dir, "metrics.json")
+-    with open(metric_path, "w") as f:
++    with open(os.path.join(args.output_dir, "metrics.json"), "w") as f:
+         json.dump(metrics, f, indent=2)
+ 
+     config = vars(args)
+     config["feature_dim"] = feature_dim
+-    config["method"] = "Ours-GMMamba-AHGR"
++    config["method"]      = "HIER-MIL"
+     with open(os.path.join(args.output_dir, "config.yaml"), "w") as f:
+         yaml.dump(config, f)
+ 
+     return metrics
+ 
+ 
++# ──────────────────────────────────────────────────────────────────────────────
++# Argument parser
++# ──────────────────────────────────────────────────────────────────────────────
++
+ def main():
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--fold", type=int, required=True)
+-    parser.add_argument("--split_csv", required=True)
+-    parser.add_argument("--feature_dir", required=True)
+-    parser.add_argument("--output_dir", required=True)
+-    parser.add_argument("--dataset", default="TCGA-ESCA")
+-    parser.add_argument("--n_classes", type=int, default=2)
+-    parser.add_argument("--epoch", type=int, default=100)
+-    parser.add_argument("--seed", type=int, default=42)
+-    parser.add_argument("--num_subbags", type=int, default=10)
+-    parser.add_argument("--mask_ratio", type=float, default=0.3)
+-    parser.add_argument("--num_workers", type=int, default=4)
+-    # AHGR arguments
+-    parser.add_argument("--use_hard_group_reweight", action="store_true",
+-                        help="Enable AHGR reweighting")
+-    parser.add_argument("--reweight_alpha", type=float, default=0.5,
+-                        help="Hard-group upweight magnitude")
+-    parser.add_argument("--reweight_beta", type=float, default=0.3,
+-                        help="Easy-group downweight magnitude")
+-    parser.add_argument("--reweight_min", type=float, default=0.5,
+-                        help="Minimum reweight scalar")
+-    parser.add_argument("--reweight_max", type=float, default=2.0,
+-                        help="Maximum reweight scalar")
+-    parser.add_argument("--reweight_temperature", type=float, default=1.0,
+-                        help="Softmax temperature for entropy computation")
+-    parser.add_argument("--group_entropy_weight", type=float, default=0.01,
+-                        help="Weight for group-level auxiliary loss (gamma)")
+-    parser.add_argument("--label_smoothing", type=float, default=0.1,
+-                        help="Label smoothing epsilon for CrossEntropyLoss (calibration)")
+-    parser.add_argument("--entropy_reg_weight", type=float, default=0.05,
+-                        help="Weight for classifier-level entropy regularization (lambda)")
+-    args = parser.parse_args()
++    p = argparse.ArgumentParser(
++        description="HIER-MIL: IERPatch + AHGR on GMMamba backbone",
++        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
++    )
++
++    # ── Required ──────────────────────────────────────────────────────
++    p.add_argument("--fold",        type=int,   required=True)
++    p.add_argument("--split_csv",               required=True)
++    p.add_argument("--feature_dir",             required=True)
++    p.add_argument("--output_dir",              required=True)
++
++    # ── Dataset ───────────────────────────────────────────────────────
++    p.add_argument("--dataset",     default="TCGA-ESCA")
++    p.add_argument("--n_classes",   type=int,   default=2,
++                   help="Number of classes: 2=binary, 3=RCC, 4=Camelyon+")
++    p.add_argument("--num_subbags", type=int,   default=10,
++                   help="Number of KMeans groups (G)")
++    p.add_argument("--mask_ratio",  type=float, default=0.3)
++
++    # ── Training ──────────────────────────────────────────────────────
++    p.add_argument("--epoch",       type=int,   default=100)
++    p.add_argument("--seed",        type=int,   default=42)
++    p.add_argument("--num_workers", type=int,   default=4)
++    p.add_argument("--label_smoothing", type=float, default=0.0,
++                   help="Label smoothing ε. Keep 0.0 for headline AUC results."
++                        " ε>0 hurts AUC rank ordering (arXiv:2403.14715).")
++    p.add_argument("--entropy_reg_weight", type=float, default=0.0,
++                   help="Slide-level entropy regularisation λ (Pereyra 2017).")
++
++    # ── IER-Patch args ────────────────────────────────────────────────
++    p.add_argument("--use_ier_patch", action="store_true",
++                   help="Enable IER-Patch (patch-level entropy routing BEFORE IMM)")
++    p.add_argument("--patch_alpha",   type=float, default=0.5,
++                   help="Entropy injection strength α for IER-Patch")
++    p.add_argument("--patch_tau",     type=float, default=2.0,
++                   help="Temperature τ for IER-Patch entropy head (soften probs)")
++    p.add_argument("--patch_entropy_mode", default="linear",
++                   choices=["linear", "parabola"],
++                   help="g(H) function: linear=H, parabola=4H(1-H)")
++    p.add_argument("--patch_w_min",   type=float, default=0.5,
++                   help="Min routing scale clamp (IER-Patch)")
++    p.add_argument("--patch_w_max",   type=float, default=2.0,
++                   help="Max routing scale clamp (IER-Patch)")
++    p.add_argument("--patch_aux_gamma", type=float, default=0.01,
++                   help="γ_patch: weight of patch-level auxiliary CE loss")
++
++    # ── AHGR (group-level) args ───────────────────────────────────────
++    p.add_argument("--use_ahgr", action="store_true",
++                   help="Enable AHGR group-level reweighting (after IMM, before CSS)")
++    # Legacy alias kept for backward compat with old launch scripts
++    p.add_argument("--use_hard_group_reweight", action="store_true",
++                   help="Alias for --use_ahgr (deprecated, will be removed)")
++    p.add_argument("--group_alpha",   type=float, default=0.5,
++                   help="Hard-group upweight α (w_hard = 1+α)")
++    p.add_argument("--group_beta",    type=float, default=0.3,
++                   help="Easy-group downweight β (w_easy = 1-β)")
++    p.add_argument("--group_w_min",   type=float, default=0.5)
++    p.add_argument("--group_w_max",   type=float, default=2.0)
++    p.add_argument("--group_tau",     type=float, default=1.0,
++                   help="Temperature τ for AHGR entropy head")
++    p.add_argument("--group_entropy_mode", default="linear",
++                   choices=["linear", "parabola"])
++    p.add_argument("--group_aux_gamma", type=float, default=0.01,
++                   help="γ_group: weight of group-level auxiliary CE loss")
++
++    # ── Shared aux loss warmup ────────────────────────────────────────
++    p.add_argument("--aux_warmup_epochs", type=int, default=5,
++                   help="Linearly ramp γ from 0 → target over this many epochs")
++
++    # ── Legacy args (kept for backward compat with old scripts) ───────
++    p.add_argument("--reweight_alpha",      type=float, default=0.5,  help=argparse.SUPPRESS)
++    p.add_argument("--reweight_beta",       type=float, default=0.3,  help=argparse.SUPPRESS)
++    p.add_argument("--reweight_min",        type=float, default=0.5,  help=argparse.SUPPRESS)
++    p.add_argument("--reweight_max",        type=float, default=2.0,  help=argparse.SUPPRESS)
++    p.add_argument("--reweight_temperature",type=float, default=1.0,  help=argparse.SUPPRESS)
++    p.add_argument("--group_entropy_weight",type=float, default=0.01, help=argparse.SUPPRESS)
++    p.add_argument("--patch_entropy_weight",type=float, default=0.01, help=argparse.SUPPRESS)
++    p.add_argument("--ier_alpha",           type=float, default=0.5,  help=argparse.SUPPRESS)
++    p.add_argument("--diag_log_freq",       type=int,   default=0,    help=argparse.SUPPRESS)
++
++    args = p.parse_args()
++
++    # Merge legacy --use_hard_group_reweight into --use_ahgr
++    if args.use_hard_group_reweight and not args.use_ahgr:
++        args.use_ahgr = True
++
+     run_fold(args)
+ 
+ 
+diff --git a/utils/utils.py b/utils/utils.py
+index 5dd0645..b45bc7d 100644
+--- a/utils/utils.py
++++ b/utils/utils.py
+@@ -7,7 +7,9 @@ import torch
+ import os
+ import shutil
+ import numpy as np
+-from sklearn.metrics import precision_score, recall_score, f1_score, roc_auc_score,accuracy_score
++from sklearn.metrics import (precision_score, recall_score, f1_score,
++                             roc_auc_score, accuracy_score,
++                             average_precision_score, brier_score_loss)
+ from sklearn.preprocessing import label_binarize
+ 
+ 
+@@ -76,8 +78,8 @@ def cosine_scheduler(base_value, final_value, epochs, niter_per_ep, warmup_epoch
+ 
+ 
+ def calculate_error(Y_hat, Y):
+-	error = 1. - Y_hat.float().eq(Y.float()).float().mean().item()
+-	return error
++    error = 1. - Y_hat.float().eq(Y.float()).float().mean().item()
++    return error
+ 
+ 
+ 
+@@ -94,12 +96,14 @@ def calculate_metrics_two(y_true, probs):
+ 
+ 
+ def calculate_metrics_overtwo(y_true, probs):
+-    y_pred = np.argmax(probs, axis=1) 
+-    test_precision = precision_score(y_true, y_pred, average='macro') 
+-    test_recall = recall_score(y_true, y_pred, average='macro') 
+-    test_f1 = f1_score(y_true, y_pred, average='macro') 
+-    y_true_one_hot = label_binarize(y_true, classes=[0, 1, 2])
+-    test_auc = roc_auc_score(y_true_one_hot, probs, average='macro')
++    n_classes = probs.shape[1] if probs.ndim > 1 else len(np.unique(y_true))
++    y_pred = np.argmax(probs, axis=1)
++    test_precision = precision_score(y_true, y_pred, average='macro')
++    test_recall = recall_score(y_true, y_pred, average='macro')
++    test_f1 = f1_score(y_true, y_pred, average='macro')
++    classes = list(range(n_classes))
++    y_true_one_hot = label_binarize(y_true, classes=classes)
++    test_auc = roc_auc_score(y_true_one_hot, probs, average='macro', multi_class='ovr')
+     test_acc = np.mean(y_pred == y_true)
+     return test_auc, test_acc, test_f1, test_precision, test_recall
+ 
+@@ -192,4 +196,97 @@ def save_checkpoint(state,best_acc, auc,epoch,checkpoint, filename='checkpoint.p
+     torch.save(state, filepath)
+ 
+ 
++# ──────────────────────────────────────────────────────────────────────────────
++# Calibration + AUPRC metrics  (required for TMI paper)
++# ──────────────────────────────────────────────────────────────────────────────
++
++def compute_ece(y_true, probs_pos, n_bins=15):
++    """Expected Calibration Error (binary).
++
++    Args:
++        y_true:    array-like of int labels {0, 1}
++        probs_pos: array-like of positive-class probabilities
++        n_bins:    number of equal-width confidence bins
++    Returns:
++        ece: float ∈ [0, 1]
++    """
++    y_true = np.asarray(y_true)
++    probs_pos = np.asarray(probs_pos)
++    bins = np.linspace(0.0, 1.0, n_bins + 1)
++    ece = 0.0
++    for i in range(n_bins):
++        mask = (probs_pos > bins[i]) & (probs_pos <= bins[i + 1])
++        if mask.sum() == 0:
++            continue
++        bin_acc  = y_true[mask].mean()
++        bin_conf = probs_pos[mask].mean()
++        ece += mask.sum() * abs(bin_acc - bin_conf)
++    return ece / len(y_true)
++
++
++def calculate_extended_metrics_two(y_true, probs):
++    """Binary classification metrics: AUC, ACC, F1, Precision, Recall,
++    ECE, Brier, AUPRC.
++
++    Returns:
++        dict with keys: auc, acc, f1, precision, recall, ece, brier, auprc
++    """
++    y_true = np.asarray(y_true)
++    probs  = np.asarray(probs)
++    pos_probs = probs[:, 1] if probs.ndim > 1 else probs
++    y_pred    = (pos_probs >= 0.5).astype(int)
++
++    auc       = roc_auc_score(y_true, pos_probs)
++    acc       = accuracy_score(y_true, y_pred)
++    f1        = f1_score(y_true, y_pred, zero_division=0)
++    precision = precision_score(y_true, y_pred, zero_division=0)
++    recall    = recall_score(y_true, y_pred, zero_division=0)
++    ece       = compute_ece(y_true, pos_probs)
++    brier     = brier_score_loss(y_true, pos_probs)
++    auprc     = average_precision_score(y_true, pos_probs)
++
++    return dict(auc=auc, acc=acc, f1=f1, precision=precision,
++                recall=recall, ece=ece, brier=brier, auprc=auprc)
++
++
++def log_group_entropy_stats(group_logits_list, label, n_classes, temperature=1.0):
++    """Diagnostic helper: prints per-group entropy distribution.
++
++    Call from train loop after collecting group_logits_list to detect
++    AHGR failure modes (entropy collapse, overfit, inverted signal).
++
++    Args:
++        group_logits_list: list of tensors [1, n_classes] — one per group
++        label:             slide label tensor
++        n_classes:         number of classes
++        temperature:       softmax temperature used in AHGR
++    Returns:
++        dict with keys: mean_H, std_H, min_H, max_H, n_groups
++    """
++    entropies = []
++    log_C = np.log(n_classes)
++    for z in group_logits_list:
++        if z is None:
++            continue
++        z_np = z.detach().float().cpu().numpy().squeeze()  # [n_classes]
++        z_np = z_np / temperature
++        p = np.exp(z_np - z_np.max())
++        p /= p.sum()
++        H = -(p * np.log(p + 1e-8)).sum() / log_C        # [0, 1]
++        entropies.append(float(H))
++
++    if not entropies:
++        return {}
++
++    stats = dict(
++        mean_H=float(np.mean(entropies)),
++        std_H=float(np.std(entropies)),
++        min_H=float(np.min(entropies)),
++        max_H=float(np.max(entropies)),
++        n_groups=len(entropies),
++        label=int(label.item()) if hasattr(label, 'item') else int(label),
++    )
++    return stats
++
++
+ 

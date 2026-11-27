@@ -1,0 +1,1 @@
+Learned end-to-end differentiable group selection in hierarchical Mamba multiple instance learning for whole-slide image classification, replacing anti-aligned within-model uncertainty scoring (entropy/gating/attention) with a contribution-grounded, jointly-optimized router rather than a separately-trained surrogate predictor

@@ -1,0 +1,1637 @@
+[
+ {
+  "title": "An Effective Framework for Optimized Group Selection under Uncertainty: Identification and Modeling of Effective Edge Dominating Sets in Fermatean Fuzzy Graphs",
+  "title_norm": "an effective framework for optimized group selection under uncertainty identific",
+  "abstract": "A dominating set is paramount in graph theory, especially when applying uncertainty-free decision-making. One could robustly model higher uncertainty and hesitation using such a concept on the architecture of Fermatean fuzzy graphs. An Efficient Edge Dominating Set (EEDS) is defined in a vertex of Fermatean Fuzzy Graphs (FFG) where domination is jointly defined via degrees of membership and nonmembership. The settings for determining minimal effective dominating sets are proposed algorithmically, followed by essential properties and characterisations. They are used in group selection decisionmaking among candidates based on ambivalent and conflicting criteria when selection criteria pose greater challenges. The performance metrics, such as Fermatean Score (FSC), Efficiency of Domination (EOD), and Execution Time (ET), are considered to assess the proposed strategy, which gives a promising analysis of the model. According to the results, the proposed model is found to be a superior solution compared to intuitionistic fuzzy techniques and regular fuzzy techniques in analysing complex interrelations and providing effective solutions.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 International Conference on Information, Implementation, and Innovation in Technology (I2ITCON)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Sagaya Rebecca",
+   "G. Jagan Kumar",
+   "N. Keerthana"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4446a3ec92905f4da97aacd228bed5955c2a60c1",
+  "paper_id": "doi:10.1109/I2ITCON65200.2025.11210551",
+  "doi": "10.1109/I2ITCON65200.2025.11210551",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/4446a3ec92905f4da97aacd228bed5955c2a60c1",
+  "published_iso": "2025-07-04",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Sacred suffering and stigma: Cultural pathways to mental health in Ethiopia.",
+  "title_norm": "sacred suffering and stigma cultural pathways to mental health in ethiopia",
+  "abstract": "Mental health in Ethiopia is still highly misunderstood and culturally embedded issue that is often unpacked at the spiritual level and addressed outside the formal healthcare regimes. This qualitative study examines how people with mental health conditions, their families and community members conceive mental illness in a world of religious worldviews, poverty and stigma. Interview and group discussions were carried out within urban and rural community contexts to explore local perspectives and lived experiences. Participants tended to consider the mental distress as a non-medical issue, a spiritual or a moral disruption that was often associated with phenomena, such as spirit intrusion, curses or divine punishment. Such beliefs influenced care-seeking behavior in a great way as patients resorted to Orthodox Christian healing rituals, holy water practices, and native spiritual mediators prior to the idea of seeking clinical services. The economic hardship, distance to facilities and perception of public health facilities as unwelcoming/insufficient further limited the access to biomedical care. Stigma arose as a frequent theme that expressed itself in labeling, marginalizing, and hiding the condition of affected persons - especially women, who are subject to further criticism based on the social norms of morality and family roles. In spite of these setbacks, meaningful psychosocial support and inclusive practices were observed in some community actors such as the faith-based organizations and local initiatives. There was also a hybrid model of healing in the cities wherein some of the participants engaged in both spiritual and psychiatric interventions while moving back and forth between the two to create culturally palatable routes to recovery. The findings highlight the pitfalls of bringing in canned mental health models without regard to local knowledge systems and social reality. Any mental health plan in Ethiopia has to be multi-dimensional, accepting the traditional beliefs, addressing the gendered and economic disparity, and partnering with the religious institutions. This research highlights the importance of designing community-based, culturally resonant interventions that reflect Ethiopia's unique moral landscapes and collective values.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Explore",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "G. Tadesse"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "6786b284d24bc0e0a3593ee14f6932c516c73f7c",
+  "paper_id": "doi:10.1016/j.explore.2025.103289",
+  "doi": "10.1016/j.explore.2025.103289",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/6786b284d24bc0e0a3593ee14f6932c516c73f7c",
+  "published_iso": "2025-11-13",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Advanced bearing fault detection at varying rotational speeds using PSO-optimized SVM and CDET feature selection",
+  "title_norm": "advanced bearing fault detection at varying rotational speeds using pso optimize",
+  "abstract": "In this exploration, we introduce a novel intelligent hybrid methodology for multiclass bearing fault detection under varying rotational speeds. Unlike previous studies, our approach combines empirical mode decomposition (EMD), wavelet packet decomposition (WPD), and a comprehensive attribute retrieval strategy from both time and frequency domains. Critically, we present an enhanced distance compensation evaluation technique (CDET) for feature selection, in which the threshold parameter is automatically optimized using particle swarm optimization (PSO) rather than being set arbitrarily. Furthermore, the parameters of both CDET and support vector machine (SVM) classifiers are jointly optimized by PSO, resulting in enhanced classification accuracy and computational efficiency. Extensive experiments on benchmark databases demonstrate that the recommended tactic surpasses conventional tactics regarding fault detection accuracy, stability, and feature compactness. From the original signals, 20 statistical features in the time domain and 6 in the frequency domain were extracted, along with 4 decomposition levels from WPD and the first 6 components from EMD. The outcomes demonstrate that specific features can effectively differentiate various bearing conditions at different speeds, highlighting the efficacy of the recommended approach compared to other fault detection methods.",
+  "tldr": "This exploration introduces a novel intelligent hybrid methodology for multiclass bearing fault detection under varying rotational speeds, and presents an enhanced distance compensation evaluation technique (CDET) for feature selection, in which the threshold parameter is automatically optimized using particle swarm optimization (PSO).",
+  "year": 2025,
+  "venue": "Journal of engineering and applied sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hongxu Chai",
+   "Xiaoshi Ma",
+   "Feng Zhu",
+   "Yandong Hu"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "8e6a6c25e32a56a0efc34992d5f15c0e886c1e79",
+  "paper_id": "doi:10.1186/s44147-025-00683-z",
+  "doi": "10.1186/s44147-025-00683-z",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://jeas.springeropen.com/counter/pdf/10.1186/s44147-025-00683-z",
+  "published_iso": "2025-07-24",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Who Does Withholding Delay? A Game-Theoretic Model of Open-Weight AI Release Under Asymmetric Proliferation",
+  "title_norm": "who does withholding delay a game theoretic model of open weight ai release unde",
+  "abstract": "Restricting access to a dual-use AI model is precautionary only if it delays harmful actors more than defenders. That condition varies across actors: a state agency or organized criminal group may obtain a substitute through theft, distillation, intermediated access, independent development, or a foreign release, while a small utility or open-source maintainer may have no comparable route. We model a laboratory choosing among controlled access, a defender-first window, safeguarded open weights, and minimally restricted open weights. Access inversion occurs when restriction gives an access advantage to adversaries that obtain effective substitutes faster than defenders. Asymmetric empowerment occurs when immediate release adds the most capability to populations least likely to possess a substitute. The policy ranking also depends on relative usefulness, opportunistic misuse, offense-defense conversion, defensive spillovers, safeguard friction, and nonrecallable losses. A linear benchmark yields a unique adversary-substitution threshold above which broad release overtakes control when the endpoint conditions hold. A defender-first window has value when selected defenders deploy protection before adversaries catch up, and removable safeguards remain useful when they deter enough opportunistic misuse. A nonlinear implementation gives each release tier a nonempty policy region. Three nested 2,048-point deterministic designs assess sensitivity to parameter bounds, and a separate grid examines actor-specific deployment delays after release. Release, cyber-evaluation, and incident-response cases identify the quantities a release review should estimate: actor-specific substitution times, marginal capability gains, deployment rates, defensive reach, newly enabled misuse, and nonrecallable losses.",
+  "tldr": "This work model a laboratory choosing among controlled access, a defender-first window, safeguarded open weights, and minimally restricted open weights and identifies the quantities a release review should estimate: actor-specific substitution times, marginal capability gains, deployment rates, defensive reach, newly enabled misuse, and nonrecallable losses.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "Daniel Commey"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0506283d45862a5f9445e9338e1829cfdf1cf4bc",
+  "paper_id": "arxiv:2607.22957",
+  "doi": "",
+  "arxiv_id": "2607.22957",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/0506283d45862a5f9445e9338e1829cfdf1cf4bc",
+  "published_iso": "2026-07-24",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Unsupervised Feature Selection Through Group Discovery",
+  "title_norm": "unsupervised feature selection through group discovery",
+  "abstract": "Unsupervised feature selection (FS) is essential for high-dimensional learning tasks where labels are not available. It helps reduce noise, improve generalization, and enhance interpretability. However, most existing unsupervised FS methods evaluate features in isolation, even though informative signals often emerge from groups of related features. For example, adjacent pixels, functionally connected brain regions, or correlated financial indicators tend to act together, making independent evaluation suboptimal. Although some methods attempt to capture group structure, they typically rely on predefined partitions or label supervision, limiting their applicability. We propose GroupFS, an end-to-end, fully differentiable framework that jointly discovers latent feature groups and selects the most informative groups among them, without relying on fixed a priori groups or label supervision. GroupFS enforces Laplacian smoothness on both feature and sample graphs and applies a group sparsity regularizer to learn a compact, structured representation. Across nine benchmarks spanning images, tabular data, and biological datasets, GroupFS consistently outperforms state-of-the-art unsupervised FS in clustering and selects groups of features that align with meaningful patterns.",
+  "tldr": "GroupFS is proposed, an end-to-end, fully differentiable framework that jointly discovers latent feature groups and selects the most informative groups among them, without relying on fixed a priori groups or label supervision.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shira Lifshitz",
+   "Ofir Lindenbaum",
+   "Gal Mishne",
+   "Ron Meir",
+   "Hadas Benisty"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "747098e079efd3a40426ea170968c0b52ed66837",
+  "paper_id": "dblp:journals/corr/abs-2511-09166",
+  "doi": "10.48550/arXiv.2511.09166",
+  "arxiv_id": "2511.09166",
+  "dblp_key": "journals/corr/abs-2511-09166",
+  "paper_url": "https://www.semanticscholar.org/paper/747098e079efd3a40426ea170968c0b52ed66837",
+  "published_iso": "2025-11-12",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Experiences of fistula survivors, a case study of Bungoma, Kilifi and Kiambu Counties, Kenya",
+  "title_norm": "experiences of fistula survivors a case study of bungoma kilifi and kiambu count",
+  "abstract": "Background: Female genital fistula (FGF) continues being a leading cause of maternal morbidity, especially in developing countries. Mothers living in rural and marginalized areas are the most affected, worst scenario, most unaware of the condition. This study explored the living experiences of fistula survivors both pre and post-surgery, guided by the transaction model of stress and coping.\nMethods: A cross-sectional study design adopted. Qualitative data collected, thirteen In-depth interviews and four Focused Group Discussions in three counties, Bungoma, Kilifi and Kiambu Counties, Kenya. These counties were purposively selected, being beneficiaries of a program aimed at ending fistula implemented by AMREF Kenya and Safaricom Foundation. All the study participants were program beneficiaries. Data was coded and thematically analysed using Nvivo.\nResults: The study established that FGF survivors had a difficult lifestyle pre-treatment due to incontinence and blistering. Some thought of fistula as a usual occurrence after childbirth hence never sought any medical service. Most of the FGF had been caused by childbirth complications, most mothers reported self-isolating themselves and being stigmatized. Post-treatment, mothers reported positive support from family and community members in reintegration process and successful childbearing. Mothers reported that their dignity had been restored after surgery.\nConclusions: FGF causes mental health conditions among patients and survivors if society members neglect the reintegration process. Mothers still suffer in silence from fistula effects, need to support the treatment and reintegration processes through funding and policies that will enable create a world free of fistula, a leading cause of maternal morbidities.",
+  "tldr": "FGF causes mental health conditions among patients and survivors if society members neglect the reintegration process, and need to support the treatment and reintegration processes through funding and policies that will enable create a world free of fistula.",
+  "year": 2026,
+  "venue": "International Journal of Community Medicine and Public Health",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Henry Kilonzo",
+   "Karen Basiye",
+   "Gilbert Ebole",
+   "Sophie Onyango",
+   "A. Gitimu",
+   "John Kutna"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "57e37c4ba405073a1dc0f3f8bb6fcdcbca07c76b",
+  "paper_id": "doi:10.18203/2394-6040.ijcmph20262691",
+  "doi": "10.18203/2394-6040.ijcmph20262691",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.ijcmph.com/index.php/ijcmph/article/download/15445/9518",
+  "published_iso": "2026-07-31",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Optimized deep learning based interested region selection for reversible image watermarking using Haar wavelet transform",
+  "title_norm": "optimized deep learning based interested region selection for reversible image w",
+  "abstract": "",
+  "tldr": "The investigations revealed that the proposed SCHO_LeNet+HWT offered high robustness against various noises and attacks and computed a maximum PSNR, NC, of 35.519dB, and 0.882, respectively, and obtained the least BER value of 0.042.",
+  "year": 2025,
+  "venue": "Sādhanā",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. B.",
+   "A. P",
+   "Anbukaruppusamy S"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "418b45ff59e808e2f587fbc82c047da17e97d606",
+  "paper_id": "doi:10.1007/s12046-025-02791-1",
+  "doi": "10.1007/s12046-025-02791-1",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/418b45ff59e808e2f587fbc82c047da17e97d606",
+  "published_iso": "2025-08-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Local Entrepreneurs Create a Bright Future (Wiraloka Cemerlang) in Slarang Village, Kesugihan District, a Foster Village of Pt. Pertamina Patra Niaga Integrated Terminal Cilacap, Indonesia",
+  "title_norm": "local entrepreneurs create a bright future wiraloka cemerlang in slarang village",
+  "abstract": "The Local Entrepreneurship Program Creates a Bright Future (WIRALOKA CEMERLANG) is an MSME empowerment initiative in Slarang Village, Kesugihan District, Cilacap. This village is located on a strategic inter-provincial route so that it has long been a transit location for large vehicles. This condition also underlies the establishment of the Slarang localization in 1976 as a place for sex workers who were previously spread across Cilacap City. However, the practice of prostitution that has been going on for decades has had negative impacts, such as crime, the spread of infectious diseases, the circulation of alcohol and drugs, and social unrest in the community. The purpose of this activity is to increase the development of local food processing businesses, especially cassava and banana chips, which are managed by the SELARAS Group (Sentra Ekonomi Lokal Andalan Masyarakat Slarang) and marketed through Buthok Market, to improve the management of cassava peel waste SIPONIK (Cassava Organic Fertilizer). The method used in this study is descriptive comparative with survey techniques. The location of this research is in Slarang Village, Kesugihan District, Cilacap Regency. The results of this research are in the welfare sector, increasing the number of group members to 29 people, 5 IBM volunteers getting alternative side jobs to manage quail egg farming, 9 MSME actors have a joint production house for cassava processing production. The economic sector increases the income of local MSMEs through buthok market activities and quail egg farming. In the social sector, 5 young drug survivors became active in positive quail egg farming activities, 2 former pimps were actively involved in the social activities of MSME groups and increased community mutual cooperation through donating 2.5% of MSME income to the Al Munawaroh mosque. In the environmental sector, waste reduction in the butok market amounted to 4.32 tons per year, cassava peel waste amounting to 1.2 tons per year can be processed into environmentally friendly fertilizer and quail egg shell waste amounting to 480 kg was processed into environmentally friendly fire extinguishers.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Journal of economics, finance and management studies",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Christi Adi Haryanto",
+   "Yusuf Efendi",
+   "Sugiana Putri Lestari",
+   "Ari Gunawan",
+   "B. Pamungkas",
+   "Oto Prasadi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6cee9cc516fb521feb1432b6f821110912b86237",
+  "paper_id": "doi:10.47191/jefms/v8-i10-36",
+  "doi": "10.47191/jefms/v8-i10-36",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.ijefm.co.in/v8i10/Doc/36.pdf",
+  "published_iso": "2025-10-27",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "A multicomponent behavior change intervention to promote walking in adults after traumatic brain injury: A Pilot Randomized Control Trial",
+  "title_norm": "a multicomponent behavior change intervention to promote walking in adults after",
+  "abstract": "Background Sedentary behavior is highly prevalent following traumatic brain injury (TBI) and compounds existing risks for cardiovascular, neurodegenerative, and affective disorders. The cognitive and behavioral sequelae of TBI, including impaired decision-making, blunted reward processing, and cognitive fatigue, create particular barriers to adopting and maintaining an active lifestyle. Despite this, effective behavior change interventions targeting physical activity in community-dwelling TBI survivors remain scarce. Here, we evaluated the feasibility, compliance, and preliminary efficacy of a 12-week remotely delivered walking intervention combining planning, behavioral reminders, and monetary micro-incentives. Methods Fifty-six adults aged 40 to 80 years with a mild-to-moderate TBI diagnosed between 3 months and 15 years prior were randomized to either a planning, reminders, and micro-incentives intervention (n=23) or a health advice control condition (n=25). Participants wore a Fitbit Inspire 3 continuously throughout the study. Intervention participants completed weekly phone calls to plan five 30 minute walks for the following week, received daily text message or email reminders on planned walk days, and earned small monetary incentives upon walk completion. Control participants received weekly health education calls. Feasibility was assessed through recruitment, retention, and adverse event rates. Compliance was assessed via phone call completion rates and Fitbit wear time. Efficacy outcomes included weekly walk counts, walking duration, and step counts, modeled using Poisson generalized linear mixed models and linear mixed-effects models over 12 weeks. Results Forty eight participants completed the study (retention rate: 84.2%), with high phone call compliance in both groups (intervention: 98.4%; control: 98.1%). Intervention participants completed significantly more walks than controls from week 1 onward (aIRR = 5.33, 95% CI: 2.27, 12.5, p < 0.001), with the group difference growing over time (interaction aIRR = 1.09 per week, 95% CI: 1.01,1.17, p = 0.029). Estimated marginal means indicated that intervention participants completed 5.5 times more walks than controls at week 1, increasing to 15.5 times more by week 12. The intervention group also walked significantly longer at week 1 (b = 62.14 min, 95% CI: 1.05, 123.23, p = .046), with the advantage growing over time; by week 12, intervention participants walked 5.3 times longer than controls. Similarly, the intervention group accumulated significantly more steps during walks at week 1 (b = 4,779 steps, 95% CI: 45.50, 9,513.00, p = .048), accumulating 3.1 times more steps than controls by week 12. Conclusions A remotely delivered, multicomponent walking intervention targeting planning, behavioral reminders, and micro-incentives was feasible, well-tolerated, and produced meaningful increases in walking activity in community-dwelling adults with TBI. With high retention and compliance, and consistent effects on walk counts, duration, and steps across the intervention period, these findings provide compelling support for a larger, fully powered trial.",
+  "tldr": "A remotely delivered, multicomponent walking intervention targeting planning, behavioral reminders, and micro-incentives was feasible, well-tolerated, and produced meaningful increases in walking activity in community-dwelling adults with TBI.",
+  "year": 2026,
+  "venue": "medRxiv",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Timothy P. Morris",
+   "E. Tinney",
+   "Skye Toral",
+   "Amanda O’Brien",
+   "Elda Gobena",
+   "Lexie Hackman"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "434641245d4f60c907fd0e73897b5f212af96aa1",
+  "paper_id": "doi:10.64898/2026.02.26.26347181",
+  "doi": "10.64898/2026.02.26.26347181",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.medrxiv.org/content/medrxiv/early/2026/02/28/2026.02.26.26347181.full.pdf",
+  "published_iso": "2026-02-28",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "High-risk pregnancy prediction using Taguchi-optimized machine learning methods and TOPSIS-based model selection",
+  "title_norm": "high risk pregnancy prediction using taguchi optimized machine learning methods ",
+  "abstract": "High-risk pregnancies pose a major challenge in maternal and neonatal healthcare, defined as conditions where medical, social, or obstetric factors threaten the health of the mother or fetus. Traditional clinical tools often overlook individual complexities and delay identification, especially in resource-limited settings where mortality rates remain high. This study addresses these gaps by developing machine learning (ML) models for high-risk pregnancy prediction using data from 62 pregnant women at an Iranian hospital (2014–2016). Features were categorized into demographics, pregnancy-related, and complete case (all features). Preprocessing, feature selection, and hyperparameters were optimized using the Taguchi method. Five supervised models, K-Nearest Neighbors (KNN), Random Forest (RF), Decision Tree (DT), Support Vector Machine (SVM), and Multilayer Perceptron (MLP), were trained and evaluated using multiple performance and statistical criteria. The study contributes an integrated framework combining feature-group comparison, Taguchi-based optimization, and TOPSIS-based multi-criteria model ranking to support balanced model selection. Using real-world hospital-based data from Iran, it jointly predicts major high-risk pregnancy conditions, including IUFD, IUGR, and preterm birth. Results showed pregnancy-related features as stronger predictors, with KNN achieving 88% accuracy and high recall in this category. TOPSIS ranked SVM highest for demographics, KNN for pregnancy-related, and MLP for the complete case. This framework may support clinicians and maternal health centers in earlier identification and prioritization of high-risk pregnancies.",
+  "tldr": "An integrated framework combining feature-group comparison, Taguchi-based optimization, and TOPSIS-based multi-criteria model ranking to support balanced model selection is contributed to support earlier identification and prioritization of high-risk pregnancies.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Maryam Mousavi Nogholi",
+   "A. Mozdgir",
+   "Y. Javid"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "84f99cbc55d5f8e48025b2fb4c36fcc9d9b4434f",
+  "paper_id": "doi:10.1038/s41598-026-55011-z",
+  "doi": "10.1038/s41598-026-55011-z",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.nature.com/articles/s41598-026-55011-z_reference.pdf",
+  "published_iso": "2026-05-26",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Severe intestinal inflammation associated necrotizing enterocolitis does\n not trigger brain injury in neonates",
+  "title_norm": "severe intestinal inflammation associated necrotizing enterocolitis does not tri",
+  "abstract": "Necrotizing enterocolitis (NEC) is a severe inflammatory\n gastrointestinal condition that predominantly affects preterm infants.\n Despite of its acute intestinal impact, clinical studies show that survivors\n of severe NEC are at increased risk for neurodevelopmental impairment later\n in their life. Emerging evidence suggests that NEC-associated\n pathophysiological events may contribute to these long-term effects.\n Previous research shows that brain injury occurs in mouse pups during NEC\n development in response to NEC-associated stressors, suggesting the role of\n the gut-brain axis in the pathogenesis of NEC-associated neurodevelopmental\n impairment. However, the role of intestinal injury on NEC-associated brain\n injury is not clear. Here, we thought to examine whether NEC-associated\n intestinal inflammation can trigger neonatal brain injury using our novel\n mouse model of NEC induced by crypt intestinal epithelial cell (IEC)\n apoptosis. To this end, seven days old pups of 3xTg-iAP\n cIEC mice (3 Transgenes [Tg; Fasl, rtTA, and\n Vil-Cre] for inducible Apoptosis in crypt-IEC) were administered single dose\n of doxycycline (Dox; 20 µg/gm) through subcutaneous route to induce NEC as\n described in Cell Mol Gastroenterol Hepatol. 2024;18(3):101364. The neonatal\n pups with the absence of Fasl Tg were considered as littermate controls and\n received the same treatment as the control group. The growth of mouse pups\n was monitored on a daily basis. After three days of Dox treatment, pups were\n sacrificed, and intestinal and brain tissues were collected for H.E.\n staining followed by histopathological examinations. Furthermore, brain\n tissues were processed for characterization of cell apoptosis and microglial\n activation with immunofluorescence and TUNEL staining, respectively. We\n confirmed that 3xTg-iAP cIEC mouse pups developed\n NEC-like intestinal injury within 72 h after Dox treatment. Clinical\n observation showed a slight retardation in the animal’s growth and body\n weight of Dox-treated 3xTg- iAP cIEC pups during NEC\n development. Histological examination did not reveal any abnormality in the\n brain of 3xTg-iAP cIEC mouse pups with NEC compared to\n their littermate controls at 72 h. Using TUNEL staining, we observed\n scattered apoptosis mainly in microglial cells of littermate controls.\n However, 3xTg-iAP cIEC mouse pups with NEC did not\n exhibit an increase in apoptosis in their brain. Taken together, our study\n suggests that the pathophysiological events associated with NEC, induced by\n intestinal crypt IEC apoptosis, do not result in brain injury in neonates\n simultaneously. The mechanism underlying the increased risk of\n neurodevelopmental impairment in NEC survivors remains to be studied in the\n future. \n This work is supported by grants from NIH and VA.\n This abstract was presented at the American Physiology Summit 2025 and\n is only available in HTML format. There is no downloadable file or PDF\n version. The Physiology editorial board was not involved in the peer review\n process.",
+  "tldr": "The pathophysiological events associated with NEC, induced by intestinal crypt IEC apoptosis, do not result in brain injury in neonates simultaneously, and the mechanism underlying the increased risk of neurodevelopmental impairment in NEC survivors remains to be studied.",
+  "year": 2025,
+  "venue": "Physiology",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Nazeer Hussain Khan",
+   "Saravanan Subrimanium",
+   "Hua Geng",
+   "Heng‐Fu Bu",
+   "Pauline M. Chou",
+   "Xio Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5381bbd93a834268ab60ce180eca3af8796f6acf",
+  "paper_id": "doi:10.1152/physiol.2025.40.s1.1009",
+  "doi": "10.1152/physiol.2025.40.s1.1009",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/5381bbd93a834268ab60ce180eca3af8796f6acf",
+  "published_iso": "2025-05-01",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Optimized Architectures for Kolmogorov-Arnold Networks",
+  "title_norm": "optimized architectures for kolmogorov arnold networks",
+  "abstract": "Efforts to improve Kolmogorov--Arnold networks (KANs) with architectural enhancements have been stymied by the complexity those enhancements bring, undermining the interpretability that makes KANs attractive in the first place. Here we study overprovisioned architectures combined with sparsification, deep supervision, and depth selection, to learn compact, interpretable KANs without sacrificing accuracy. Crucially, we focus on differentiable mechanisms under a principled minimum description length objective, jointly optimizing activations, structure, and depth end-to-end. Experiments across function approximation benchmarks, dynamical systems forecasting, and real-world prediction tasks demonstrate that sparsification alone is insufficient, but the combination with depth selection achieves competitive or superior accuracy while discovering substantially smaller models. The result is a principled path toward models that are both more expressive and more interpretable, addressing a key tension in scientific machine learning.",
+  "tldr": "Overprovisioned architectures combined with sparsification, deep supervision, and depth selection are studied, to learn compact, interpretable KANs without sacrificing accuracy and addressing a key tension in scientific machine learning.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "James Bagrow",
+   "Joshua Bongard"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "8173a9eb5f3415a7f1eb472118b8a8aabab22f63",
+  "paper_id": "dblp:journals/corr/abs-2512-12448",
+  "doi": "10.48550/arXiv.2512.12448",
+  "arxiv_id": "2512.12448",
+  "dblp_key": "journals/corr/abs-2512-12448",
+  "paper_url": "https://www.semanticscholar.org/paper/8173a9eb5f3415a7f1eb472118b8a8aabab22f63",
+  "published_iso": "2025-12-13",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Effects of allicin on ascites syndrome traits and angiotensin II type 1 receptor gene expression in broilers reared in the Mexican highlands",
+  "title_norm": "effects of allicin on ascites syndrome traits and angiotensin ii type 1 receptor",
+  "abstract": "ABSTRACT Ascites syndrome (AS) is a deadly condition in fast-growing chickens, preceded by pulmonary arterial hypertension (PAH), where the angiotensin II type 1 receptor (ATR1) plays a role. We investigated whether allicin (ALLI), a garlic derivative, could (a) interact with broiler ATR1, (b) affect ascites-related traits [haematocrit content (Hct%), blood oxygen saturation (SaO2), and the right-to-total ventricular weight ratio (RV:TV)], (c) modify ATR1 expression in the lung, heart, and liver, alongside ascites mortality and growth performance in Ross 308 broilers raised at high altitude and under cold temperatures promoting PAH/AS. Three groups (n = 70 each) were studied: 0-ALLI (untreated), 1-ALLI (allicin 1 mg/kg bodyweight/daily at 14–27 days of age by oral-oesophageal route), and 2.5-ALLI. After 3–6 weeks, Hct%, SaO2, RV:TV ratios, and ATR1 expression in the lung, heart, and liver, were evaluated. Weekly productive performance and AS mortality were recorded. Molecular dockings and dynamic simulations predicted that ALLI might inhibit broiler ATR1 in a transitory manner. At 42 days of age, birds in the 2.5-ALLI group exhibited lower Hct% and lower RV:TV values, while ALLI marginally enhanced SaO2. ATR1 expression in the 1-ALLI and 2.5-ALLI groups was higher (i.e. restored) in the lungs and heart, respectively, but not in the liver compared with the untreated group. Productive performance remained unaffected by ALLI, and 2.5-ALLI provided a protection of 4.3% against ascites mortality. In conclusion, 2.5-ALLI mitigated PAH/AS traits in the lungs and heart without compromising broiler productive performance. Further studies adjusting ALLI doses and combinations are warranted. RESEARCH HIGHLIGHTS Broilers bred at >2000 m OSL and <20°C were treated with 1 or 2.5 mg allicin per os. Allicin at 2.5 mg per os decreased haematocrit and right ventricular hypertrophy. Allicin treatments restored ATR1 expression in the heart and lungs. Productive performance of broilers was not affected by allicin treatments. Allicin is a promising candidate to enhance the quality of poultry production.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Avian Pathology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. Vargas-Galicia",
+   "Raúl Argüello-García",
+   "A. Pro-Martínez",
+   "F. González-Cerón",
+   "A. Santacruz-Varela",
+   "Horacio Osorio-Alonso"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "fc887612bb98b97840c016298968c7406a892a51",
+  "paper_id": "doi:10.1080/03079457.2024.2447284",
+  "doi": "10.1080/03079457.2024.2447284",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/fc887612bb98b97840c016298968c7406a892a51",
+  "published_iso": "2025-01-02",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Learning to Curate Context: Jointly Optimizing Retrieval and Prediction for Multimodal Social Media Popularity",
+  "title_norm": "learning to curate context jointly optimizing retrieval and prediction for multi",
+  "abstract": "Predicting the popularity of user-generated content (UGC) is a crucial but challenging task in social media analysis. While existing retrieval-augmented models enhance predictions by supplying rich contextual information, they remain limited by a fundamental precision-recall dilemma: enlarging the retrieval set increases coverage but introduces noisy, irrelevant context that harms prediction. In this work, we propose a unified framework that learns to retrieve, filter, and predict. Central to our approach is a Mixture-of-Logits-based retrieval module that replaces static similarity metrics with a dynamic, multi-faceted scoring function, enabling the retriever to be directly optimized by the prediction objective. Then an uncertainty-aware filter is designed to perform differentiable subset selection and refine the selected representations using the information bottleneck principle. At last, to enhance predictive robustness, we introduce a confidence-weighted test-time perturbation strategy. By learning to retrieve UGCs that are beneficial for prediction and filtering out uncertainty, our framework provides more relevant and reliable context. Extensive experiments demonstrate that the proposed framework achieves state-of-the-art performance, consistently outperforming strong baselines.",
+  "tldr": "A unified framework that learns to retrieve, filter, and predict, replacing static similarity metrics with a dynamic, multi-faceted scoring function, enabling the retriever to be directly optimized by the prediction objective.",
+  "year": 2026,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xovee Xu",
+   "Shuo Lin",
+   "Fan Zhou",
+   "Jingkuan Song"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "fd36b69bccc89e70a11bb5cbba27b93c5fb3a1ea",
+  "paper_id": "dblp:conf/aaai/XuLZS26",
+  "doi": "10.1609/aaai.v40i2.37112",
+  "arxiv_id": "",
+  "dblp_key": "conf/aaai/XuLZS26",
+  "paper_url": "https://doi.org/10.1609/aaai.v40i2.37112",
+  "published_iso": "2026-03-14",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "An improved consistency-driven consensus model under interval-valued neutrosophic preference relations for drone transit station selection in group decision-making",
+  "title_norm": "an improved consistency driven consensus model under interval valued neutrosophi",
+  "abstract": "Interval-valued neutrosophic preference relations (IVNPRs), as an extension of interval-valued neutrosophic sets in preference modeling, can represent DMs’ hesitation and uncertainty through interval-form truth, indeterminacy, and falsity membership degrees. However, existing IVNPR-based group decision-making (GDM) models often separate consistency rectification from consensus reaching or cause information loss during ranking. This paper proposes an integrated GDM framework for consistency, consensus, and ranking based on IVNPRs. First, an additive consistency index (ACI) is defined, and a parametric linear programming model is developed to minimize modifications to original preferences. Second, a consensus optimization model is constructed to jointly adjust preferences and determine DM weights while reflecting expert reliability. Third, a likelihood comparison-based ranking method is designed by integrating exponential distance, TOPSIS, and interval inclusion information to reduce information loss. Finally, sensitivity analysis, comparative analysis, ablation analysis, and computational efficiency analysis are conducted to verify the model’s stability, applicability, and scalability. The proposed framework provides a robust tool for intelligent decision-making by preserving original expertise while resolving logical inconsistencies.",
+  "tldr": "An integrated GDM framework for consistency, consensus, and ranking based on IVNPRs is proposed and provides a robust tool for intelligent decision-making by preserving original expertise while resolving logical inconsistencies.",
+  "year": 2026,
+  "venue": "Intelligent Data Analysis",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ningna Liao",
+   "Jian Liu",
+   "Chuanmin Mi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6341766ad22e4831880503e49d50fae4d969d9be",
+  "paper_id": "doi:10.1177/1088467x261458476",
+  "doi": "10.1177/1088467x261458476",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/6341766ad22e4831880503e49d50fae4d969d9be",
+  "published_iso": "2026-08-12",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Differentiable architecture search for adversarially robust quantum computer vision",
+  "title_norm": "differentiable architecture search for adversarially robust quantum computer vis",
+  "abstract": "Current quantum neural networks suffer from extreme sensitivity to both adversarial perturbations and hardware noise, creating a significant barrier to real-world deployment. Existing robustness techniques typically sacrifice clean accuracy or require prohibitive computational resources. We propose a hybrid quantum-classical Differentiable Quantum Architecture Search (DQAS) framework that addresses these limitations by jointly optimizing circuit structure and robustness through gradient-based methods. Our approach enhances traditional DQAS with a lightweight Classical Noise Layer applied before quantum processing, enabling simultaneous optimization of gate selection and noise parameters. This design preserves the quantum circuit’s integrity while introducing trainable perturbations that enhance robustness without compromising standard performance. Experimental validation on MNIST, FashionMNIST, and CIFAR datasets shows consistent improvements in both clean and adversarial accuracy compared to existing quantum architecture search methods. Under various attack scenarios, including Fast Gradient Sign Method (FGSM), Projected Gradient Descent (PGD), Basic Iterative Method (BIM), and Momentum Iterative Method (MIM), and under realistic quantum noise conditions, our hybrid framework maintains superior performance. Testing on actual quantum hardware confirms the practical viability of discovered architectures. These results demonstrate that strategic classical preprocessing combined with differentiable quantum architecture optimization can significantly enhance quantum neural network robustness while maintaining computational efficiency.",
+  "tldr": "Results demonstrate that strategic classical preprocessing combined with differentiable quantum architecture optimization can significantly enhance quantum neural network robustness while maintaining computational efficiency.",
+  "year": 2026,
+  "venue": "Quantum Machine Intelligence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mohamed Afane",
+   "Quanjiang Long",
+   "Haoting Shen",
+   "Ying Mao",
+   "Junaid Farooq",
+   "Ying Wang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "b9e9b90f21314d4b5e636d950fbc5174640f8ed3",
+  "paper_id": "dblp:journals/qmi/AfaneLSMFWC26",
+  "doi": "10.1007/s42484-026-00353-0",
+  "arxiv_id": "2601.18058",
+  "dblp_key": "journals/qmi/AfaneLSMFWC26",
+  "paper_url": "https://arxiv.org/pdf/2601.18058",
+  "published_iso": "2026-01-20",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Climate and biological factors jointly shape microbial community structure in the Yarlung Zangbo River during the dry season.",
+  "title_norm": "climate and biological factors jointly shape microbial community structure in th",
+  "abstract": "Microorganisms are crucial components of aquatic ecosystems, playing key roles in biogeochemical cycles. Understanding microbial diversity and community assembly mechanisms is essential for river management and sustainable utilization of freshwater resources. However, the role of inter-microbial taxonomic group relationships in shaping community structures within high-altitude river ecosystems is unclear. This study utilizes high-throughput sequencing and bioinformatics analysis to describe the spatial dynamics of fungal and bacterial communities in the Yarlung Zangbo River at a broad environmental scale and to elucidate their community assembly mechanisms. The results indicate a significant distance-decay pattern in the fungal (p < 0.001) and bacterial (p < 0.001) communities of the Yarlung Zangbo River, with substantial differences in microbial taxonomic composition, diversity, and community structure across different regions (fungi ANOSIM R = 0.20, bacteria ANOSIM R = 0.63). Homogeneous selection predominated the community assembly of fungi (average: 67.4 %) and bacteria (average: 74.5 %) in aquatic environments. As altitude decreases, the influence of deterministic processes on fungal communities increases, while their influence on bacterial communities decreases. At the basin scale, the community structures of fungi and bacteria are mainly influenced by the degree of functional or ecological niche differentiation of another taxonomic group, as well as the hydrothermal conditions of the basin that vary with longitude. This study enhances the understanding of fungal and bacterial biogeographic patterns and community assembly mechanisms in plateau rivers, providing new perspectives for microbial ecological research in these ecosystems.",
+  "tldr": "This study enhances the understanding of fungal and bacterial biogeographic patterns and community assembly mechanisms in plateau rivers, providing new perspectives for microbial ecological research in these ecosystems.",
+  "year": 2025,
+  "venue": "Science of the Total Environment",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zhao Hao",
+   "Yanhong Wang",
+   "Enyong Chen",
+   "Xueyan Mu",
+   "Jiawei Li",
+   "Qiong La"
+  ],
+  "citations": 11,
+  "source": "semanticscholar",
+  "source_id": "dc107d2f6608eddc792dab4f390259e32e319491",
+  "paper_id": "doi:10.1016/j.scitotenv.2025.178930",
+  "doi": "10.1016/j.scitotenv.2025.178930",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/dc107d2f6608eddc792dab4f390259e32e319491",
+  "published_iso": "2025-02-27",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "A novel bridge crack detection framework based on a differentiable Canny-guided Dynamic Edge Gating U-Net",
+  "title_norm": "a novel bridge crack detection framework based on a differentiable canny guided ",
+  "abstract": "Accurate pixel-level crack detection and geometric quantification are essential for bridge structural health monitoring. However, existing deep learning methods often struggle to delineate fine and discontinuous crack boundaries under complex backgrounds, while traditional edge detection methods such as Canny are inherently non-differentiable and cannot be optimized end-to-end within neural networks. To address these limitations, this study proposes a novel bridge crack detection framework based on a Dynamic Edge Gating U-Net (DEGU-Net), in which the classical Canny operator is reformulated as a fully differentiable module. Specifically, soft-weighted non-maximum suppression and multi-directional gradient estimation are introduced to replace hard thresholding and discrete local maxima selection, enabling stable gradient propagation and end-to-end training without explicit edge supervision. Furthermore, a dynamic edge gating mechanism is designed to adaptively fuse multi-scale edge priors with semantic features, and a channel-spatial attention mechanism is embedded to enhance crack boundary discrimination and suppress background interference. These components jointly improve semantic-edge consistency, particularly for thin and low-contrast cracks. In addition to segmentation, an integrated pipeline is developed for crack type classification and geometric quantification of crack length and width. Experiments on a large-scale dataset of 20,000 crack images demonstrate that DEGU-Net outperforms both general-purpose semantic segmentation models and representative crack-aware baselines, achieving a precision of 93.76%, a recall of 91.82%, an F1-score of 92.78%, and an MIoU of 73.25%, indicating strong performance in both crack boundary delineation and segmentation completeness. Field tests on full-scale bridge inspections in Xinjiang further validate its robustness, with geometric measurement errors below 10%.",
+  "tldr": "This study proposes a novel bridge crack detection framework based on a Dynamic Edge Gating U-Net (DEGU-Net), in which the classical Canny operator is reformulated as a fully differentiable module, and a dynamic edge gating mechanism is designed to adaptively fuse multi-scale edge priors with semantic features.",
+  "year": 2026,
+  "venue": "International Journal of Structural Stability and Dynamics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xinfeng Yin",
+   "Chengwu Tan",
+   "Tuohuti Kahaer",
+   "Zhou Huang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+  "paper_id": "doi:10.1142/s0219455427504232",
+  "doi": "10.1142/s0219455427504232",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/4d7d253d65763f6a5a6cd0391161e2b2cce21635",
+  "published_iso": "2026-05-12",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Semantic Information Assignment and Relay Selection for Green Cooperative RSMA Networks",
+  "title_norm": "semantic information assignment and relay selection for green cooperative rsma n",
+  "abstract": "The transmission of semantic information related to users’ interests can significantly reduce the network transmission burden. However, if a base station (BS) transmits semantic information to a group of users simultaneously, partially similar interests among them inevitably produce repetitive transmission and higher energy consumption. In addition, the worst channel condition among users impedes enhancements to network capacity. To achieve green communication and enhance network capacity, this article exploits shared and individualized channels of cooperative rate splitting multiple access (RSMA) for semantic information assignment. Meanwhile, the appropriate relay is selected for network capacity enhancement based on semantic information assignment, energy consumption, and channel status. Then, semantic information assignment, relay selection, time resource allocation, and rate-splitting (SRTR) are jointly optimized to minimize energy consumption. The formulated problem is an intractable mixed-integer nonlinear programming (MINLP) problem, which can be resolved with the Dinkelbach method and successive convex approximation (SCA) technique. A customized algorithm, namely, SRTR, is proposed for green cooperative RSMA networks. Simulation results reveal that the SRTR algorithm can increase network capacity and flexibly allocate semantic data, resulting in a 21% reduction in energy consumption compared with traditional cooperative RSMA.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Internet of Things Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jiarong Lu",
+   "Xi Li",
+   "Heli Zhang",
+   "Victor C. M. Leung"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b3fba21e64bae28031a3ce5dfeeb40accd396e88",
+  "paper_id": "dblp:journals/iotj/LuLZL26",
+  "doi": "10.1109/JIOT.2026.3654571",
+  "arxiv_id": "",
+  "dblp_key": "journals/iotj/LuLZL26",
+  "paper_url": "https://www.semanticscholar.org/paper/b3fba21e64bae28031a3ce5dfeeb40accd396e88",
+  "published_iso": "2026-04-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Adaptive Band Selection for Hyperspectral Classification with Spatially Disjoint Evaluation",
+  "title_norm": "adaptive band selection for hyperspectral classification with spatially disjoint",
+  "abstract": "Hyperspectral band selection methods based on differentiable selectors can be sensitive to initialization and to extracting a final discrete subset, while prescribed band counts limit flexibility. We propose SGBR-HC (Spectral-Group Band Ranking with Hard-Concrete initialization), a two-stage method that uses a supervised spectral ranking to initialize trainable sparse gates rather than treating ranking as a fixed selection rule, letting the number of selected bands be determined by training. Stage-1 scores candidate bands from training pixels by class discriminability and spectral diversity; this ranking seeds the gate logits for Stage-2, which trains the sparse gates jointly with a spatial classifier. Under spatially disjoint evaluation on Pavia University and Houston 2013, verified by retraining a fresh classifier on the selected bands, SGBR-HC achieves the highest mean overall accuracy and Cohen's kappa with approximately twenty bands. Bypassing Stage-1 degrades OA by 8.84 pp on Pavia University and 22.15 pp on Houston 2013, confirming the ranking prior's role. Random pixel splits inflate OA on Pavia University by 30.56 pp, underscoring spatial leakage as a critical evaluation confound.",
+  "tldr": "This work proposes SGBR-HC (Spectral-Group Band Ranking with Hard-Concrete initialization), a two-stage method that uses a supervised spectral ranking to initialize trainable sparse gates rather than treating ranking as a fixed selection rule, letting the number of selected bands be determined by training.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ikram El-Hajri",
+   "Ouassim Karrakchou",
+   "Alejandro D. Mousist"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d62266eab4266bb64e6ecb3e3e6c46a8fc780186",
+  "paper_id": "dblp:journals/corr/abs-2606-06684",
+  "doi": "10.48550/arXiv.2606.06684",
+  "arxiv_id": "2606.06684",
+  "dblp_key": "journals/corr/abs-2606-06684",
+  "paper_url": "https://www.semanticscholar.org/paper/d62266eab4266bb64e6ecb3e3e6c46a8fc780186",
+  "published_iso": "2026-06-04",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Instancewise Feature Selection for UAV Classification Based on Radar Micro-Doppler Signatures",
+  "title_norm": "instancewise feature selection for uav classification based on radar micro doppl",
+  "abstract": "Unmanned aerial vehicle (UAV) classification using radar micro-Doppler signatures remains challenging due to the diversity, variability, and heterogeneity of the observed features. Most existing feature selection methods adopt a global strategy, which overlooks sample-specific differences arising from diverse UAV categories, flight dynamics, and observation conditions. To address this limitation, we propose an instancewise feature selection framework based on the information bottleneck (IB) principle. The method jointly optimizes a differentiable feature selector and a classifier via variational inference and the Gumbel–Softmax reparameterization, enabling adaptive identification of discriminative features for each sample. Experimental evaluations on real radar data validate the effectiveness and interpretability of the proposed approach.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Sensors Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Guidong He",
+   "Peng Lei",
+   "Jun Wang",
+   "Jiangyou Zhu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0516c8d1e08ee6f953cc8a9bace26b242f4212ce",
+  "paper_id": "doi:10.1109/JSEN.2026.3700600",
+  "doi": "10.1109/JSEN.2026.3700600",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/0516c8d1e08ee6f953cc8a9bace26b242f4212ce",
+  "published_iso": "2026-07-15",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "PrepRet: Automated Data Preparation Pipeline Selection for Neural Retrieval",
+  "title_norm": "prepret automated data preparation pipeline selection for neural retrieval",
+  "abstract": "Neural retrieval models typically rely on fixed, hand-crafted preprocessing pipelines designed independently of the retrieval task, leading to suboptimal performance that varies across datasets and architectures. We propose PrepRet, a framework that jointly optimizes preprocessing pipeline selection and neural retrieval through differentiable optimization. We formulate preprocessing selection as a differentiable discrete choice problem using Gumbel-Softmax relaxation, enabling end-to-end gradient-based learning over a search space of 700 configurations spanning text cleaning, pre-tokenization, chunking, and augmentation. A hierarchical selection mechanism captures inter-stage dependencies between preprocessing operations. On MS MARCO, PrepRet achieves 0.533 nDCG@10, improving over Grid Search by 7.7% and Contriever by 11.7%, while requiring only 1.1 GPU-hours. Zero-shot evaluation on eight BEIR datasets confirms robust cross-domain generalization, with particularly strong gains on scientific and entity-rich domains.",
+  "tldr": "PreRet, a framework that jointly optimizes preprocessing pipeline selection and neural retrieval through differentiable optimization through differentiable optimization, is proposed, enabling end-to-end gradient-based learning over a search space of 700 configurations spanning text cleaning, pre-tokenization, chunking, and augmentation.",
+  "year": 2026,
+  "venue": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "publication_types": [
+   "Book",
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Jing Chang",
+   "Chang Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "233a8cae466f6f43532bdf470ddb0bc45d75c537",
+  "paper_id": "dblp:conf/sigir/ChangL26",
+  "doi": "10.1145/3805712.3809885",
+  "arxiv_id": "",
+  "dblp_key": "conf/sigir/ChangL26",
+  "paper_url": "https://doi.org/10.1145/3805712.3809885",
+  "published_iso": "2026-07-19",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Genome-wide selection signal analysis reveals the adaptability of Tibetan sheep to high altitudes",
+  "title_norm": "genome wide selection signal analysis reveals the adaptability of tibetan sheep ",
+  "abstract": "Altitude adaptation is a complex process involving multiple physiological and biochemical responses to hypoxia and other environmental stresses. In-depth genetic analysis of Tibetan sheep, which exhibit significant adaptations to high-altitude hypoxia, promises to elucidate hypoxia-tolerance mechanisms in plateau animals. Here, we conducted a genome-wide selection scan on three Tibetan sheep populations: low-altitude Tao (TS; 2887 m), medium-altitude Tianjun white (WT; 3331 m), and high-altitude Huoerba (HB; 4614 m). Using the population differentiation index (Fst) and nucleotide diversity (θπ) ratio, we analyzed selection signals associated with hypoxia at high-altitudes. We screened 865, 941, and 876 candidate genes in the TS vs. WT, TS vs. HB, and WT vs. HB group comparisons, respectively, 55 of which were jointly screened. Integrated analysis further identified several key pathways and genes under positive selection in Tibetan sheep populations, including metabolic pathways (GSTA1, ALAS1, HMOX2, SCD, ME1, ACSL6, PIK3C2G), melanogenesis (MITF, EP300), and the HIF-1 signaling pathway (ERBB2, HIF1A, RELA). Among these, the metabolic pathways may enhance energy production under hypoxic conditions, while melanogenesis and the HIF-1 signaling pathway are likely associated with ultraviolet radiation protection and hypoxia tolerance, respectively. This study provides valuable insights into the genetic mechanism of high-altitude adaptation in Tibetan sheep, and also provides important theoretical basis for the conservation and breeding of Tibetan sheep and the sustainable development of plateau animal husbandry.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Frontiers in Veterinary Science",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yufang Song",
+   "Chao Yuan",
+   "T. Guo",
+   "Bowen Chen",
+   "Fan Wang",
+   "Zengkui Lu"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "e01a760630ca3c7a2fd1b3a29a43052e5ed029b0",
+  "paper_id": "doi:10.3389/fvets.2025.1632017",
+  "doi": "10.3389/fvets.2025.1632017",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://public-pages-files-2025.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1632017/pdf",
+  "published_iso": "2025-08-14",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Feature Selection for Wind Power Forecasting Using Modified mRMR and Metadata-Based Pruning",
+  "title_norm": "feature selection for wind power forecasting using modified mrmr and metadata ba",
+  "abstract": "Accurate short-term wind power forecasting is crit-ical for ensuring grid stability and optimizing energy market operations. In this work, we propose a two-stage feature selection framework tailored to high-dimensional, metadata-rich fore-casting tasks. Our method integrates a group-based backward elimination strategy, using a structured feature metadata such as data source, quantities, and forecast delay, with a weighted mutual information criterion that balances predictive relevance and redundancy. All selection parameters, including backward pruning strategies and mutual information weights, are jointly tuned within a unified cross-validation framework. We evaluate our approach on a real-world wind power forecasting problem using extensive historical and meteorological data. Results show that the proposed method significantly outperforms two indus-trial forecasters used by Belgian TSO, one based on numerical weather prediction (NWP) and another on machine learning model.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Youth Conference on Energy",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Gaspard Goffin",
+   "S. Hosseini",
+   "Nima Amjady",
+   "F. Vallée"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "659c6ec067fa0ce78bdfbfdd5774ab5fe1aeb66f",
+  "paper_id": "doi:10.1109/IYCE66046.2025.11155018",
+  "doi": "10.1109/IYCE66046.2025.11155018",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/659c6ec067fa0ce78bdfbfdd5774ab5fe1aeb66f",
+  "published_iso": "2025-08-05",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "GLOBE: Trajectory-Aligned Gradient Matching with Structured SparseOptimization for Coreset Selection",
+  "title_norm": "globe trajectory aligned gradient matching with structured sparseoptimization fo",
+  "abstract": "On-device training of deep neural networks is fundamentally constrained by the computational and memory costs of large-scale datasets. Coreset selection offers a practical solution by retaining only a compact subset of real training samples. However, existing gradient-based methods commonly rely on gradients computed at a single model snapshot and employ greedy or pursuit-based selection procedures, limiting their ability to capture evolving optimization dynamics and handle strongly correlated samples. We propose GLOBE (Gradient Local-Balanced Extraction), a trajectory-aligned coreset selection framework that formulates sample selection as a globally optimized sparse weighting problem. GLOBE represents each sample by a gradient trajectory constructed across multiple training checkpoints, thereby capturing its influence throughout different stages of optimization. To preserve the training behavior of the full dataset, we introduce a multi-order matching objective that jointly aligns the first-order mean and projected uncentered second-order moments of gradient trajectories. GLOBE further combines Group LASSO, Elastic Net regularization, and nonnegative budget constraints to induce group- and sample-level sparsity while stabilizing the weights of correlated trajectories. Finally, class-balanced Top-K selection maintains adequate category coverage under limited sampling budgets. Experiments across six benchmarks and five evaluation architectures demonstrate that GLOBE consistently outperforms existing coreset selection methods in downstream test accuracy, particularly at low retention ratios. These results highlight the effectiveness of combining dynamic gradient information, multi-order distribution matching, and structured sparsity for data-efficient learning.",
+  "tldr": "GLOBE (Gradient Local-Balanced Extraction), a trajectory-aligned coreset selection framework that formulates sample selection as a globally optimized sparse weighting problem, is proposed and demonstrated that GLOBE consistently outperforms existing coreset selection methods in downstream test accuracy, particularly at low retention ratios.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Hetian Liu",
+   "Jin Cui",
+   "Meng-Cheng Shi",
+   "Yanbin Hu",
+   "Xinyue Long",
+   "Boran Zhao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "1af9ad51b4e6d11314dbcdfff5fcb269eb6da411",
+  "paper_id": "arxiv:2608.02690",
+  "doi": "",
+  "arxiv_id": "2608.02690",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/1af9ad51b4e6d11314dbcdfff5fcb269eb6da411",
+  "published_iso": "2026-08-03",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Ballet in Sky: Online Satellite Downlink with Joint ISL Balancing and GS Selection under Uncertainty",
+  "title_norm": "ballet in sky online satellite downlink with joint isl balancing and gs selectio",
+  "abstract": "Low Earth Orbit (LEO) Earth Observation (EO) satellites generate massive data but encounter significant downlink challenges due to a fundamental imbalance between uneven data distributions and fluctuating downlink opportunities. This issue is critically exacerbated by uncertain Satellite-to-GS Link (SGL) quality. To tackle the complex scheduling under uncertainty, we first propose FlowDance, a performance-guaranteed approximation algorithm for the oracle case with known SGL quality, by jointly optimizing ISL data balancing and GS group selection. We achieve this through a novel network flow model that captures the trade-off between balancing duration and downlink opportunity. Building on this, we design Ballet, a novel online learning framework. It develops a partition-batch-based exploration policy to estimate SGL qualities, which serve as the input for the exploitation process, i.e., leveraging FlowDance to guide the downlink scheduling. We provide a theoretical analysis for Ballet and verify its performance through extensive simulations using real-world satellites and GS deployment data. The results show that Ballet significantly enhances data downlink throughput compared to state-of-the-art methods, with an average improvement of at least $29.8 \\%$.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Annual IEEE Communications Society Conference on Sensor, Mesh and Ad Hoc Communications and Networks",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Jianping Huang",
+   "Xiang Liu",
+   "Feng Shan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7a13edf6cef6e91a4ab6887164929dc9c868b85c",
+  "paper_id": "dblp:conf/secon/HuangLS26",
+  "doi": "10.1109/SECON68281.2026.11579129",
+  "arxiv_id": "",
+  "dblp_key": "conf/secon/HuangLS26",
+  "paper_url": "https://www.semanticscholar.org/paper/7a13edf6cef6e91a4ab6887164929dc9c868b85c",
+  "published_iso": "2026-06-03",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Adaptive Selection Method for the Information Exchange Mode in a Communication System for Optimizing Control of a Robotic Complex Group under Cyber Impacts",
+  "title_norm": "adaptive selection method for the information exchange mode in a communication s",
+  "abstract": "\n \n Relevance.\n  The relevance of this study is further enhanced by the evolution of the Internet of Robotic Things (IoRT) concept, in which robotic devices operate as intelligent networked entities interacting with cloud, edge, sensing, and control components.\n \n  \n \n Purpose.\n  The purpose of this study is to develop an adaptive information exchange mode selection method for communication systems of robotic system groups to improve control resilience under cyberattacks and communication channel degradation.\n \n  \n \n Methods.\n  The paper proposes an adaptive information exchange mode selection method for optimizing the control of robotic system groups under cyberattacks and communication channel degradation.\n \n  \n \n Scientific novelty.\n  The scientific novelty of the proposed approach lies in the development of an adaptive information exchange mode selection method based on the joint assessment of communication availability, message integrity, delivery timeliness, and operational connectivity.\n \n  \n \n A computational experiment\n involving a group of 20 robotic systems demonstrated that, under combined cyberattacks, the proposed method achieved a message delivery availability of 0.804 and a message integrity of 0.988, reduced the number of accepted false messages to 1,932, and decreased the average number of operating mode switches to 6.3 per simulation run. \n \n \n Practical significance.\n  The practical significance of the proposed method lies in its applicability to the design and enhancement of communication systems for robotic system groups operating under cyberattacks and communication channel degradation.\n \n",
+  "tldr": "The paper proposes an adaptive information exchange mode selection method for optimizing the control of robotic system groups under cyberattacks and communication channel degradation, based on the joint assessment of communication availability, message integrity, delivery timeliness, and operational connectivity.",
+  "year": 2026,
+  "venue": "Proceedings of Telecommunication Universities",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. Rabin",
+   "V. Lipatnikov",
+   "I. Andreev"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "32f3cfb2da88d96b2e30c24d1bd2eae1da937c8e",
+  "paper_id": "doi:10.31854/1813-324x-2026-12-3-139-150",
+  "doi": "10.31854/1813-324x-2026-12-3-139-150",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://tuzs.sut.ru/jour/article/download/813/734",
+  "published_iso": "2026-06-09",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "An Enhanced Cooperative Population-Based Iterated Greedy Algorithm for the Distributed Heterogeneous Flowshop Group Scheduling Problem",
+  "title_norm": "an enhanced cooperative population based iterated greedy algorithm for the distr",
+  "abstract": "This paper focuses on the distributed heterogeneous flowshop group scheduling problem (DHFGSP) with the consideration of minimizing makespan, which represents a novel study in the field of scheduling. The characteristics of the DHFGSP are thoroughly analyzed, and a mixed-integer linear programming (MILP) model is constructed. Additionally, a heuristic algorithm and an enhanced cooperative population-based iterated greedy (ECPIG) algorithm are proposed. Within the ECPIG framework, a decomposition strategy is employed to break down the DHFGSP into two interrelated subproblems: group scheduling and job scheduling. These are jointly optimized using a probabilistic selection mechanism and the concept of cooperative co-evolution. Subsequently, the designed local search operators are introduced to enhance the quality of the solutions. Finally, a population update strategy is implemented to maintain population diversity. Based on the 810 instances, the ECPIG is compared with five related scheduling algorithms, thereby confirming the effectiveness and superiority of the proposed ECPIG.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Cybersecurity and Cyberforensics Conference",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Hui Zhao",
+   "Zhonghua Miao",
+   "Quanke Pan",
+   "Nan Li"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "271b74872aa2c28d97dbfae5c59dcc3635109bfb",
+  "paper_id": "doi:10.23919/CCC64809.2025.11178812",
+  "doi": "10.23919/CCC64809.2025.11178812",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/271b74872aa2c28d97dbfae5c59dcc3635109bfb",
+  "published_iso": "2025-07-28",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "A recommender system-based decision support model for sustainable supplier selection in manufacturing",
+  "title_norm": "a recommender system based decision support model for sustainable supplier selec",
+  "abstract": "Industry 5.0 requires manufacturing firms to redesign supplier portfolios by jointly optimizing economic performance and environmental and social responsibilities. Conventional Multi-Criteria Decision Making (MCDM) approaches often rely on static expert weights and rich ESG data, which are rarely available for small and medium-sized enterprises and sub-tier suppliers. This study proposes an Explainable Recommender System-Based Decision Support Model (XRS-DSM) that leverages operational logistics data to approximate sustainability and risk, thereby enabling pragmatic yet transparent supplier selection. The model constructs proxy indicators for carbon impact from transportation modes and for quality from defect and inspection records, and then applies K-Means clustering to group suppliers into interpretable strategic archetypes along a Sustainability–Efficiency Frontier. A weighted utility scoring mechanism with adjustable priorities allows managers to dynamically emphasize low carbon, high quality, or low cost and immediately observe the resulting re-ranking of suppliers. The XRS-DSM is evaluated on a real-world Supply Chain Logistics Dataset from Kaggle, containing multimodal transport, inventory, and performance variables for 100 SKUs in the FMCG sector. Experimental results indicate that the model can identify Pareto-efficient supplier sets that reduce defect rates and carbon footprint with only marginal increases in landed cost, thus narrowing the “Green Premium” associated with sustainable sourcing. The proposed framework offers a scalable, data-light, and interpretable tool for manufacturing decision-makers seeking to align profitability with Industry 5.0 and ESG agendas.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Modern Innovations Systems and Technologies",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sagedur Rahman"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bd818f38c347102d053eaf04923549c15178e318",
+  "paper_id": "doi:10.47813/2782-2818-2026-6-1-1010-1017",
+  "doi": "10.47813/2782-2818-2026-6-1-1010-1017",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://oajmist.com/index.php/12/article/download/423/331",
+  "published_iso": "2026-04-14",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Byzantine-Resilient Federated Learning via QUBO-Based Client Selection on Quantum Annealers",
+  "title_norm": "byzantine resilient federated learning via qubo based client selection on quantu",
+  "abstract": "Federated Learning (FL) trains a global model across decentralized clients while preserving data privacy, but at scale it is vulnerable to malicious updates. Byzantine-resilient aggregation methods such as MultiKrum score gradients against their nearest neighbors and can miss malicious updates that preserve the statistical properties of honest ones. We propose a quantum annealing approach that reformulates client selection as a Quadratic Unconstrained Binary Optimization (QUBO) problem, encoding pairwise distances into a cost function solved by quantum annealers (QA). Unlike MultiKrum's greedy per-client scoring, the QUBO formulation jointly optimizes over all subsets to find the mutually closest group of $m$ clients. At small scale (15 clients), QUBO outperforms MultiKrum on the most challenging Byzantine attacks: e.g., Advanced LIE is detected with 95.11% accuracy versus 81.33% on MNIST and 97.78% versus 75.56% on CIFAR-10. QUBO fares poorly on simpler attacks where MultiKrum excels, so the two methods are complementary. QUBO quality also degrades as the number of clients grows. To address this, we introduce a MultiSignal ensemble that uses a dual-feature routing gate based on Euclidean and cosine Krum score gaps to classify attacks into four regimes and routes evasion attacks to a suspicion-penalized QUBO with agreement voting. At 100 clients on MNIST, MultiSignal achieves 95.3% average detection accuracy versus 91.8% for classical MultiKrum, with the largest gains on Sparse Lie (72.0% to 95.2%, +23.2 points) and Advanced Lie (80.4% to 85.2%, +4.8 points). These results show that QUBO-based quantum annealing with MultiSignal is a principled and scalable defense against the most challenging Byzantine strategies in federated learning.",
+  "tldr": "A MultiSignal ensemble that uses a dual-feature routing gate based on Euclidean and cosine Krum score gaps to classify attacks into four regimes and routes evasion attacks to a suspicion-penalized QUBO with agreement voting shows that QUBO-based quantum annealing with MultiSignal is a principled and scalable defense against the most challenging Byzantine strategies in federated learning.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Andras Ferenczi",
+   "Sutapa Samanta",
+   "Dagen Wang",
+   "Jason Qizhe Qin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0f17bbb3fc55576a1511faae29d70e894c308fe7",
+  "paper_id": "dblp:journals/corr/abs-2605-16438",
+  "doi": "10.48550/arXiv.2605.16438",
+  "arxiv_id": "2605.16438",
+  "dblp_key": "journals/corr/abs-2605-16438",
+  "paper_url": "https://www.semanticscholar.org/paper/0f17bbb3fc55576a1511faae29d70e894c308fe7",
+  "published_iso": "2026-05-14",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "B-GRTO: Bootstrapped Group Relative Tool Optimization for Referring Segmentation",
+  "title_norm": "b grto bootstrapped group relative tool optimization for referring segmentation",
+  "abstract": "Segmentation is a fundamental task in computer vision, underpinning pixel-level scene understanding and serving as a cornerstone for applications ranging from autonomous perception to medical image analysis. For complex referring segmentation, recent methods pair large vision-language models with segmentation decoders: the former analyzes the image and prompt, while the latter predicts the target mask. Although reinforcement learning improves reasoning-intensive vision-language systems, trainable tools such as segmentation decoders are typically optimized separately with differentiable objectives, and the principled integration of such objectives into reinforcement learning remains underexplored. Thus, we introduce group relative tool optimization (GRTO), a mathematically grounded framework for jointly optimizing a policy with differentiable tool use. GRTO reuses group relative policy optimization (GRPO) rollouts to optimize the auxiliary tool objective, letting decoder gradients complement policy rewards. Further, we derive Bootstrapped-GRTO (B-GRTO), a pre-training method that cheaply bootstraps the tool, leading to faster convergence and superior performance. Across three challenging referring segmentation settings, B-GRTO results in substantial improvements over plain GRPO, matching or surpassing domain-specific state-of-the-art methods. This demonstrates the value of unifying reinforcement learning with differentiable auxiliary objectives for reasoning-intensive segmentation.",
+  "tldr": "Across three challenging referring segmentation settings, B-GRTO results in substantial improvements over plain GRPO, matching or surpassing domain-specific state-of-the-art methods, demonstrating the value of unifying reinforcement learning with differentiable auxiliary objectives for reasoning-intensive segmentation.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mario Markov",
+   "Stefan Maria Ailuro",
+   "Mohammad Mahdi",
+   "L. V. Gool",
+   "D. Paudel"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "ef050809d2d340f47b4bd3e72c775bd1d1302199",
+  "paper_id": "dblp:journals/corr/abs-2605-23500",
+  "doi": "10.48550/arXiv.2605.23500",
+  "arxiv_id": "2605.23500",
+  "dblp_key": "journals/corr/abs-2605-23500",
+  "paper_url": "https://www.semanticscholar.org/paper/ef050809d2d340f47b4bd3e72c775bd1d1302199",
+  "published_iso": "2026-05-22",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Diversifying Differentiable Graph Retrieval with Topic-Adaptive Multi-Intent Learning",
+  "title_norm": "diversifying differentiable graph retrieval with topic adaptive multi intent lea",
+  "abstract": "Knowledge Graph Question Answering (KGQA) leverages struc- tured knowledge graphs for reliable reasoning. Graph-based Retrieval- Augmented Generation (RAG) addresses the incompleteness and hallucination issues of Large Language Models (LLMs) by retrieving query-relevant subgraphs. However, existing approaches rely on single-intent semantic retrieval, compressing queries into single representations and optimizing each query independently. This leads to narrow triple selection that omits complementary information. While multi-intent retrieval diversification addresses this limitation, it faces critical challenges: (1) semantic diversification does not guarantee reasoning performance, and (2) co-selection frequency across intents does not ensure reasoning benefit. We propose Topic-Adaptive Retrieval Diversification (TARD), based on end-to-end optimization via generation feedback. TARD adaptively extracts multiple topic-based intents through neural topic modeling and employs a Gumbel-Softmax differentiable sampling to enable joint optimization. Supervised fine-tuning aligns the topic-adaptive multi-intent selector and triple scorer with reasoning performance to achieve beneficial consensus patterns. Adaptive direct preference optimization trains the generator to utilize relevant consensus while ignoring uninformative patterns. Experiments on WebQSP and CWQ show that TARD outperforms state-of-the-art baselines. Our code and data are publicly available at https://github.com/leedongcheon/TARD.",
+  "tldr": null,
+  "year": 2026,
+  "venue": "The Web Conference",
+  "publication_types": [
+   "JournalArticle",
+   "Book",
+   "Conference"
+  ],
+  "authors": [
+   "Dongcheon Lee",
+   "Ji-Yeon Park",
+   "Hye-Yoon Baek",
+   "Jimyeung Seo",
+   "Seyeong Kim",
+   "Byungkook Oh"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "02379e15ff6f4f7791cab81d164f9b8ea358ac6b",
+  "paper_id": "dblp:conf/www/LeePBSKO26",
+  "doi": "10.1145/3774904.3792529",
+  "arxiv_id": "",
+  "dblp_key": "conf/www/LeePBSKO26",
+  "paper_url": "https://doi.org/10.1145/3774904.3792529",
+  "published_iso": "2026-04-12",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Adaptive Group-Based Counterfactual Explanations for Time-Series Rehabilitation Data",
+  "title_norm": "adaptive group based counterfactual explanations for time series rehabilitation ",
+  "abstract": "Counterfactual explanations (CEs) for multivariate time-series classifiers are often difficult to interpret in domains where experts reason in terms of semantic feature groups rather than individual channels. In rehabilitation movement analysis with multi-sensor inertial measurement units (IMUs), clinicians interpret motion through muscle-group and joint-segment abstractions; yet, most existing counterfactual methods operate at the channel level, producing scattered and biomechanically incoherent explanations. We propose a two-stage framework for group-based counterfactual generation in high-dimensional IMU data. We first show that Shapley-Adaptive (SA) group ranking preserves counterfactual validity but fails to enforce group-level sparsity, motivating the need for explicit group selection. We then introduce Learnable Gate (LG) methods, which incorporate trainable per-group relevance gates jointly optimized with perturbation masks. Experiments on the KneE-PAD rehabilitation dataset demonstrate that LG substantially improves modality-group sparsity compared to the channel-level M-CELS baseline while maintaining or improving validity, temporal smoothness, and generation efficiency. Exercise-specific analyses further show that group-structured counterfactuals yield concise, muscle-level corrective guidance aligned with clinical reasoning. Overall, the proposed framework enhances interpretability without sacrificing counterfactual quality, enabling more actionable explanations for rehabilitation movement analysis.",
+  "tldr": "This work shows that Shapley-Adaptive group ranking preserves counterfactual validity but fails to enforce group-level sparsity, motivating the need for explicit group selection, and introduces Learnable Gate methods, which incorporate trainable per-group relevance gates jointly optimized with perturbation masks.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Emmanuel C. Chukwu",
+   "R. Schouten",
+   "Monique Tabak",
+   "Mykola Pechenizkiy"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "205b6f568deb270ba89300547404a71a28675187",
+  "paper_id": "arxiv:2607.01838",
+  "doi": "",
+  "arxiv_id": "2607.01838",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/205b6f568deb270ba89300547404a71a28675187",
+  "published_iso": "2026-07-02",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Attention-Guided Differentiable Channel Pruning for Efficient Deep Networks",
+  "title_norm": "attention guided differentiable channel pruning for efficient deep networks",
+  "abstract": "Deploying deep learning (DL) models in real-world environments remains a major challenge, particularly under resource-constrained conditions where achieving both high accuracy and compact architectures is essential. While effective, Conventional pruning methods often suffer from high computational overhead, accuracy degradation, or disruption of the end-to-end training process, limiting their practicality for embedded and real-time applications. We present Dynamic Attention-Guided Pruning (DAGP), a Dynamic Attention-Guided Soft Channel Pruning framework that overcomes these limitations by embedding learnable, differentiable pruning masks directly within convolutional neural networks (CNNs). These masks act as implicit attention mechanisms, adaptively suppressing non-informative channels during training. A progressively scheduled L1 regularization, activated after a warm-up phase, enables gradual sparsity while preserving early learning capacity. Unlike prior methods, DAGP is retraining-free, introduces minimal architectural overhead, and supports optional hard pruning for deployment efficiency. Joint optimization of classification and sparsity objectives ensures stable convergence and task-adaptive channel selection. Experiments on CIFAR-10 (VGG16, ResNet56) and PlantVillage (custom CNN) achieve up to 98.82% FLOPs reduction with accuracy gains over baselines. Real-world validation on an enhanced PlantDoc dataset for agricultural monitoring achieves 60 ms inference with only 2.00 MB RAM on a Raspberry Pi 4, confirming efficiency under field conditions. These results illustrate DAGP’s potential to scale beyond agriculture to diverse edge-intelligent systems requiring lightweight, accurate, and deployable models.",
+  "tldr": "DAGP is retraining-free, introduces minimal architectural overhead, and supports optional hard pruning for deployment efficiency, illustrating DAGP’s potential to scale beyond agriculture to diverse edge-intelligent systems requiring lightweight, accurate, and deployable models.",
+  "year": 2025,
+  "venue": "Machine Learning and Knowledge Extraction",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Anouar Chahbouni",
+   "Khaoula El Manaa",
+   "Yassine Abouch",
+   "Imane El Manaa",
+   "B. Bossoufi",
+   "M. Ghzaoui"
+  ],
+  "citations": 8,
+  "source": "semanticscholar",
+  "source_id": "96b373e28639af748b6c3838f53a31eb9ebb1c7e",
+  "paper_id": "dblp:journals/make/ChahbouniMAMBGA25",
+  "doi": "10.3390/make7040110",
+  "arxiv_id": "",
+  "dblp_key": "journals/make/ChahbouniMAMBGA25",
+  "paper_url": "https://www.mdpi.com/2504-4990/7/4/110/pdf?version=1759130441",
+  "published_iso": "2025-09-29",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Node Selection and Path Optimization for Passive Target Localization via UAVs",
+  "title_norm": "node selection and path optimization for passive target localization via uavs",
+  "abstract": "The performance of passive target localization is affected by the positions of unmanned aerial vehicles (UAVs) at a large scale. In this paper, to improve resource utilization efficiency and localization accuracy, the node selection problem and the path optimization problem are jointly investigated. Firstly, the target passive localization model is established and the Chan-based time difference of arrival (TDOA) localization method is introduced. Then, the Cramer–Rao lower bound (CRLB) for Chan-TDOA localization is derived, and the problems of node selection and path optimization are formulated. Secondly, a CRLB-based node selection method is proposed to properly divide the UAVs into several groups, localizing different targets, and a CRLB-based path optimization method is proposed to search for the optimal UAV position configuration at each time step. The proposed path optimization method also effectively handles no-fly-zone (NFZ) constraints, ensuring operational safety while maintaining optimal target tracking performance. Also, to improve the efficiency of path optimization, particle swarm algorithm (PSO) is applied to accelerate the searching process. Finally, numerical simulations are performed to verify the validity and effectiveness of the proposed methods in this paper.",
+  "tldr": "To improve resource utilization efficiency and localization accuracy, the node selection problem and the path optimization problem are jointly investigated and the target passive localization model is established and the Chan-based time difference of arrival (TDOA) localization method is introduced.",
+  "year": 2025,
+  "venue": "Italian National Conference on Sensors",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xiaoyou Xing",
+   "Zhiwen Zhong",
+   "Xueting Li",
+   "Yiyang Yue"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "b82d931d5bdf876acb6447e40b5ccda2d5301125",
+  "paper_id": "doi:10.3390/s25030780",
+  "doi": "10.3390/s25030780",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/s25030780",
+  "published_iso": "2025-01-28",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Joint AP Selection and Power Allocation for Unicast–Multicast Cell-Free Massive MIMO",
+  "title_norm": "joint ap selection and power allocation for unicast multicast cell free massive ",
+  "abstract": "Joint unicast and multicast transmissions are becoming increasingly important in practical wireless systems, such as Internet of Things networks. This paper investigates a cell-free massive multiple-input multiple-output system that simultaneously supports both transmission types, with multicast serving multiple groups. Exact closed-form expressions for the achievable downlink spectral efficiency (SE) of both unicast and multicast users are derived for zero-forcing and maximum-ratio precoding designs. Accordingly, a weighted sum SE (SSE) maximization problem is formulated to jointly optimize the access point (AP) selection and power allocation. The optimization framework accounts for practical constraints, including the maximum transmit power per AP, fronthaul capacity limitations between APs and the central processing unit, and Quality of Service requirements for all users. The resulting nonconvex optimization problem is reformulated into a tractable structure, and an accelerated projected gradient (APG)-based algorithm is developed to efficiently obtain near-optimal solutions. As a performance benchmark, a successive convex approximation (SCA)-based algorithm is also implemented. Simulation results demonstrate that the proposed joint optimization approach significantly enhances the SSE across various system setups and precoding strategies. In particular, the APG-based algorithm achieves substantial complexity reduction while maintaining competitive performance, making it well-suited for large-scale practical deployments.",
+  "tldr": "This paper investigates a cell-free massive multiple-input multiple-output system that simultaneously supports both transmission types, with multicast serving multiple groups, and achieves substantial complexity reduction while maintaining competitive performance, making it well-suited for large-scale practical deployments.",
+  "year": 2025,
+  "venue": "IEEE Internet of Things Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mustafa S. Abbas",
+   "Z. Mobini",
+   "H. Ngo",
+   "Hyundung Shin",
+   "M. Matthaiou"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "f4fb3deef99c9ac94671e025089018a0aaa540ff",
+  "paper_id": "dblp:journals/iotj/AbbasMNSM25",
+  "doi": "10.1109/JIOT.2025.3600809",
+  "arxiv_id": "2508.13771",
+  "dblp_key": "journals/iotj/AbbasMNSM25",
+  "paper_url": "https://pure.manchester.ac.uk/ws/files/1655887375/Mustafa_IoT_UnicastMulticast_final_1_.pdf",
+  "published_iso": "2025-08-19",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Deep Neural Network Parameter Selection via Dataset Similarity Under Meta-Learning Framework",
+  "title_norm": "deep neural network parameter selection via dataset similarity under meta learni",
+  "abstract": "Optimizing the performance of deep neural networks (DNNs) remains a significant challenge due to the sensitivity of models to both hyperparameter selection and weight initialization. Existing approaches typically address these two factors independently, which often leads to limiting adaptability and overall effectiveness. In this paper, we present a novel meta-learning framework that jointly recommends hyperparameters and initial weights by leveraging dataset similarity. Our method begins by extracting meta-features from a collection of historical datasets. For a given query dataset, similarity is computed based on distances in the meta-feature space, and the most similar historical datasets are used to recommend the underlying parameter configurations. To capture the diverse characteristics of image datasets, we introduce two complementary types of meta-features. The first, referred to as shallow or visible meta-features, comprises five groups of statistical measures that summarize color and texture information. The second, termed deep or invisible meta-features, consists of 512 descriptors extracted from a convolutional neural network pre-trained on ImageNet. We evaluated our framework in 105 real-world image classification tasks, using 75 datasets for historical modeling and 30 for querying. Experimental results with both vision transformers and convolutional neural networks demonstrate that our approach consistently outperforms state-of-the-art baselines, underscoring the effectiveness of dataset-driven parameter recommendation in deep learning.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Liping Deng",
+   "Maziar Raissi",
+   "Mingqing Xiao"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "3fa3f7c5e36c76a8197854a883f3f33ab61f4b54",
+  "paper_id": "dblp:journals/pami/DengRX26",
+  "doi": "10.1109/TPAMI.2025.3618991",
+  "arxiv_id": "",
+  "dblp_key": "journals/pami/DengRX26",
+  "paper_url": "https://www.semanticscholar.org/paper/3fa3f7c5e36c76a8197854a883f3f33ab61f4b54",
+  "published_iso": "2025-10-07",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "HFS: Holistic Query-Aware Frame Selection for Efficient Video Understanding",
+  "title_norm": "hfs holistic query aware frame selection for efficient video understanding",
+  "abstract": "Key frame selection is essentially a set-level optimization problem: the quality of the selected subset depends on the interactions among frames, rather than the score of any single frame. Existing methods generally exhibit three major limitations. Point-wise methods score each frame independently and ignore inter-frame dependencies. Although the training-free set-level methods explicitly model the inter-frame relationships, their selection criteria are fixed and cannot be adapted through downstream task feedback. Learnable methods can leverage data-driven training; however, they lack an explicit, differentiable set-quality objective and rely on offline-generated supervision signals. To address these limitations, we propose an end-to-end trainable and task-adaptive framework for frame selection. A Chain-of-Thought prompt conditions a Small Language Model (SLM) to extract task-specific latent query vectors, which are combined with multimodal features to enable dynamic, query-aware frame scoring. We further formulate a continuous set-level objective function that jointly accounts for relevance, coverage, and redundancy, enabling differentiable set-level optimization via Gumbel-TopK for selecting optimal frame combinations. Finally, we employ a student-teacher mutual learning strategy, in which the student selector (SLM) and teacher reasoner (MLLM) are trained to align their frame-importance distributions via KL divergence. Combined with cross-entropy loss, this design enables fully end-to-end optimization, eliminating reliance on static pseudo-labels. Experiments across multiple benchmarks, including Video-MME, LongVideoBench, MLVU, and NExT-QA, demonstrate that our method significantly outperforms existing frame-selection approaches.",
+  "tldr": "This work proposes an end-to-end trainable and task-adaptive framework for frame selection, which significantly outperforms existing frame-selection approaches and enables fully end-to-end optimization, eliminating reliance on static pseudo-labels.",
+  "year": 2025,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Yiqing Yang",
+   "Yun Li",
+   "Daiqing Qi",
+   "Lehangyu Yang",
+   "Tianlong Wang",
+   "Wenhao Zhang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+  "paper_id": "arxiv:2512.11534",
+  "doi": "",
+  "arxiv_id": "2512.11534",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+  "published_iso": "2025-12-12",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dynamics",
+  "title_norm": "optimal sensor scheduling and selection for continuous discrete kalman filtering",
+  "abstract": "We study the Continuous-Discrete Kalman Filter (CD-KF) for State-Space Models (SSMs) where continuous-time dynamics are observed via multiple sensors with discrete, irregularly timed measurements. Our focus extends to scenarios in which the measurement process is coupled with the states of an auxiliary SSM. For instance, higher measurement rates may increase energy consumption or heat generation, while a sensor's accuracy can depend on its own spatial trajectory or that of the measured target. Each sensor thus carries distinct costs and constraints associated with its measurement rate and additional constraints and costs on the auxiliary state. We model measurement occurrences as independent Poisson processes with sensor-specific rates and derive an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state. The bound is continuously differentiable with respect to the measurement rates, which enables efficient gradient-based optimization. Exploiting this bound, we propose a finite-horizon optimal control framework to optimize measurement rates and auxiliary-state dynamics jointly. We further introduce a deterministic method for scheduling measurement times from the optimized rates. Empirical results in state-space filtering and dynamic temporal Gaussian process regression demonstrate that our approach achieves improved trade-offs between resource usage and estimation accuracy.",
+  "tldr": "This work models measurement occurrences as independent Poisson processes with sensor-specific rates and derives an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state, which enables efficient gradient-based optimization.",
+  "year": 2025,
+  "venue": "International Conference on Machine Learning",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Mohamad Al Ahdab",
+   "John Leth",
+   "Zheng-Hua Tan"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "paper_id": "dblp:conf/icml/AhdabLT25",
+  "doi": "10.5555/3780338.3780366",
+  "arxiv_id": "2507.11240",
+  "dblp_key": "conf/icml/AhdabLT25",
+  "paper_url": "https://www.semanticscholar.org/paper/054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "published_iso": "2025-07-15",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Strategic Costs of Perceived Bias in Fair Selection",
+  "title_norm": "strategic costs of perceived bias in fair selection",
+  "abstract": "Meritocratic systems, from admissions to hiring, aim to impartially reward skill and effort. Yet persistent disparities across race, gender, and class challenge this ideal. Some attribute these gaps to structural inequality; others to individual choice. We develop a game-theoretic model in which candidates from different socioeconomic groups differ in their perceived post-selection value--shaped by social context and, increasingly, by AI-powered tools offering personalized career or salary guidance. Each candidate strategically chooses effort, balancing its cost against expected reward; effort translates into observable merit, and selection is based solely on merit. We characterize the unique Nash equilibrium in the large-agent limit and derive explicit formulas showing how valuation disparities and institutional selectivity jointly determine effort, representation, social welfare, and utility. We further propose a cost-sensitive optimization framework that quantifies how modifying selectivity or perceived value can reduce disparities without compromising institutional goals. Our analysis reveals a perception-driven bias: when perceptions of post-selection value differ across groups, these differences translate into rational differences in effort, propagating disparities backward through otherwise\"fair\"selection processes. While the model is static, it captures one stage of a broader feedback cycle linking perceptions, incentives, and outcome--bridging rational-choice and structural explanations of inequality by showing how techno-social environments shape individual incentives in meritocratic systems.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "L. E. Celis",
+   "Lingxiao Huang",
+   "M. Sohoni",
+   "Nisheeth K. Vishnoi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bdc906df0e969a85231c10fe4c6961142ddca87c",
+  "paper_id": "dblp:conf/nips/CelisHSV25",
+  "doi": "10.48550/arXiv.2510.20606",
+  "arxiv_id": "2510.20606",
+  "dblp_key": "conf/nips/CelisHSV25",
+  "paper_url": "https://www.semanticscholar.org/paper/bdc906df0e969a85231c10fe4c6961142ddca87c",
+  "published_iso": "2025-10-23",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Design and Implementation of Heterogeneous Route Selection Algorithm for Delay Minimization in VANET",
+  "title_norm": "design and implementation of heterogeneous route selection algorithm for delay m",
+  "abstract": "Data dissemination is a promising use in Vehicular Ad hoc NETworks (VANETs), where messages are jointly carried and delivered by vehicles toward their destinations at defined points. Vehicles find it challenging to select the target uplink node among the roadside units (RSU) put in VANETs due to the RSU coverage, traffic intensity, and other sophisticated and dynamic affecting factors. In this study, a new adaptive vehicle clustering method is proposed that attempts to reduce the power consumption of automobiles. It dynamically distributes the computational assets of every virtual machine within the automobile. The mimosa pudica clustering optimization algorithm (MPCOA) is used to identify the ideal clustering number to reduce the overall energy consumption of the cars, and the clustering head is chosen based on the direction the vehicles are going, their weighted mobility, and their entropy. A cluster head (CH) oversees all intercluster and intracluster communication. Some factors to gauge the effectiveness of a network include the load on every CH, the lifespan of the cluster, and the overall number of clusters in the network. The new cluster is well suited for this type of huge data, in which they are separated into similarity, variations, and neighborhoods as different types of VANET features along with their combinational groups. Using a test bed and numerous simulations, the suggested system efficacy is assessed. Conducting a performance study and comparing the test bed findings to the simulation results provides a thorough understanding of the performance and viability of the proposed MPCOA‐based system.",
+  "tldr": "In this study, a new adaptive vehicle clustering method is proposed that attempts to reduce the power consumption of automobiles and dynamically distributes the computational assets of every virtual machine within the automobile.",
+  "year": 2025,
+  "venue": "International Journal of Communication Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Cloudin Swamynathan",
+   "J. S",
+   "K. Anusha"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "e638a4e06ec500054b661433b3dcb4e11e2d7d10",
+  "paper_id": "dblp:journals/ijcomsys/SwamynathanPA25",
+  "doi": "10.1002/dac.70032",
+  "arxiv_id": "",
+  "dblp_key": "journals/ijcomsys/SwamynathanPA25",
+  "paper_url": "https://www.semanticscholar.org/paper/e638a4e06ec500054b661433b3dcb4e11e2d7d10",
+  "published_iso": "2025-03-03",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Auxiliary Gene Learning: Spatial Gene Expression Estimation by Auxiliary Gene Selection",
+  "title_norm": "auxiliary gene learning spatial gene expression estimation by auxiliary gene sel",
+  "abstract": "Spatial transcriptomics (ST) is a novel technology that enables the observation of gene expression at the resolution of individual spots within pathological tissues. ST quantifies the expression of tens of thousands of genes in a tissue section; however, heavy observational noise is often introduced during measurement. In prior studies, to ensure meaningful assessment, both training and evaluation have been restricted to only a small subset of highly variable genes, and genes outside this subset have also been excluded from the training process. However, since there are likely co-expression relationships between genes, low-expression genes may still contribute to the estimation of the evaluation target. In this paper, we propose Auxiliary Gene Learning (AGL) that utilizes the benefit of the ignored genes by reformulating their expression estimation as auxiliary tasks and training them jointly with the primary tasks. To effectively leverage auxiliary genes, we must select a subset of auxiliary genes that positively influence the prediction of the target genes. However, this is a challenging optimization problem due to the vast number of possible combinations. To overcome this challenge, we propose Prior-Knowledge-Based Differentiable Top-k Gene Selection via Bi-level Optimization (DkGSB), a method that ranks genes by leveraging prior knowledge and relaxes the combinatorial selection problem into a differentiable top-k selection problem. The experiments confirm the effectiveness of incorporating auxiliary genes and show that the proposed method outperforms conventional auxiliary task learning approaches.",
+  "tldr": "A Auxiliary Gene Learning (AGL) is proposed that utilizes the benefit of the ignored genes by reformulating their expression estimation as auxiliary tasks and training them jointly with the primary tasks and shows that the proposed method outperforms conventional auxiliary task learning approaches.",
+  "year": 2025,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "K. Shiku",
+   "Kazuya Nishimura",
+   "Shinnosuke Matsuo",
+   "Yasuhiro Kojima",
+   "Ryoma Bise"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "66824307c5ac52651214deefcba4bbad1759a9a2",
+  "paper_id": "dblp:journals/corr/abs-2511-18336",
+  "doi": "10.48550/arXiv.2511.18336",
+  "arxiv_id": "2511.18336",
+  "dblp_key": "journals/corr/abs-2511-18336",
+  "paper_url": "https://www.semanticscholar.org/paper/66824307c5ac52651214deefcba4bbad1759a9a2",
+  "published_iso": "2025-11-23",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Green Supplier Evaluation and Selection in the Manufacturing Industry Using the Taguchi-VIKOR Methods",
+  "title_norm": "green supplier evaluation and selection in the manufacturing industry using the ",
+  "abstract": "This paper proposes three methods for the joint optimization and selection of parameters in controlling the exhaust emission from logistics and packing industries, using the Taguchi-VIKOR, Taguchi-Pareto-VIKOR, and Taguchi-ABC-VIKOR methods. From the delta values of the Taguchi method, parameters F, E, A, B, C, and D were placed 1st, 2nd, 3rd, 4th, 5th, and 6th with delta values of 59.0066, 7.5263, 7.5261, 0.1150, 0.1113 and 0.1107, respectively. The delta ratio, delta variability, mean delta value and median delta value are 58.8959, 12.3993, and 3.8206, respectively. Furthermore, the optimal parametric setting is A1B1C1D1E1F1, which means 52 million dollars for revenue, 127 billion packing units, 0.77 optimal growth rate, 1.5 units of materials, 5581 kilotons of quantity consumed and 1 unit of carbon dioxide equivalent of packing materials. The methods are the cornerstone for evaluating the high-performing packing factor associated with greenhouse gas emissions and concurrently obtaining optimized values for packing enterprises to reduce emissions. Besides, and differently from earlier studies, methods such as Pareto, ABC, and VIKOR differentiate the alternative coupled Taguchi methods proposed in the literature. In addition, the following novel elements of the Taguchi method are introduced: Delta ratio, delta variability, mean delta value, delta/HOPV, delta/LOPV, and delta/AOPV. The results suggest that the developed methods adequately represent the optimized values and ranks obtained using the field data set from literature.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Journal of Industrial Engineering and Engineering Management",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "W. Adedeji",
+   "Joseph Kolawole Olowu",
+   "M. K. Adeniran",
+   "S. Oyelami",
+   "B. Adeboye",
+   "J. Rajan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d4d669159fab3985609413f04864cbc20781c715",
+  "paper_id": "doi:10.24002/ijieem.v7i1.7778",
+  "doi": "10.24002/ijieem.v7i1.7778",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://ojs.uajy.ac.id/index.php/IJIEEM/article/download/7778/4124",
+  "published_iso": "2025-06-30",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "LLM-Based Port Selection and Beamforming for Multiuser MISO With Fluid Antenna Systems",
+  "title_norm": "llm based port selection and beamforming for multiuser miso with fluid antenna s",
+  "abstract": "Fluid antenna systems (FAS) introduce additional spatial degrees of freedom (DoF) by dynamically adjusting antenna positions. When integrated with multiple-input multiple-output (MIMO) technologies (forming MIMO-FAS), this capability significantly enhances wireless communication performance. However, the joint optimization of high-dimensional port selection and beamforming in MIMO-FAS presents a challenging nonconvex combinatorial problem. In this paper, we propose a novel large language model (LLM)-based intelligent framework for jointly optimizing port selection and beamforming in multiuser MIMO-FAS systems. The objective is to maximize the sum rate under base station (BS) power and port activation constraints. Departing from the conventional two-stage approaches, where port selection and beamforming are handled sequentially, we adopt a parallel output strategy that simultaneously determines port indices and beamforming coefficients, leveraging the multi-task learning capabilities of LLMs. To enhance efficiency, we incorporate low-rank adaptation (LoRA) for fine-tuning pre-trained LLMs, significantly reducing training cost while maintaining generalization performance. Also, we employ Gumbel-Sinkhorn stochastic relaxation to make discrete port selection differentiable, enabling end-to-end optimization. Numerical results demonstrate that the proposed method outperforms state-of-the-art techniques in terms of sum rate, validating the effectiveness of the LLM-driven joint optimization approach.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Network Science and Engineering",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Wei Guo",
+   "Kai Liang",
+   "Gan Zheng",
+   "Xiaoli Chu",
+   "Guorong Zhou",
+   "Kai-Kit Wong"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "0f83ef4f23b0c0ca29fedf0f1bd6d5ea394c70bc",
+  "paper_id": "dblp:journals/tnse/GuoLZCZWC26",
+  "doi": "10.1109/TNSE.2025.3626002",
+  "arxiv_id": "",
+  "dblp_key": "journals/tnse/GuoLZCZWC26",
+  "paper_url": "https://www.semanticscholar.org/paper/0f83ef4f23b0c0ca29fedf0f1bd6d5ea394c70bc",
+  "published_iso": null,
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Stepwise Token Selection for Efficient Multimodal Large Language Models",
+  "title_norm": "stepwise token selection for efficient multimodal large language models",
+  "abstract": "In multimodal large language models (MLLMs), inference cost is largely dominated by the visual token prefix rather than the language backbone, making token reduction a key factor for improving efficiency. Existing approaches typically assign independent importance scores to visual tokens and retain a fixed number of top-ranked tokens, implicitly assuming token independence and a uniform compression ratio across inputs. In this work, we reformulate visual token pruning as a sequential decision-making process. Specifically, we introduce a pointer-style selection mechanism that iteratively chooses informative tokens, conditioning each decision on previously selected ones, and dynamically determines when to stop via a learned termination action. This enables joint optimization of both the selected subset and its size. To enable end-to-end training under standard language modeling objectives, we design a differentiable relaxation based on a variance-preserving noise interpolation scheme, allowing gradients to propagate through the discrete selection process. Extensive experiments on LLaVA-v1.5-7B and Qwen2.5-VL-7B demonstrate that our approach consistently outperforms fixed-ratio baselines across different compression levels. Under aggressive pruning that removes 88.9% of visual tokens, our method preserves 94.6% of the original accuracy while achieving a 1.88x speed-up in prefill latency.",
+  "tldr": "This work reformulate visual token pruning as a sequential decision-making process with a pointer-style selection mechanism that iteratively chooses informative tokens, conditioning each decision on previously selected ones, and dynamically determines when to stop via a learned termination action.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Lan He",
+   "S. Young",
+   "Lijian Xu"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "e237f075693caca814f4638fc5ff2d0219f30e75",
+  "paper_id": "dblp:journals/corr/abs-2606-16067",
+  "doi": "10.48550/arXiv.2606.16067",
+  "arxiv_id": "2606.16067",
+  "dblp_key": "journals/corr/abs-2606-16067",
+  "paper_url": "https://www.semanticscholar.org/paper/e237f075693caca814f4638fc5ff2d0219f30e75",
+  "published_iso": "2026-06-14",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Shaping the Sound of the Zhuang Ethnic Group: Factors Influencing Maguhu Craftsmanship Improvement and Its Comparative Analysis with Erhu",
+  "title_norm": "shaping the sound of the zhuang ethnic group factors influencing maguhu craftsma",
+  "abstract": "Background and Aim: This study delves into the modernization and evolution of the Maguhu, focusing on improvements in material selection, structural design, and manufacturing techniques. It examines the impact of Erhu standardization on Maguhu, exploring how modern production techniques and cultural adaptation jointly propel its development.\nMaterials and Methods: Utilizing qualitative research methods such as fieldwork, interviews, and comparative analysis, this study systematically investigates key factors influencing the craftsmanship improvements of Maguhu. Data collection encompassed case studies of representative instrument makers, highlighting their experiences and innovations in craftsmanship.\nResults: The findings indicate that while the Erhu manufacturing system offers a reference for optimizing Maguhu's structure and enhancing its timbre, instrument makers selectively adopt these influences to preserve traditional characteristics. The study uncovers that the evolution of Maguhu integrates technological optimization with cultural heritage, providing a novel perspective on the modernization of ethnic musical instruments.\nConclusion: This study elucidates the evolutionary process of Maguhu craftsmanship, emphasizing the balance between traditional craftsmanship and modern adaptation. It ensures both the cultural value and practical usability of Maguhu and offers new theoretical support and practical references for the modernization of ethnic musical instruments.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Journal of Sociologies and Anthropologies Science Reviews",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zhou Li",
+   "Kovit Kantasiri"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c741a5432777b3e7729cf89a823b56612494373b",
+  "paper_id": "doi:10.60027/ijsasr.2026.7346",
+  "doi": "10.60027/ijsasr.2026.7346",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://so07.tci-thaijo.org/index.php/IJSASR/article/download/7346/5731",
+  "published_iso": "2025-09-21",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "UAV-Borne FC-RIS Empowered Wireless Information Surveillance With Threshold-Based Antenna Selection",
+  "title_norm": "uav borne fc ris empowered wireless information surveillance with threshold base",
+  "abstract": "As a novel category of beyond-diagonal (BD)-reconfigurable intelligent surfaces (RISs), the fully-connected (FC)-RIS represents an unprecedented advancement in RIS technology for wireless networks. To unlock the full potential of FC-RISs for physical-layer surveillance, this paper investigates a wireless surveillance system assisted by an aerial FC-RIS. Specifically, a legitimate monitoring station exploits an unmanned aerial vehicle (UAV)-borne FC-RIS to enhance the channels related to the monitoring station for facilitating its monitoring of a signal transmitted from a suspicious source. Meanwhile, this signal is decoded at the suspicious destination. Capitalizing on the unparalleled configuration flexibility of FC-RISs, we reduce the implementation complexity associated with jointly optimizing both antenna selection and RIS configuration. In particular, we opportunistically select a antenna at the legitimate multi-antenna monitoring station for signal reception without requiring iterative RIS optimization. Accordingly, several schemes are proposed, each differentiated by their specific selection criteria: 1) round-robin antenna selection and FC-RIS-aided (RAS-FR), 2) antenna selection combined with known FC-RIS reflecting channels (ASC-FRRC), 3) threshold-based antenna selection with known FC-RIS reflecting channels (TAS-FRRC). Considering that successful monitoring can be achieved when the monitoring channel conditions surpass those of the suspicious channels, we derive closed-form expressions for monitoring success probabilities (MSPs) of the RAS-FR, ASC-FRRC, and TAS-FRRC schemes, respectively. Furthermore, when part of small-scale channel state information (CSI) is unavailable due to the inherent non-cooperative nature of suspicious party, the surveillance performance can be further improved by optimizing the UAV-borne FC-RIS location. Numerical results not only validate our closed-form MSP analysis, but also verify that the considered UAV-borne FC-RIS aided surveillance system outperforms the conventional diagonal-RIS or terrestrial-RIS-assisted surveillance systems in terms of MSP. Moreover, compared with non-channel-aware schemes or antenna selection with CSI of all sub-links in cascaded links, the proposed AS-FRRC framework dramatically reduces the computational complexity for selection and RIS optimization without introducing performance loss. Additionally, the TAS-FRRC scheme can achieve a more favourable performance-complexity tradeoff than the RAS-FR and ASC-FRRC schemes.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Wireless Communications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shuying Lin",
+   "Yulong Zou",
+   "Hongyu Li",
+   "Bin Li",
+   "Derrick Wing Kwan Ng"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "66bc88efd1293414d61d948484344d84cd3a1bc2",
+  "paper_id": "dblp:journals/twc/LinZLLN26",
+  "doi": "10.1109/TWC.2025.3623963",
+  "arxiv_id": "",
+  "dblp_key": "journals/twc/LinZLLN26",
+  "paper_url": "https://www.semanticscholar.org/paper/66bc88efd1293414d61d948484344d84cd3a1bc2",
+  "published_iso": null,
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Hybrid Quantum-Classical Transformers for Port Selection and Beamforming in Multiuser Fluid Antenna Systems",
+  "title_norm": "hybrid quantum classical transformers for port selection and beamforming in mult",
+  "abstract": "Fluid antenna systems (FAS) enhance multiple-input multiple-output (MIMO) networks by providing additional spatial degrees of freedom for interference suppression and hardware cost reduction. However, the joint design of port selection and beamforming in two-dimensional FAS presents a challenging high-dimensional, mixed-integer optimization problem with strong variable coupling. To address this, we propose a quantum machine learning (QML)-based hybrid quantum-classical Transformer (HyQ-Former) that achieves end-to-end differentiable optimization. In this framework, complex channel state information is decomposed and projected with positional embedding. The backbone employs a quantum bottleneck projection network that integrates instantaneous quantum polynomial embeddings, data re-uploading, strongly entangling, and multi-observable readout to realize quantum multi-head attention and a quantum feed-forward network with higher-order, nonlocal representations. Furthermore, the Gumbel-Softmax technique relaxes discrete port selection into a differentiable operation, facilitating unsupervised training to maximize the sum rate. Numerical results demonstrate that HyQ-Former consistently outperforms classical baselines across various power and spatial correlation scenarios. Notably, due to the efficient low-dimensional quantum representation, the proposed model reduces the number of trainable parameters to only approximately 8.2%~19.8% of the classical Transformer without compromising generalization. This approach offers a lightweight solution for FAS design, balancing system performance with computational complexity.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Cognitive Communications and Networking",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Niancong Ji",
+   "Gan Zheng",
+   "Chengkang Pan",
+   "Yiqing Zhou",
+   "Yongan Guo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cdc38c5310cec7f229c2667f25cc45fad882a5b8",
+  "paper_id": "dblp:journals/tccn/JiZPZG26",
+  "doi": "10.1109/TCCN.2026.3689847",
+  "arxiv_id": "",
+  "dblp_key": "journals/tccn/JiZPZG26",
+  "paper_url": "https://www.semanticscholar.org/paper/cdc38c5310cec7f229c2667f25cc45fad882a5b8",
+  "published_iso": null,
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Adaptive Transmission Performance of Underwater Autoencoder Group Based on DNN Channel Estimation",
+  "title_norm": "adaptive transmission performance of underwater autoencoder group based on dnn c",
+  "abstract": "Autoencoders can leverage deep neural networks to jointly optimize transmitters and receivers for end-to-end communication performance. The time-varying characteristics of underwater channels due to turbulence, absorption, and scattering seriously affect the reliability of autoencoder-based underwater wireless optical communication (UWOC) systems. In order to reduce the need for complex online training of autoencoders in real underwater channels, we propose a deep autoencoder group adaptive transmission scheme, which can adaptively select the optimal autoencoder group at the transmitter side for signaling based on the instantaneous channel state information (CSI) estimation obtained using a deep neural network (DNN) during the online transmission process, thus suppressing the underwater effect of the time-varying channel. The selection of the optimal number of encoders in the autoencoder group can balance the error performance and complexity of the system, as well as reduce the complexity of the system while ensuring the reliability of the adaptive transmission system.",
+  "tldr": "A deep autoencoder group adaptive transmission scheme is proposed, which can adaptively select the optimal autoencoder group at the transmitter side for signaling based on the instantaneous channel state information (CSI) estimation obtained using a deep neural network (DNN) during the online transmission process, thus suppressing the underwater effect of the time-varying channel.",
+  "year": 2025,
+  "venue": "Photonics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Dan Chen",
+   "Jiongxuan Li",
+   "Rui Wang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "22324b5c25f19acf1add9911bb2ecdae925316cb",
+  "paper_id": "doi:10.3390/photonics12090865",
+  "doi": "10.3390/photonics12090865",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2304-6732/12/9/865/pdf?version=1756361060",
+  "published_iso": "2025-08-28",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Unsupervised Multi-kernel Learning for Automated Algorithm Selection",
+  "title_norm": "unsupervised multi kernel learning for automated algorithm selection",
+  "abstract": "Automated algorithm selection in black-box optimization typically relies on supervised models that map landscape features to algorithm performance labels. Such models are costly to train, benchmark-dependent, and often fail to generalize to unseen problem classes. We study an unsupervised alternative: multi-kernel clustering over heterogeneous landscape representations, in which problem instances are grouped without using performance labels in the clustering stage, and the resulting clusters are mapped post hoc to solver recommendations through a strictly separated three-stage evaluation protocol. Drawing on two decades of advances in multiple kernel learning, we adopt a multi-kernel k-means formulation that jointly learns cluster assignments and kernel weights over four heterogeneous landscape views: ELA, DeepELA, DoE2Vec, and TransOptAS. On affine BBOB-derived selector tasks for Differential Evolution (DE) and Particle Swarm Optimization (PSO) at a fixed evaluation budget, we report mean plus or minus standard deviation selector profiles over 50 independent random seeds for stochastic configurations. Multi-kernel clustering obtains the strongest mean profile on the DE portfolio and remains competitive with, and nominally ahead of, the leading baselines on the more compressed PSO portfolio, where differences among the best methods are small relative to stochastic variation. In representative median-seed runs used for visualization, the learned kernel weights retain ELA and TransOptAS while assigning zero weight to DeepELA and DoE2Vec, providing a task-specific interpretation of which representations are retained by the multi-kernel model for selector-oriented grouping.",
+  "tldr": "Multi-kernel clustering over heterogeneous landscape representations obtains the strongest mean profile on the DE portfolio and remains competitive with, and nominally ahead of, the leading baselines on the more compressed PSO portfolio, where differences among the best methods are small relative to stochastic variation.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Yihang Lu",
+   "T. Eftimov",
+   "C. Doerr"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ee9d7f4633b5c6fc891555827c112aab28d0c127",
+  "paper_id": "arxiv:2607.19031",
+  "doi": "",
+  "arxiv_id": "2607.19031",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/ee9d7f4633b5c6fc891555827c112aab28d0c127",
+  "published_iso": "2026-07-21",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Fisher-Information-Based Cooperative Sensor Node Pre-Selection for UWB-Aided GNSS-Denied UAV Swarm Localization Under Heterogeneous Ranging Noise",
+  "title_norm": "fisher information based cooperative sensor node pre selection for uwb aided gns",
+  "abstract": "Highlights What are the main findings? A Fisher-information-based generalized GDOP metric is developed to evaluate the local observability of UWB-aided cooperative ranging sensor networks under topology-coupled and heteroscedastic link-noise conditions. A resource-constrained greedy cooperative sensor node pre-selection heuristic is developed to jointly control the number of selected nodes, induced active ranging links, ranging-slot occupation, and general sensing-resource cost. What are the implications of the main findings? The proposed method provides an interpretable information-theoretic criterion for cooperative sensor node pre-selection before cooperative localization or factor-graph optimization in GNSS-denied environments. The framework explicitly distinguishes the selected-node budget from the induced-link and ranging-slot budgets, while all mobile nodes remain in the cooperative localization state. Abstract Ultra-wideband (UWB) inter-node ranging provides relative-distance constraints for cooperative localization in GNSS-denied UAV swarms, but dense candidate networks can exceed the available ranging slots, communication bandwidth, computation, and energy. This paper proposes a Fisher-information-based cooperative sensor node pre-selection method under heterogeneous ranging noise. All mobile nodes remain in the localization state, while the selected nodes induce the active ranging-link set. Selected-node, induced-link, ranging-slot, and normalized general-resource budgets are represented separately. Using predicted geometry and estimated link-quality weights, a gauge-free normalized Fisher information matrix combines link geometry, link-quality-dependent weights, and topology-induced coupling. A trace-based generalized GDOP (G-GDOP) criterion is optimized by a two-stage greedy heuristic with recursive matrix updates. The experiments show that G-GDOP is a local observability and information-quality metric rather than a direct predictor of topology-level nonlinear recovery error. Within the same topology, normalized local RMSE increased from 0.698 [0.673, 0.752] in the Low G-GDOP group to 1.014 [0.999, 1.068] and 1.980 [1.806, 2.180] in the Medium and High groups. Increasing the selected-node budget from K = 6 to K = 20 reduced median RMSE from 0.550 to 0.148 m while increasing the median induced-link number from 109 to 214. Additional tests covered Gaussian and heterogeneous ranging noise, deterministic NLOS bias, online link-weight errors, and predicted-position uncertainty. Direct Inversion and Woodbury Updating were numerically equivalent within a predefined tolerance in all 24 size–regime combinations, and a Woodbury runtime advantage was supported in 20 conditions. The proposed framework therefore provides an interpretable resource-aware pre-selection module without implying an unconditional real-time guarantee.",
+  "tldr": "A Fisher-information-based generalized GDOP metric is developed to evaluate the local observability of UWB-aided cooperative ranging sensor networks under topology-coupled and heteroscedastic link-noise conditions and shows that G-GDOP is a local observability and information-quality metric rather than a direct predictor of topology-level nonlinear recovery error.",
+  "year": 2026,
+  "venue": "Italian National Conference on Sensors",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yanming Sun",
+   "Xiaoyang Du",
+   "Pihong Gong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "00049984b41e0c0d122884e2077c1d807dc5f20a",
+  "paper_id": "doi:10.3390/s26165164",
+  "doi": "10.3390/s26165164",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/s26165164",
+  "published_iso": "2026-08-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Boosting XR Capacity Through Multi-Connected XR Tethering Groups With Selection Combining",
+  "title_norm": "boosting xr capacity through multi connected xr tethering groups with selection ",
+  "abstract": "We explore the potential of multi-connectivity to enhance the Extended Reality (XR) capacity of cellular networks in the downlink (DL). Specifically, we investigate the impact of XR tethering group (TGr) on XR capacity, where an XR device maintains both a direct connection to the cellular network and an indirect connection via a 5th generation-advanced (5G-A) tethering device. This setup enables cooperation between devices of the TGr to improve data reception. To efficiently deliver XR data, we employ point-to-multipoint (PTM) multicast transmission and analyze selection combining (SC) across TGr devices, coupled with a joint hybrid automatic repeat request (HARQ) feedback processing algorithm and link adaptation (LA) per TGr at the network side. Additionally, we propose a joint Outer Loop Link Adaptation (OLLA) algorithm for optimizing the modulation and coding scheme (MCS) for the PTM multicast transmission. Two variations for MCS selection based on CQI reports for PTM multicast transmission to XR TGr are also analyzed. Our findings demonstrate that XR TGrs enhance the XR capacity of the network by 12% to 17% compared to single-link-connected XR devices in a dynamic multi-cell, multi-user system level simulation. Furthermore, in coexistence scenarios with enhanced mobile broadband (eMBB) user, XR TGrs increase eMBB throughput by 18%, as they utilize fewer resources.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Muhammad Ahsen",
+   "Boyan Yanakiev",
+   "Claudio Rosa",
+   "R. Adeogun"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "a29f00ce5885e6dfc8111b85ad4e742e7f762a46",
+  "paper_id": "dblp:conf/pimrc/AhsenYRA25",
+  "doi": "10.1109/PIMRC62392.2025.11275102",
+  "arxiv_id": "",
+  "dblp_key": "conf/pimrc/AhsenYRA25",
+  "paper_url": "https://www.semanticscholar.org/paper/a29f00ce5885e6dfc8111b85ad4e742e7f762a46",
+  "published_iso": "2025-09-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Mutual Information-Guided Subtask Selection for Zero-Shot Generalization in Multi-Agent Reinforcement Learning",
+  "title_norm": "mutual information guided subtask selection for zero shot generalization in mult",
+  "abstract": "Modular methods, which decompose complex joint policies into function-specific sub-policies, have been widely adopted to enhance asymptotic performance in single-task cooperative multi-agent reinforcement learning (MARL). However, modular policies trained on source tasks often struggle to generalize to unseen scenarios due to variations across tasks, such as mismatched action spaces and divergent state dynamics. To address this challenge, we propose Mutual Information-Guided Subtask Selection(MIGSS), a novel framework that enhances zero-shot generalization in MARL through two key innovations: a Discriminative Group Trajectory Encoder and Global Attention-Driven Coordination. Specifically, the Discriminative Group Trajectory Encoder remaps agent trajectories by maximizing mutual information between agent trajectories and dynamically assigned groups. This optimizes cross-task consistent group trajectory with broader embedding distributions. This encourages agents in distinct states to select specialized subtasks, effectively promoting functional modularity. Meanwhile, the Global Attention-Driven Coordination employs a global attention mechanism to integrate state information, coordinating group trajectories for expressive credit assignment. Extensive experiments in StarCraft II cooperative scenarios demonstrate that MIGSS significantly outperforms superior zero-shot generalization baselines in both single-task and multi-task settings.Visualization analyses confirm that the learned group trajectories successfully disperse agent trajectories into a consistent and broader embedding space, thereby enhancing subtask modularization.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE International Joint Conference on Neural Network",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Shijie Wu",
+   "Yuan Yao",
+   "Wenqi Zhang",
+   "Yining Zhu",
+   "Yujiao Hu",
+   "Gang Yang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ac610af541e0214ae27a8b53720d4e4af71dacfb",
+  "paper_id": "dblp:conf/ijcnn/WuYZZHYZ25",
+  "doi": "10.1109/IJCNN64981.2025.11229170",
+  "arxiv_id": "",
+  "dblp_key": "conf/ijcnn/WuYZZHYZ25",
+  "paper_url": "https://www.semanticscholar.org/paper/ac610af541e0214ae27a8b53720d4e4af71dacfb",
+  "published_iso": "2025-06-30",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Joint Class-Balanced Client Selection and Bandwidth Allocation for Cost-Efficient Federated Learning in Mobile Edge Computing Networks",
+  "title_norm": "joint class balanced client selection and bandwidth allocation for cost efficien",
+  "abstract": "Federated Learning (FL) has significant potential to protect data privacy and mitigate network burden in mobile edge computing (MEC) networks. However, due to the system and data heterogeneity of mobile clients (MCs), client selection and bandwidth allocation is key for achieving cost-efficient FL in MEC networks with limited bandwidth. To address these challenges, we investigate the issue of joint client selection and bandwidth allocation for reducing the cost (i.e., latency and energy consumption) of FL training. We formulate the problem and decompose it into a holistic subproblem to reduce the number of rounds and a partial subproblem to reduce the costs of FL each round. We propose a joint class-balanced client selection and bandwidth allocation (CBCSBA) framework to address the whole problem. Specifically, for the holistic subproblem, CBCSBA combines MCs into groups, each having data distribution as close as possible to class-balanced distribution; For the partial subproblem, CBCSBA reduces costs by exploratively selecting a group and sequentially optimizing the latency and energy consumption of MCs within the group. Experimental results show that CBCSBA outperforms the baseline frameworks in reducing latency by 28.2% and energy consumption by 25.3% on average in the considered four datasets.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Transactions on Mobile Computing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jian Tang",
+   "Xiuhua Li",
+   "Hui Li",
+   "Penghua Li",
+   "Xiaofei Wang",
+   "Victor C. M. Leung"
+  ],
+  "citations": 11,
+  "source": "semanticscholar",
+  "source_id": "8d68b162b1b6a882ef256979ef9b23ac8e8d922d",
+  "paper_id": "dblp:journals/tmc/TangLLLWL25",
+  "doi": "10.1109/TMC.2025.3539284",
+  "arxiv_id": "",
+  "dblp_key": "journals/tmc/TangLLLWL25",
+  "paper_url": "https://www.semanticscholar.org/paper/8d68b162b1b6a882ef256979ef9b23ac8e8d922d",
+  "published_iso": "2025-07-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Adaptive coefficient sorting and selection for high capacity data hiding in JPEG images",
+  "title_norm": "adaptive coefficient sorting and selection for high capacity data hiding in jpeg",
+  "abstract": "",
+  "tldr": "With a quality factor of 90 and a payload of 5000 bits, the average image quality improved by 1.89 dB across 200 test images, and the average file size decreased by 77% for the six test images.",
+  "year": 2025,
+  "venue": "Signal, Image and Video Processing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "J. Chen",
+   "Guan-Zhong Su",
+   "Wien Hong",
+   "Tung-Shou Chen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "127e1e7abb70c0d972d16c80cfba715198c2df07",
+  "paper_id": "dblp:journals/sivp/ChenSHC25",
+  "doi": "10.1007/s11760-025-04163-y",
+  "arxiv_id": "",
+  "dblp_key": "journals/sivp/ChenSHC25",
+  "paper_url": "https://www.semanticscholar.org/paper/127e1e7abb70c0d972d16c80cfba715198c2df07",
+  "published_iso": "2025-05-13",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ },
+ {
+  "title": "Role Differentiation in a Coupled Resource Ecology under Multi-Level Selection",
+  "title_norm": "role differentiation in a coupled resource ecology under multi level selection",
+  "abstract": "A group of non-cooperating agents can succumb to the \\emph{tragedy-of-the-commons} if all of them seek to maximize the same resource channel to improve their viability. In nature, however, groups often avoid such collapses by differentiating into distinct roles that exploit different resource channels. It remains unclear how such coordination can emerge under continual individual-level selection alone. To address this, we introduce a computational model of multi-level selection, in which group-level selection shapes a common substrate and mutation operator shared by all group members undergoing individual-level selection. We also place this process in an embodied ecology where distinct resource channels are not segregated, but coupled through the same behavioral primitives. These channels are classified as a positive-sum intake channel and a zero-sum redistribution channel. We investigate whether such a setting can give rise to role differentiation under turnover driven by birth and death. We find that in a learned ecology, both channels remain occupied at the colony level, and the collapse into a single acquisition mode is avoided. Zero-sum channel usage increases over generations despite not being directly optimized by group-level selection. Channel occupancy also fluctuates over the lifetime of a boid. Ablation studies suggest that most baseline performance is carried by the inherited behavioral basis, while the learned variation process provides a smaller but systematic improvement prior to saturation. Together, the results suggest that multi-level selection can enable groups in a common-pool setting to circumvent tragedy-of-the-commons through differentiated use of coupled channels under continual turnover.",
+  "tldr": "A computational model of multi-level selection is introduced, in which group-level selection shapes a common substrate and mutation operator shared by all group members undergoing individual-level selection, and this process is placed in an embodied ecology where distinct resource channels are not segregated, but coupled through the same behavioral primitives.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Siddharth Chaturvedi",
+   "A. El‐Gazzar",
+   "Marcel van Gerven"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "c8a6dbac83f8a80d1855433f615f1ae231a6b78f",
+  "paper_id": "dblp:journals/corr/abs-2604-00810",
+  "doi": "10.1162/ISAL.a.980",
+  "arxiv_id": "2604.00810",
+  "dblp_key": "journals/corr/abs-2604-00810",
+  "paper_url": "https://www.semanticscholar.org/paper/c8a6dbac83f8a80d1855433f615f1ae231a6b78f",
+  "published_iso": "2026-04-01",
+  "from_query": [
+   "jointly optimized differentiable group selection"
+  ]
+ }
+]

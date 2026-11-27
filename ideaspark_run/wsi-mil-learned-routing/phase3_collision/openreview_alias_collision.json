@@ -1,0 +1,858 @@
+[
+ {
+  "title": "Structure-Aware Bipartite Representations for Efficient MILP Branching",
+  "title_norm": "structure aware bipartite representations for efficient milp branching",
+  "abstract": "Efficient branching variable selection is pivotal to the performance of Branch-and-Bound (B\\&B) algorithms in Mixed Integer Linear Programming (MILP). Despite advances in traditional heuristics and graph-based learning methods, these approaches often fail to exploit the latent block structures inherent in many MILP problems. To address this limitation, we propose a novel graph representation that incorporates explicit block-structure annotations. By classifying variables and constraints according to their roles in block decompositions and augmenting edges with block identifiers, our method enables MILP solvers to better recognize localized patterns and global couplings. Through extensive experiments on six diverse MILP benchmarks, we demonstrate that our approach significantly improves upon state-of-the-art graph neural network baselines. Specifically, our method reduces search tree sizes by 2\\%--4\\% on standard instances and by 11\\%--13\\% on transfer instances, while decreasing solver runtime by 6\\%--6.66\\% on standard instances and by 5.5\\%--6\\% on transfer instances. Notably, these improvements are achieved without compromising solution quality. Our work highlights the importance of integrating structural priors into combinatorial optimization frameworks.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Li Liang",
+   "Zizhen Zhang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "1nbTSuIdQ7",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=1nbTSuIdQ7",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection",
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Integrating Conditional WGAN-GP and Reinforcement Learning for Automated De Novo Drug Design",
+  "title_norm": "integrating conditional wgan gp and reinforcement learning for automated de novo",
+  "abstract": "The process of drug discovery still remains a time consuming and costly process, consisting of repetitive experimental screening and molecular simulations. The vast chemical space estimated to contain 10 to the sixtieth power possible compounds remains challenging to navigate efficiently. While previously generative adversarial networks (GANs) have shown promise in de novo molecular design, they are often limited due to training instability, mode collapse and insufficient control over the pharmacokinetic properties. In this work, we propose an integrated framework that combines a conditional Wasserstein GAN with gradient penalty (cWGAN-GP) and policy-gradient reinforcement learning (RL) to guide molecule generation toward drug-like properties. The model is conditioned on key criteria such as the quantitative estimate of drug-likeness (QED), octanol-water partition coefficient (logP), and Lipinski’s Rule of Five. Reinforcement learning is used to further refine the output distribution by rewarding optimal properties in molecules. Additionally, we have also introduced an explainability module to clarify the structure–property relationships, enabling rational and better selection. On the ZINC dataset, our approach yields a six percent increase in chemical validity and a ten percent boost in novelty over the baseline models, demonstrating improved stability, diversity and biological relevance. These results highlight our framework’s potential to accelerate and reduce the cost of early-stage drug discovery.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Samarth Mishra",
+   "Sowmiya B",
+   "Dr. Pushpalatha M"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "BZgNAJ3Q9l",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=BZgNAJ3Q9l",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Learning to Reject Low-Quality Explanations via User Feedback",
+  "title_norm": "learning to reject low quality explanations via user feedback",
+  "abstract": "Machine Learning predictors are increasingly being employed in high-stakes applications such as credit scoring. Explanations help users unpack the reasons behind their predictions, but are not always ``high quality\". That is, end-users may have difficulty interpreting or believing them, which can complicate trust assessment and downstream decision-making. We argue that classifiers should have the option to refuse handling inputs whose predictions cannot be explained properly and introduce a framework for learning to reject low-quality explanations (LtX) in which predictors are equipped with a rejector that evaluates the quality of explanations. In this problem setting, the key challenges are how to properly define and assess explanation quality and how to design a suitable rejector. Focusing on popular attribution techniques, we introduce ULER (User-centric Low-quality Explanation Rejector), which learns a simple rejector from human ratings and per-feature relevance judgments to mirror human judgments of explanation quality. Our experiments show that ULER outperforms both state-of-the-art and explanation-aware learning to reject strategies at LtX on eight classification and regression benchmarks and on a new human-annotated dataset, which we publicly release to support future research.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Luca Stradiotti",
+   "Dario Pesenti",
+   "Stefano Teso",
+   "Jesse Davis"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "qsLpaAhvzb",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=qsLpaAhvzb",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Active Learning for Molecular Conformation Optimization with a Domain-Agnostic Neural Surrogate Oracle",
+  "title_norm": "active learning for molecular conformation optimization with a domain agnostic n",
+  "abstract": "Molecular conformation optimization is crucial to computer-aided drug discovery and materials design, yet conventional force-based minimization with physics oracles (e.g., DFT) is prohibitively expensive.\nNeural network potentials (NNPs) are capable of accelerating this process but typically require large quantum chemical datasets for training.\nTo reduce data requirements, active learning (AL) approaches have been designed for this task.\nThe state-of-the-art approach, GOLF, relies on the surrogate oracle to sample new data.\nHowever, the surrogate oracle utilizes empirical molecular force fields, which necessitates careful domain-specific tuning and limits generality.\nWe introduce a new AL method for efficient conformation optimization that removes the dependency on empirical force fields.\nOur approach maintains two NNPs: an online NNP that performs conformation optimization and a target NNP that serves as a trainable surrogate oracle.\nThe target network is an exponential-moving-average of the online network.\nDuring active sampling, the target NNP supplies potential energy estimates that guide data acquisition, while periodic queries to the physics oracle provide ground-truth corrections.\nUnlike other AL approaches, our method does not require architectural changes to NNP and adds minimal computational overhead compared to the single-model AL pipelines.\nAcross two challenging conformation-optimization benchmarks spanning different DFT levels, our method consistently outperforms a baseline NNP trained without AL, achieving substantial improvements with only ~1,000 additional conformations.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Artem Tsypin",
+   "Kuzma Khrabrov",
+   "Denis Potapov",
+   "Alexey Semenchuk",
+   "Manvel Avetisian",
+   "Elena Tutubalina"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "PNPF7W6s8n",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=PNPF7W6s8n",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "TAROT: Test-Driven and Capability-Adaptive Curriculum Reinforcement Fine-Tuning for Code Generation",
+  "title_norm": "tarot test driven and capability adaptive curriculum reinforcement fine tuning f",
+  "abstract": "Large Language Models (LLMs) are fundamentally changing the coding paradigm, known as vibe coding, yet synthesizing algorithmically sophisticated and robust code still remains a critical challenge. Incentivizing the deep reasoning capabilities of LLMs is essential to overcome this hurdle. Reinforcement Fine-Tuning (RFT) has emerged as a promising strategy to address this need. However, most existing approaches overlook the heterogeneous difficulty and granularity inherent in test cases, leading to an imbalanced distribution of reward signals and consequently biased gradient updates during training. To address this, we propose TAROT, Test-driven and cApability-adaptive cuRriculum reinfOrcement fine-Tuning. TAROT systematically constructs, for each problem, a four-tier test suite (basic, intermediate, complex, edge), providing a controlled difficulty landscape for curriculum design and evaluation. Crucially, TAROT decouples curriculum progression from raw reward scores, enabling capability-conditioned evaluation and principled selection from a portfolio of curriculum policies rather than incidental test-case difficulty composition. This design fosters stable optimization and more efficient competency acquisition. Extensive experimental results reveal that the optimal curriculum for reinforcement fine-tuning in code generation is closely tied to a model’s inherent capability, with less capable models achieving greater gains with an easy-to-hard progression, whereas more competent models excel under a hard-first curriculum. TAROT provides a reproducible method that adaptively tailors curriculum design to a model's capability, thereby consistently improving the functional correctness and robustness of the generated code. All code and data are released to foster reproducibility and advance community research at https://anonymous.4open.science/r/TAROT-B675.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Chansung Park",
+   "Juyong Jiang",
+   "Sayak Paul",
+   "Jiasi Shen",
+   "Jianguo Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "62DZyNWRgv",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=62DZyNWRgv",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Surrogate-Based Quantification of Policy Uncertainty in Generative Flow Networks",
+  "title_norm": "surrogate based quantification of policy uncertainty in generative flow networks",
+  "abstract": "Generative flow networks are able to sample, via sequential construction, highreward, complex objects according to a reward function. However, such reward functions are often estimated approximately from noisy data, leading to epistemic uncertainty in the learnt policy. We present an approach to quantify this uncertainty by constructing a surrogate model composed of a polynomial chaos expansion, fit on a small ensemble of trained flow networks. This model learns the relationship between reward functions, parametrised in a low-dimensional space, and the probability distributions over actions at each step along a trajectory of the flow network. The surrogate model can then be used for inexpensive Monte Carlo sampling to estimate the uncertainty in the policy given uncertain rewards. We illustrate the performance of our approach on a discrete and continuous grid-world, symbolic regression, and a Bayesian structure learning task.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Ramón Dineth Nartallo-Kaluarachchi",
+   "Robert Manson-Sawko",
+   "Shashanka Ubaru",
+   "Dongsung Huh",
+   "Malgorzata J. Zimon",
+   "Lior Horesh"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "6fFDsMY3ry",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=6fFDsMY3ry",
+  "published_iso": "",
+  "_score": 3,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Formal-Lagrangian Policy Optimization for Safe Reinforcement Learning in Code Generation with Differentiable Verification",
+  "title_norm": "formal lagrangian policy optimization for safe reinforcement learning in code ge",
+  "abstract": "\\begin{abstract}\nWe propose Formal-Lagrangian Policy Optimization (FLPO), an original framework of safe reinforcement learning (RL) in code generation that combines safe image inspection and policy optimization through a Lagrangian multiplier mechanism. The major bottleneck to RL-based code synthesis, however, is to ensure the constraints of hard safety, such as memory safety or type correctness, without losing the flexibility of generative models. FLPO addresses this by adding to the reward function a Lagrangian to dynamically penalise constraint violations, the penalty weight of which is adapted using the dual ascent to decrease the importance of safety issues downwards. Moreover, we propose a differentiable formal verification layer to approximate the verification results into a continuous value gradient so that the policy network can also learn straight from formal feedback. \n\\end{abstract}",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Bian Deng",
+   "yili xuan"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "w7jkX7FfZ5",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=w7jkX7FfZ5",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Learning to Reduce Search Space for Generalizable Neural Routing Solver",
+  "title_norm": "learning to reduce search space for generalizable neural routing solver",
+  "abstract": "Constructive neural combinatorial optimization (NCO) has attracted growing research attention due to its ability to solve complex routing problems without relying on handcrafted rules. However, existing NCO methods face significant challenges in generalizing to large-scale problems due to high computational complexity and inefficient capture of structural patterns. To address this issue, we propose a novel learning-based search space reduction method that adaptively selects a small set of promising candidate nodes at each step of the constructive NCO process. Unlike traditional methods that rely on fixed heuristics, our selection model dynamically prioritizes nodes based on learned patterns, significantly reducing the search space while maintaining solution quality. Experimental results demonstrate that our method, trained solely on 100-node instances from a uniform distribution, generalizes remarkably well to large-scale Traveling Salesman Problem (TSP) and Capacitated Vehicle Routing Problem (CVRP) and Capacitated Vehicle Routing Problem with Time Windows (CVRPTW) instances with up to 1 million nodes from the uniform distribution and over 80K nodes from other distributions.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Changliang Zhou",
+   "Xi Lin",
+   "Zhenkun Wang",
+   "Qingfu Zhang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "hAurIMOhOW",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=hAurIMOhOW",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Improving Causal Explanations",
+  "title_norm": "improving causal explanations",
+  "abstract": "Answering \"Why did this outcome occur?\" is central to the empirical science and explainable artificial intelligence (XAI).\nHowever, XAI lacks a principled framework for evaluating explanation methods.\nFollowing Lewis's view of explanations as summaries of causal histories distinct from causation itself, we formalize four desiderata agnostic to the precise definition of causation: causal admissibility (non-causes receive zero attribution), explanatory power (causes receive non-zero attribution), normality (attribution proportional to baseline normality), and effect responsivity (attribution proportional to effect magnitude).\nWe establish conditions for inferring desiderata violations on unknown causation oracles from known causation proxies.\nWe introduce counterfactual Shapley values ($L_3$ SVs), extending unit-level total effects with principled baseline selection.\nWe prove $L_3$ SVs uniquely satisfy all desiderata under functional dependence as a causation proxy and provide a sound bounding algorithm.\nExperiments demonstrate that $L_3$ SVs are the first method to satisfy all desiderata on the proxy and correctly discriminate causal structures where existing methods fail.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Kai-Zhan Lee",
+   "Drago Plecko",
+   "Elias Bareinboim"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "5s9wdQcERK",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=5s9wdQcERK",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "HiDrop: Hierarchical Vision Token Reduction in MLLMs via Late Injection, Concave Pyramid Pruning, and Early Exit",
+  "title_norm": "hidrop hierarchical vision token reduction in mllms via late injection concave p",
+  "abstract": "The quadratic computational cost of processing vision tokens in Multimodal Large Language Models (MLLMs) hinders their widespread adoption. While progressive vision token pruning offers a promising solution, current methods misinterpret shallow layer functions and use rigid schedules, which fail to unlock the full efficiency potential. To address these issues, we propose HiDrop, a framework that aligns token pruning with the true hierarchical function of MLLM layers. HiDrop features two key innovations: (1) Late Injection, which bypasses passive shallow layers to introduce visual tokens exactly where active fusion begins; and (2) Concave Pyramid Pruning with an Early Exit mechanism to dynamically adjust pruning rates across middle and deep layers. This process is optimized via an inter-layer similarity measure and a differentiable top-$k$ operator.  To ensure practical efficiency, HiDrop further incorporates persistent positional encoding, FlashAttention-compatible token selection, and parallel decoupling of vision computation to eliminate hidden overhead associated with dynamic token reduction. Extensive experiments show that HiDrop compresses $\\sim$90\\% visual tokens while matching the original performance and accelerating training by 1.72$\\times$. Our work not only sets a new state-of-the-art for efficient MLLM training and inference but also provides valuable insights into the hierarchical nature of multimodal fusion. The code is released at https://github.com/EIT-NLP/HiDrop.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Hao Wu",
+   "Yingqi Fan",
+   "Dai Jinyang",
+   "Junlong Tong",
+   "Yunpu Ma",
+   "Xiaoyu Shen"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "2baJBgfr9S",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=2baJBgfr9S",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Submodular Function Minimization with Dueling Oracle",
+  "title_norm": "submodular function minimization with dueling oracle",
+  "abstract": "We consider submodular function minimization using a *dueling oracle*, a noisy pairwise comparison oracle that provides relative feedback on function values between two queried sets.\nThe oracle's responses are governed by a *transfer function*, which characterizes the relationship between differences in function values and the parameters of the response distribution.\nFor a linear transfer function, we propose an algorithm that achieves an error rate of $O(n^{\\frac{3}{2}}/\\sqrt{T})$, where $n$ is the size of the ground set and $T$ denotes the number of oracle calls.\nWe establish a lower bound: Under the constraint that differences between queried sets are bounded by a constant, any algorithm incurs an error of at least $\\Omega(n^{\\frac{3}{2}}/\\sqrt{T})$.\nWithout such a constraint, the lower bound becomes $\\Omega(n/\\sqrt{T})$.\nThese results show that our algorithm is optimal up to constant factors for constrained algorithms.\nFor a sigmoid transfer function, we design an algorithm with an error rate of $O(n^{\\frac{7}{5}}/T^{\\frac{2}{5}})$,\nand establish lower bounds analogous to the linear case.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Kaien Sho",
+   "Shinji Ito"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "BeMtzSH1d7",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=BeMtzSH1d7",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "SupCL-GSS: Supervised Contrastive Learning with Guided Sample Selection",
+  "title_norm": "supcl gss supervised contrastive learning with guided sample selection",
+  "abstract": "We present Supervised Contrastive Learning with Guided Sample Selection (SupCL-GSS), that leverages data maps to construct \"hard\" positives and \"hard\" negatives for text classification on pre-trained language models. In our method, we first measure training dynamics to identify the learning difficulty of each training sample with respect to a model---whether samples are easy-to-learn or ambiguous. We then construct positive and negative sets for supervised contrastive learning that allow guided sample selection based on both samples' learning difficulty and their class labels. We empirically validate our proposed method on various NLP tasks including sentence-pair classification (e.g., natural language inference, paraphrase detection, commonsense reasoning) and single-sentence classification (e.g., sentiment analysis, opinion mining), both on in- and out-of-domain settings. Our method achieves better performance and yields lower expected calibration errors compared to competitive baselines.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Seo Yeon Park",
+   "Cornelia Caragea"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "7QaXJE5nfU",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=7QaXJE5nfU",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Differentiable Verification for Safe Reinforcement Learning in Verifiable Code Synthesis",
+  "title_norm": "differentiable verification for safe reinforcement learning in verifiable code s",
+  "abstract": "We propose a novel framework for safe reinforcement learning (RL) in verifiable code synthesis where formal verification constraints are integrated in the form of differentiable parts as components in the policy optimization loop. Traditional approaches to verification are seen as a post-hoc filter or a black-box reward signal, and this often results in inefficiencies and mismatches between the generated code and safety guarantees. The proposed method adds a differentiable verification layer that mimics formal verification steps with the help of smoothing surrogate functions that allows for gradient-based improvement of both code generation and safety specifications. This layer calculates soft satisfaction scores for safety properties which are then ushered in consensus with rewards completing the tasks in order to calculate the RL policy.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Fei Guan"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "4Nsx2kZkex",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=4Nsx2kZkex",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Efficient Formulation and Quantum Optimization of  Combinatorial Problems through Parametrized Hamiltonians",
+  "title_norm": "efficient formulation and quantum optimization of combinatorial problems through",
+  "abstract": "Combinatorial optimization problems (COPs) represent a promising application domain for quantum computing, yet current quantum optimization approaches treat each problem instance independently, requiring expensive re-optimization for every configuration. In this paper we propose a different paradigm inspired by quantum many-body physics, where parameterized Hamiltonians naturally encode system variations under changing global conditions. Our parametrized COPs formulation, where a global parameter changes the problem configuration, allows to model parameterized problems and opens access to problem classes that were previously difficult and inefficient to formulate. Second, we provide a concrete algorithmic framework, using implicit differentiation to solve these parameterized COPs classes efficiently. Drawing from techniques used in quantum susceptibility calculations, our method propagates optimal circuit parameters across different Hamiltonian configurations without expensive re-optimization. We demonstrate this approach by finding globally optimal configurations in Max-Cut problems, where the Hamiltonian parameter controls edge weight distributions. Our implementation systematically generates parameterized problem families from Max-Cut, Knapsack, and Portfolio Optimization domains and translates them into quantum formulations suitable for variational algorithms. Experiments on simulated quantum hardware demonstrate substantial computational speedups compared to independent optimization approaches.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Tobias Rohe",
+   "Federico Harjes Ruiloba",
+   "Markus Baumann",
+   "Gerhard Stenzel",
+   "Jonas Stein",
+   "Claudia Linnhoff-Popien"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "zu18YgtWfK",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=zu18YgtWfK",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "differentiable hard instance selection",
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Ensemble Learning for AUC Maximization via Surrogate Loss",
+  "title_norm": "ensemble learning for auc maximization via surrogate loss",
+  "abstract": "In classification tasks, the area under the ROC curve (AUC) is a key metric for evaluating a model’s ability to discriminate between positive and negative samples. An AUC-maximizing classifier can have significant advantages in cases where ranking correctness is valued or when the outcome is rare. While ensemble learning is a common strategy to improve predictive performance by combining multiple base models, direct AUC maximization for aggregating base learners leads to an NP-hard optimization challenge. To address this challenge, we propose a novel stacking framework that leverages a linear combination of base models through a surrogate loss function designed to maximize AUC. Our approach learns data-driven stacking weights for base models by minimizing a pairwise loss-based objective. Theoretically, we prove that the resulting ensemble is asymptotically optimal with respect to AUC. Moreover, when the set of base models includes correctly specified models, our method asymptotically concentrates all weight on these models, ensuring consistency. In numerical simulations, the proposed method reduces the AUC risk by up to 20\\% compared to existing ensemble methods, a finding that is corroborated by real-data analysis, which also shows a reduction of over 30\\%.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Zhijie Gong",
+   "Xiaoyan Chen",
+   "Xinyu Zhang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "kbxjkoF42x",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=kbxjkoF42x",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Supra-Tuning: Combining Outlier and Low-Rank Adaptation for Sparse and Efficient LLM Fine-Tuning",
+  "title_norm": "supra tuning combining outlier and low rank adaptation for sparse and efficient ",
+  "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities but remain expensive to fine-tune due to their size. Recent parameter-efficient tuning methods, such as Low-Rank Adaptation (LoRA), reduce the number of trainable parameters while maintaining performance. In this work, we introduce Super, a novel sparse adaptation technique that selects and trains only a small set of influential weights—so-called super weights—identified via outlier metrics such as WANDA. We show that fine-tuning these outlier weights yields strong performance with minimal parameter updates. Building on this idea, we propose Supra, a hybrid method that combines Super with LoRA, merging sparse and low-rank adaptations into a unified tuning strategy. Our experiments on several LLMs and downstream tasks demonstrate that both Super and Supra outperform existing sparse or low-rank methods alone in perplexity and task performance, while reducing computational and memory overhead. Supra-Tuning offers a simple yet powerful framework for efficient and scalable adaptation of LLMs.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Ivan Ilin",
+   "Philip Zmushko",
+   "Peter Richtárik"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "FFIn2TH7aU",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=FFIn2TH7aU",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "When Forces Disagree: A Data-Free Fast Diagnostic from Internal Consistency in Direct-Force Neural Network Potentials",
+  "title_norm": "when forces disagree a data free fast diagnostic from internal consistency in di",
+  "abstract": "Direct-force neural network potentials (NNIPs) offer superior speed for atomistic simulations, but their reliability is limited by the lack of a fast and data-free uncertainty estimate to monitor the impact of non-conservativity and prediction errors. While ensembles are data-free but slow, and other single-model methods often require training data, we introduce an approach that combines the advantages of both. Our metric is derived from the internal disagreement between a model's directly predicted force and its energy-gradient-derived force, motivated by our finding that a model's internal self-consistency is more critical for algorithmic stability than its external accuracy. We then identify an asymmetric failure mode inherent to the direct-force architecture that this metric can diagnose, and also show a strong monotonic correlation between the disagreement and the true force error across diverse materials and out-of-distribution structures. We propose the link between internal disagreement and practical reliability is a consequence of inter-head influence via the shared graph neural network embedding. We provide direct evidence for this mechanism by showing that fine-tuning the conservative force pathway on adversarial data that maximizes this internal disagreement  measurably improves the stability of simulations driven only by the direct force. The metric serves as a versatile and out-of-the-box tool that is competitive with expensive ensembles, offering both an on-the-fly assessment of model reliability and a principled method for generating targeted data to improve the stability of direct-force models.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Chayaphol Lortaraprasert",
+   "Rafael Gomez-Bombarelli"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "cQvBP4TZHe",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=cQvBP4TZHe",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Unlocking the Potential of Weighting Methods in Federated Learning Through Communication Compression",
+  "title_norm": "unlocking the potential of weighting methods in federated learning through commu",
+  "abstract": "Modern machine learning problems are frequently formulated in federated learning domain and incorporate inherently heterogeneous data. Weighting methods operate efficiently in terms of iteration complexity and represent a common direction in this setting. At the same time, they do not address directly the main obstacle in federated and distributed learning -- communication bottleneck. We tackle this issue by incorporating compression into the weighting scheme. We establish the convergence under a convexity assumption, considering both exact and stochastic oracles. Finally, we evaluate the practical performance of the proposed method on real-world problems.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Valery Parfenov",
+   "Nail Bashirov",
+   "Daniil Medyakov",
+   "Dmitry Bylinkin",
+   "Aleksandr Beznosikov"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "zOWljZMbCm",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=zOWljZMbCm",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Image Hashing via Cross-View Code Alignment in the Age of Foundation Models",
+  "title_norm": "image hashing via cross view code alignment in the age of foundation models",
+  "abstract": "Efficient large-scale retrieval requires representations that are both compact and discriminative. Foundation models provide powerful visual and multimodal embeddings, but nearest neighbor search in these high-dimensional spaces is computationally expensive. Hashing offers an efficient alternative by enabling fast Hamming distance search with binary codes, yet existing approaches often rely on complex pipelines, multi-term objectives, designs specialized for a single learning paradigm, and long training times. We introduce CroVCA (Cross-View Code Alignment), a simple and unified principle for learning binary codes that remain consistent across semantically aligned views. A single binary cross-entropy loss enforces alignment, while coding-rate maximization serves as an anti-collapse regularizer to promote balanced and diverse codes. To implement this, we design HashCoder, a lightweight MLP hashing network with a final batch normalization layer to enforce balanced codes. HashCoder can be used as a probing head on frozen embeddings or to adapt encoders efficiently via LoRA fine-tuning. Across benchmarks, CroVCA achieves state-of-the-art results in just 5 training epochs. At 16 bits, it performs particularly well—for instance, unsupervised hashing on COCO completes in under 2 minutes and supervised hashing on ImageNet100 in about 3 minutes—on a single GPU. These results highlight CroVCA's efficiency, adaptability, and broad applicability.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Ilyass Moummad",
+   "Kawtar Zaher",
+   "Hervé Goeau",
+   "Alexis Joly"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "goBph2pXDS",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=goBph2pXDS",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "SCRAPL: Scattering Transform with Random Paths for Machine Learning",
+  "title_norm": "scrapl scattering transform with random paths for machine learning",
+  "abstract": "The Euclidean distance between wavelet scattering transform coefficients (known as paths) provides informative gradients for perceptual quality assessment of deep inverse problems in computer vision, speech, and audio processing. However, these transforms are computationally expensive when employed as differentiable loss functions for stochastic gradient descent due to their numerous paths, which significantly limits their use in neural network training. Against this problem, we propose \"Scattering transform with Random Paths for machine Learning\" (SCRAPL): a stochastic optimization scheme for efficient evaluation of multivariable scattering transforms. We implement SCRAPL for the joint time–frequency scattering transform (JTFS) which demodulates spectrotemporal patterns at multiple scales and rates, allowing a fine characterization of intermittent auditory textures. We apply SCRAPL to differentiable digital signal processing (DDSP), specifically, unsupervised sound matching of a granular synthesizer and the Roland TR-808 drum machine. We also propose an initialization heuristic based on importance sampling, which adapts SCRAPL to the perceptual content of the dataset, improving neural network convergence and evaluation performance. We make our code and audio samples available and provide SCRAPL as a Python package.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Christopher Mitcheltree",
+   "Vincent Lostanlen",
+   "Emmanouil Benetos",
+   "Mathieu Lagrange"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "RuYwbd5xYa",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=RuYwbd5xYa",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "UPER: Bridging the Perception Gap in Personalized Image Generation with Human-Aligned Reinforcement Learning",
+  "title_norm": "uper bridging the perception gap in personalized image generation with human ali",
+  "abstract": "Personalized image generation aims to synthesize novel scenes featuring a specific user-provided subject. However, state-of-the-art models often fail to preserve the fine-grained details that define a subject's unique identity, a critical flaw that limits their use in high-fidelity applications. This \"consistency gap\" arises from a misalignment between the model's learned similarity metric and nuanced human perception. To address this, we introduce \\textbf{UPER} (\\textbf{U}nifying \\textbf{P}ost-training for P\\textbf{er}sonalization), a post-training framework designed to align generative models with human preferences for detail consistency. UPER employs a two-stage process: it first refines the model's focus on the subject's core attributes via Supervised Fine-Tuning (SFT) on a dataset with cleaned background information. Subsequently, it optimizes the model using Reinforcement Learning (RL) with a novel composite reward function. The key component of this function is a new patch-based consistency metric that accurately measures subject fidelity using only pre-trained vision encoders, eliminating the need for expensive preference data collection. We apply UPER to the state-of-the-art OminiControl model. The results are unequivocal: in a blind user study with over 1,000 responses, images generated by our final model were preferred for their overall quality and subject consistency \\textbf{89.3\\%} of the time over the strong baseline. Our work provides a robust and scalable solution to the detail-consistency challenge, paving the way for more faithful personalized generation.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Hanzhong Guo",
+   "Pengzhan Wang",
+   "Nizhe Cai",
+   "Jieliang Luo"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "FHXvxKGpdv",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=FHXvxKGpdv",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Learning meaningful geological fields representations by self-supervised methods",
+  "title_norm": "learning meaningful geological fields representations by self supervised methods",
+  "abstract": "Geological fields are challenging to model as they reflect complex multi-scale sedimentation processes during the whole history of Earth’s existence. The geological objects that can be found in such fields have very different nature and scale and are often represented by statistical means. In this work we investigate the possibility to obtain meaningful representations for geological fields of different kinds with the help of self-supervised learning (SSL). Specifically, we adapt a self-supervised vision transformer architecture DINOv2 to a dataset of more than twenty thousands synthetic 3D geological cubes describing four sedimentary environments to learn their representations without labels. We show that learned embeddings cluster by sedimentary environment type and have high correlation with important geostatistical properties, such as variograms. When used as features for classification and regression, they match or exceed the performance of supervised CNNs trained from scratch. Our results demonstrate that SSL can capture meaningful geological structure in 3D geological data and serve as a strong foundation for downstream tasks, reducing the need for expensive labeled datasets in geological modeling.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Grigoriy M. Shutov",
+   "Klim Goldshtein",
+   "Marsel Khayrullin",
+   "Iuliia Uzhegova",
+   "Konoshonkina Natalia Yuryevna",
+   "Stanislav Slivkin"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "uNPmeg14PN",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=uNPmeg14PN",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Efficient Similarity-Based Fast Unlearning via Pearson Correlation Detection",
+  "title_norm": "efficient similarity based fast unlearning via pearson correlation detection",
+  "abstract": "Machine unlearning has emerged as a critical requirement for neural networks to selectively forget specific training data while preserving model performance on remaining data. However, existing approximate unlearning techniques are computationally expensive when applied repeatedly to remove multiple similar data points. This work introduces a fast, novel approach that leverages Pearson's correlation-based similarity detection to efficiently and rapidly unlearn data points that are similar to previously unlearned samples. Our fast unlearning method exploits the key observation that once a data point has been unlearned through approximate unlearning techniques, similar data points can be rapidly removed using a lightweight similarity-based approach without requiring the full computational overhead of the original unlearning procedure. \nWe establish certain theoretical properties and assurances of our similarity-based unlearning approach. We demonstrate that by measuring Pearson's correlation between target data points and previously unlearned samples, we can identify candidates for efficient removal and apply an unlearning process. This approach significantly reduces computational costs for removing multiple related data points while maintaining comparable forgetting effectiveness. Our evaluation across seven diverse dataset architecture combinations demonstrates that the proposed method effectively unlearns correlated data points while maintaining model utility, providing a highly scalable solution for privacy-preserving machine learning systems. Experimental results show that our proposed approach shows an improvement $10^{-2}$ in terms of accuracy compared to state-of-the-art baselines.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Ayushi Thakur",
+   "Ruchir Gupta",
+   "Amit Kumar Jaiswal",
+   "Prayag Tiwari"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "GaBIQ32oCA",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=GaBIQ32oCA",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "ProofAug+: Boosting Reinforcement Learning for LLM Theorem Provers with Conditioned Proof Repair",
+  "title_norm": "proofaug boosting reinforcement learning for llm theorem provers with conditione",
+  "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) often suffers from the scarcity of positive samples on challenging tasks such as formal theorem proving. \nIn this work, we propose ProofAug+, an RL training pipeline for LLM theorem provers that improves the training performance by acquiring more positive samples during rollout through ProofAug, a previously developed inference-time proof repair technique. \nThe design of ProofAug+ is guided by two principles, progress guarantee and variance reduction, to address the performance degradation and policy collapse issues observed when integrating ProofAug into GRPO via naive direct replacement.\nThese principles first lead to a novel LLM RLVR algorithm, Proximal Language Modeling Policy Optimization (PLPO), where in each iteration we use the exact objective as the optimization target instead of surrogate objectives used in TRPO/PPO and employ a gradient rejection mechanism to suppress large policy updates. \nThen, we integrate ProofAug into PLPO in a constrained way to achieve a balance between the exploitation of additional positive reward signals and the suppression of distribution shift that could violate the progress guarantee principle.\nExperiments show that PLPO achieves better stability than baseline GRPO-like algorithms while maintaining higher entropy during training. Building on PLPO, the resulting ProofAug+ pipeline further yields significant performance gains.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Haoxiong Liu",
+   "Jiacheng Sun",
+   "Andrew C Yao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "V0w5LmwWoD",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=V0w5LmwWoD",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "MSearcher: Self-Reflective Search Agent Empowered by Monte Carlo Tree Search Based Data Synthesis",
+  "title_norm": "msearcher self reflective search agent empowered by monte carlo tree search base",
+  "abstract": "Recent advances in reinforcement learning (RL) have enabled large language models (LLMs) to perform multi-turn chain-of-thought (CoT) reasoning with tool use, where web search serves as the most critical tool for answering complex questions. However, most existing methods apply RL directly to off-the-shelf models without a supervised fine-tuning (SFT) cold start, resulting in unstable training and limited tool invocations. This difficulty is exacerbated by the high cost of curating long reasoning trajectories, which are expensive to annotate and prone to factual drift. We propose MSearcher, a two-stage trained search agent that combines reflective thinking with robust tool use for complex reasoning. A central contribution is an efficient data construction framework based on Monte Carlo Tree Search (MCTS), which produces self-reflective reasoning trajectories for the SFT cold start. This framework leverages both correct and flawed rollouts to generate natural and diverse reasoning data. We adopt a two-stage pipeline, first applying SFT with our constructed data and then further training the model with RL, achieving substantial improvements on multi-hop question answering: 67.6\\% on HotpotQA and 52.0\\% on Frames. These results highlight the importance of high-quality SFT in stabilizing RL and equipping LLMs with robust long-horizon reasoning capabilities.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Jinxin Liu",
+   "Zijun Yao",
+   "Jiajie Zhang",
+   "Lei Hou",
+   "Juanzi Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "vJBMYahZY5",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=vJBMYahZY5",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "StoRM: Stochastic Region Mixup",
+  "title_norm": "storm stochastic region mixup",
+  "abstract": "A number of data-augmentation strategies have been proposed to alleviate problems such as over-fitting, distribution shifts, and adversarial attacks in deep neural networks. A growing body of literature has investigated computationally expensive techniques like inclusion of saliency cues, diffusion processes or even fractal-like noise to improve upon robustness, clean accuracy. Although these methods may be intuitively compelling, there is limited theoretical justification for such techniques, especially given their computational inefficiencies and other issues. Thus, in this paper, we  take a detour from them and propose Stochastic Region Mixup (StoRM). We simply focus on increasing the diversity of augmented samples. We show that this strategy can be extended to outperform saliency-based methods with lower computational overheads in several key metrics, and the key bottleneck in mixup based methods is the dimensionality of the vicinial risk space. StoRM—a stochastic extension of Region Mixup—stochastically combines multiple regions from a plurality of images leading to more diverse augmentations. We present empirical studies and theoretical analysis demonstrating that this richer augmentation space yields improved generalization and robustness while preserving label integrity through careful area-based mixing. Across benchmarks, StoRM consistently outperforms state-of-the-art mixup methods. The code will be released publicly upon acceptance.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Saptarshi Saha",
+   "Soumadeep Saha",
+   "David Doermann",
+   "Utpal Garain"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3yKCsXUso2",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3yKCsXUso2",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "THE BLACK–WHITE-BOX OPTIMIZATION NETWORK",
+  "title_norm": "the black white box optimization network",
+  "abstract": "We introduce a \\textit{Black--White-Box Optimization Network} and its first instance, \\textit{Tensor-Train Creator (TTC)}, which couples Ising-style solves, a factorization-machine surrogate, and tensor-train (PROTES) search. Typed couplings, lattice realignment, and warm starts cut oracle calls and time-to-target. On black-box benchmarks and Max-Cut, TTC attains better values under the same evaluation budgets.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Hadi Salloum",
+   "Ahmad Sarhan",
+   "Aleksandr Pochtarev",
+   "Kirill Novoselov",
+   "Salman Ahmadi-Asl",
+   "Amer AlBadr"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "JrZMFC6Jgo",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=JrZMFC6Jgo",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "FraIR: Fourier Recomposition Adapter for Image Restoration",
+  "title_norm": "frair fourier recomposition adapter for image restoration",
+  "abstract": "Restoring high-quality images from degraded inputs is a core challenge in computer vision, especially under diverse or compound distortions. While large-scale all-in-one models offer strong performance, they are computationally expensive and poorly generalize to unseen degradations. Parameter-Efficient Transfer Learning (PETL) provides a scalable alternative, but most methods operate in the spatial domain and struggle to adapt to frequency-sensitive artifacts like blur, noise, or compression. We propose \\textbf{FraIR}, a Fourier-based Recomposition Adapter for image restoration that enables efficient and expressive adaptation in the spectral domain. FraIR applies a 1D Fourier Transform to decompose token features into frequency components, performs low-rank adaptation via spectral projections with learnable reweighting, and reconstructs the adapted signal using an inverse transform gated by task-specific modulation. Integrated as plug-and-play modules within Transformer layers, FraIR is reparameterizable for zero-latency inference and requires less than 0.5% additional parameters. Extensive experiments across denoising, deraining, super-resolution, and hybrid-degradation benchmarks show that FraIR outperforms prior PETL methods and matches or exceeds fully fine-tuned baselines demonstrating strong generalization with minimal cost. Unlike prior Fourier-based approaches that focus on generative modeling or static modulation, FraIR offers dynamic, degradation-aware recomposition in frequency space for efficient restoration.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Cansu Korkmaz",
+   "Nancy Mehta",
+   "Radu Timofte"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "n9m13pabbk",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=n9m13pabbk",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Unified Continuous Generative Models for Denoising-based Diffusion",
+  "title_norm": "unified continuous generative models for denoising based diffusion",
+  "abstract": "Recent advances in continuous generative models, encompassing multi-step processes such as diffusion and flow matching (typically requiring $8$-$1000$ steps) and few-step methods such as consistency models (typically $1$-$8$ steps), have yielded impressive generative performance.\n    However, existing work often treats these approaches as distinct paradigms, leading to disparate training and sampling methodologies.\n    We propose a unified framework for the training, sampling, and analysis of diffusion, flow matching, and consistency models.\n    Within this framework, we derive a surrogate unified objective that, for the first time, theoretically shows that the few-step objective can be viewed as the multi-step objective plus a regularization term.\n    Building on this framework, we introduce the **U**nified **C**ontinuous **G**enerative **M**odels **T**rainer and **S**ampler (**UCGM**), which enables efficient and stable training of both multi-step and few-step models.\n    Empirically, our framework achieves state-of-the-art results.\n    On ImageNet $256\\times256$ with a $675\\text{M}$ diffusion transformer, UCGM-T trains a multi-step model achieving $1.30$ FID in $20$ steps, and a few-step model achieving $1.42$ FID in only $2$ steps.\n    Moreover, applying UCGM-S to REPA-E improves its FID from $1.26$ (at $250$ steps) to $1.06$ in only $40$ steps, without additional cost.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Peng Sun",
+   "Yansen Han",
+   "Yi Jiang",
+   "Tao Lin"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "xFdT63wm5e",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=xFdT63wm5e",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "The Information Game: Active Inference as Bilevel Optimization and a Game-Theoretic Benchmark for LLM Inquiry",
+  "title_norm": "the information game active inference as bilevel optimization and a game theoret",
+  "abstract": "Large language models (LLMs) increasingly operate in settings where they must gather information rather than simply recall facts. We model this  task as a multi-street game of incomplete information casting each round of information gathering as a bilevel optimization: an inner variational Bayesian step that updates beliefs over a hidden target object, and an outer query-selection step that minimizes expected free energy, which is equivalent to maximizing expected information gain. This game-theoretic formulation motivates \\emph{Optimal Question Asking} (OQA), a benchmark designed as a tractable \"toy game\" to measure an agent's inquiry strategy by measuring how quickly an agent reduces uncertainty about the target. By solving this game for its Game-theory optimal (GTO) policy, we create a perfect oracle against which we measure the planning gap—the expected number of suboptimal queries.On 25-object tasks, models like GPT-4o and Claude 3.5 Haiku exhibit a planning gap of 1-2 queries. On 100-object tasks, flagship models like GPT-o3 and Gemini 2.5 Pro, while closer to optimal, still show significant strategic leaks. Our synthetic datasets, which remove linguistic priors, reveal deeper deficits. OQA exposes inefficiencies invisible to answer-centric metrics, offering a controlled testbed for forging agents that play the information game not just exploitatively, but optimally.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Sanchayan Dutta",
+   "Sai Niranjan Ramachandran",
+   "Suvrit Sra"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "1qLZsyJN2t",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=1qLZsyJN2t",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Action-Conditioned Transformers for Decentralized Multi-Agent World Models",
+  "title_norm": "action conditioned transformers for decentralized multi agent world models",
+  "abstract": "Multi-agent reinforcement learning (MARL) has achieved strong results on large-scale decision making, yet most methods are model-free, limiting sample efficiency and stability under non-stationary teammates. Model-based reinforcement learning (MBRL) can reduce data usage, but planning and search scale poorly with joint action spaces. We adopt a world model approach to long-horizon coordination while avoiding expensive planning. We introduce MACT, a decentralized transformer world model with linear complexity in the number of agents. Each agent processes discretized observation–action tokens with a shared transformer, while a single cross-agent Perceiver step provides global context under centralized training and decentralized execution. MACT achieves long-horizon coordination by coupling the Perceiver-derived global context with an action-conditioned contrastive objective that predicts future latent spaces several steps ahead given the planned joint action window and binding team actions to their multi-step dynamics. It produces consistent long-horizon rollouts and stronger team-level coordination. Experiments on the StarCraft Multi-Agent Challenge (SMAC) show that MACT surpasses strong model-free baselines and prior world model variants on most tested maps, with pronounced gains on coordination-heavy scenarios.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Victor Augusto Kich",
+   "Junior Costa De Jesus",
+   "Jun Morimoto"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3FOfBcEEy1",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3FOfBcEEy1",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "A2A: Mechanistic Analysis for Efficient Layer Selection in Activation Steering",
+  "title_norm": "a2a mechanistic analysis for efficient layer selection in activation steering",
+  "abstract": "Activation steering has emerged as an effective and economical technique for behavior control in large language models (LLMs). Despite growing interest, existing methods typically rely on exhaustive layer-wise interventions to identify effective steering locations. This process is computationally expensive and lacks interpretability. To mitigate this problem, we propose Attribution-to-Action (A2A), an efficient layer selection framework that leverages mechanistic interpretability to identify layers where steering is most impactful. Specifically, A2A first constructs an attribution graph that traces how internal pathways contribute to model outputs, guided by a small set of contrastive behavior data. Subsequently, edge-level attribution weights are aggregated at the node level and then combined within each layer to derive an importance ranking. Steering vectors are applied only to the top-ranked layers, effectively reducing the search space. Experiments on behavior control tasks such as personality conditioning and model jailbreaking demonstrate that A2A achieves performance comparable to exhaustive search while requiring significantly fewer interventions and offering improved interpretability.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Yuhao Dan",
+   "Jiaju Lin",
+   "Qin Chen",
+   "Jie Zhou",
+   "Xin Li",
+   "Liang He"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "sC9gjsv7p7",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=sC9gjsv7p7",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Exploring Expert Concentration for Parameter-efficient Fine-tuning of Mixture-of-Expert LLMs",
+  "title_norm": "exploring expert concentration for parameter efficient fine tuning of mixture of",
+  "abstract": "Scaling large language models (LLMs) with the Mixture-of-Experts (MoE) architecture has emerged as a powerful alternative to dense models. However, fine-tuning MoE models for domain- or task-specific adaptation remains challenging: full-model tuning is prohibitively expensive, while existing parameter-efficient fine-tuning (PEFT) methods, mostly adapted from dense models, suffer from unstable optimization due to MoE’s sparse expert activation. In this work, we conduct an empirical study on the fine-tuning dynamics of MoE models. We first introduce the Domain Advantage Score (DAS), a simple yet effective metric for identifying domain-relevant experts. Our findings uncover an expert concentration phenomenon: during domain-specific fine-tuning, the overall DAS of the top experts consistently increases, indicating a progressive enhancement of domain concentration. Building on this, we propose a lightweight two-stage PEFT framework: (1) fine-tuning only the attention and router layers to sharpen expert specialization, and (2) selectively fine-tuning parameters on the identified experts. This approach updates only a small fraction of parameters while achieving performance on par with full fine-tuning, and it effectively preserves the model's general capabilities. Experiments on nine benchmarks show the effectiveness and efficiency of our method. Our code and data will be publicly released.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Yiru Tang",
+   "Kun Zhou",
+   "Xin Zhao",
+   "Jing Sha",
+   "Zhichao Sheng",
+   "Shijin Wang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "zBgjWTWgCh",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=zBgjWTWgCh",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Tri-Factor Saliency: A Low-Dimensional Representation for Efficient and Diversity-Aware Video Token Pruning",
+  "title_norm": "tri factor saliency a low dimensional representation for efficient and diversity",
+  "abstract": "The quadratic computational overhead of self-attention severely limits the application of Large Vision-Language Models (LVLMs) to long-form video. While training-free token pruning offers a promising avenue for acceleration, current methods still struggle for balancing the token diversity and pruning efficiency. Query-based approaches prune tokens irrelevant to a specific prompt, but consequently sacrifice the intrinsic diversity of the video content. Conversely, methods that preserve diversity by clustering or matching based on the raw, high-dimensional token features incur prohibitive computational costs, making them impractical for long video inputs.\nIn this work, we challenge the assumption that preserving diversity necessitates expensive computations in the original high-dimensional feature space. We hypothesize that a low-dimensional yet informative representation engineered for pruning can achieve comparable results with a fraction of the overhead. To validate this, we propose a framework that first projects the original token features into a highly informative 3D \"saliency-space.\" This projection is achieved via our Tri-Factor Saliency (TFS) model, which computes three largely orthogonal sub-features from a local spatio-temporal neighborhood: (1) Dynamic Saliency, which captures the magnitude of movement; (2) Regional Saliency, which identifies coherent objects that stand out from their background; and (3) Focal Saliency, which pinpoints unpredictable, fine-grained details.\nThis low-dimensional representation enables subsequent entity-aware clustering and diversity-preserving stratified sampling to be performed with minimal computational cost. Our experiments show that this approach allows for the pruning of up to 75% of tokens while retaining 95% of the original model's performance on video understanding benchmarks. Our work demonstrates that a well-designed, low-dimensional perceptual projection can effectively replace expensive high-dimensional feature matching for video token pruning, charting a new course that achieves both high efficiency and strong diversity preservation.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Zhuangqiu Huang",
+   "Minxin Lai",
+   "Shuo Liu",
+   "Yu Zhang",
+   "Jiaqi Wang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "pAgiqavopA",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=pAgiqavopA",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Accuracy at Lower Cost: Rethinking Client Selection in Federated Learning",
+  "title_norm": "accuracy at lower cost rethinking client selection in federated learning",
+  "abstract": "Federated learning (FL) enables collaborative model training across multiple clients without sharing raw data, thereby ensuring privacy.\nA critical performance factor for FL is client selection. Under independent and identically distributed (IID) data, clients are chosen at random, which can lead to reduced accuracy, slower convergence, and higher communication cost.\nIn this work, we present a systematic empirical study of client selection, revealing that random participation can significantly degrade performance. Motivated by these findings, we introduce a multi-objective optimization strategy that jointly balances model accuracy and communication cost under IID partitioning. For fast evaluation, we propose a dataset complexity-aware surrogate regressor that predicts the FL outcomes (e.g., accuracy or loss) for image classification tasks, thereby avoiding costly full model training. \nUsing the predicted client configuration (number of selected and available clients) resulting from multi-objective optimization on a new dataset, and without requiring any additional training, our framework achieves 98.9\\% of the maximum attainable accuracy while incurring only 38.75\\% of the maximum communication cost. Moreover, it identifies a diminishing‑returns regime that preserves 99.9\\% of peak accuracy while reducing cost to 63.12\\%. These results demonstrate that both the performance and variance of FL can be estimated solely by dataset complexity and client dataset size, enabling the identification of client configurations that best balance accuracy and communication costs.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Amira Moualhi",
+   "Mladen Berekovic",
+   "Sebastian Otte",
+   "Saleh Mulhem"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "QWvrz4qzqU",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=QWvrz4qzqU",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Beyond Exploration–Exploitation: An Identification-Aware Bayesian Optimization Method under Noisy Evaluations",
+  "title_norm": "beyond exploration exploitation an identification aware bayesian optimization me",
+  "abstract": "In this study, we investigate black-box optimization problems with heteroscedastic noise, a setting commonly encountered in hyperparameter tuning for machine learning models. Bayesian optimization (BO) is a popular framework for such problems, with prior work primarily focusing on designing acquisition functions or surrogate models to balance exploration and exploitation. However, a critical yet underexplored issue is the identification problem: BO algorithms often locate promising solutions but fail to reliably identify and return them to users. We take the first step toward addressing this challenge. We formally define the identification error within a standard BO framework and derive a myopic acquisition function that directly minimizes this error. A surprising theoretical result shows that the acquisition function for minimizing identification error is equivalent to the difference between two widely used criteria: the knowledge gradient (KG) and expected improvement (EI). Building on this insight, we propose a novel acquisition function, Identification-Error Aware Acquisition (IDEA), and establish its asymptotic no-regret property. The effectiveness of IDEA is demonstrated on benchmark test functions.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Jinbiao Huo",
+   "Bowei Ru",
+   "Zhen Zhou",
+   "Ziyuan Gu",
+   "Zhiyuan Liu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Q8g97TA2YC",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Q8g97TA2YC",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "From Numerical Solvers to Graph Surrogates: Physics-Informed Losses for Data-Efficient CFD Modeling",
+  "title_norm": "from numerical solvers to graph surrogates physics informed losses for data effi",
+  "abstract": "Graph neural networks (GNN) represent a promising method for creating robust and physically interpretable surrogate models for fluid dynamics. These surrogates offer a significant advantage over traditional computational fluid dynamics (CFD) solvers based on numerical methods because they require much less computational cost. In a GNN designed as a surrogate model for spatio-temporal partial differential equations, message passing can be interpreted as the propagation of physical quantities such as velocity, pressure, and temperature. The complexity of the Navier-Stokes equations, however, can limit the generalizability of existing models and lead to long training times.\nWe show that including a physics-informed loss function based on the numerical methods used to generate the training data, specifically the finite volume method, can reduce the amount of data needed to train an accurate physics-informed surrogate compared with a purely data-driven baseline. By reducing the dataset size by 20\\% and applying this approach, we achieved a 33\\% reduction in convergence time. For larger datasets, model accuracy improved by up to 7.4\\% within the same timeframe. Our method also avoids interpolation between cell centers and vertices, which can introduce errors from numerical discretization. Applying this soft constraint during training can support the development of future CFD surrogate GNN models that perform well even with smaller datasets.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Michael Lawrence Garcia",
+   "Chen Zhuang",
+   "Junya Onishi",
+   "Peng Chen",
+   "Makoto Tsubokura",
+   "Mohamed Wahib"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "iBLHGdBImw",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=iBLHGdBImw",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ }
+]

@@ -1,0 +1,47 @@
+========================================================================
+HIER-MIL P3 — Statistical Validation (paired bootstrap + DeLong)
+========================================================================
+base_dir : /home/minhtt/Gmmamba_ours/results/p1_baselines/TCGA-Lung
+folds    : [0, 1, 2, 3, 4]   n_boot: 2000   seed: 42
+
+────────────────────────────────────────────────────────────────────────
+PAIR:  HIER  −  BASELINE   (positive Δ favours HIER)
+  shared test slides: 647   classes: binary
+  metric      Δ(A−B)                 95% CI   significance
+  AUROC      +0.0137     [-0.0034, +0.0315]   n.s.(p=0.130)
+  AUPRC      +0.0180     [-0.0011, +0.0389]   n.s.(p=0.059)
+  ECE        -0.0099     [-0.0297, +0.0113]   n.s.(p=0.387)  (lower=better)
+  AUROC DeLong test: n.s.(p=0.129)
+
+────────────────────────────────────────────────────────────────────────
+PAIR:  HIER  −  IER   (positive Δ favours HIER)
+  shared test slides: 647   classes: binary
+  metric      Δ(A−B)                 95% CI   significance
+  AUROC      +0.0115     [-0.0078, +0.0306]   n.s.(p=0.228)
+  AUPRC      +0.0185     [-0.0034, +0.0401]   n.s.(p=0.096)
+  ECE        +0.0053     [-0.0134, +0.0257]   n.s.(p=0.511)  (lower=better)
+  AUROC DeLong test: n.s.(p=0.235)
+
+────────────────────────────────────────────────────────────────────────
+PAIR:  IER  −  BASELINE   (positive Δ favours IER)
+  shared test slides: 647   classes: binary
+  metric      Δ(A−B)                 95% CI   significance
+  AUROC      +0.0022     [-0.0180, +0.0209]   n.s.(p=0.824)
+  AUPRC      -0.0005     [-0.0232, +0.0215]   n.s.(p=0.995)
+  ECE        -0.0153     [-0.0347, +0.0061]   n.s.(p=0.145)  (lower=better)
+  AUROC DeLong test: n.s.(p=0.824)
+
+========================================================================
+ROADMAP §P3 VERDICT
+========================================================================
+  HIER vs baseline AUROC: Δ=0.013732946999879259  n.s.(p=0.129)
+  HIER vs IER      AUROC: Δ=0.011489395951547299  n.s.(p=0.235)
+  IER  vs baseline AUROC: Δ=0.00224355104833196  n.s.(p=0.824)
+  Calibration win over baseline (ECE, p<0.05): False
+
+  >>> SUGGESTED PLAN: KILL (§K.1) — no significant signal on AUROC or ECE. STOP before P4. Diagnose: dead entropy head (check pH diversifies, plan W5), clamp too tight, or γ too small. Run a fold-0 diagnostic sprint, do NOT spend multi-dataset compute.
+
+  NOTE: this is a mechanical suggestion. Confirm against the full table and
+  roadmap §F before committing the paper narrative. Never write Plan A claims
+  on Plan B evidence.
+========================================================================

@@ -1,12 +1,29 @@
-# HIER-MIL — Repository README
+# Confounding-Aware Benchmark Validation (CABV)
+## When Patient-Disjoint Is Not Site-Independent: Support-Aware Evaluation of Pathology Foundation Models (SOICT 2026)
 
-Hierarchical MIL (H-MIL) for Whole-Slide Image (WSI) classification with a group-routing / AHGR
-component, plus a fair-comparison baseline suite on TCGA-Lung (LUAD vs LUSC).
+### Overview
+This repository contains the official evaluation framework and code for **CABV** (Confounding-Aware Benchmark Validation), a support-aware evaluation protocol for computational pathology foundation models. CABV identifies empirical site--label support deficits, computes pairwise partial identification envelopes of width $2\omega$, constructs non-dominated model sets, and evaluates budgeted active acquisition policies.
 
-> **Read first:** [`PROJECT_MAP.md`](PROJECT_MAP.md) (map + safety rules),
-> [`CANONICAL_PROTOCOL.md`](CANONICAL_PROTOCOL.md) (what counts as a valid result),
-> [`EXPERIMENT_REGISTRY.md`](EXPERIMENT_REGISTRY.md), [`ARTIFACT_REGISTRY.md`](ARTIFACT_REGISTRY.md),
-> [`CURRENT_RESEARCH_STATE.md`](CURRENT_RESEARCH_STATE.md), [`REPOSITORY_STATUS.md`](REPOSITORY_STATUS.md).
+### Quick Reproduction
+To run the full suite of benchmark audits, simulations, and certificate checks:
+```bash
+python run_audit.py --all
+```
+
+### Paper Artifacts & Results Mapping
+| Paper Item | Description | Generating Script / Result Artifact |
+| :--- | :--- | :--- |
+| **Table 1** | CABV certificates across designs | `soict_siteconfound/manuscript/tables/tab_certificate.tex` |
+| **Table 2** | Target sensitivity & domain resolutions | `results/revision_v3/domain_resolution_audit.csv` |
+| **Table 3** | Out-of-fold TCGA-Lung model rankings | `soict_siteconfound/manuscript/tables/tab_oof.tex` |
+| **Fig. 1** | CABV workflow schematic | `soict_siteconfound/manuscript/figures/fig_cabv_overview.png` |
+| **Fig. 2** | Uncertainty descent & contradiction | `soict_siteconfound/make_budgeted_audit_figure.py` |
+| **Proofs** | Full mathematical proofs (Prop 1, Cor 1-3, Thm 1) | `soict_siteconfound/PROOFS.md` |
+| **Model Cards**| MIL-A (CLAM-SB) and MIL-B (TransMIL) specifications | `soict_siteconfound/revision_v3/MODEL_CARDS.md` |
+
+---
+
+# HIER-MIL — Project Details
 
 ## One-line status
 - HIER / IER canonical runs (TCGA-Lung, patient-stratified 5-fold, seed 42): both **complete and

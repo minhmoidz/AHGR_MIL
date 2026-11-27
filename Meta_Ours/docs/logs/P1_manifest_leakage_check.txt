@@ -1,0 +1,45 @@
+=== HIER-MIL Patient-Level Leakage Check ===
+Split directory: /home/minhtt/Gmmamba_ours/splits/TCGA-Lung
+
+[Fold 0 Statistics]
+  Total slides      : 647
+  Unique patients   : 647
+  Train patients    : 387
+  Val patients      : 130
+  Test patients     : 130
+  ✅ Fold 0: Patient-level separation (disjoint derived TCGA patient IDs) is PERFECTLY CLEAN!
+-----------------------------------------------------------------
+[Fold 1 Statistics]
+  Total slides      : 647
+  Unique patients   : 647
+  Train patients    : 387
+  Val patients      : 130
+  Test patients     : 130
+  ✅ Fold 1: Patient-level separation (disjoint derived TCGA patient IDs) is PERFECTLY CLEAN!
+-----------------------------------------------------------------
+[Fold 2 Statistics]
+  Total slides      : 647
+  Unique patients   : 647
+  Train patients    : 388
+  Val patients      : 130
+  Test patients     : 129
+  ✅ Fold 2: Patient-level separation (disjoint derived TCGA patient IDs) is PERFECTLY CLEAN!
+-----------------------------------------------------------------
+[Fold 3 Statistics]
+  Total slides      : 647
+  Unique patients   : 647
+  Train patients    : 388
+  Val patients      : 130
+  Test patients     : 129
+  ✅ Fold 3: Patient-level separation (disjoint derived TCGA patient IDs) is PERFECTLY CLEAN!
+-----------------------------------------------------------------
+[Fold 4 Statistics]
+  Total slides      : 647
+  Unique patients   : 647
+  Train patients    : 388
+  Val patients      : 130
+  Test patients     : 129
+  ✅ Fold 4: Patient-level separation (disjoint derived TCGA patient IDs) is PERFECTLY CLEAN!
+-----------------------------------------------------------------
+
+✅ OVERALL VERDICT: No patient-level leakage detected! All folds are completely clean and patient-disjoint.

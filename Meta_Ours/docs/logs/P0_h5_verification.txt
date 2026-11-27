@@ -1,0 +1,69 @@
+============================================================
+HIER-MIL P0-V.3  H5 Shape Verification
+============================================================
+h5_path    : /home/minhtt/Gmmamba_ours/data/TCGA-Lung/all_features/TCGA-05-4244-01Z-00-DX1.h5
+num_subbags: 10
+
+── 1. Raw H5 keys and shapes ───────────────────────────────
+  H5 keys: ['annots', 'coords', 'coords_patching', 'features']
+  [features] shape: (1, 11131, 1536)  dtype: float32
+  [coords]   shape: (1, 11131, 2)  dtype: int64
+  Shape [1,N,D]: B=1 N=11131 D=1536 → ✅ PASS
+
+── 2. Tensor loading (torch.from_numpy) ────────────────────
+  features tensor: (1, 11131, 1536)  dtype=torch.float32
+  coords   tensor: (1, 11131, 2)  dtype=torch.int64
+
+  Detected feature_dim = 1536
+  → UNI2-h (1536-dim) ✅ PASS
+
+  N patches = 11131
+  Patch count OK
+
+── 3. Dataset loader (h5file_Dataset) ──────────────────────
+  h5file_Dataset[0]:
+    coords: (1, 11131, 2)  dtype=int64
+    data:   (1, 11131, 1536)    dtype=float32
+    label:  0
+
+  DataLoader batch (batch_size=1):
+    coords: (1, 1, 11131, 2)
+    data:   (1, 1, 11131, 1536)
+    label:  tensor([0])
+
+  h5file_Dataset ✅ PASS
+
+── 4. Grouping (num_subbags=10) ────────────────────────────
+  Number of groups returned: 10
+    group[0]: shape=(1, 1268, 1536)  n_patches=1268
+    group[1]: shape=(1, 1163, 1536)  n_patches=1163
+    group[2]: shape=(1, 933, 1536)  n_patches=933
+    group[3]: shape=(1, 1196, 1536)  n_patches=1196
+    group[4]: shape=(1, 1225, 1536)  n_patches=1225
+    ... (5 more groups)
+
+  Sum of patches across groups: 11131
+  Original N: 11131
+  sum(n_g) == N: True → ✅ PASS
+  All groups are 3D [1,n_g,D]: True → ✅ PASS
+  All groups have D=1536: True → ✅ PASS
+
+── 5. IERPatch forward sanity (CPU, 10 patches) ────────────
+  IERPatch(in_dim=1536) forward: x_rw=(1, 10, 1536) → ✅ PASS
+  AHGRModule forward: h_prime=(1, 1, 512) → ✅ PASS
+
+── SUMMARY ─────────────────────────────────────────────────
+  raw_h5                    ✅ PASS
+  tensor_load               ✅ PASS
+  dataset_loader            ✅ PASS
+  grouping                  ✅ PASS
+  ier_forward               ✅ PASS
+
+  Detected feature_dim : 1536
+  N patches            : 11131
+  H5 keys              : features + coords present: True
+
+Overall: H5 shape verification PASS ✅
+
+Copy this output to: docs/logs/P0_h5_verification.txt
+============================================================

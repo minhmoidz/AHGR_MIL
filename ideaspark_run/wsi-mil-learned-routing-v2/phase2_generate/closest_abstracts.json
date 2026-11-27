@@ -1,0 +1,98 @@
+[
+  {
+    "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+    "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+    "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+    "tldr": "GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair.",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Xiangyu Li",
+      "Ran Su"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "3a95513c8d518324e230ad68d87ad23c5c62959a",
+    "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+    "doi": "10.48550/arXiv.2605.17456",
+    "arxiv_id": "2605.17456",
+    "dblp_key": "journals/corr/abs-2605-17456",
+    "paper_url": "https://www.semanticscholar.org/paper/3a95513c8d518324e230ad68d87ad23c5c62959a",
+    "published_iso": "2026-05-17",
+    "from_query": [
+      "differentiable joint optimization group selection multiple instance learning",
+      "gumbel-softmax top-k routing MIL whole slide image"
+    ],
+    "year_month": "2026-05",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+    "title_norm": "learnable token sparsification for efficient gigapixel whole slide image reasoni",
+    "abstract": "The processing of gigapixel whole slide images within vision language models faces a major difficulty due to an excessive number of visual tokens. Existing solutions typically rely on spatial downsampling or heuristic pruning strategies that operate without training, and these methods often discard subtle but clinically meaningful patterns because pathological evidence is scattered irregularly across the tissue. To overcome this limitation, we reformulate token reduction in whole slide images as a trainable sparsification problem, allowing the model to learn an optimal selection strategy instead of following fixed heuristics. We propose a decoupled routing architecture. To enable gradient propagation through the nondifferentiable pruning operation during training, we introduce a component called SparseLearn. This component uses a variance-preserving noise gate that regulates the information flow of each patch via a differentiable Soft Top-K operator, together with a diagonal attention denoiser that recovers perturbed representations without leaking spatial information. At inference time, the SparseLearn module is entirely discarded, and the trained scorer applies a deterministic Hard Top-K operator to keep only the highest scoring 32 tokens, incurring no extra computation. By compressing the visual sequence down to a sparse set of just 32 tokens, which represents as little as 0.78% of the original length, our framework achieves 73.32% overall accuracy on SlideBench (TCGA), consistently surpassing sampling-based baselines and general-purpose vision language models. It also demonstrates strong zero shot generalization on SlideBench (BCNB) and WSI VQA*. By resolving the visual context bottleneck and preventing the dilution of sparse diagnostic evidence, this work provides a highly efficient paradigm for end to end gigapixel whole slide image reasoning.",
+    "tldr": "This work reformulate token reduction in whole slide images as a trainable sparsification problem, allowing the model to learn an optimal selection strategy instead of following fixed heuristics, and provides a highly efficient paradigm for end to end gigapixel whole slide image reasoning.",
+    "year": 2026,
+    "venue": "arXiv.org",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Jingzhi Chen",
+      "Lan He",
+      "Zhuo Chen",
+      "S. Young",
+      "Lijian Xu"
+    ],
+    "citations": 2,
+    "source": "semanticscholar",
+    "source_id": "b5b72d246c868c112fc99081339e2d76a7760d74",
+    "paper_id": "semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74",
+    "doi": "10.48550/arXiv.2606.08641",
+    "arxiv_id": "2606.08641",
+    "dblp_key": "journals/corr/abs-2606-08641",
+    "paper_url": "https://www.semanticscholar.org/paper/b5b72d246c868c112fc99081339e2d76a7760d74",
+    "published_iso": "2026-06-07",
+    "from_query": [
+      "differentiable top-k operator WSI bag aggregation",
+      "gumbel-softmax top-k routing MIL whole slide image"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "DeCo-MIL: Debiased Counterfactual Reasoning for Long-Tailed Whole Slide Image Analysis",
+    "title_norm": "deco mil debiased counterfactual reasoning for long tailed whole slide image ana",
+    "abstract": "Multiple instance learning (MIL) is widely used for weakly supervised whole slide image (WSI) analysis. However, under long-tailed distributions, MIL-based WSI analysis faces a nested dual long-tail: an inter-slide class long tail and an intra-slide long tail of instance-level discriminative evidence. The two long tails are coupled: tail classes have few training slides, while their limited diagnostic evidence is concentrated in a few patches and obscured by abundant within-bag redundancy. This coupling biases models toward head classes and degrades rare-class recognition. To address this, we propose DeCo-MIL for long-tailed WSI analysis, which jointly alleviates the nested dual long-tail through frequency-debiased counterfactual reasoning. For the inner long tail, DeCo-MIL clusters patches into tissue-morphology anchors, replaces each anchor with its matched normal prototype to perform a counterfactual intervention, and estimates its counterfactual contribution to the ground-truth class using class-frequency-corrected predictions. These contributions guide redundancy masking to preserve scarce discriminative instances. For the outer long tail, DeCo-MIL constructs anchor-stratified pseudo-bags from redundancy-reduced bags and combines tail-aware oversampling with consistency regularization, increasing effective supervision for tail classes while preserving tissue-morphology composition. Extensive experiments on three long-tailed WSI benchmarks demonstrate that DeCo-MIL achieves state-of-the-art performance in both tail-class recognition and overall classification.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Xiaoxiao Li",
+      "Xitong Ling",
+      "Jiawen Li",
+      "Weiming Chen",
+      "Zhenyang Cai",
+      "Xidong Wang",
+      "Tian Guan",
+      "Benyou Wang",
+      "Yonghong He"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2608.14719v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.14719v1",
+    "published_iso": "2026-08-12T03:52:31Z",
+    "from_query": [
+      "gumbel-softmax top-k routing MIL whole slide image"
+    ],
+    "paper_id": "arxiv:2608.14719v1",
+    "year_month": "2026-08",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  }
+]

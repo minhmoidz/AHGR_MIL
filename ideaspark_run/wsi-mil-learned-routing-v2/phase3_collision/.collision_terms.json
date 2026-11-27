@@ -1,0 +1,15 @@
+{
+ "signature_terms": [
+  "end-to-end differentiable Mamba MIL selection",
+  "gradient flow through group selection",
+  "jointly optimized differentiable group selection",
+  "leave-soft-out group importance scoring",
+  "survivor-conditioned marginal group routing"
+ ],
+ "alias_terms": [
+  "amortized L2X INVASE feature selection",
+  "perturbed top-k differentiable pruning",
+  "straight-through estimator subset choice",
+  "submodular greedy set selection"
+ ]
+}

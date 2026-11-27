@@ -1,0 +1,15 @@
+{
+ "signature_terms": [
+  "causally separated group importance",
+  "contribution-grounded hard group selection",
+  "entropy-anti-aligned router replacement",
+  "hierarchical mamba group routing",
+  "leave-one-out marginal contribution router"
+ ],
+ "alias_terms": [
+  "differentiable hard instance selection",
+  "leave-one-out feature attribution",
+  "policy-gradient instance selection",
+  "surrogate emulator of expensive oracle"
+ ]
+}

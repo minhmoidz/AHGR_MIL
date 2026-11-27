@@ -1,0 +1,116 @@
+# Off-topic papers removed from the gap corpus (Phase 0.4 host partition)
+
+These were retrieved by a connector but the host judged them outside the research direction (cross-domain "memory-augmented" false positives, surveys, unrelated fields). They are archived here for transparency but do NOT feed Phase 1 or the deep-read pool.
+
+- **Flow-Opt: Scalable Centralized Multi-Robot Trajectory Optimization With Flow Matching and Differenti** (`semanticscholar:cb2a9a684de63f47dfd0b786350aa9028c9dea79`)
+  - Multi-robot trajectory optimization with flow matching — unrelated domain
+- **A deep learning‐based channel estimation and joint adaptive hybrid beamforming approach for mm‐wave ** (`semanticscholar:3693e25ad5cb856dba6ed3590c42e4afc7eba70e`)
+  - mmWave massive MIMO channel estimation/beamforming — wireless keyword false positive
+- **A hybrid framework for unsupervised domain adaptation: Integrating feature alignment, parameter adap** (`semanticscholar:a2e4db475e379f0093dfb62c4b46e6619049f870`)
+  - Unsupervised domain adaptation with instance selection — different task, not MIL
+- **Multi-Group Multicasting Using Reconfigurable Intelligent Surfaces: A Deep Learning Approach** (`semanticscholar:46a79d1a55084b1d3a11845609f65891391fdc70`)
+  - RIS multi-group multicasting beamforming in wireless — unrelated domain
+- **Fair Representation in Submodular Subset Selection: A Pareto Optimization Approach** (`semanticscholar:abbdafcdff1a980173f565138c0f9069280f2424`)
+  - Submodular subset selection for fairness — combinatorial optimization, no learned routing
+- **Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dyna** (`semanticscholar:054c07f0c20929497c4b7e8edc0169cc563cc268`)
+  - Sensor scheduling/selection for Kalman filtering — control theory, unrelated
+- **QMIX-based Multi-agent Reinforcement Learning System for Collaborative Optimization of Course Conten** (`semanticscholar:e5f9a934b56274bd1360830b1013674818aa65e5`)
+  - Multi-agent RL for course content optimization — unrelated education domain
+- **A Coupled Multi-Stage Hybrid Framework for BER Prediction and Beam Angle Optimization in Massive MIM** (`semanticscholar:b2657d3b00a22bff4683fd0562af19a55cbfd9e1`)
+  - BER prediction and beam-angle optimization in MIMO — wireless false positive
+- **SMTgazer: Learning to Schedule SMT Algorithms via Bayesian Optimization** (`semanticscholar:11ec4e5375d91fa09c92fa6cd7ffe1b3f814dff8`)
+  - Algorithm scheduling for SMT solvers — software engineering, unrelated
+- **Bi-Level Decision-Focused Causal Learning for Large-Scale Marketing Optimization: Bridging Observati** (`semanticscholar:a647e559a76e3805b216c53cf4d4a7198c7b25a7`)
+  - Decision-focused causal learning for marketing optimization — unrelated domain
+- **An LLM-Based Framework for Beamforming Optimization** (`semanticscholar:186a5644fd2199c13d2f934a799aac06f39bd9c3`)
+  - LLM-based beamforming optimization — wireless false positive
+- **NOMA-Assisted Secure Offloading for Vehicular Edge Computing Networks With Asynchronous Deep Reinfor** (`semanticscholar:d40448ac9bca61378eb6e6fa0cb084a8feca2370`)
+  - NOMA vehicular edge computing secure offloading — wireless, unrelated
+- **Latent-GRPO: Group Relative Policy Optimization for Latent Reasoning** (`semanticscholar:0f95a8bbd9b8029dfd3d56aa136e68fd11e03403`)
+  - GRPO for LLM latent reasoning — NLP RL, unrelated
+- **GoodTP: An Effective Data Selection Framework for Enhancing Trajectory Similarity Learning via Monte** (`semanticscholar:19eb1e119c5fa0102b02bfc1b2b803a3616c18e4`)
+  - Data selection for trajectory similarity via MCTS — spatial data, unrelated
+- **High-risk pregnancy prediction using Taguchi-optimized machine learning methods and TOPSIS-based mod** (`semanticscholar:84f99cbc55d5f8e48025b2fb4c36fcc9d9b4434f`)
+  - High-risk pregnancy prediction with Taguchi feature selection — general medical ML, unrelated
+- **Learning Semantic-Aware Point-Line Features for Localization and Reconstruction** (`semanticscholar:7ac8c9023552de37d7d25902d376addc4dbeb351`)
+  - Point-line features for 3D localization/reconstruction — unrelated CV
+- **An LLM-Agent-Based Framework for Age of Information Optimization in Heterogeneous Multiple Access Ne** (`semanticscholar:ec9ab7abca32542b7476d094a69124912fda9a0c`)
+  - LLM-agent for Age-of-Information in wireless access — unrelated domain
+- **DecomPose: Disentangling Cross-Category Optimization Contention for Category-Level 6D Object Pose Es** (`semanticscholar:a4a5f4e7ba2537fb0f2e07132428687cafa49fbe`)
+  - Category-level 6D object pose estimation — unrelated CV task
+- **Tuning Reinforcement Learning Parameters for Cluster Selection to Enhance Evolutionary Algorithms** (`semanticscholar:be51fa012982ec9bd6abab06a3a0fc9b2199d28a`)
+  - RL cluster selection for evolutionary molecular search — chemistry, unrelated
+- **Phys-Field: Physics-Enhanced Neural Surfaces for Sim(3) Estimation in Robotic Assembly Using a Singl** (`semanticscholar:5bf5f7f43e93891c11f11031685c2440f244307c`)
+  - Physics-enhanced neural surfaces for robotic assembly pose — robotics, unrelated
+- **Cost-Effective Federated Learning: A Unified Approach to Device and Training Scheduling** (`semanticscholar:065fba0a8e03b291d167a00b16b1ffbf19888999`)
+  - Federated learning device/training scheduling — FL optimization, unrelated
+- **Collab-Solver: Collaborative Solving Policy Learning for Mixed-Integer Linear Programming** (`semanticscholar:0b5cdae2710f09695939bb8877c3aaf5c191d878`)
+  - Multi-agent policy learning for MILP solving — combinatorial optimization, unrelated
+- **Graph Learning-Based Multi-Dimensional Adaptive Scheduling for Multi-QoS Remote Sensing Services in ** (`semanticscholar:4010ad679efab5e1549fb0ff121555d909c89cea`)
+  - Graph learning scheduling for satellite networks — networking, unrelated
+- **Advancing Histopathology with Deep Learning Under Data Scarcity: A Decade in Review** (`openalex:W4404313480`)
+  - Survey of deep learning in histopathology under data scarcity — pure review, dropped
+- **Recent Advancements and Challenges in Artificial Intelligence for Digital Twins of the Ocean** (`openalex:W7117135097`)
+  - AI for Digital Twins of the Ocean — unrelated domain review
+- **Leveraging Artificial Intelligence and Large Language Models for Cancer Immunotherapy** (`openalex:W7131384150`)
+  - Review of AI/LLMs for cancer immunotherapy — broad review, unrelated to selection mechanism
+- **C-Softmax: Contextual Softmax Operator Incorporating Row and Column Priorities** (`openalex:W4413826345`)
+  - C-Softmax contextual softmax operator theory — general ML operator, no selection/routing in MIL
+- **Causal softmax for out-of-distribution generalization** (`openalex:W4404136436`)
+  - Causal softmax for OOD generalization — general ML theory, unrelated
+- **Learnable boundary enhanced Softmax layer based on gray morphology for data-driven image segmentatio** (`openalex:W4414071670`)
+  - Learnable boundary softmax for general image segmentation — unrelated CV segmentation
+- **When multiple instance learning meets foundation models: Advancing histological whole slide image an** (`openalex:W4406358889`)
+  - MIL meets foundation models for WSI — review/survey, dropped
+- **Efficient Long-Horizon Learning for Learned Optimization** (`arxiv:2607.06772v4`)
+  - Efficient long-horizon learning for learned optimizers — optimization meta-learning, unrelated
+- **Time-Scaled Intertwining Cocycles and Identifiability of Multi-Semigroup Mixtures on Hilbert Operato** (`arxiv:2603.20322v2`)
+  - Intertwining cocycles/operator semigroup identifiability — pure mathematics
+- **A Calculus-Based Framework for Determining Vocabulary Size in End-to-End ASR** (`arxiv:2605.14427v1`)
+  - Vocabulary size framework for end-to-end ASR — speech recognition, unrelated
+- **StreamIndex: Memory-Bounded Compressed Sparse Attention via Streaming Top-k** (`arxiv:2605.02568v1`)
+  - StreamIndex memory-bounded sparse attention top-k — LLM inference engineering, not learnable training selection
+- **Spurious Correlation Learning in Preference Optimization: Mechanisms, Consequences, and Mitigation v** (`arxiv:2605.11134v2`)
+  - Spurious correlation in preference optimization for LMs — NLP, unrelated
+- **Secure Aggregation with Top-K Sparsification in Decentralized Federated Learning** (`arxiv:2606.10780v1`)
+  - Secure aggregation with top-K sparsification in federated learning — FL communication, unrelated
+- **Simultaneous Latent Budget Trees for Stratified Classification** (`arxiv:2606.13295v2`)
+  - Simultaneous latent budget trees for stratified classification — statistical decision trees, unrelated
+- **BAG: Budget-Aware Gating for Diffusion Caching** (`arxiv:2608.09231v2`)
+  - Budget-aware gating for diffusion caching — generative diffusion, unrelated
+- **HOLISMOKES XXI: Detecting strongly lensed type Ia supernovae from time series of multi-band LSST-lik** (`arxiv:2605.05318v1`)
+  - Detecting lensed supernovae in LSST imaging — astrophysics, unrelated
+- **TimEE: End-to-end Time Series Classification via In-Context Learning** (`arxiv:2607.07500v1`)
+  - End-to-end time series classification via in-context learning — time series, unrelated
+- **Fairness in Aggregation: Optimal Top-$k$ and Improved Full Ranking** (`arxiv:2605.23265v1`)
+  - Fair top-k rank aggregation — algorithmic ranking theory, unrelated
+- **Underdetermined Blind Source Separation via Weighted Simplex Shrinkage Regularization and Quantum De** (`arxiv:2603.25384v1`)
+  - Underdetermined blind source separation for multispectral unmixing — remote sensing, unrelated
+- **Equilibrium singular dividend control under ambiguity aggregation of heterogeneous discount rates** (`arxiv:2606.25461v1`)
+  - Singular dividend control under ambiguity aggregation — financial mathematics, unrelated
+- **Universality of PVDF-Li$^+$ Ion Interface Chemistry in Lead-free Perovskite Energy Storage Devices** (`arxiv:2608.08295v1`)
+  - PVDF-Li+ interface chemistry in perovskite energy storage — materials science, unrelated
+- **Federated Learning by Utility-Constrained Stochastic Aggregation for Improving Rational Participatio** (`arxiv:2605.18020v1`)
+  - Federated learning utility-constrained aggregation — FL participation, unrelated
+- **NODE: Network Wide Top-K Flows in the Data Plane** (`arxiv:2604.23778v1`)
+  - Network-wide top-k flow monitoring in data plane — networking, unrelated
+- **Peak-End-Net: A Peak-End Rule Inspired Framework for Generalizable Video Aesthetic Assessment** (`arxiv:2607.13941v1`)
+  - Peak-end rule video aesthetic assessment — video aesthetics, unrelated
+- **Beyond Imitation: Learning Safe End-to-End Autonomous Driving from Hard Negatives** (`arxiv:2605.19771v1`)
+  - Safe end-to-end autonomous driving from hard negatives — autonomous driving, unrelated
+- **End-to-End Simulation of 5G NR Integrated Access and Backhaul Networks for Remote Maritime Connectiv** (`arxiv:2605.16531v1`)
+  - 5G NR integrated access and backhaul maritime simulation — wireless networks, unrelated
+- **EIVE: End-to-End Instance-Specific Visual Explanations for Detection Transformers** (`arxiv:2606.01601v1`)
+  - End-to-end visual explanations for detection transformers — object detection explainability, unrelated
+- **Deep Learning-Based Prediction of Tumor Mutational Burden from Digital Pathology Slides: A Comprehen** (`openalex:W7125897645`)
+  - Review of TMB prediction from pathology slides — survey, dropped
+- **Applications of Machine Learning in Cancer Imaging: A Review of Diagnostic Methods for Six Major Can** (`openalex:W4404755089`)
+  - Review of ML in cancer imaging across six cancer types — broad survey, dropped
+- **From classical machine learning to emerging foundation models: review on multimodal data integration** (`openalex:W7130819561`)
+  - Review of multimodal data integration / foundation models in cancer — survey, dropped
+- **Graph Learning in Bioinformatics: A Survey of Graph Neural Network Architectures, Biological Graph C** (`openalex:W7131134550`)
+  - Survey of graph neural networks in bioinformatics — survey, dropped
+- **Foundation Models in Computational Pathology: A Review of Challenges, Opportunities, and Impact** (`openalex:W4417315064`)
+  - Review of foundation models in computational pathology — survey, dropped
+- **From patches to WSIs: A systematic review of deep Multiple Instance Learning in computational pathol** (`openalex:W4407684655`)
+  - Systematic review of deep MIL in computational pathology — survey, dropped

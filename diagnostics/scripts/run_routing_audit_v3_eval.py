@@ -7,6 +7,7 @@ sys.path.insert(0, "/home/minhtt/Gmmamba_ours/diagnostics/scripts")
 import run_routing_audit_v2 as R
 
 from sklearn.metrics import roc_auc_score, average_precision_score
+from scipy.stats import spearmanr
 
 RAND_REPS = 20
 KS = [1, 2, 3, 5, 7, 10]
@@ -46,19 +47,17 @@ def eval_scores(y, p1):
 
 
 def spearman(a, b):
+    """Tie-corrected Spearman correlation.
+
+    Group weights can be clamped or constant, so ordinal argsort ranks are not
+    valid: tied observations must receive average ranks.
+    """
     a = np.asarray(a, dtype=float).ravel()
     b = np.asarray(b, dtype=float).ravel()
     if a.size < 2 or b.size < 2 or a.std() == 0 or b.std() == 0:
         return float("nan"), float("nan")
-    ar = a.argsort()
-    ri = np.empty_like(ar)
-    ri[ar] = np.arange(ar.size)
-    br = b.argsort()
-    r2 = np.empty_like(br)
-    r2[br] = np.arange(br.size)
-    d = ri - r2
-    rho = 1.0 - 6.0 * float(np.sum(d * d)) / (a.size * (a.size * a.size - 1))
-    return float(rho), float("nan")
+    result = spearmanr(a, b)
+    return float(result.statistic), float(result.pvalue)
 
 
 def process_slide(fold, sid, patient, y, H, ahgr, sm, clm, rng):
@@ -117,7 +116,11 @@ def process_slide(fold, sid, patient, y, H, ahgr, sm, clm, rng):
             continue
         p1s, mps, mts, args = [], [], [], []
         for rep in range(RAND_REPS):
-            idx_s = torch.randperm(Gsel, device=H.device)[:k]
+            # Use the caller's seeded NumPy generator. torch.randperm without
+            # an explicit generator made prior audit artifacts non-reproducible.
+            idx_s = torch.as_tensor(
+                rng.permutation(Gsel)[:k], device=H.device, dtype=torch.long
+            )
             lk, _ = R.css_from(Hw[:, idx_s, :], sm, clm)
             p1 = R.prob1(lk)
             mp = R.mpred(lk)

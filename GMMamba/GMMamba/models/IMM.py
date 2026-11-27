@@ -134,10 +134,13 @@ class IMM_block(nn.Module):
         A = F.softmax(A, dim=-1) # [B, K, n]
         instance_score = A.view(-1)
         sorted_scores, sorted_indices = torch.sort(instance_score, descending=True)
-        bottom_20_percent = int(self.mask_ratio * len_ins) #0.2
+        n_masked = int(self.mask_ratio * len_ins) #0.2
         mask = torch.ones(len_ins, dtype=torch.bool)  # True
-        if len_ins > 1:
-            mask[sorted_indices[-max(1, bottom_20_percent):]] = False
+        # A zero mask ratio is a true no-masking control.  Keep at least one
+        # instance only when a positive ratio actually requests masking.
+        if n_masked > 0 and len_ins > 1:
+            n_masked = min(n_masked, len_ins - 1)
+            mask[sorted_indices[-n_masked:]] = False
         filtered_h = BiMamba1_h_orgin[:, mask, :]  
 
 

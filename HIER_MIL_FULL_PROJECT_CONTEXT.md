@@ -86,7 +86,9 @@ Gmmamba_ours/
 - **Task:** Binary subtype classification — **LUAD (class 0) vs LUSC (class 1)**.
 - **Classes:** 2 (from `splits/canonical/TCGA-Lung/fold_0.csv`).
 - **Slide count:** **1043** per fold (each fold file has 1043 rows; each fold label 0=531, label 1=512).
-- **Patient count:** **946** — README states 97 patients have 2 slides (1043 slides / 946 patients). Verified: 946 distinct `patient_id`.
+- **Patient count:** **946**. Có **31 multi-slide patients**: 12 bệnh nhân có
+  2 slide, các bệnh nhân còn lại có 3–10 slide. `1043−946=97` là số slide dư
+  so với ánh xạ 1:1, không phải số bệnh nhân có đúng 2 slide.
 - **Class balance:** 531/512 → prevalence **49%** (canonical).
 - **Patient↔slide:** one row per slide; a patient may have 1 or 2 slides; multiple slides of the same patient can reach the test set independently.
 - **Metric level:** PRIMARY **patient-level** — predictions of slides sharing a patient are aggregated (default **mean** of slide prob; "max" is an open question). Slide-level is secondary (`canonical/README.md`).
@@ -487,7 +489,7 @@ From `02_metrics_pooled.csv`:
 | | Lung | ESCA |
 |--|--|--|
 | slides | 1043 | 156 |
-| patients | 946 (97 multi) | 156 (1:1) |
+| patients | 946 (31 multi-slide) | 156 (1:1) |
 | class | LUAD vs LUSC (49%) | binary (58%) |
 | baseline AUROC | 0.939 | 0.947 |
 | CI SE | ~0.009 | ~0.020 |

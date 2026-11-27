@@ -1,0 +1,42 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No leaf makes group-selection a function of the JOINT surviving-set configuration — leaves score per-unit in isolation (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74, arxiv:2605.06676v1, semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47) or via fixed submodular/OT prior (semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a, arxiv:2604.07298v1). — stakes: user's surrogate failure (rho~0.079, retrain 0.871 vs 0.917) is a direct instance; per-statistics routers discard the jointly-important groups the LOO oracle shows carry +0.025 AUROC headroom, wasting the only verified route to a stronger classifier.",
+      "chosen_pattern_id": "relax_discrete_search_to_continuous",
+      "anchor_alternates": ["architectural_operator_substitution", "characterize_limit_then_surpass"],
+      "companion_pattern": "structural_prior_encoding",
+      "companion_rationale": "Step 2a chain: relax_discrete_search_to_continuous (A) yields O = a differentiable joint group-selection operator over G groups (soft survivor mask + differentiable top-k, jointly optimized with the classifier); structural_prior_encoding (B) operates on O by hard-wiring each group's score to the survivor-conditioned CSS aggregation (leave-soft-out marginal under the current re-normalization), so the selection signal is a function of the joint surviving set BY CONSTRUCTION — the demanded deliverable.",
+      "selection_rationale": "Most load-bearing for the bottleneck: the joint-surviving-set dependence is the structural cause of the measured surrogate failure (rho~0.079) and anti-alignment (rho=-0.257), and its closure is the only verified route to stronger classification (oracle +0.025 AUROC headroom). relax_discrete_search_to_continuous relaxes the discrete survivor-subset search into a differentiable selection operator jointly optimized with the classifier (gradient flows through selection); the structural_prior_encoding chain companion bakes the CSS survivor-conditioning into the score source by construction, closing the 'score is joint' demand."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → relax_discrete_search_to_continuous yields the runnable differentiable joint group-selection operator; structural_prior_encoding (Step 2a chain companion) ships the survivor-conditioned score source — together they deliver the end-to-end jointly-optimized mechanism.",
+  "user_direction_disposition": {
+    "verdict": "adopted",
+    "user_wanted": "end-to-end differentiable group selection in hierarchical Mamba multiple instance learning for whole-slide image classification, replacing anti-aligned within-model uncertainty scoring (entropy/gating/attention) with a contribution-grounded, jointly-optimized router rather than a separately-trained surrogate predictor",
+    "chosen": "anchor gap → relax_discrete_search_to_continuous + structural_prior_encoding chain: end-to-end differentiable survivor-conditioned joint group selection, jointly optimized with the GMMamba classifier (gradient flows through selection, no separate predictor)"
+  },
+  "composition_note": "",
+  "pattern_saturation": {
+    "relax_discrete_search_to_continuous": {
+      "share": 0.29,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "structural_prior_encoding": {
+      "share": 0.15,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No leaf makes the hard selection budget adaptive to per-slide evidence density — every differentiable leaf fixes k/budget globally (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74: 32; arxiv:2605.06676v1: R; semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a: rho=0.05). — stakes: LOO shows top-3 beats full-bag (0.9432 vs 0.9183) but optimal k varies with evidence sparsity; fixed budgets over-keep redundant groups on sparse slides and drop decisive groups on dense ones, leaving measured performance on the table.",
+      "reason": "fails removal test — anchor stands without it; per-slide adaptive budget is a natural extension of the same differentiable top-k (learned threshold on the joint score, matching LKV-style budget heads), not a load-bearing second leg."
+    },
+    {
+      "gap": "Subtractive — shared-inherited assumption from n0 (per-instance trainable attention weights): 'group importance' attaches to a group in isolation, not to the joint configuration; no paper tests whether per-unit scoring is necessary at all. — stakes: the whole per-unit scoring paradigm rests on this unverified assumption; if group value is genuinely joint (per the oracle-vs-surrogate gap), every published ranking by isolated scores (attention-as-evidence, GCE-MIL coverage, entropy routing) ranks a proxy that can be anti-correlated with truth, and the field's interpretability claims inherit the misalignment.",
+      "reason": "fails removal test — anchor stands without it; the per-unit-assumption audit is internalized as the anchor's design pivot (survivor-conditioning by construction makes the assumption false by design) and empirically covered by the joint-vs-per-unit head-to-head in the falsification experiment."
+    }
+  ]
+}

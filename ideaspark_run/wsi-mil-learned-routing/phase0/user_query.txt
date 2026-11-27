@@ -1,0 +1,1 @@
+Learned group selection router for hierarchical Mamba-based multiple instance learning in whole-slide image classification, addressing the anti-alignment of entropy-guided hard group reweighting (AHGR) with actual group importance

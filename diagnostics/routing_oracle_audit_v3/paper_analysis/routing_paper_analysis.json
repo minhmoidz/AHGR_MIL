@@ -1,0 +1,10 @@
+{
+  "input_audit": "/mnt/data/minhtt/Gmmamba_ours/diagnostics/routing_oracle_audit_v3",
+  "bootstrap_unit": "patient",
+  "bootstrap_reps": 2000,
+  "seed": 20260902,
+  "n_slides": 1043,
+  "n_patients": 946,
+  "n_multislide_patients": 31,
+  "warning": "Input V3 per-slide correlations were produced by the historical ordinal-rank implementation. Re-run checkpoint inference with the tie-corrected engine before final submission."
+}

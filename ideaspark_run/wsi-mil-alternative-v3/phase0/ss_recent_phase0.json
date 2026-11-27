@@ -1,0 +1,848 @@
+[
+ {
+  "title": "ANROT-HELANet: adverserially and naturally robust attention-based aggregation network via the hellinger distance for few-shot classification",
+  "title_norm": "anrot helanet adverserially and naturally robust attention based aggregation net",
+  "abstract": "",
+  "tldr": "An Adversarially and Naturally RObusT Hellinger Aggregation Network that significantly advances the state-of-the-art in FSL robustness and performance and introduces a novel Hellinger Similarity contrastive loss function that generalizes cosine similarity contrastive loss for variational few-shot inference scenarios.",
+  "year": 2026,
+  "venue": "International Journal of Multimedia Information Retrieval",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "G. Lee",
+   "Tanmoy Dam",
+   "M. Ferdaus",
+   "Daniel Puiu Poenar",
+   "Vu N. Duong"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "22811b41a38fc10a71d1a49988848fd9289e3b20",
+  "paper_id": "dblp:journals/ijmir/LeeDFPD26",
+  "doi": "10.1007/s13735-025-00390-8",
+  "arxiv_id": "",
+  "dblp_key": "journals/ijmir/LeeDFPD26",
+  "paper_url": "https://www.semanticscholar.org/paper/22811b41a38fc10a71d1a49988848fd9289e3b20",
+  "published_iso": "2026-01-27",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "SLEA: a stochastic saccadic lightweight efficient attention framework with MobileNetV2 for robust and explainable 2D medical image classification",
+  "title_norm": "slea a stochastic saccadic lightweight efficient attention framework with mobile",
+  "abstract": "Deep learning in medical imaging faces a persistent tension between preserving localized diagnostic information and maintaining computational efficiency. We introduce saccadic lightweight efficient attention (SLEA), a framework purpose-built for 2D medical image classification and inspired by selective visual processing in the human visual system. Rather than dividing an image into fixed patches or processing it at once, SLEA independently samples multiple localized crops from uniformly distributed spatial coordinates, with sampled locations re-drawn at every training epoch to provide spatially diverse exposure without requiring a learned fixation policy. Each glimpse is encoded through a shared ImageNet-pretrained MobileNetV2 backbone into a compact feature token; the resulting unordered token set is integrated through multi-head self-attention followed by mean pooling, capturing content-level relationships among spatially distributed regions within a minimal parameter budget. This stochastic sampling is intended to reduce dependence on fixed image locations and recurring spatial artefacts, although this regularization effect is an empirical hypothesis rather than a formally established mechanism. Experiments on ChestX-ray14, ISIC2019, and APTOS2019 show strong performance under the evaluated protocols while maintaining a compact model size of approximately 2.45 million parameters. However, the ChestX-ray14 result is substantially higher than the commonly reported benchmark range and should be interpreted cautiously; independent replication under closely matched partitions, preprocessing, optimization, and inference protocols remains necessary. Results from the COVID-19 Radiography Database are reported separately, since publicly assembled COVID-19 datasets may contain source-, acquisition-, and processing-related differences that create artificial class separability; this result is therefore excluded from the principal performance claims and is not interpreted as evidence of clinical diagnostic capability or general superiority. A multi-granularity interpretability scheme combining glimpse-level Grad-CAM, top-glimpse, and multi-glimpse visualizations provides qualitative indications of the regions associated with the model’s predictions, but these are not interpreted as exact lesion-localization maps or definitive evidence of clinically faithful reasoning.",
+  "tldr": "This work introduces saccadic lightweight efficient attention (SLEA), a framework purpose-built for 2D medical image classification and inspired by selective visual processing in the human visual system, intended to reduce dependence on fixed image locations and recurring spatial artefacts.",
+  "year": 2026,
+  "venue": "Physica Scripta",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Williams Ayivi",
+   "Xiaoling Zhang",
+   "A. Aligayev"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b1bc7d3b27b9890a4740c1f4be1b98bd63692a53",
+  "paper_id": "doi:10.1088/1402-4896/ae9417",
+  "doi": "10.1088/1402-4896/ae9417",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://iopscience.iop.org/article/10.1088/1402-4896/ae9417/pdf",
+  "published_iso": "2026-08-03",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Attention-Based Proposed Relation-Aware Multi-Prototype and MIL-Based Deep Learning Architecture for Image Classification",
+  "title_norm": "attention based proposed relation aware multi prototype and mil based deep learn",
+  "abstract": "Histopathological whole-slide images are the microscopic view used to diagnosis of cancer like stains. A single slide can have a gigapixels size which is contain of mix of tissue structures and look different independent stains from different labs which scanner was used. With this in our mind, we propose a computational pipeline aimed at making WSI classification both more robust and more interpretable for detecting the oral squamous cell carcinoma. The process begins with stain normalization, because images are getting from different labs, we need to normalize it so we go for normalization. A step that quietly does a great deal of work by reducing colors inconsistencies across slides. Each normalized slide is then divided into smaller patches, because whole image are not directly processing, we need a segmentation or patch libelling so which become the basic units of analysis. A ConveXt which is used for the feature extraction. A ConvNeXt backbone extracts high-level features from these patches, capturing texture, shape and morphological cues that pathologists typically rely on. Still, raw deep features alone can feel it. To refine them, we introduce a Relation-Aware Multi-Prototype Learning (RAMPL) module. Rather than forcing each class into a single prototype, multiple prototypes that reflect different morphological patterns and explicitly models which is learned by RAMPL model, how these patterns relate to one another. The hope, reasonable one, is that this encourages a more structured and meaningful embedding space. Because a whole slide is better thought of as a collection of instances than a single image, we adopt a multiple instance learning framework using the MIL. Multiple instance learning (MIL) is an attention-based pooling mechanism then decides which patches deserve more influence when forming the final slide-level representation. The model learns to tell the difference. The final step is a SoftMax classifier finally maps this aggregated representation to a diagnostic category. Beyond accuracy, the pipeline is shaped by two persistent issues into a digital pathology noisy patch labels and weak slide-level supervision. The multi-prototype design helps us the model to discover recurring diagnostic patterns without exhaustive annotation and attention weights offer in a degree of interpretability by pointing to important regions. Finally experiments on a public cancer datasets suggest clear improvements over standard MIL baselines.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 Third International Conference on Networking and Communications (ICNWC)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Janani V G",
+   "V. S",
+   "Alagu Udhayashree R",
+   "D. V",
+   "I. S",
+   "K. R"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bca754d56cc3e2c8ce78cdda7fe05affcbf551a3",
+  "paper_id": "doi:10.1109/ICNWC68145.2026.11518385",
+  "doi": "10.1109/ICNWC68145.2026.11518385",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/bca754d56cc3e2c8ce78cdda7fe05affcbf551a3",
+  "published_iso": "2026-04-06",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Multi-Scale Contextual Attention for Robust Crop and Pest Image Classification",
+  "title_norm": "multi scale contextual attention for robust crop and pest image classification",
+  "abstract": "Image-based crop and pest recognition is considered useful for reducing the delay and cost of manual field scouting, therefore supporting timely intervention in precision-agriculture workflows. However, the real field imagery remains challenging due to the cluttered backgrounds, occlusions, illumination changes, and strong scale variation that are frequently observed across crops. The symptoms are often small or low-contrast, and pests may be partially hidden, which reduces the reliability when the setting is outside controlled environments. A unified multi-class crop–pest/condition recognition framework is presented, where a ResNet-50 backbone is utilized and enhanced with a Multi-Scale Contextual Attention (MSCA) module. The novelty is mainly considered to be achieved through the integration of explicit multi-scale contextual aggregation with lightweight joint channel and spatial attention by means of residual fusion, while the empirical evaluation was kept controlled under a fixed and reproducible protocol. A curated dataset of 21,404 field-style images covering 15 crop and pest/condition classes was compiled, and a leakage-aware fixed split with a held-out test set was adopted to support reproducibility. Augmentation was applied only to the training subset to improve robustness, although the validation data was not augmented in the same manner. On the held-out test set, balanced performance was achieved by the proposed approach, with about 0.93 accuracy and a macro-F1 score close to 0.94 being obtained, while established baselines such as EfficientNet, Vision Transformer, and attention-based CNN models were outperformed under identical evaluation settings. Controlled ablations were used to isolate the contribution of MSCA and augmentation under the same training configuration. These results indicate that lightweight multi-scale contextual attention is effective for crop and pest recognition under realistic field conditions, although some visually similar classes remained difficult.",
+  "tldr": "Results indicate that lightweight multi-scale contextual attention is effective for crop and pest recognition under realistic field conditions, although some visually similar classes remained difficult.",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "publication_types": [],
+  "authors": [
+   "M. Majid",
+   "Hassan Tariq",
+   "Imran Mumtaz",
+   "Hanan Aljuaid"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "87369c3c0ed74d3b664447638e61d12046c1f653",
+  "paper_id": "doi:10.64898/2026.04.24.720764",
+  "doi": "10.64898/2026.04.24.720764",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.64898/2026.04.24.720764",
+  "published_iso": "2026-04-28",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Interpretable Attention Integration in EfficientNetV2 S: A Robust 2.5D Framework for Multiclass Lung CT Nodule Classification",
+  "title_norm": "interpretable attention integration in efficientnetv2 s a robust 2 5d framework ",
+  "abstract": "Lung cancer is the leading cause of death, and an accurate diagnosis is essential. In this study, a hybrid deep learning model is proposed to improve the accuracy of the EfficientNetV2-S backbone by adding a Convolutional Block Attention Module (CBAM) to classify lung CT images into benign, malignant, and normal. Multiple insertion points were tested, and the CBAM was found to work best when placed at the end of the backbone after Stage 6. The proposed model with the public IQ-OTH/NCCD dataset obtained stable performance without manual filtering of the images, with a mean test accuracy of 99.16% (best single run: 99.50%). In order to further assess robustness and generalization capability, the optimized architecture was tested on the LIDC-IDRI dataset, a more challenging dataset, with a clinically relevant nodule-level assessment. A stratified 5-fold cross-validation procedure was used with three different random seeds for splitting the data (42, 123, 777). The proposed 2.5 D multi-slice framework with the priority-based aggregation rule led to an overall nodule-level accuracy of $96.71 \\% \\pm 2.36 \\%$, which shows good results and stability for different data splits and random initializations. When compared to the recent approaches, the proposed method achieves a competitive classification performance with a relatively small number of parameters $(20.21 \\mathrm{M}$ trainable parameters) to be optimized. The model needs to be validated on larger, multi-center datasets in the future to further assess the clinical generalizability of the model.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 International Conference on Artificial Intelligence for Sustainable Engineering and Innovation (AISEI)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Duaa Sabri Ghayyib",
+   "Osama Q. Al-Thahab"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "799c7c56dbd8065cf0eb2575c3d8c392f5b3d9f1",
+  "paper_id": "doi:10.1109/AISEI68628.2026.11572846",
+  "doi": "10.1109/AISEI68628.2026.11572846",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/799c7c56dbd8065cf0eb2575c3d8c392f5b3d9f1",
+  "published_iso": "2026-04-27",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Speckle aware attention and multi scale pooling for robust breast ultrasound lesion classification across multiple benchmarks",
+  "title_norm": "speckle aware attention and multi scale pooling for robust breast ultrasound les",
+  "abstract": "Breast ultrasound (BUS) is widely used for lesion assessment, yet automatic benign–malignant classification remains challenging owing to speckle noise, weak boundaries, and cross-scanner heterogeneity. We propose SUA-Net, a compact framework that augments an EfficientNet-B0 backbone with three purpose-built modules: Dual-Path Lightweight Aggregation (DLA) for multi-scale contextual refinement, Speckle Variance Attention (SVA) for variance-guided feature reweighting, and a Multi-Granularity Pooling (MGP) head for enriched global summarization. Predictive uncertainty is estimated via Monte Carlo Dropout at inference time. The full model contains 12.225M parameters and requires 0.630G MACs and 1.260G FLOPs for a 224 × 224 input, with a deterministic model-only latency of 9.708 ± 0.508 ms on an NVIDIA Tesla T4. Under five-fold cross-validation on BUSI, BUSBRA, and BUS-UCLM (image-wise for BUSI and patient-wise for BUSBRA and BUS-UCLM), SUA-Net achieved accuracy/AUC-ROC of 0.940/0.971 on BUSI, 0.870/0.909 on BUSBRA, and 0.830/0.852 on BUS-UCLM. Cross-dataset evaluation showed that BUSBRA-trained models generalised most effectively (AUC-ROC of 0.891 on BUSI and 0.899 on BUS-UCLM), and ablation analysis showed dataset-dependent contributions from DLA, SVA, and MGP. The results support variance-guided attention, lightweight aggregation, and enriched pooling within a compact BUS classification framework and support evaluation across multiple datasets.",
+  "tldr": "SUA-Net, a compact framework that augments an EfficientNet-B0 backbone with three purpose-built modules: Dual-Path Lightweight Aggregation for multi-scale contextual refinement, Speckle Variance Attention (SVA) for variance-guided feature reweighting, and a Multi-Granularity Pooling (MGP) head for enriched global summarization, supports variance-guided attention, lightweight aggregation, and enriched pooling within a compact BUS classification framework.",
+  "year": 2026,
+  "venue": "Discover Artificial Intelligence",
+  "publication_types": [],
+  "authors": [
+   "Zaied Alhaj"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "38cb706d60af5c010616f11a2fa8f65d6d1049b9",
+  "paper_id": "doi:10.1007/s44163-026-02073-7",
+  "doi": "10.1007/s44163-026-02073-7",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1007/s44163-026-02073-7",
+  "published_iso": "2026-08-29",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Attention-enhanced MobileNetV2 models for robust forest fire detection and classification",
+  "title_norm": "attention enhanced mobilenetv2 models for robust forest fire detection and class",
+  "abstract": "Early detection of forest fires is essential to limit ecological damage and economic loss. This study evaluates two lightweight convolutional models for binary fire recognition using a balanced dataset of 5121 annotated images spanning diverse environments and illumination conditions. The first model, Att-MobileNetV2, augments MobileNetV2 with a Convolutional Block Attention Module to prioritize informative spatial and channel responses. The second model, MobileNetV2-TL, adopts transfer learning by retaining pre-trained MobileNetV2 weights and training compact task-specific heads. On the held-out test set, Att-MobileNetV2 attains 99.61% accuracy with an F1-score of 99.70%, precision of 99.32%, and recall of 99.19%. MobileNetV2-TL achieves 98.42% accuracy, 98.43% F1-score, 98.42% precision, and 99.47% recall. Ablation results indicate that attention improves discriminability over the MobileNetV2 backbone, and attention heatmaps provide qualitative evidence of focus on flame regions. Comparisons with classical machine-learning pipelines (RFC, SVM) and CNN baselines (e.g., VGG16) under a unified preprocessing and training regimen show consistent improvements. Model size and computational load remain sufficiently low for real-time inference on resource-limited platforms, including UAVs and fixed cameras. The results indicate a favorable balance between accuracy and efficiency and point to practical deployment in continuous fire-monitoring settings.",
+  "tldr": "This study evaluates two lightweight convolutional models for binary fire recognition using a balanced dataset of 5121 annotated images spanning diverse environments and illumination conditions to indicate a favorable balance between accuracy and efficiency and point to practical deployment in continuous fire-monitoring settings.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ihtisham Ul Haq",
+   "G. Husnain",
+   "Abid Iqbal",
+   "A. Alzahrani"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "0c68e6e1718f8e41f2fa2e4f56fa8c265cec668e",
+  "paper_id": "doi:10.1038/s41598-026-35207-z",
+  "doi": "10.1038/s41598-026-35207-z",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.nature.com/articles/s41598-026-35207-z_reference.pdf",
+  "published_iso": "2026-01-07",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A MULTI-SCALE FRAMEWORK FOR ROBUST DRONE DETECTION AND CLASSIFICATION USING DEEP LEARNING",
+  "title_norm": "a multi scale framework for robust drone detection and classification using deep",
+  "abstract": "Accurate drone detection in aerial and ground-based surveillance remains difficult because small unmanned aerial vehicles often appear as low-resolution, low-contrast targets embedded in cluttered backgrounds. Their visual appearance changes rapidly with altitude, viewpoint, illumination, motion blur, compression, and weather, causing many general-purpose detectors to lose fine spatial evidence or produce false alarms from birds, towers, clouds, and building structures. This paper proposesed a Multi-Scale Deep Learning Framework (MSDLF) for robust drone detection and classification in complex aerial scenes. The framework integrates a residual convolutional backbone, feature-pyramid aggregation, adaptive scale-attention fusion, decoupled detection heads, and multi scale consistency regularization. Unlike fixed pyramid fusion, the proposed attention module learns image-conditioned weights for features extracted at different strides, allowing the detector to emphasize high-resolution maps for distant drones while preserving deeper semantic context for clutter rejection. Experimental evaluations on VisDrone aerial images and UAV video benchmark datasets demonstrate that MSDLF achieves superior detection performance compared with two-stage, one stage representative, anchorfree, and transformer-based object detection methods. The experimental results of comparison, MSDLF achieves 92.1% precision, 90.4% recall, 91.2% F1-score, 94.7% AP50, and 71.9% mAP, improving over YOLOv8 by 3.4 percentage points in precision, 4.2 points in recall, and 4.1 points in mAP. Ablation and robustness studies further show that multi-scale fusion, adaptive attention, and consistency learning each contribute to higher small-object recall and better stability under blur, low light, compression, and scale reduction. These results indicate that scale-aware attention is an effective and practical mechanism for drone detection systems that must balance accuracy, robustness, and near-real-time inference.",
+  "tldr": "Experimental evaluations on VisDrone aerial images and UAV video benchmark datasets demonstrate that MSDLF achieves superior detection performance compared with two-stage, one stage representative, anchorfree, and transformer-based object detection methods, indicating that scale-aware attention is an effective and practical mechanism for drone detection systems that must balance accuracy, robustness, and near-real-time inference.",
+  "year": 2026,
+  "venue": "Computer Science and Information Technology",
+  "publication_types": [],
+  "authors": [
+   "H. Abdulrahman"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a8f066a7b3a2f7e40f486f695bab767e055721d6",
+  "paper_id": "doi:10.5121/csit.2026.1601406",
+  "doi": "10.5121/csit.2026.1601406",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.5121/csit.2026.1601406",
+  "published_iso": "2026-07-16",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "MIL-PF: Multiple Instance Learning on Precomputed Features for Mammography Classification",
+  "title_norm": "mil pf multiple instance learning on precomputed features for mammography classi",
+  "abstract": "Modern foundation models provide highly expressive visual representations, yet adapting them to high-resolution medical imaging remains challenging due to limited annotations and weak supervision. Mammography, in particular, is characterized by large images, variable multi-view studies and predominantly breast-level labels, making end-to-end fine-tuning computationally expensive and often impractical. We propose Multiple Instance Learning on Precomputed Features (MIL-PF), a scalable framework that combines frozen foundation encoders with a lightweight MIL head for mammography classification. By precomputing the semantic representations and training only a small task-specific aggregation module (40k parameters), the method enables efficient experimentation and adaptation without retraining large backbones. The architecture explicitly models the global tissue context and the sparse local lesion signals through attention-based aggregation. MIL-PF achieves state-of-the-art classification performance at clinical scale while substantially reducing training complexity. We release the code for full reproducibility.",
+  "tldr": "Multiple Instance Learning on Precomputed Features (MIL-PF), a scalable framework that combines frozen foundation encoders with a lightweight MIL head for mammography classification, achieves state-of-the-art classification performance at clinical scale while substantially reducing training complexity.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Nikola Jovivsi'c",
+   "Milica vSkipina",
+   "Nicola Dall’Asen",
+   "Dubravko Ćulibrk"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "c2dceee83b9c6bc664aa330d199d61b33dc56076",
+  "paper_id": "dblp:journals/corr/abs-2603-09374",
+  "doi": "10.48550/arXiv.2603.09374",
+  "arxiv_id": "2603.09374",
+  "dblp_key": "journals/corr/abs-2603-09374",
+  "paper_url": "https://www.semanticscholar.org/paper/c2dceee83b9c6bc664aa330d199d61b33dc56076",
+  "published_iso": "2026-03-10",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "CP-MIL: Class Prototype-Based Multiple Instance Learning for Lung Cancer Subtype Classification and Interpretability in Whole Slide Images",
+  "title_norm": "cp mil class prototype based multiple instance learning for lung cancer subtype ",
+  "abstract": "Accurate subtype classification of lung cancer from whole slide images (WSIs) remains difficult due to subtle morphological overlap between subtypes and the computational burden of gigapixel pathology data. We propose CP-MIL (Class Prototype-based Multiple Instance Learning), an end-to-end framework that integrates contextaware instance modeling with class prototype learning for accurate and interpretable slide-level predictions. From WSI patch embeddings, CP-MIL performs lightweight dimensionality reduction to obtain compact, discriminative features. An Instance Attention (IA) module generates a slide-level context vector through attention pooling and feeds this information back to patch embeddings to create contextualized representations. Using these embeddings, the Prototype Learning and Aggregation (PLA) module learns class-specific prototypes and assesses evidential support via cosine similarity between normalized patch features and each prototype. This enables the model to handle a variable number of patches naturally, without relying on heuristic top-k selection. Experiments show that CP-MIL surpasses state-of-the-art baselines, achieving a mean accuracy of 0.885 and a mean AUC of 0.953, underscoring its efficiency, interpretability, and potential clinical value for robust lung cancer subtype classification.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE International Symposium on Biomedical Imaging",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ibrahim Abdelhalim",
+   "Walid Mohamed",
+   "Asem M. Ali",
+   "M. Ghazal",
+   "Ali H. Mahmoud",
+   "M. El-Melegy"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5b4f2b8cbac44978393ba48388cac4804dec7632",
+  "paper_id": "dblp:conf/isbi/AbdelhalimMAGMEE26",
+  "doi": "10.1109/ISBI61048.2026.11515413",
+  "arxiv_id": "",
+  "dblp_key": "conf/isbi/AbdelhalimMAGMEE26",
+  "paper_url": "https://www.semanticscholar.org/paper/5b4f2b8cbac44978393ba48388cac4804dec7632",
+  "published_iso": "2026-04-08",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+  "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+  "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+  "tldr": "GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xiangyu Li",
+   "Ran Su"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "paper_id": "dblp:journals/corr/abs-2605-17456",
+  "doi": "10.48550/arXiv.2605.17456",
+  "arxiv_id": "2605.17456",
+  "dblp_key": "journals/corr/abs-2605-17456",
+  "paper_url": "https://www.semanticscholar.org/paper/3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "published_iso": "2026-05-17",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Robust Persian Speaker Identification Using a Lightweight Attention‐Based CNN With Spectral Augmentation",
+  "title_norm": "robust persian speaker identification using a lightweight attention based cnn wi",
+  "abstract": "Accurate speaker identification is critical for forensic investigations and biometric authentication. This study introduces Lightweight squeeze‐and‐excitation network (LSE‐Net), a compact, robust deep learning architecture specifically tailored for speaker identification in challenging, noisy environments. Our approach integrates four core design principles: RMS‐energy‐based voice activity detection (VAD) for signal refinement, standardized Log‐Mel spectrogram extraction, noise‐aware regularization with spectral data augmentation to enhance generalization, and channel‐wise squeeze‐excitation (SE) blocks that dynamically recalibrate feature maps to emphasize speaker‐discriminative information. Finally, an utterance‐level probability aggregation strategy ensures robust classification of entire audio recordings. We evaluated LSE‐Net on two datasets: the newly constructed PERSID33 (933 formal Persian news‐style utterances from 33 speakers) and the benchmark TIMIT dataset (6300 utterances from 630 speakers). Experiments were conducted across diverse conditions, including clean audio and various real‐world and synthetic noise scenarios at multiple signal‐to‐noise ratios. LSE‐Net achieved 100% accuracy on PERSID33 and 95.07% on TIMIT under noise‐free conditions, consistently outperforming baseline methods. In noisy settings, LSE‐Net maintained near‐perfect accuracy on the PERSID33 dataset and demonstrated superior robustness on the larger TIMIT dataset compared to state‐of‐the‐art (SOTA) approaches. Ablation studies confirmed that spectral augmentation and SE attention are pivotal in preserving identification accuracy under acoustic stress. These results demonstrate that LSE‐Net is a highly efficient, forensic‐grade solution for speaker identification, particularly suitable for constrained or noisy investigative contexts.",
+  "tldr": "In noisy settings, LSE‐Net maintained near‐perfect accuracy on the PERSID33 dataset and demonstrated superior robustness on the larger TIMIT dataset compared to state‐of‐the‐art (SOTA) approaches.",
+  "year": 2026,
+  "venue": "IET Biometrics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Atefe Pakzad",
+   "S. Hourali",
+   "V. Kiani"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bcdd33f1fc1ea9538e1cb796d7f6a7b197d04b61",
+  "paper_id": "doi:10.1049/bme2/5420687",
+  "doi": "10.1049/bme2/5420687",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1049/bme2/5420687",
+  "published_iso": "2026-01-01",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A novel temporal attention regularization loss for robust and explainable deepfake detection",
+  "title_norm": "a novel temporal attention regularization loss for robust and explainable deepfa",
+  "abstract": "\n Deepfakes pose a growing threat to digital media integrity, as many detection methods rely mainly on spatial artifacts and insufficiently model the temporal attention dynamics that distinguish authentic from manipulated videos. This paper proposes Adaptive Selective Temporal Attention Regularization (ASTAR) Loss, a feature-guided temporal regularization loss for robust and explainable video-based deepfake detection. ASTAR stabilizes temporal attention by penalizing unnecessary attention shifts between visually similar consecutive frames while relaxing the penalty during legitimate temporal variations caused by head motion, facial expression changes, blinking, or illumination fluctuation. The proposed framework integrates ResNeXt50 for spatial feature extraction, Bidirectional Long Short-Term Memory (BiLSTM) for temporal modeling, and Multi-Head Attention for selective temporal feature aggregation, with ASTAR applied as an auxiliary training objective alongside the primary Cross-Entropy classification loss. Unlike uniform attention-smoothing approaches, ASTAR adaptively balances temporal coherence and motion flexibility, improving attention stability without suppressing natural video dynamics. Experiments on FaceForensics++, DFDC, and Celeb-DF demonstrate strong intra-dataset performance, achieving 98.49% accuracy and 100.00% AUC on FaceForensics++, 98.18% accuracy and 99.92% AUC on DFDC, and 98.29% accuracy and 99.97% AUC on Celeb-DF. In single-source cross-dataset evaluation, where the model was trained on FaceForensics + + and evaluated on unseen datasets without fine-tuning, ASTAR achieved 93.83% AUC on DFDC and 94.60% AUC on Celeb-DF. These results indicate that ASTAR improves classification performance, temporal attention coherence, and interpretability under the evaluated experimental settings, while further validation using multi-source training and additional unseen datasets remains necessary for broader generalization claims.",
+  "tldr": "Results indicate that ASTAR improves classification performance, temporal attention coherence, and interpretability under the evaluated experimental settings, while further validation using multi-source training and additional unseen datasets remains necessary for broader generalization claims.",
+  "year": 2026,
+  "venue": "Discover Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ayat Abd-Muti Alrawahneh",
+   "Siti Norul Huda Sheikh Abdullah",
+   "Amelia Natasya Abdul Wahab",
+   "Sarah Khadijah Taylor",
+   "Nik Rafizal Nik Ab. Rahim",
+   "Kok Ven Jyn"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "355c362f9e57a65521d1488db80d3c821729f233",
+  "paper_id": "doi:10.1007/s44163-026-01784-1",
+  "doi": "10.1007/s44163-026-01784-1",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1007/s44163-026-01784-1",
+  "published_iso": "2026-07-14",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "MFIFL: Federated Learning With Attention-Based Aggregation for Microscopic Fungal Images",
+  "title_norm": "mfifl federated learning with attention based aggregation for microscopic fungal",
+  "abstract": "An accurate classification of fungal morphology is essential for clinical diagnosis. Centralized deep learning approaches raise concerns about data privacy and struggle with heterogeneous data distributions. To address these challenges, this study proposes an attention-guided federated learning framework for multi-class fungal morphology classification using the DeFungi dataset. The proposed method integrates an improved FedAtt attention mechanism at the client level with an attention-aware federated aggregation strategy to improve global model consistency under non-IID data settings. Extensive experiments demonstrate that the proposed framework achieves stable convergence, balanced class-wise performance, and statistically reliable improvements. The proposed model achieved 93.73% test accuracy, and the FAA aggregation mechanism improved performance by 8.92% over FedAvg in a privacy-preserving federated learning setting. These results highlight the effectiveness of attention-aligned aggregation for robust and privacy-preserving medical image classification, making the proposed framework suitable for real-world clinical deployment.",
+  "tldr": "Results highlight the effectiveness of attention-aligned aggregation for robust and privacy-preserving medical image classification, making the proposed framework suitable for real-world clinical deployment.",
+  "year": 2026,
+  "venue": "IEEE Access",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mahamodul Hasan Mahadi",
+   "Md. Iftekharul Mobin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d6a2d3c98a4a04e471322ead3860dd3035d97c40",
+  "paper_id": "dblp:journals/access/MahadiM26",
+  "doi": "10.1109/ACCESS.2026.3672475",
+  "arxiv_id": "",
+  "dblp_key": "journals/access/MahadiM26",
+  "paper_url": "https://doi.org/10.1109/access.2026.3672475",
+  "published_iso": null,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "SG-MuRCL: Smoothed Graph-Enhanced Multi-Instance Contrastive Learning for Robust Whole-Slide Image Classification",
+  "title_norm": "sg murcl smoothed graph enhanced multi instance contrastive learning for robust ",
+  "abstract": "Multiple-Instance Learning (MIL) is a standard paradigm for classifying gigapixel Whole-Slide Images (WSIs). However, prominent models such as Attention-Based MIL (ABMIL) treat image patches as independent instances, ignoring their inherent spatial context. More advanced frameworks like MuRCL employ reinforcement learning for instance selection but do not explicitly enforce spatial coherence, often resulting in noisy localizations. Although Graph Neural Networks (GNNs), attention smoothing, and reinforcement learning (RL) are each powerful, state-of-the-art strategies for addressing these issues individually, their integration remains a significant challenge. This paper introduces SG-MuRCL, a framework that enhances MuRCL by first employing a GNN to explicitly model spatial relationships, departing from ABMIL’s independence assumption and, second, incorporating an attention-smoothing operator to regularize the MIL aggregator, aiming to improve robustness by generating more coherent and clinically meaningful heatmaps. Empirical evaluation yielded an important finding: while the baseline MuRCL trained successfully, the integrated SG-MuRCL consistently collapsed into a trivial solution. This outcome shows that the theoretical synergy between GNNs, attention smoothing, and RL does not trivially translate into practice. The contribution of this work is therefore not a high-performing model, but a concrete demonstration of scalability and stability challenges that arise when unifying these advanced paradigms.",
+  "tldr": "SG-MuRCL is introduced, a framework that enhances MuRCL by first employing a GNN to explicitly model spatial relationships, departing from ABMIL’s independence assumption and, second, incorporating an attention-smoothing operator to regularize the MIL aggregator, aiming to improve robustness by generating more coherent and clinically meaningful heatmaps.",
+  "year": 2026,
+  "venue": "Inf.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Boda Lin",
+   "Seyed Sahand Mohamadi Ziabari",
+   "Yousuf Nasser Al Husaini",
+   "A. M. M. Alsahag"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "a9aabe24682757d6ad7aa3f49279df77a9f39824",
+  "paper_id": "dblp:journals/information/LinZHA26",
+  "doi": "10.3390/info17010037",
+  "arxiv_id": "",
+  "dblp_key": "journals/information/LinZHA26",
+  "paper_url": "https://www.mdpi.com/2078-2489/17/1/37/pdf?version=1767608048",
+  "published_iso": "2026-01-03",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Comparative Evaluation of Feature Extractors, Aggregation Strategies, and Classification Hierarchies for Ovarian Cancer Subtype Classification in Whole Slide Images",
+  "title_norm": "comparative evaluation of feature extractors aggregation strategies and classifi",
+  "abstract": "Background/Objectives: Multiple instance learning (MIL) is widely used for automated classification of epithelial ovarian cancer subtypes from whole slide images (WSIs), but the relative contributions of feature extractor, aggregation strategy, and classification framework (flat vs. hierarchical) choices remain unclear under severe class imbalance. Methods: We evaluated 36 configurations on 510 WSIs from the UBC-OCEAN dataset using stratified five-fold cross-validation, comparing three pathology foundation models (Phikon-v2, CTransPath, UNI), six aggregators (mean/max pooling, ABMIL, CLAM-SB, DSMIL, DTP-TransMIL), and two classification strategies. Pathologist-annotated WSIs assessed attention map interpretability. Results: Feature extractor selection contributed substantially more variance than aggregator choice. Cascade balanced accuracy ranged from 0.538 (Phikon-v2) to 0.925 (UNI); CTransPath (~32 K pretraining WSIs) reached 0.870, exceeding Phikon-v2 (~58 K WSIs) and approaching UNI (~100 K+ WSIs), indicating that pretraining objective and architecture contribute as substantially as scale. The hierarchical cascade consistently improved high-grade serous carcinoma (HGSC) recall across all six evaluated configurations (+0.073 to +0.530), detecting 206 of 217 cases (0.949) with UNI max pooling. Quantitative spatial alignment analysis confirmed that both stronger feature extractors—CTransPath and UNI—generated significantly more spatially structured attention distributions than Phikon-v2 (paired Wilcoxon, p = 0.008 and p = 0.032, respectively). Conclusions: Feature extractor choice contributed more variance than aggregator selection, with the largest gap between Phikon-v2 and stronger extractors. Hierarchical cascades consistently improved HGSC recall across all configurations.",
+  "tldr": "Hierarchical cascades consistently improved high-grade serous carcinoma recall across all configurations and feature extractor choice contributed more variance than aggregator selection, with the largest gap between Phikon-v2 and stronger extractors.",
+  "year": 2026,
+  "venue": "Diagnostics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Hoyean Song",
+   "Yousang Cho",
+   "Yong Suk Kim"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4a06c254cab085075a8c801a54139a7517833d03",
+  "paper_id": "doi:10.3390/diagnostics16101570",
+  "doi": "10.3390/diagnostics16101570",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/diagnostics16101570",
+  "published_iso": "2026-05-01",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "QAPNet: A Quantum-Attentive Patchwise Network for Robust Medical Image Classification Under Noisy Inputs",
+  "title_norm": "qapnet a quantum attentive patchwise network for robust medical image classifica",
+  "abstract": "Robust medical image classification under input corruption\nand bag-level annotation remains a critical challenge in clinical\nAI applications. We propose QAPNet, a Quantum-\nAttentive Patchwise Network that integrates quantum neural\nencoding, additive attention-based instance reweighting, and\nprototype-contrastive regularization for reliable diagnosis\nfrom degraded inputs. Our framework uses a sliding-window\nstrategy to divide each MRI medical Image into overlapping\npatches, where each is encoded via an 8-qubit quantum circuit\nusing RY -based noise-sensitive layers for yielding expressive\nlow-dimensional representations without relying on\nclassical CNNs. A lightweight additive attention mechanism\ncomputes instance-wise importance weights that enable interpretable\nand noise-aware bag-level aggregation. To enhance\nrobustness, we apply a contrastive loss that aligns clean and\nnoisy embeddings and enforce prototype-guided clustering\nvia class-wise centroids. We evaluate QAPNet across seven\nbenchmark medical imaging datasets under three levels of\nadditive Gaussian noise (σ ∈ {5%, 10%, 30%}). QAPNet\nconsistently outperforms eight strong baselines and achieves\nup to +20.8% higher accuracy in OASIS (with 30% noise),\n+17.7% in PathMNIST, and maintains stable performance\n(< 4% degradation) in all settings. Ablation studies confirm\nthe critical role of quantum encoding, attention-based aggregation,\nand prototype contrastive learning. These results suggest\nthat QAPNet offers a scalable and interpretable architecture\nfor noisy medical imaging tasks in the real world to\nbridge the quantum representation learning with robust clinical\nprediction.",
+  "tldr": "QAPNet is proposed, a Quantum- Attentive Patchwise Network that integrates quantum neural encoding, additive attention-based instance reweighting, and prototype-contrastive regularization for reliable diagnosis from degraded inputs for reliable diagnosis from degraded inputs.",
+  "year": 2026,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Maqsudur Rahman",
+   "Jun Zhuang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "29ec1255b4dc8d8e308a88ae588662b55d058bf4",
+  "paper_id": "dblp:conf/aaai/RahmanZ26",
+  "doi": "10.1609/aaai.v40i30.39695",
+  "arxiv_id": "",
+  "dblp_key": "conf/aaai/RahmanZ26",
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/39695/43656",
+  "published_iso": "2026-03-14",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Hyperspectral image classification with noisy labels based on robust spectral-spatial adaptive gating network",
+  "title_norm": "hyperspectral image classification with noisy labels based on robust spectral sp",
+  "abstract": "Most samples in existing hyperspectral datasets are manually annotated, which introduces potential deviations due to field collection processes. It increases the challenge of accurate labeling and results in potentially noisy labels (NL) within the hyperspectral data. To address this, a robust spectral-spatial adaptive attention network (RSSNet) is proposed for HSI classification under NL. The design begins with a two-branch one-shot spectral-spatial aggregation (OSSA) module composed of a one-shot spectral aggregation (OSS) branch and a one-shot spatial aggregation (OSP) branch. It retains and reuses features from all convolutional layers to provide rich inputs for subsequent attention. Embedding the Dynamic ReLU (DReLU) within the OSS/OSP branches preserves informative negative activations and suppresses noise-induced artifacts, resulting in more compact representations and more stable training. The asymmetric convolutions in OSP reduce model parameters and computational cost, thereby enhancing accuracy. Finally, point-depthwise spectral attention (PSA) and depthwise spatial attention (DSA) are introduced for adaptive spectral-spatial learning. Concat fusion between the two branches captures richer local dependencies and strengthens feature representations at tolerable complexity. Experiments on two widely used datasets, containing Pavia Centre (PC) and Xuzhou (XZ) datasets, demonstrate that RSSNet attains robust and superior accuracy under NL compared with strong baselines, validating its effectiveness for noisy HSI classification.",
+  "tldr": "A robust spectral-spatial adaptive attention network (RSSNet) is proposed for HSI classification under NL, demonstrating that RSSNet attains robust and superior accuracy under NL compared with strong baselines, validating its effectiveness for noisy HSI classification.",
+  "year": 2026,
+  "venue": "International Conference on Measurement, Communication and Virtual Reality",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Minhui Wang",
+   "Fangyuan Sun",
+   "Davaajargal Myagmatsuren",
+   "Haibin Wu",
+   "Aili Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "fa6986b98a5709e58749d2569ada93818324e1b1",
+  "paper_id": "doi:10.1117/12.3109647",
+  "doi": "10.1117/12.3109647",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/fa6986b98a5709e58749d2569ada93818324e1b1",
+  "published_iso": "2026-05-14",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "DualCoAg-Net: A Federated Contrastive-Bayesian Multi-Task Framework for Robust and Explainable Skin Lesion Segmentation and Classification",
+  "title_norm": "dualcoag net a federated contrastive bayesian multi task framework for robust an",
+  "abstract": "Accurate skin lesion segmentation and classification remain challenging due to inter-class similarity, boundary ambiguity, class imbalance, and domain shifts across datasets. We introduce DualCoAg-Net, a novel multi-task deep learning architecture that integrates two core innovations: 1) a Contrastive Aggregation (CoAg) Block that aligns feature distributions across domains via supervised contrastive learning, improving class separation and generalization, and 2) an Uncertainty-Aware Attention Decoder (UAD) that dynamically modulates feature fusion using pixel-level epistemic uncertainty, estimated efficiently through Bayesian Neural Networks. To handle data scarcity and imbalance, we incorporate conditional GAN (c-GAN) based augmentation for minority lesion synthesis. Adversarial training with PGD ensures robustness against perturbed or noisy clinical inputs. A federated learning framework with differential privacy enables training across five institutions without compromising patient confidentiality. Multi-task outputs are optimized using Focal Tversky Loss (segmentation), class-weighted cross-entropy (classification), and KL divergence (uncertainty regularization). Segmentation boundaries are refined using Conditional Random Fields (CRFs) to achieve high accuracy. Evaluated on ISIC 2018, HAM10000, and Derm7pt, the propose model achieves segmentation Dice: 93.1%, IoU: 87.6%, Accuracy: 97.2%, and AUC: 98.4%, outperforming STM-UNet and MDSA-UNet like segmentation baselines. Similarly in classification, DualCoAg-Net 91.7% accuracy, 90.9% F1-score, and AUC 0.948, compared to TriST and DSCC_Net like counterparts. Cross-Domain evaluations using DualCoAg-Net with Leave-One-Dataset-Out principle on three datasets proven the generalization capabilities of the proposed framework. Ablation studies validated the importance of the DualCoAg-Net modules and their effect on various segmentation and classification metrics. This framework bridges critical gaps in robustness, interpretability, and generalizability, offering a clinically viable and technically advanced solution for comprehensive skin lesion analysis.",
+  "tldr": "This framework bridges critical gaps in robustness, interpretability, and generalizability, offering a clinically viable and technically advanced solution for comprehensive skin lesion analysis.",
+  "year": 2026,
+  "venue": "IEEE Access",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Aravinda Kasukurthi",
+   "Rajya Lakshmi Davuluri"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cb8a704063f7155221c7d82b7d2af78e6f74c0df",
+  "paper_id": "dblp:journals/access/KasukurthiD26",
+  "doi": "10.1109/ACCESS.2026.3664686",
+  "arxiv_id": "",
+  "dblp_key": "journals/access/KasukurthiD26",
+  "paper_url": "https://doi.org/10.1109/access.2026.3664686",
+  "published_iso": null,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Robust slice-level stroke classification in non-contrast head CT via structural consistency regularization and counterfactual suppression",
+  "title_norm": "robust slice level stroke classification in non contrast head ct via structural ",
+  "abstract": "Background Stroke is a time-critical neurological condition with abrupt onset, rapid progression, and a narrow treatment window. In emergency settings, non-contrast head CT is widely used for initial screening and preliminary subtyping, but single-slice CT interpretation remains challenging because lesions often show low contrast, blurred boundaries, diverse morphologies, and interference from skull-related structures and imaging artifacts. Methods We propose a slice-level stroke CT classification framework that integrates structural consistency regularization, counterfactual suppression, and multi-branch feature refinement. The consistency branch enforces representation stability under perturbations and structure-preserving transformations, while the counterfactual branch attenuates spurious cues and refines branch-wise evidence before confidence-aware aggregation. Results Comparative experiments on two stroke CT slice datasets show that the proposed method achieves the best overall performance in terms of Accuracy, Precision, Recall, F1, and AUC. On the primary dataset, it reaches Acc = 0.9823, Precision = 0.9766, Recall = 0.9740, F1 = 0.9805, and AUC = 0.9982. On the secondary dataset, it reaches Acc = 0.9652, Precision = 0.9688, Recall = 0.9773, F1 = 0.9698, and AUC = 0.9989. Conclusion These results indicate that the proposed method can more reliably identify stroke-discriminative evidence under low-contrast and high-interference conditions in the single-slice setting, thereby providing more robust support for emergency stroke triage, preliminary diagnosis, and lesion-aware imaging feedback for intelligent neurorehabilitation applications.",
+  "tldr": "Results indicate that the proposed method can more reliably identify stroke-discriminative evidence under low-contrast and high-interference conditions in the single-slice setting, thereby providing more robust support for emergency stroke triage, preliminary diagnosis, and lesion-aware imaging feedback for intelligent neurorehabilitation applications.",
+  "year": 2026,
+  "venue": "Frontiers in Bioengineering and Biotechnology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Dong Xu",
+   "Qing Yao",
+   "Lifeng Qian"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "486600def427cbd71ee984350f5420bb7f42aad5",
+  "paper_id": "doi:10.3389/fbioe.2026.1799191",
+  "doi": "10.3389/fbioe.2026.1799191",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1799191/pdf",
+  "published_iso": "2026-06-08",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "TRUST: Univariate Time-Series Trustworthy Classification With Robust Multi-View Fusion",
+  "title_norm": "trust univariate time series trustworthy classification with robust multi view f",
+  "abstract": "Univariate time series classification has attracted considerable attention in the signal processing field. The class-discriminative information of a univariate time series is usually distributed across multiple representations, making it difficult for a single representation method to fully exploit such information. Although heterogeneous ensemble methods alleviate this issue, they usually lack sample-wise reliability modeling for different views and often incur high computational costs. To address these limitations, this paper proposes a trusted multi-view fusion framework (TRUST) for univariate time series classification. TRUST first constructs multiple complementary views from the raw sequence and generates a global pseudo view to enhance cross-view information interaction. Then, the view uncertainty is estimated based on evidential learning, and reliable views are dynamically selected. Finally, the reliable base views and the pseudo view are jointly fused through the Dempster–Shafer evidence fusion mechanism to obtain more robust classification results. Experiments on 112 datasets from the UCR archive demonstrate that TRUST achieves competitive classification performance while maintaining favorable computational efficiency.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Signal Processing Letters",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jingshu Wang",
+   "Meng Liu",
+   "Yu Zhou",
+   "Xin Wan",
+   "Zhikui Chen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6b1f0b51fc8b65e5cd0a5b086a1bfa6e5ab11a86",
+  "paper_id": "doi:10.1109/LSP.2026.3712288",
+  "doi": "10.1109/LSP.2026.3712288",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/6b1f0b51fc8b65e5cd0a5b086a1bfa6e5ab11a86",
+  "published_iso": null,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Multi-Scale Cross Attention for Histopathological Classification Using Multiple Instance Learning",
+  "title_norm": "multi scale cross attention for histopathological classification using multiple ",
+  "abstract": "Efficient classification of gigapixel-sized histopathological whole slide images (WSIs) remains a pivotal challenge in computational pathology. Traditional Multiple Instance Learning (MIL) frameworks often rely on single-resolution patch extraction, which captures fine-grained textures but fails to model essential global structural dependencies.To bridge this gap, we propose a novel multi-scale WSI classification model based on cross attention mechanisms designed to synergize morphological context across varying magnifications. Our approach leverages a self-supervised backbone (SimCLR-pretrained ResNet50) to extract robust latent representations from both 5x (global) and 20x (local) resolution patches. Central to our model is a dual-branch Transformer architecture integrated with cross-attention mechanisms, which adaptively aligns and fuses macro-structural patterns with micro-textural details.Extensive evaluations on the Camelyon16 and TCGA-lung datasets demonstrate that our multi-scale fusion strategy significantly outperforms single-scale baselines, achieving peak AUCs of 96.17% and 98.35%, respectively. These results underscore the efficacy of cross-resolution attention in capturing the intricate diagnostic signals inherent in complex tissue architectures, providing a scalable solution for AI-assisted oncological diagnosis.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "International Conference on the Software Process",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Liang Cheng",
+   "Jian Qin",
+   "Lanlan Kang",
+   "Mengya Sun",
+   "Wenjun Xu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f48f0a09eb32b84393fef8631309b1f49076e872",
+  "paper_id": "doi:10.1109/ICSP69961.2026.11540764",
+  "doi": "10.1109/ICSP69961.2026.11540764",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/f48f0a09eb32b84393fef8631309b1f49076e872",
+  "published_iso": "2026-04-17",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Hierarchical attention stacked ensemble with Matthews-correlation-coefficient weighted averaging: A novel framework for skin lesion classification",
+  "title_norm": "hierarchical attention stacked ensemble with matthews correlation coefficient we",
+  "abstract": "Objective Early and accurate identification of skin lesions—ranging from benign irregularities to life-threatening cancers—is crucial for improving clinical outcomes. However, existing skin lesion datasets suffer from severe class imbalance, and there is limited consensus on effective augmentation strategies. This study aims to develop a robust framework that mitigates these limitations while enhancing diagnostic accuracy and interpretability. Methods We introduce a novel transfer learning-based framework termed hierarchical attention stacked ensemble (HASE), which integrates multiple EfficientNetV1 backbones through three distinct stacking schemes: HASE: independent TA, HASE: serial stacked TA, and HASE: parallel stacked TA. Here, TA denotes the triplet-attention module encompassing soft attention, channel attention, and squeeze-excitation mechanisms. To address prediction fusion, we propose an advanced ensemble aggregation method—Matthews-correlation-coefficient weighted averaging (MWA)—further extended into a multi-level MWA (ML-MWA) formulation. Additionally, four augmentation strategies were systematically evaluated to identify the most effective ensemble configuration. Results Experimental evaluations on the HAM10000 dataset demonstrated that the proposed framework achieved an outstanding accuracy of 93.96%, surpassing several state-of-the-art approaches. The use of Grad-CAM visualizations further enhanced model interpretability by effectively localizing lesion-relevant regions. Conclusion The proposed HASE framework not only delivers superior diagnostic accuracy but also alleviates challenges associated with class imbalance, limited dataset diversity, and high computational cost. By combining hierarchical attention and multi-level ensemble weighting, it establishes a reliable and interpretable solution for early and precise skin lesion classification, offering significant potential for real-world dermatological applications and improved patient care.",
+  "tldr": "The proposed HASE framework not only delivers superior diagnostic accuracy but also alleviates challenges associated with class imbalance, limited dataset diversity, and high computational cost by combining hierarchical attention and multi-level ensemble weighting.",
+  "year": 2026,
+  "venue": "Digital Health",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jubaer Ahamed Bhuiyan",
+   "Anwar Hossain Efat",
+   "Meheraj Hasan",
+   "Faniyam Maria Mansia"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "02c55a8e5adad28f25134939b24f27337a53a215",
+  "paper_id": "doi:10.1177/20552076261433750",
+  "doi": "10.1177/20552076261433750",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1177/20552076261433750",
+  "published_iso": "2026-02-01",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Enhancing skin lesion classification using a Tri-Path Attention Stacked Ensemble architecture with Cohen’s Kappa Proportioned Averaging",
+  "title_norm": "enhancing skin lesion classification using a tri path attention stacked ensemble",
+  "abstract": "Objective Early recognition of skin lesions, including diverse abnormalities and life-threatening skin cancers, is critical for effective treatment and improved clinical outcomes. However, existing skin lesion datasets exhibit significant class imbalance, and there is no standardized guideline for optimal data augmentation strategies. This study aims to establish a robust and interpretable framework that addresses these limitations while enhancing diagnostic performance. Methods We propose a novel transfer learning-based framework termed Tri-Path Attention Stacked Ensemble (TASE), which integrates multiple EfficientNetV2 backbones through three distinct stacking strategies: TASE: Independent TA, TASE: Serial Stacked TA, and TASE: Parallel Stacked TA. Here, TA refers to the Triple-Attention mechanism, comprising soft attention integration, channel attention integration, and squeeze-excitation attention integration. To optimize ensemble prediction fusion, we introduce an advanced aggregation method—Cohen’s Kappa Proportioned Averaging (CKPA)—which is further extended into a Multi-Layer CKPA (ML-CKPA) framework to enhance weight distribution across hierarchical model outputs. Additionally, four augmentation strategies were systematically evaluated to determine the most effective ensemble configuration. Results Experimental validation on the HAM10000 dataset demonstrated that the proposed framework achieved a superior accuracy of 94.44%, outperforming several state-of-the-art methods. Grad-CAM visualizations were employed to enhance interpretability by highlighting lesion-relevant regions, thereby improving model transparency and reliability. Conclusion The proposed TASE framework delivers enhanced diagnostic accuracy while effectively mitigating challenges related to class imbalance, dataset variability, and computational efficiency. By combining hierarchical triple-attention mechanisms with multi-layer ensemble weighting, it offers a reliable and interpretable solution for early and precise skin lesion classification, supporting real-world dermatological applications and improved patient care.",
+  "tldr": "By combining hierarchical triple-attention mechanisms with multi-layer ensemble weighting, the proposed TASE framework offers a reliable and interpretable solution for early and precise skin lesion classification, supporting real-world dermatological applications and improved patient care.",
+  "year": 2026,
+  "venue": "Digital Health",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Meheraj Hasan",
+   "Anwar Hossain Efat",
+   "Jubaer Ahamed Bhuiyan",
+   "Faniyam Maria Mansia"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2ecd259ac49a6e8e08c4a17bc8fac916b6f43389",
+  "paper_id": "doi:10.1177/20552076261462026",
+  "doi": "10.1177/20552076261462026",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1177/20552076261462026",
+  "published_iso": "2026-02-01",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Day-Night All-Sky Scene Classification with an Attention-Enhanced EfficientNet",
+  "title_norm": "day night all sky scene classification with an attention enhanced efficientnet",
+  "abstract": "All-sky cameras provide continuous hemispherical observations essential for atmospheric monitoring and observatory operations; however, automated classification of sky conditions in tropical environments remains challenging due to strong illumination variability, atmospheric scattering, and overlapping thin-cloud structures. This study proposes EfficientNet-Attention-SPP Multi-scale Network (EASMNet), a physics-aware deep learning framework for robust all-sky scene classification using hemispherical imagery acquired at the Thai National Observatory. The proposed architecture integrates Squeeze-and-Excitation (SE) blocks for radiometric channel stabilization, the Convolutional Block Attention Module (CBAM) for spatial–semantic refinement, and Spatial Pyramid Pooling (SPP) for hemispherical multi-scale context aggregation within a fully fine-tuned EfficientNetB7 backbone, forming a domain-aware atmospheric representation framework. A large-scale dataset comprising 122,660 RGB images across 13 day–night sky-scene categories was curated, capturing diverse tropical atmospheric conditions including humidity, haze, illumination transitions, and sensor noise. Extensive experimental evaluations demonstrate that the EASMNet achieves 93% overall accuracy, outperforming representative convolutional (VGG16, ResNet50, DenseNet121) and transformer-based architectures (Swin Transformer, Vision Transformer). Ablation analyses confirm the complementary contributions of hierarchical attention and multi-scale aggregation, while class-wise evaluation yields F1-scores exceeding 0.95 for visually distinctive categories such as Day Humid, Night Clear Sky, and Night Noise. Residual errors are primarily confined to physically transitional and low-contrast atmospheric regimes. These results validate the EASMNet as a reliable, interpretable, and computationally feasible framework for real-time observatory dome automation, astronomical scheduling, and continuous atmospheric monitoring, and provide a scalable foundation for autonomous sky-observation systems deployable across diverse climatic regions.",
+  "tldr": "These results validate the EASMNet as a reliable, interpretable, and computationally feasible framework for real-time observatory dome automation, astronomical scheduling, and continuous atmospheric monitoring, and provide a scalable foundation for autonomous sky-observation systems deployable across diverse climatic regions.",
+  "year": 2026,
+  "venue": "ISPRS Int. J. Geo Inf.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Wuttichai Boonpook",
+   "Peerapong Torteeka",
+   "Kritanai Torsri",
+   "D. Kamthonkiat",
+   "Y. Tan",
+   "Asamaporn Sitthi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0a864dad9d5171856e58f41cf099b18389e50bf7",
+  "paper_id": "dblp:journals/ijgi/BoonpookTTKTSKASNS26",
+  "doi": "10.3390/ijgi15020066",
+  "arxiv_id": "",
+  "dblp_key": "journals/ijgi/BoonpookTTKTSKASNS26",
+  "paper_url": "https://doi.org/10.3390/ijgi15020066",
+  "published_iso": "2026-02-03",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "CALA-HSI: content-adaptive local attention for spectral-spatial hyperspectral image classification",
+  "title_norm": "cala hsi content adaptive local attention for spectral spatial hyperspectral ima",
+  "abstract": "Hyperspectral image (HSI) classification remains challenging because spectral bands are highly redundant, labeled samples are often scarce, and land-cover patterns can vary substantially across heterogeneous scenes. To address these challenges, this study proposes content-adaptive local attention for HSI classification (CALA-HSI), a compact spectral-spatial framework designed for robust classification under limited supervision. Instead of modeling all spatial positions globally, the proposed CALA mechanism adaptively aggregates spatial evidence within local neighborhoods. This allows each pixel to use context-dependent information while preserving a lightweight computational structure. A compact squeeze-and-excitation inspired spectral attention module (SpA) is also integrated before CALA to recalibrate informative spectral responses and suppress less useful channels. CALA-HSI is evaluated on four widely used benchmarks, Indian Pines, Pavia University, Salinas Scene, and Houston University, under four supervision regimes corresponding to 15%, 10%, 5%, and 1% labeled training samples. Across 16 evaluation scenarios and nine representative baselines, CALA-HSI achieves the highest mean overall accuracy (OA) of 96.04 ± 5.74%, the highest mean kappa coefficient of 94.28 ± 7.65%, the lowest mean loss of 0.153 ± 0.223, and the best mean OA rank of 1.44. It ranks first in OA and kappa coefficient in 11 out of 16 scenarios and appears in the Top-3 OA results in 15 scenarios. The model remains highly compact, with 46 724 parameters and an average computational cost of 0.0257 billion floating-point operations (GFLOPs). Ablation studies show that CALA is the main contributor to spectral-spatial discrimination, while the complete SpA and CALA design provides the most reliable gains, particularly under extreme label scarcity. Statistical and best/worst-case analyses further indicate a favorable scenario-level tendency for CALA-HSI. These results show that CALA-HSI provides an effective balance between accuracy, robustness, and efficiency for HSI classification under limited supervision.",
+  "tldr": "This study proposes content-adaptive local attention for HSI classification (CALA-HSI), a compact spectral-spatial framework designed for robust classification under limited supervision that ranks first in OA and kappa coefficient and appears in the Top-3 OA results in 15 scenarios.",
+  "year": 2026,
+  "venue": "Measurement science and technology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mücahit Cihan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c3241860a3c9d6040d75b2c01b1efe5efbb1805b",
+  "paper_id": "doi:10.1088/1361-6501/ae8d4a",
+  "doi": "10.1088/1361-6501/ae8d4a",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1088/1361-6501/ae8d4a",
+  "published_iso": "2026-07-20",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Keep Your Friends Close, and the Right Neighbours Closer: Disaster-Conditioned Kernel-Regularized Graph Attention for Building Damage Classification",
+  "title_norm": "keep your friends close and the right neighbours closer disaster conditioned ker",
+  "abstract": "Disaster damage is spatial: buildings rarely fail in isolation. Yet using spatial context for damage classification remains surprisingly underexplored, and many pipelines still rely primarily on per-building appearance cues even when the dominant uncertainty is spatially structured. Complicating matters, the right neighbourhood is not the same across events. Floods, hurricanes, and wildfires can exhibit very different clustering behaviour, making spatial reasoning valuable but easy to misuse - naive context aggregation can improve visual coherence while oversmoothing boundaries or propagating structured errors. We study this tension on xBD (the dataset used in the xView2 challenge) in a controlled post-localization, classification-only setup: each building is represented by a pre/post combined (PPC) patch cropped from the provided polygons, and spatial context is modelled with GPS-derived building graphs. Our approach keeps local evidence\"close\"by preserving strong spatial relationships in disaster damage patterns, while bringing only the right neighbours\"closer\"through a disaster-type-conditioned graph model that injects a learnable multi-scale spatial kernel prior into attention, allowing the effective neighbourhood scale to adapt across disaster types rather than being learned as a single global smoothing rule. To discourage coherence-by-smoothing, we add a residual de-correlation loss that penalizes positive Moran's~I in prediction residuals. We evaluate the method under event and dataset shift with a leave-one-event-out (LOEO) protocol on xBD and cross-dataset transfer from xBD to Ida-BD. The model improves macro-F1 and substantially reduces residual spatial autocorrelation under zero-shot event shift, indicating better use of spatial context rather than naive smoothing and enabling more reliable transfer to unseen events within known disaster types.",
+  "tldr": "The model improves macro-F1 and substantially reduces residual spatial autocorrelation under zero-shot event shift, indicating better use of spatial context rather than naive smoothing and enabling more reliable transfer to unseen events within known disaster types.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Fuad Hasan",
+   "C. Yeum"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "258e84a96f406aeae9b1d8f51b034f825e6bb7f1",
+  "paper_id": "arxiv:2608.20548",
+  "doi": "",
+  "arxiv_id": "2608.20548",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/258e84a96f406aeae9b1d8f51b034f825e6bb7f1",
+  "published_iso": "2026-08-20",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Robust Multimodal Modulation Classification in Realistic Wireless Channels using Hybrid CNN-BiLSTM with Attention",
+  "title_norm": "robust multimodal modulation classification in realistic wireless channels using",
+  "abstract": "Automatic Modulation Classification (AMC) is a critical enabler of intelligent spectrum monitoring, cognitive radio, and adaptive demodulation in modern wireless systems. Existing deep learning AMC models typically process either time-domain or frequency-domain representations in isolation and lack principled mechanisms for generalizing across varying channel conditions. In this work, a robust multimodal deep learning framework is proposed that jointly exploits in-phase/quadrature (IQ) time-domain features via a 1D Convolutional Bidirectional LSTM (BiLSTM) branch and frequency-domain spectrogram features via a 2D CNN branch. A cross-modal attention fusion module dynamically weighs complementary representations, suppressing channel-induced noise. Evaluated on the RML2016.10b dataset across ten modulation types (BPSK, QPSK, 8PSK, QAM16, QAM64, AM-DSB, WBFM, CPFSK, GFSK, PAM4), the proposed model achieves a peak classification accuracy of 86.8% at SNR = +2 dB and maintains 82–85% accuracy across high-SNR conditions, consistently outperforming standalone CNN, LSTM, and hybrid CNN-LSTM baselines. Training and validation losses converge smoothly over 20 epochs with no evidence of overfitting, confirming strong generalization under realistic wireless channel conditions.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 7th International Conference on Intelligent Communication Technologies and Virtual Mobile Networks (ICICV)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "G. S.",
+   "Carmel Abigail Shirley Royan",
+   "Ramachandra Reddy K"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "68595387ed71381640593ae0c55a23e2578585ab",
+  "paper_id": "doi:10.1109/ICICV68925.2026.11554656",
+  "doi": "10.1109/ICICV68925.2026.11554656",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/68595387ed71381640593ae0c55a23e2578585ab",
+  "published_iso": "2026-05-20",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "From Patches to Evidence Balls: Class-Conditioned Evidence Retrieval for Few-Shot Whole Slide Image Classification",
+  "title_norm": "from patches to evidence balls class conditioned evidence retrieval for few shot",
+  "abstract": "Whole slide image (WSI) classification is an evidence-driven task, where diagnostic cues are often sparse, spatially organized, and class-dependent. Existing MIL and vision-language methods aggregate a large pool of patch features into a single global slide representation. Under few-shot supervision, limited slide-level labels make it difficult to learn a reliable aggregation mechanism that organizes sparse local cues into compact and coherent diagnostic evidence. Moreover, a shared slide representation compresses evidence supporting a candidate class and its alternatives into the same feature, limiting class-specific reasoning and interpretability. To address these issues, we propose EviBall, a class-conditioned evidence retrieval framework for few-shot WSI classification. EviBall organizes local patches into Evidence Balls through semantic-spatial assignment and center refinement, yielding compact and spatially coherent evidence units under weak supervision. It then uses task-specific class queries, including language-guided queries for morphology-oriented tasks and molecular-guided queries for molecular endpoint prediction, to retrieve supporting evidence balls and produce class-conditioned evidence representations for direct class-wise prediction. By introducing structured evidence units and task-relevant semantic guidance, EviBall reduces the reliance on learning an unconstrained global aggregation mechanism from scarce slide-level labels. It therefore reformulates few-shot WSI classification as structured evidence retrieval and competition among candidate classes. Extensive experiments across four morphology-oriented and molecular endpoint WSI tasks demonstrate that EviBall consistently outperforms conventional and vision-language MIL baselines under diverse few-shot settings, while providing spatially localized and class-specific evidence for each prediction.",
+  "tldr": "EviBall reformulates few-shot WSI classification as structured evidence retrieval and competition among candidate classes, and reduces the reliance on learning an unconstrained global aggregation mechanism from scarce slide-level labels.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Di Zhang",
+   "Li Zhang",
+   "Jiashuai Liu",
+   "Junbo Lu",
+   "Zhi Zeng",
+   "Jiusong Ge"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c4e5bfa92d5040a7321f1304349df0d41ab2270f",
+  "paper_id": "arxiv:2608.01104",
+  "doi": "",
+  "arxiv_id": "2608.01104",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/c4e5bfa92d5040a7321f1304349df0d41ab2270f",
+  "published_iso": "2026-08-02",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Uncertainty-Gated Dual-Branch Additive–Attention Network for Robust and Calibrated Tabular Classification Under Missingness",
+  "title_norm": "uncertainty gated dual branch additive attention network for robust and calibrat",
+  "abstract": "Tabular deep learning is still challenging in real-world settings. Many datasets include both numerical and categorical variables, substantial missingness, and a need for not only strong classification performance but also interpretability and reliable probability estimates. DA2-Net is proposed to address this problem through a dual-branch architecture. It combines an interpretable additive pathway for feature-wise main effects with a selective self-attention pathway for higher-order interactions. In this design, features are ranked using additive contribution magnitude, uncertainty, and missingness-aware scaling. Only a Top-K subset is then passed to a single multi-head self-attention block. The final prediction is obtained through uncertainty-aware gated fusion. The model is also supported by sparsity, stability, and Brier-based calibration regularization. This allows it to balance expressive interaction modeling with transparency and robustness under incomplete data. DA2-Net is evaluated on four public binary tabular benchmarks, namely AdultIncome, DefaultCredit, HeartDisease, and BankMarketing, under controlled Missing Completely At Random (MCAR) missingness levels of 0.0, 0.1, 0.2, and 0.3. The evaluation uses 5-fold stratified cross-validation repeated across three random seeds. This produces 15 runs for each dataset and missingness condition, and 128 evaluation blocks in total across AUC, AUPRC, ACC, F1, sensitivity, specificity, Brier score, and Expected Calibration Error (ECE). Across this benchmark, DA2-Net achieves the best overall mean rank with 3.078 ± 2.044, ahead of SAINT-Lite at 3.980 ± 2.624. It achieves or shares the best result in all 16 AUC blocks, 13 of 16 AUPRC blocks, 10 of 16 ACC blocks, 11 of 16 Brier blocks, and 7 of 16 ECE blocks. These results show that its main strength lies in robust ranking-based discrimination and strong overall probability quality under missingness. It also shows a favorable practical-efficiency profile in the current benchmark, remaining more compact and inference-efficient than the main transformer-like baselines. Epoch-wise loss analysis also shows stable convergence across all four datasets. The binary cross-entropy (BCE) term drives the optimization, while the auxiliary regularizers act as controlled refinements. The ablation study further confirms that the interaction branch is essential. Removing it in the AdditiveOnly variant causes the clearest degradation in both predictive and calibration metrics. In contrast, removing the gate or the auxiliary regularization terms leads only to minor changes. A sensitivity analysis also supported the selected interaction subset size k=10 and spline knot count K=8 as balanced settings, while additive shape-function visualizations provided direct qualitative evidence for feature-wise interpretability.",
+  "tldr": "DA2-Net shows that its main strength lies in robust ranking-based discrimination and strong overall probability quality under missingness, and shows a favorable practical-efficiency profile in the current benchmark, remaining more compact and inference-efficient than the main transformer-like baselines.",
+  "year": 2026,
+  "venue": "Gazi university journal of science part a:engineering and innovation",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mücahit Cihan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a29d93771deddc4f239c50fbfafa031df0a40ab5",
+  "paper_id": "doi:10.54287/gujsa.1870409",
+  "doi": "10.54287/gujsa.1870409",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://dergipark.org.tr/en/download/article-file/5635657",
+  "published_iso": "2026-06-30",
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ }
+]

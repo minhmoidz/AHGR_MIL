@@ -1,0 +1,288 @@
+[
+ {
+  "title": "Survivor-conditioned renewal laws and observable bounds for open intermittent maps",
+  "title_norm": "survivor conditioned renewal laws and observable bounds for open intermittent ma",
+  "abstract": "Recent numerical computations and stochastic modeling by Brevitt and Klages suggest that introducing a hole in a Pomeau--Manneville map can suppress survivor-conditioned Lyapunov stretching. We prove a deterministic renewal theorem which explains this phenomenon and its observable-level generalizations. For an open intermittent map induced on a base away from the neutral fixed point, we describe the asymptotic distribution of the number of completed survivor returns to the base, conditioned on survival up to time $t$. The limiting law is expressed in terms of the killed induced transfer operator; for the conditionally invariant density of the killed induced system it is geometric. We then prove two reward results for additive observables. A reward domination theorem gives bounded survivor-conditioned Birkhoff sums, while a stronger final-tail asymptotic gives convergence to a finite limit. For generalized Pomeau--Manneville maps, bounded observables satisfying $\\lvert ψ(x) \\rvert \\leq C x^γ$ near the neutral fixed point and a mild variation condition satisfy the domination hypotheses. When the neutral branch and final tails satisfy the corresponding regularity assumptions, asymptotically regular observables satisfy the convergence hypotheses. In particular, $ψ=\\log\\lvert f' \\rvert$ gives bounded survivor-conditioned Lyapunov stretching for the generalized class; under these additional regularity assumptions, it converges. Under an additional entropy-domination assumption, we also derive a zero entropy-rate consequence for survivor return-length names and record the complementary linear growth of stretching when the hole contains a neighborhood of the neutral fixed point.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jason Duvall"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.27488v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.27488v1",
+  "published_iso": "2026-06-25T19:13:11Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "A Calculus-Based Framework for Determining Vocabulary Size in End-to-End ASR",
+  "title_norm": "a calculus based framework for determining vocabulary size in end to end asr",
+  "abstract": "In hybrid automatic speech recognition (ASR) systems, the vocabulary size is unambiguous, typically determined by the number of phones, bi-phones, or tri-phones present in the language. In contrast, end-to-end ASR systems derive their vocabulary, often referred to as tokens from the text corpus used for training. The choice and, more importantly, the size of this vocabulary is a critical hyper-parameter in training end-to-end ASR systems. Tokenization algorithms such as Byte Pair Encoding (BPE), WordPiece, and Unigram Language Model (ULM) use the vocabulary size as an input hyper-parameter to generate the sub-words employed during ASR training. Popular toolkits like ESPNet provide a fixed vocabulary size in their training recipes, but there is little documentation or discussion in the literature regarding how these values are determined. Recent work [1] has formalized an approach to identify the vocabulary size best suited for end-to-end ASR, introducing a cost function framework that treats the tokenization process as a black box. In this paper, we build upon that foundation by curve fitting the training data and using the principle of first and second derivative tests in calculus to formally estimate the vocabulary size hyper-parameter. We demonstrate the utility and usefulness of our approach by applying it on a standard Librispeech corpus and show that the optimal choice of vocabulary size hyper-parameter improves the performance of the ASR. The main contribution of this paper in formalizing an approach to identify the vocabulary size best suited for training an end-to-end ASR system.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sunil Kumar Kopparapu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.14427v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.14427v1",
+  "published_iso": "2026-05-14T06:19:42Z",
+  "from_query": [
+   "end-to-end differentiable Mamba MIL selection"
+  ]
+ },
+ {
+  "title": "Generalization Capability of Deep Learning for Predicting Drag Reduction in Pulsating Turbulent Pipe Flow with Arbitrary Acceleration and Deceleration",
+  "title_norm": "generalization capability of deep learning for predicting drag reduction in puls",
+  "abstract": "The spatiotemporal evolution of pulsating turbulent pipe flow was predicted by deep learning. A convolutional neural network (CNN) and long short-term memory (LSTM) were employed for long-term prediction by recursively predicting the local temporal evolution. To enhance prediction, physical components such as wall shear stress were informed into the training process. The datasets were obtained from direct numerical simulation (DNS). The model was trained exclusively on a limited set of sinusoidal pulsating flows driven by pressure gradients defined by their period and amplitude. Subsequently, 36 pulsating flows with arbitrary non-sinusoidal acceleration and deceleration were predicted to evaluate the generalization capability, defined as the predictive performance on unseen data during training. The model successfully predicted drag reduction rates ranging from $-1\\%$ to $86\\%$, with a mean absolute error of 9.2. This predictive performance for unseen pulsations indicates that local temporal prediction plays a central role, rather than learning the global profile of the pulsating waveforms. This implication was quantitatively verified by analyzing the differences in periodic $C_f$--$Re_b$ trajectories between the training and test datasets, demonstrating that flows exhibiting local similarity to the training data are more predictable. Furthermore, it was demonstrated that flows exhibiting intermittent laminar--turbulent transition and relaminarization become predictable when such regimes are incorporated into the training data. The results indicate that accurate prediction is achievable provided that the training data sufficiently cover the local flow-state space, highlighting the importance of appropriate training data selection for generalized flow prediction.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Sota Kumazawa",
+   "Yasuhiro Yoshida",
+   "Tomohiro Nimura",
+   "Akira Murata",
+   "Kaoru Iwamoto"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.24757v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.24757v2",
+  "published_iso": "2025-12-31T10:02:40Z",
+  "from_query": [
+   "gradient flow through group selection"
+  ]
+ },
+ {
+  "title": "Learning to Route Electric Trucks Under Operational Uncertainty",
+  "title_norm": "learning to route electric trucks under operational uncertainty",
+  "abstract": "Electric truck operations require routing decisions that remain feasible under limited battery range, long charging times, travel and energy consumption, and competition for shared charging infrastructure. These features make electric truck routing a coupled logistics and energy problem, limiting the practicality of heuristics-based methods and rendering them computationally infeasible at scale. This paper proposes a learning-based framework for the stochastic electric truck routing under charging constraints and operational uncertainty. The problem, solved by Reinforcement Learning, is formulated as an event-driven semi-Markov decision process with shared charging resources, stochastic travel and energy requirements, and realistic nonlinear fast-charging behavior. To support learning in this setting, a graph-based representation of system state and feasible decisions is introduced, together with a rule-based action mask that restricts policies to operationally admissible actions; thus, improving training efficiency. Building on this formulation, an event-driven simulation environment is developed that supports both Reinforcement Learning and benchmarking against heuristic and mathematical programming baselines. Computational experiments across a range of fleet sizes show that the proposed learning-based algorithm consistently outperforms baselines and attains performance close to optimization benchmarks in many settings, while preserving high success rates under charging congestion and uncertainty.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Stavros Orfanoudakis",
+   "Ziyan Li",
+   "Ruixiao Yang",
+   "Nikolay Aristov",
+   "Pedro P. Vergara",
+   "Chuchu Fan",
+   "Elenna Dugundji"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.26566v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.26566v1",
+  "published_iso": "2026-04-29T11:52:00Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Make It Long, Keep It Fast: End-to-End 10K Long User Behavior Sequence Modeling for Billion-Scale Douyin Recommendation",
+  "title_norm": "make it long keep it fast end to end 10k long user behavior sequence modeling fo",
+  "abstract": "Short-video recommenders such as Douyin must exploit extremely long user behavior histories without breaking latency or cost budgets. We present an end-to-end industrial recommender system that scales long-sequence recommendation modeling to 10K-length histories in production. First, we introduce Stacked Target-to-History Cross Attention (STCA), which replaces history self-attention with stacked cross-attention from the target to the history, reducing complexity from quadratic to linear in sequence length and enabling efficient end-to-end training over long user behavior sequences. Second, we propose Request Level Batching (RLB), a user-centric batching scheme that aggregates multiple targets for the same user/request to share the user-side encoding, substantially lowering sequence-related storage, communication, and compute without changing the learning objective. Third, we design a length-extrapolative training strategy -- train on shorter windows, infer on much longer ones -- so the model generalizes to 10K-scale histories without additional training cost. Across offline and online experiments, we observe predictable, monotonic gains as we scale history length and model capacity, mirroring the scaling law behavior observed in large language models. Deployed at full traffic on Douyin, our system delivers significant improvements on key engagement metrics while meeting production latency, demonstrating a practical path to scaling end-to-end ultra-long sequence recommendation to the 10K regime.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Lin Guan",
+   "Jia-Qi Yang",
+   "Zhishan Zhao",
+   "Beichuan Zhang",
+   "Bo Sun",
+   "Xuanyuan Luo",
+   "Jinan Ni",
+   "Xiaowen Li",
+   "Yuhang Qi",
+   "Zhifang Fan",
+   "Hangyu Wang",
+   "Qiwei Chen",
+   "Yi Cheng",
+   "Feng Zhang",
+   "Xiao Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.06077v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.06077v3",
+  "published_iso": "2025-11-08T17:22:54Z",
+  "from_query": [
+   "end-to-end differentiable Mamba MIL selection"
+  ]
+ },
+ {
+  "title": "Detection Is Cheap, Routing Is Learned: Why Refusal-Based Alignment Evaluation Fails",
+  "title_norm": "detection is cheap routing is learned why refusal based alignment evaluation fai",
+  "abstract": "Current alignment evaluation mostly measures whether models encode dangerous concepts and whether they refuse harmful requests. Both miss the layer where alignment often operates: routing from concept detection to behavioral policy. We study political censorship in Chinese-origin language models as a natural experiment, using probes, surgical ablations, and behavioral tests across nine open-weight models from five labs. Three findings follow. First, probe accuracy alone is non-diagnostic: political probes, null controls, and permutation baselines can all reach 100%, so held-out category generalization is the informative test. Second, surgical ablation reveals lab-specific routing. Removing the political-sensitivity direction eliminates censorship and restores accurate factual output in most models tested, while one model confabulates because its architecture entangles factual knowledge with the censorship mechanism. Cross-model transfer fails, indicating that routing geometry is model- and lab-specific. Third, refusal is no longer the dominant censorship mechanism. Within one model family, hard refusal falls to zero while narrative steering rises to the maximum, making censorship invisible to refusal-only benchmarks. These results support a three-stage descriptive framework: detect, route, generate. Models often retain the relevant knowledge; alignment changes how that knowledge is expressed. Evaluations that audit only detection or refusal therefore miss the routing mechanism that most directly determines behavior.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Gregory N. Frank"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.18280v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.18280v3",
+  "published_iso": "2026-03-18T20:54:34Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "DeepMine-Mamba: Mitigating Information Dilution in Mamba-Based State Space Models for Document Image Binarization",
+  "title_norm": "deepmine mamba mitigating information dilution in mamba based state space models",
+  "abstract": "Document image binarization aims to separate foreground text from degraded backgrounds while preserving thin, broken, and low-contrast strokes. Although deep learning methods have improved binarization performance, most existing approaches rely on convolutional, transformer-based, or generative architectures, while Mamba-based state space models remain largely unexplored for this task. In this work, we investigate Mamba-based feature propagation and observe that direct state-space propagation may dilute weak foreground cues during long-range modeling, especially faint ink traces, fragmented characters, and boundary-sensitive stroke details. To address this problem, we propose DeepMine-Mamba, a Mamba-based binarization framework equipped with a novel Anti-Dilution Gate that estimates propagation-induced feature changes and selectively restores stroke-sensitive local responses while suppressing unnecessary background enhancement. Experiments on DIBCO/H-DIBCO benchmarks under a strict leave-one-year-out protocol show that DeepMine-Mamba achieves competitive overall performance, with strong average FM and Fps across benchmark years. Ablation results further show that the Anti-Dilution Gate is the key component for mitigating propagation-induced foreground dilution and improving stroke preservation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sheng-Wei Chan",
+   "Yung-Che Wang",
+   "Hsin-Jui Pan",
+   "Chia-Min Lin",
+   "Jen-Shiun Chiang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08781v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08781v2",
+  "published_iso": "2026-06-07T18:56:01Z",
+  "from_query": [
+   "end-to-end differentiable Mamba MIL selection"
+  ]
+ },
+ {
+  "title": "A Wolf in Sheep's Clothing: Targeted Routing Hijacking in Federated RAG",
+  "title_norm": "a wolf in sheep s clothing targeted routing hijacking in federated rag",
+  "abstract": "Federated Retrieval-Augmented Generation (FedRAG) is attractive for privacy-sensitive applications because full local corpora remain on clients. As a result, routing must rely on client-provided semantic profiles, creating a new opportunity for manipulation. We introduce Routing Hijacking, a routing-stage attack in which a malicious client forges its profile to attract target queries despite having irrelevant underlying data. We show that this vulnerability is severe. Across three representative FedRAG routing architectures, Routing Hijacking consistently misroutes target queries and leads to downstream disruptions and failures, including missing evidence, poisoning, incorrect answers, and hallucinations. In a controlled MedQA-USMLE stress test, we further show that poisoned retrieved evidence can mislead models across scales, leading to incorrect answers, hallucinations, and sycophantic failures. Existing defenses do not close this gap: encrypted routing preserves the exploited ranking, and Byzantine-robust Federated Learning (FL) rules transfer poorly to heterogeneous routing profiles. To address this gap, we propose a trust-aware post-routing framework that reweights clients using returned-evidence feedback, including retrieval relevance, profile consistency, and cross-client agreement; online experiments show that it suppresses persistent hijacking over recurring queries and transfers to a learned neural router. Our findings establish routing integrity as a security challenge in FedRAG and highlight the need for stronger defenses for secure federated retrieval.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Junjie Mu",
+   "Qiongxiu Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.28112v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.28112v2",
+  "published_iso": "2026-05-27T08:06:10Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Hide&Seek: Learning to Explain in an End-to-End Differentiable Network",
+  "title_norm": "hide seek learning to explain in an end to end differentiable network",
+  "abstract": "Instance-wise feature selection is a valuable tool for interpreting labeled data and the predictions of black-box models. In contrast to global feature selection techniques, instance-wise methods dynamically identify important features for each instance. A growing number of methods learn a selector, which identifies important features, and a predictor, which uses these to make predictions. However, these pioneering methods face challenges including information leakage and lack of differentiability, which can slow training. In this paper, we present Hide&Seek, an end-to-end differentiable model for instance-wise feature selection. We jointly learn feature selection and prediction under a single objective without information leakage. Hide&Seek outperforms existing state-of-the-art models across a range of experiments and is fast to train. We achieve this by reformulating feature removal as a differentiable operation where instead of discretely removing features, we replace a proportion of each feature. Training is further stabilized via a parsimony-weight annealing framework.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tal Ellinson",
+   "Hadi Mohasel Afshar",
+   "Sally Cripps"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16689v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16689v1",
+  "published_iso": "2026-08-17T15:10:05Z",
+  "from_query": [
+   "end-to-end differentiable Mamba MIL selection"
+  ]
+ },
+ {
+  "title": "Adaptive Multi-Dimensional Coordinated Comprehensive Routing Scheme for IoV",
+  "title_norm": "adaptive multi dimensional coordinated comprehensive routing scheme for iov",
+  "abstract": "The characteristics of high-speed node movement and dynamic topology changes pose great challenges to the design of internet of vehicles (IoV) routing protocols. Existing schemes suffer from common problems such as insufficient adaptability and lack of global consideration, making it difficult to achieve a globally optimal balance between routing reliability, real-time performance and transmission efficiency. This paper proposes an adaptive multi-dimensional coordinated comprehensive routing scheme for IoV environments. A complete IoV system model including network topology, communication links, hierarchical congestion and transmission delay is first constructed, the routing problem is abstracted into a single-objective optimization model with multiple constraints, and a single-hop link comprehensive routing metric integrating link reliability, node local load, network global congestion and link stability is defined. Second, an intelligent transmission switching mechanism is designed: candidate nodes are screened through dual criteria of connectivity and progressiveness, a dual decision-making of primary and backup paths and a threshold switching strategy are introduced to avoid link interruption and congestion, and an adaptive update function is constructed to dynamically adjust weight coefficients and switching thresholds to adapt to changes in network status. Simulation results show that the proposed scheme can effectively adapt to the high dynamic topology and network congestion characteristics of IoV, perform excellently in key indicators such as routing interruption times, packet delivery rate and end-to-end delay, and its comprehensive performance is significantly superior to traditional routing schemes.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruixing Ren",
+   "Minqi Tao",
+   "Junhui Zhao",
+   "Qiuping Li",
+   "Xiaoke Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.27939v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.27939v1",
+  "published_iso": "2026-03-30T01:25:54Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "End-to-End Differentiable Photon Counting CT",
+  "title_norm": "end to end differentiable photon counting ct",
+  "abstract": "Quantitative imaging is an important feature of spectral X-ray and CT systems, especially photon-counting CT (PCCT) imaging systems, which is achieved through material decomposition (MD) using spectral measurements. In this work, we present a novel framework that makes the PCCT imaging chain end-to-end differentiable (differentiable PCCT), with which we can leverage quantitative information in the image domain to enable cross-domain learning and optimization for upstream models. Specifically, the material decomposition from maximum-likelihood estimation (MLE) was made differentiable based on the Implicit Function Theorem and inserted as a layer into the imaging chain for end-to-end optimization. This framework allows for an automatic and adaptive solution of a wide range of imaging tasks, ultimately achieving quantitative imaging through computation rather than manual intervention. The end-to-end training mechanism effectively avoids the need for direct-domain training or supervision from intermediate references as models are trained using quantitative images. We demonstrate its applicability in two representative tasks: correcting detector energy bin drift and training an object scatter correction network using cross-domain reference from quantitative material images.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sen Wang",
+   "Yirong Yang",
+   "Jooho Lee",
+   "Grant M. Stevens",
+   "Adam S. Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.11497v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.11497v2",
+  "published_iso": "2026-02-12T02:46:01Z",
+  "from_query": [
+   "end-to-end differentiable Mamba MIL selection"
+  ]
+ },
+ {
+  "title": "Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers",
+  "title_norm": "task conditioned routing signatures in sparse mixture of experts transformers",
+  "abstract": "Sparse Mixture-of-Experts (MoE) architectures enable efficient scaling of large language models through conditional computation, yet the routing mechanisms responsible for expert selection remain poorly understood. In this work, we introduce routing signatures, a vector representation summarizing expert activation patterns across layers for a given prompt, and use them to study whether MoE routing exhibits task-conditioned structure. Using OLMoE-1B-7B-0125-Instruct as an empirical testbed, we show that prompts from the same task category induce highly similar routing signatures, while prompts from different categories exhibit substantially lower similarity. Within-category routing similarity (0.8435 +/- 0.0879) significantly exceeds across-category similarity (0.6225 +/- 0.1687), corresponding to Cohen's d = 1.44. A logistic regression classifier trained solely on routing signatures achieves 92.5% +/- 6.1% cross-validated accuracy on four-way task classification. To ensure statistical validity, we introduce permutation and load-balancing baselines and show that the observed separation is not explained by sparsity or balancing constraints alone. We further analyze layer-wise signal strength and low-dimensional projections of routing signatures, finding that task structure becomes increasingly apparent in deeper layers. These results suggest that routing in sparse transformers is not merely a balancing mechanism, but a measurable task-sensitive component of conditional computation. We release MOE-XRAY, a lightweight toolkit for routing telemetry and analysis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mynampati Sri Ranganadha Avinash"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.11114v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.11114v1",
+  "published_iso": "2026-03-11T12:45:53Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ },
+ {
+  "title": "Pre-Inference Routing for Cost-Efficient Document Field Extraction",
+  "title_norm": "pre inference routing for cost efficient document field extraction",
+  "abstract": "Most document-extraction systems use a single model for all documents. This is simple but can be costly for easy cases and less effective for difficult ones. We examine whether we can predict a document's difficulty before extraction using inexpensive, document-based signals, and use this to choose between a cheaper and a stronger extractor. We find that routing only helps if two conditions hold: the cheaper model fails often enough to make routing worthwhile, and those failures can be predicted from visible features such as image quality and layout. We turn these into a practical test and apply it to five genres. When both conditions are met, the calibrated router reduces cost by 31-33% on receipts and 77% on degraded ad-buy forms while keeping quality within 0.02 F1 of always choosing the large model. Routing does not help if either condition is missing, as with clean digital invoices or nutrition labels that are already easy to read. A small labeled pilot can predict whether routing will work, and in the two cases where we ran it first, the prediction was correct. A simple bag-of-words router works about as well as engineered features, showing that the main limit is the genre, not the router design; we use interpretable features to help explain which genres can be routed. The router must be retrained for each dataset and does not transfer across datasets, even within the same genre. These results hold for two model pairs with cost differences of 5x and 3x.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sreerekha Rajendran"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.06607v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.06607v1",
+  "published_iso": "2026-08-06T21:34:51Z",
+  "from_query": [
+   "survivor-conditioned marginal group routing"
+  ]
+ }
+]

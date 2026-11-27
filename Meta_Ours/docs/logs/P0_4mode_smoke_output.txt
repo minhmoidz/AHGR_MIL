@@ -1,0 +1,49 @@
+========================================================================
+P0 End-to-End Verification — 4 Ablation Modes
+D_in=64, D_out=32, C=2, slides=4, groups=6, patches=20
+========================================================================
+
+  [✅ PASS] mode=baseline
+    main_loss  = 0.637519
+    patch_loss = 0.000000
+    group_loss = 0.000000
+    patch_H    = N/A (IER disabled)
+    group_H    = N/A (AHGR disabled)
+
+  [✅ PASS] mode=+ahgr_only
+    main_loss  = 0.637506
+    patch_loss = 0.000000
+    group_loss = 0.745814
+    patch_H    = N/A (IER disabled)
+    group_H    = 0.9925 ± 0.0074
+    group_w    = 1.4940
+
+  [✅ PASS] mode=+ier_only
+    main_loss  = 0.650698
+    patch_loss = 0.748926
+    group_loss = 0.000000
+    patch_H    = 0.9702 ± 0.0107
+    group_H    = N/A (AHGR disabled)
+
+  [✅ PASS] mode=+hier_mil
+    main_loss  = 0.650693
+    patch_loss = 0.748925
+    group_loss = 0.749573
+    patch_H    = 0.9702 ± 0.0107
+    group_H    = 0.9922 ± 0.0069
+    group_w    = 1.4938
+
+
+========================================================================
+RESULTS TABLE
+========================================================================
+Mode           Status   main_loss  patch_loss  group_loss        pH μ±σ        gH μ±σ
+------------------------------------------------------------------------
+baseline       PASS      0.637519    0.000000    0.000000      N/A           N/A     
++ahgr_only     PASS      0.637506    0.000000    0.745814      N/A        0.993±0.007
++ier_only      PASS      0.650698    0.748926    0.000000   0.970±0.011      N/A     
++hier_mil      PASS      0.650693    0.748925    0.749573   0.970±0.011   0.992±0.007
+========================================================================
+
+P0 Verification PASS ✅ — Allowed to proceed to P1.
+

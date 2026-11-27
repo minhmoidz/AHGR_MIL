@@ -31,14 +31,24 @@ from sklearn.metrics import accuracy_score, roc_auc_score, f1_score
 def compute_metrics(labels, probs, threshold=0.5, prefix=""):
     labels = np.asarray(labels, dtype=int)
     probs = np.asarray(probs, dtype=float)
+    if not np.isfinite(probs).all():
+        raise ValueError("Probabilities contain NaN or infinity")
+    if ((probs < 0.0) | (probs > 1.0)).any():
+        raise ValueError("Binary probabilities must lie in [0, 1]")
     preds = (probs >= threshold).astype(int)
 
     n_classes = len(np.unique(labels))
     auc = roc_auc_score(labels, probs) if n_classes >= 2 else float("nan")
+    eps = np.finfo(np.float64).eps
+    clipped = np.clip(probs, eps, 1.0 - eps)
     out = {
         "accuracy": round(float(accuracy_score(labels, preds)), 6),
         "auc": round(float(auc), 6),
         "f1": round(float(f1_score(labels, preds, zero_division=0)), 6),
+        "brier": round(float(np.mean((probs - labels) ** 2)), 6),
+        "nll": round(float(-np.mean(
+            labels * np.log(clipped) + (1 - labels) * np.log(1.0 - clipped)
+        )), 6),
     }
     return {f"{prefix}{k}": v for k, v in out.items()}
 

@@ -1,0 +1,160 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": ["slide patches (per-slide input)"],
+        "produces": ["H = {h_g in R^d} (G x 512), group reps; w(pi): per-group weight function (user GMMamba pipeline)"],
+        "note": "Encoder + group-Mamba FROZEN. H cached and reused by all later steps. AMBIGUITY (T1c): whether the CSS aggregation weights w are trainable or frozen is not stated — Step 6 backprops 'into aggregation+classifier params' which requires trainable w, but 'freeze the instance encoder and group-Mamba' could be read as freezing everything downstream of the instance encoder. Reading-dependent for the 'jointly optimized' claim."
+      },
+      {
+        "step": "S2",
+        "consumes": ["H, w, pi (soft survivor vector in [0,1]^G)"],
+        "produces": ["mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi) in R^d; w(pi) in R^G"],
+        "note": "DATAFLOW GAP: S2 consumes pi, but the initial pi_0 is produced by NO step — the refinement loop (S5) and the loss (S6) require a starting pi that is never defined. Patch: pi_0 = 1 (all groups active). Algebra note (executed): the w-renormalization cancels in the ratio, so mu(pi) = weighted mean with base weights gated by pi."
+      },
+      {
+        "step": "S3",
+        "consumes": ["w(pi), mu(pi), H"],
+        "produces": ["s(pi) in R^G, s_g = ||mu(pi) - mu(pi_{-g})||_2"],
+        "note": "'pi_{-g} zeroes g then re-normalizes over remaining survivors'. DUAL READING (T1c): under reading A (zero g, mu re-normalizes internally) vs reading B (re-scale pi_{-g} to unit sum), mu(pi_{-g}) is IDENTICAL because the scalar renormalization cancels in the weighted-mean ratio. Reading_robust. CLOSED-FORM IDENTITY (executed, max |direct-closed|=2.2e-16): s_g = pi_g w_g ||h_g - m(pi)||_2 / (S(pi) - pi_g w_g), where m=mu(pi), S=sum_j pi_j w_j. So the 'one pass, no G separate forwards' claim is TRUE, but the marginal collapses to a RESCALED PER-GROUP DISTANCE-TO-MEAN: the joint dependence enters only through the first moment m and the total weight S."
+      },
+      {
+        "step": "S4",
+        "consumes": ["s, k=3 (swept 1..8), tau (1.0->0.4)"],
+        "produces": ["pi' = TopK_tau(s) in [0,1]^G via Fast LapSum (fallback DFTopK/Gumbel-Softmax)"],
+        "note": "k, tau, r all named with defaults and selection rules (T1b PASS). Fast LapSum asserted 'linear-time exact-budget'. If the operator is exact-budget, sum(pi') == k exactly, which makes the S6 budget penalty IDENTICALLY ZERO (executed) — see S6."
+      },
+      {
+        "step": "S5",
+        "consumes": ["pi_t, k, tau"],
+        "produces": ["pi_T (after r=2 iterations)"],
+        "note": "Refinement pi_{t+1} = TopK_tau(s(pi_t)). Requires pi_0 (undefined — see S2). Executed behavior: pi_0=1 -> iter0 sel [1,0,3] -> iter1 sel [0,1,3] -> fixed point at iter2 (pi_2 == pi_1). MONOTONIC CONTRACTION (structural, executed): because s_g has factor pi_g, any group dropped at iteration t has s_g=0 at t+1 and can NEVER re-enter — the refinement is sequential greedy removal, not a joint re-evaluation that could restore a group."
+      },
+      {
+        "step": "S6",
+        "consumes": ["H, label y, pi_T"],
+        "produces": ["updated aggregation+classifier params; loss L = CE(C(A(pi_T)), y) + lambda_budget * max(0, sum_g pi_T,g - k)^2, lambda_budget=0.1"],
+        "note": "STRUCTURAL (executed): under the candidate's own exact-budget Fast LapSum claim, sum(pi_T) == k so the budget term == 0.0 with zero gradient for ALL inputs — lambda_budget is decorative. Patch: drop the term or state it is a safety net for non-exact-budget fallbacks. Gradient into w: executed finite differences give dL/dw = [-0.1118, 0.1034, -0.1122, 0.3616] (all nonzero) -> gradient path through top-k -> s -> mu -> loss EXISTS. But 'this changes the selected groups' is only conditional on (a) w trainable (S1 ambiguity) and (b) soft top-k with tau>0 (at the hard limit the top-k gradient vanishes)."
+      },
+      {
+        "step": "S7",
+        "consumes": ["H"],
+        "produces": ["slide-level 5-fold AUROC"],
+        "note": "'hard top-k over the same survivor-conditioned scores (deterministic pick of the k largest s_g)'. DUAL READING (T1c): the scores s_g depend on pi, but WHICH pi inference uses is not stated — (i) single-shot full-set marginals (pi=1), or (ii) the same r=2 refinement then hard pick. Reading (i) does NOT match training-time survivor-conditioned scores. Patch: state inference runs the same r=2 refinement with tau->0 (hard), matching training. Tie-breaking in the hard pick is also unspecified (T3 finding)."
+      },
+      {
+        "step": "S8",
+        "consumes": ["trained model, H"],
+        "produces": ["per-slide oracle LOO logit marginals; within-slide Spearman rho between s_g and oracle marginals"],
+        "note": "Oracle = leave-one-group-out LOGIT marginals (phi(A(S))-phi(A(S\\{g}))), SIGNED scalars. The mechanism's s_g is an UNSIGNED feature-space L2 distance. ESTIMAND MISMATCH (T1d): the declared ESTIMAND is the signed logit marginal; the estimator is an unsigned feature-space marginal — the L2 norm structurally discards sign and cannot target a signed quantity (executed: groups g1,g3 have negative signed marginal yet rank top-3 in the mechanism's score). See claim_step_map."
+      },
+      {
+        "step": "S9",
+        "consumes": ["frozen trained model, each score source"],
+        "produces": ["control AUROC table (randomize s_g, oracle-replace, per-unit content-stat, AHGR entropy, random-k)"],
+        "note": "Well-defined. Not part of the core mechanism."
+      },
+      {
+        "step": "S10",
+        "consumes": ["each ablation config"],
+        "produces": ["AUROC and rho curves over tau/k/r/renormalization"],
+        "note": "Well-defined. The 'removing the survivor re-normalization' ablation is exactly the T5 naive construction, which is good experimental hygiene."
+      }
+    ],
+    "dry_run": {
+      "instance": "G=4 groups, budget k=3, refinement r=2, binary label y=1, d=2 (candidate uses d=512, reduced for visible arithmetic). h_1=[1.0,0.0], h_2=[0.0,1.0], h_3=[1.1,0.1] (near-duplicate of h_1), h_4=[0.0,-0.8]. Base aggregation weights w=[0.4,0.3,0.2,0.1]. Classifier C: logit = w_c.mu + b_c with w_c=[1.0,0.5], b_c=0. lambda_budget=0.1. pi_0 = 1 (the required patch; the candidate leaves pi_0 undefined).",
+      "execution": {
+        "mode": "executed",
+        "script": "import math\nG,k,d,y = 4,3,2,1\nh = [[1.0,0.0],[0.0,1.0],[1.1,0.1],[0.0,-0.8]]\nwbase = [0.4,0.3,0.2,0.1]\nw_c = [1.0,0.5]; b_c=0.0; lam=0.1\ndef dot(a,b): return sum(x*y for x,y in zip(a,b))\ndef norm(v): return math.sqrt(sum(x*x for x in v))\ndef mu(pi):\n    num=[0.0,0.0]; den=0.0\n    for g in range(G):\n        wg=wbase[g]\n        num[0]+=pi[g]*wg*h[g][0]; num[1]+=pi[g]*wg*h[g][1]; den+=pi[g]*wg\n    if den==0: return None\n    return (num[0]/den, num[1]/den)\ndef s_direct(pi):\n    m=mu(pi); out=[]\n    for g in range(G):\n        pn=pi[:]; pn[g]=0.0; mn=mu(pn)\n        out.append(norm((m[0]-mn[0], m[1]-mn[1])))\n    return out\ndef s_identity(pi):\n    m=mu(pi); S=sum(pi[g]*wbase[g] for g in range(G)); out=[]\n    for g in range(G):\n        out.append((pi[g]*wbase[g])/(S-pi[g]*wbase[g])*norm((h[g][0]-m[0],h[g][1]-m[1])))\n    return out\ndef hard_topk(s,k): return sorted(range(G), key=lambda g:(-s[g],g))[:k]\ndef soft_topk(s,k,tau):\n    e=[math.exp(x/tau) for x in s]; z=sum(e)\n    return [k*e[g]/z for g in range(G)]\ndef logit(m): return dot(w_c,m)+b_c if m is not None else None\n# identity check\npi0=[1.0]*G; sd=s_direct(pi0); si=s_identity(pi0)\nprint('max |direct-closed|', max(abs(a-b) for a,b in zip(sd,si)))\n# refinement\npi_t=pi0[:]\nfor t in range(3):\n    s=s_direct(pi_t); sel=hard_topk(s,k)\n    print(f'iter{t}: pi={[round(x,2) for x in pi_t]} s={[round(x,4) for x in s]} sel={sel}')\n    pi_t=[1.0 if g in sel else 0.0 for g in range(G)]\n# naive + oracle\nnorms=[norm(h[g]) for g in range(G)]\nprint('naive ||h|| sel', hard_topk(norms,k))\nprint('mech final sel', hard_topk(s,k))\npi_neg=[1.0]*G; pi_neg[3]=0.0\noracle=[]\nfor g in range(G):\n    pn=[1.0]*G; pn[g]=0.0\n    oracle.append(logit(mu([1.0]*G))-logit(mu(pn)))\nprint('oracle sel', hard_topk(oracle,k))\n# gradient flow (soft mask) via finite differences on w\npi_s=soft_topk(sd,k,1.0)\nprint('soft mask sum', sum(pi_s), 'budget term', max(0.0,sum(pi_s)-k)**2)\ndef loss_w(wb):\n    save=wbase[:]\n    for i in range(G): wbase[i]=wb[i]\n    s=s_direct(pi0); ps=soft_topk(s,k,1.0); m=mu(ps)\n    ce=-math.log(1.0/(1.0+math.exp(-logit(m))))\n    for i in range(G): wbase[i]=save[i]\n    return ce+lam*max(0.0,sum(ps)-k)**2\nbase=wbase[:]; eps=1e-4\nprint('dL/dw', [round((loss_w([base[g]+eps if g==j else base[g] for g in range(G)])-loss_w(base))/eps,6) for j in range(G)])\n# signed vs unsigned\nm=mu([1.0]*G)\nfor g in range(G):\n    d=(h[g][0]-m[0],h[g][1]-m[1])\n    print(f'g{g}: ||h-m||={norm(d):.4f} signed_wc_dot={dot(w_c,d):.4f}')",
+        "output": "max |direct-closed| 2.220446049250313e-16\niter0: pi=[1.0, 1.0, 1.0, 1.0] s=[0.2996, 0.4203, 0.125, 0.1345] sel=[1, 0, 3]\niter1: pi=[1.0, 1.0, 0.0, 1.0] s=[0.5706, 0.5284, 0.0, 0.1694] sel=[0, 1, 3]\niter2: pi=[1.0, 1.0, 0.0, 1.0] s=[0.5706, 0.5284, 0.0, 0.1694] sel=[0, 1, 3]\nFIXED POINT reached (pi_2 == pi_1): True\nnaive per-unit content norm ||h_g||: [1.0, 1.0, 1.1045, 0.8] sel: [2, 0, 1]\nmechanism final survivor-conditioned s: [0.5706, 0.5284, 0.0, 0.1694] sel: [0, 1, 3]\noracle LOO logit marginal delta_g: [0.1733, -0.1029, 0.1025, -0.1267] sel: [0, 2, 1]\nsingle-shot full-set marginal sel: [1, 0, 3]\nSpearman(naive norms, mechanism s_final): 0.4\nSpearman(naive norms, oracle): 0.8\nSpearman(mechanism s_final, oracle): 0.6\nSpearman(single-shot s(pi0), mechanism s_final): 0.8\nsoft mask sum: 3.0  (== k by construction)  budget term: 0.0\nL(pi_soft) = 0.391731\nfinite-diff dL/dw_g: [-0.11183, 0.103417, -0.112243, 0.361602]\nperturb w_1 x2 -> selection still [1, 0, 3]\n(E1) G=1: ZeroDivisionError: float division by zero\ntie-case s_g: [0.1678, 0.1678, 0.2556, 0.1164] -> g0==g1 exactly, top-k tie-break needed\nsigned check: g3 ||h-m||=1.2108 (highest) signed marginal=-0.1267 (NEGATIVE); g1 ||h-m||=0.9808 signed=-0.1029 (NEGATIVE)"
+      },
+      "computed_quantities": [
+        {"quantity": "max |s_direct - s_closedform|", "value": "2.2e-16", "arithmetic": "identity s_g = pi_g w_g ||h_g - m||/(S - pi_g w_g) verified to machine precision"},
+        {"quantity": "refinement iteration selections", "value": "iter0 [1,0,3] -> iter1 [0,1,3] -> iter2 [0,1,3]", "arithmetic": "fixed point reached in 2 steps; selection changes between iter0 and iter1, then stable"},
+        {"quantity": "mechanism vs naive vs oracle selections", "value": "mech [0,1,3]; naive [2,0,1]; oracle [0,2,1]", "arithmetic": "naive picks g3 (max ||h||=1.1045); mech drops g3, picks g4; oracle drops g4, picks g3"},
+        {"quantity": "Spearman(naive norms, oracle)", "value": "0.8", "arithmetic": "instance_contingent; naive correlates BETTER than mechanism (0.6) on this synthetic instance"},
+        {"quantity": "dL/dw_g (finite differences)", "value": "[-0.1118, 0.1034, -0.1122, 0.3616]", "arithmetic": "all nonzero -> gradient path through soft top-k -> s -> mu -> loss into aggregation weights exists"},
+        {"quantity": "budget penalty value", "value": "0.0", "arithmetic": "sum(soft top-k) == k exactly, so max(0, sum-k)^2 == 0 identically under exact-budget top-k"},
+        {"quantity": "signed vs unsigned marginal", "value": "g1: ||h-m||=0.98, signed=-0.10; g3: ||h-m||=1.21, signed=-0.13", "arithmetic": "L2 norm discards sign; groups with NEGATIVE marginal influence rank top-3 in the mechanism score"},
+        {"quantity": "G=1 probe", "value": "ZeroDivisionError", "arithmetic": "mu(pi_{-g}) with pi_{-g}=0 has denominator 0"}
+      ],
+      "anomalies": [
+        {"anomaly": "Leave-soft-out marginal collapses to s_g = pi_g w_g ||h_g - m||/(S - pi_g w_g): a re-scaled PER-GROUP distance-to-mean. The joint dependence enters ONLY through the first moment m and total weight S, not through any higher-order interaction.", "kind": "structural", "why": "follows from the algebra of the renormalized weighted mean (executed to 2.2e-16); holds for any instance and under both defensible readings of 're-normalizes over remaining survivors'"},
+        {"anomaly": "s_g is an UNSIGNED L2 distance; the declared oracle marginal delta_g = phi(A(S))-phi(A(S\\{g})) is SIGNED. The estimator cannot distinguish a group that helps from a group that hurts the prediction, and can rank decision-hurting groups at the top (executed: g1, g3).", "kind": "structural", "why": "property of the L2 norm (always non-negative); not fixable by any instance choice"},
+        {"anomaly": "Budget penalty max(0, sum pi - k)^2 is IDENTICALLY ZERO under the candidate's own 'exact-budget' Fast LapSum claim.", "kind": "structural", "why": "exact-budget => sum(pi)==k for every input, so the term and its gradient vanish; lambda_budget=0.1 is decorative under the stated operator"},
+        {"anomaly": "Refinement is a monotonic contraction: pi_g=0 => s_g=0 (factor pi_g in s_g), so a dropped group can never re-enter. r=2 refinement is sequential greedy removal, not a joint re-evaluation.", "kind": "structural", "why": "s_g carries factor pi_g in the closed form, independent of instance"},
+        {"anomaly": "Naive per-unit content norm correlates with the oracle BETTER than the mechanism on this instance (Spearman 0.8 vs 0.6).", "kind": "instance_contingent", "why": "this synthetic instance does not exhibit the declared obstacle (per-unit stats are aligned with the oracle here); the real anti-alignment (rho~0.079) is a property of the user's data, not reproducible from the mechanism's algebra"},
+        {"anomaly": "Doubling w_1 left the hard selection unchanged ([1,0,3]).", "kind": "instance_contingent", "why": "moderate weight perturbation did not cross the score-ordering boundary on this instance; says nothing about real-data behavior"}
+      ]
+    },
+    "degenerate_probes": [
+      {"probe": "G=1 (single group, k must be 1)", "behavior": "mu(pi_{-g}) divides by zero (ZeroDivisionError executed): removing the only survivor leaves an empty set with sum pi w = 0", "finding": "leave-soft-out marginal undefined at G=1; below the declared operating range (tens-hundreds of groups); non-blocking, but the written mechanism must state G >= k+1 (or G >= 2) as a precondition"},
+      {"probe": "Exact ties: h_1==h_2 and w_1==w_2", "behavior": "s_1 == s_2 == 0.1678 exactly (executed); hard top-k has no tie-break rule", "finding": "top-k selection is nondeterministic at the boundary unless a tie-break is specified; patch with a deterministic rule (e.g. lowest group index)"},
+      {"probe": "Zero-weight group (w_g=0)", "behavior": "s_g = 0 regardless of the group's content (factor pi_g w_g)", "finding": "a weightless group can never be selected even if highly discriminative; this is a design consequence of the closed form, worth a note, not a defect under the operating assumptions"},
+      {"probe": "k == G (budget equals group count)", "behavior": "top-k selects every group; A(pi_T) = full-bag mean; selection and refinement are vacuous", "finding": "degenerate operating point; AUROC at k=G equals the full-bag baseline by construction — the k sweep must exclude/annotate k=G"},
+      {"probe": "pi = 0 (no survivors)", "behavior": "mu(pi) undefined (0/0)", "finding": "excluded in practice once pi_0=1 is fixed (the all-ones start); record as a precondition"},
+      {"probe": "Empty slide (no patches)", "behavior": "H empty, G=0; all downstream steps undefined", "finding": "not in scope (user pipeline requires at least one group); note only"}
+    ],
+    "claim_step_map": [
+      {"claim": "the re-normalization IS the 'delta_g = f(S\\{g})' property; s_g depends on which other groups survive, encoded by construction", "established_by": "S2 + S3 (closed-form identity)", "strength_grade": "conditional", "assumptions_missing": ["'jointness' is realized ONLY as first-moment conditioning (survivor mean m) plus total-weight S — the score is a re-scaled per-group distance-to-mean, not a general interaction"], "arbitration": "argument", "measured": null},
+      {"claim": "selection is a function of the joint surviving set by construction RATHER THAN OF per-unit content statistics", "established_by": "S3", "strength_grade": "overclaim", "assumptions_missing": [], "arbitration": "argument", "measured": null, "note": "the dominant term ||h_g - m|| IS a per-unit content statistic (centered); 'rather than' is too strong — the correct statement is 'rather than per-unit content statistics ALONE'"},
+      {"claim": "derive s from w(pi) and mu(pi) in one pass (no G separate forwards)", "established_by": "S3 (closed form)", "strength_grade": "established", "assumptions_missing": [], "arbitration": "argument", "measured": null},
+      {"claim": "gradient flows from task loss through the top-k, through s, into the aggregation weights w — jointly optimized", "established_by": "S6", "strength_grade": "conditional", "assumptions_missing": ["aggregation weights w are trainable (S1 ambiguity: freeze statement vs backprop-into-w)", "soft top-k with tau>0 — at the hard limit the top-k gradient vanishes", "that co-adaptation changes the SELECTED GROUPS in a task-relevant way is empirical, not structural"], "arbitration": "executed-mc", "measured": "dL/dw = [-0.1118, 0.1034, -0.1122, 0.3616] (nonzero; path exists, but selection insensitivity to w x2 on the instance is instance_contingent)"},
+      {"claim": "the leave-soft-out marginal is a faithful differentiable surrogate of the oracle leave-one-out marginal (P2)", "established_by": "UNESTABLISHED", "strength_grade": "empirical", "assumptions_missing": [], "arbitration": "argument", "measured": null, "note": "explicitly an untested falsification target; the executed signed-vs-unsigned divergence shows why it is a bet and not a construction"},
+      {"claim": "the estimator s_g targets the per-slide leave-one-out marginal delta_g = phi(A(S)) - phi(A(S\\{g})) (ESTIMAND)", "established_by": "NONE (T1d mismatch)", "strength_grade": "overclaim", "assumptions_missing": [], "arbitration": "argument", "measured": null, "note": "estimator is the UNSIGNED feature-space marginal ||mu - mu_{-g}||; estimand is the SIGNED logit marginal phi(A(S))-phi(A(S\\{g})). The L2 norm discards sign, so it cannot target the signed quantity; it is a surrogate, not the same estimand (P2 already hedges this; the ESTIMAND block wording must be aligned)"},
+      {"claim": "inference is a deterministic hard top-k over the same survivor-conditioned scores, costing no extra forward passes", "established_by": "S7", "strength_grade": "conditional", "assumptions_missing": ["inference must run the SAME r=2 refinement (pi_0=1, tau->0) so the scores are survivor-conditioned; if instead scores are the single-shot full-set marginals, inference does not match training"], "arbitration": "argument", "measured": null},
+      {"claim": "lambda_budget * max(0, sum pi_T - k)^2 enforces the k budget", "established_by": "S6", "strength_grade": "overclaim", "assumptions_missing": [], "arbitration": "argument", "measured": "0.0 on the dry run; identically zero under exact-budget top-k", "note": "term and gradient vanish whenever the top-k is exact-budget (the candidate's own Fast LapSum claim)"},
+      {"claim": "top-3 is LOO-optimal (0.9432 vs full 0.9183)", "established_by": "S8 (user oracle audit)", "strength_grade": "empirical", "assumptions_missing": [], "arbitration": "argument", "measured": null, "note": "a measurement on the current model, not a mechanism guarantee"}
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise (per-unit scoring premise from n0 is false)",
+      "naive_version": "Hard top-k (same budget k=3, same frozen encoder, same classifier C, same aggregation A) over the per-group isolated content norm ||h_g||_2 — no leave-soft-out computation, no survivor re-normalization, no refinement, no trainable score (a rule, not an optimization).",
+      "naive_fairness": "Respects the same budget (k=3), the same information (h_g available at selection time — the mechanism also consumes h_g), and the same deployment (deterministic, no extra passes). It is simpler: no refinement loop, no G renormalized means, no trainable score layer.",
+      "instance_behavior": {
+        "naive": "sel [2,0,1] (picks g3, max ||h||=1.1045)",
+        "mechanism": "sel [0,1,3] (refinement drops g3, picks g4)",
+        "divergence": "selected sets differ ({2,0,1} vs {0,1,3}); Spearman(naive,oracle)=0.8 vs Spearman(mech,oracle)=0.6; Spearman(single-shot s(pi0), mech-final)=0.8 — the refinement machinery changes the selection but the naive actually tracks the oracle better on this instance",
+        "kind": "instance_contingent"
+      },
+      "verdict": "n_a",
+      "reasoning": "The synthetic instance does NOT exhibit the candidate's declared obstacle (per-unit content stats are aligned with the oracle here, Spearman 0.8), so the naive does not 'fail for the reason named' and the confronts/equiv judgment cannot be made from executed data. What IS established: the mechanism is not equivalent to the naive (refinement demonstrably changes the selection), so no obstacle hole from this comparison — but whether the survivor-conditioned score confronts the real anti-alignment (rho~0.079) is exactly the empirical bet, not a constructed property."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_reasoning",
+      "value": "Estimand alignment note: s_g = ||mu(pi) - mu(pi_{-g})||_2 is an UNSIGNED feature-space marginal (a re-scaled distance-to-mean), used as a differentiable surrogate for the SIGNED oracle logit marginal delta_g = phi(A(S)) - phi(A(S\\{g})); the L2 norm discards sign, so the estimator targets the magnitude of the marginal, not the signed influence, and surrogate fidelity is the empirical bet P2, not a constructed guarantee.",
+      "outcome": "applied",
+      "delta_summary": "T1d estimand mismatch + T4 overclaim: aligns the ESTIMAND wording with the estimator the steps actually build."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism",
+      "value": "Central object: the survivor-conditioned marginal score s_g(pi) = ||mu(pi) - mu(pi_{-g})||_2, where mu(pi) = (sum_g pi_g w_g(pi) h_g) / (sum_g pi_g w_g(pi)) is the CSS cross-group mean re-normalized over the soft surviving set pi in [0,1]^G, h_g in R^d (d=512, group feature dim from the frozen GMMamba group-Mamba) is group g's representation, and w_g(pi) is the aggregation's per-group weight re-normalized over the current soft survivors. Closed-form identity (one pass, no G separate forwards): s_g(pi) = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g) with S = sum_g pi_g w_g — the marginal is a per-group distance-to-the-survivor-mean re-scaled by the group's soft weight share, so s_g depends on which other groups survive (through the survivor-conditioned mean and total weight) while remaining a per-unit content statistic in its leading term. The relax move computes pi_T = TopK_tau(s(pi_{T-1})) with a differentiable top-k operator (Fast LapSum, linear-time exact-budget; fallback DFTopK or Gumbel-Softmax), budget k=3 (swept 1..8), temperature tau annealed 1.0->0.4, refined r=2 iterations (starting pi_0 = 1, all groups active) so the score reflects the actual survivors; note the refinement is a monotonic contraction — a group dropped at one iteration has s_g = 0 and cannot re-enter. The classifier consumes A(pi_T) and the loss L = CE(C(A(pi_T)), y) + lambda_budget * max(0, sum_g pi_T,g - k)^2 with lambda_budget=0.1 (the budget term is identically zero under the exact-budget top-k; it is a safety net only for non-exact-budget fallbacks), and gradient flows from the task loss through the top-k, through s, and into the aggregation weights w — selection and classifier are jointly optimized with no separate predictor. At inference the same r=2 refinement runs with hard top-k (tau->0) over the survivor-conditioned scores (ties broken by group index), aggregate, classify; this costs no extra forward passes.",
+      "outcome": "applied",
+      "delta_summary": "T2 structural findings + T4 grades: encodes the closed-form identity, the monotonic-contraction behavior, the pi_0 start, the inference refinement, the tie-break, and the vacuous-budget caveat into the core description."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Freeze the instance encoder and group-Mamba; per slide, extract the group representations H = {h_g in R^512} and the trainable CSS per-group weight layer w(pi) (user's GMMamba aggregation pipeline; the group-Mamba is frozen but the per-group aggregation weights are updated by gradient descent). Input: slide patches; Output: H per slide (cached, reused across all steps). 2. Implement the differentiable survivor-conditioned CSS aggregation A(pi): compute mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi), re-normalizing weights over the soft survivors — this is the structural encoding of CSS re-normalize-over-survivors. Input: H, pi; Output: mu(pi) in R^d and w(pi) in R^G. 3. Compute the leave-soft-out marginal score vector s(pi) with s_g = ||mu(pi) - mu(pi_{-g})||_2 where pi_{-g} zeroes g then re-normalizes over remaining survivors; by the closed-form identity s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g), derive s in one pass from w(pi), mu(pi), and H (no G separate forwards). Input: w(pi), mu(pi), H; Output: s in R^G. 4. Differentiable top-k: pi' = TopK_tau(s) via Fast LapSum (fallback DFTopK/Gumbel-Softmax) with budget k=3 (swept over 1..8) and temperature tau annealed 1.0->0.4. Input: s, k, tau; Output: soft mask pi' in [0,1]^G. 5. Refine r=2 iterations starting from pi_0 = 1 (all groups active): repeat steps 2-4 with pi_{t+1} = TopK_tau(s(pi_t)) so the score reflects the actual survivors. Input: pi_t; Output: pi_T. 6. Slide representation a = A(pi_T); logit = C(a); loss L = CE(logit, y) + lambda_budget * max(0, sum_g pi_T,g - k)^2, lambda_budget=0.1 (inert under exact-budget top-k, safety net otherwise); backprop through top-k, through s, through w into aggregation+classifier params (w is trainable) — this changes the selected groups, which changes the aggregated slide representation and therefore the predicted logit (joint optimization with gradient through the selection). Input: H, label y; Output: updated params. 7. Inference: run the same r=2 refinement with hard top-k (tau->0) over the survivor-conditioned scores (deterministic pick of the k largest s_g, ties broken by lowest group index), aggregate, classify; report slide-level AUROC per fold. Input: H; Output: 5-fold AUROC for the joint router. 8. Compute the oracle: leave-one-group-out logit marginals on the trained classifier across all 5 folds (user's LOO audit) + oracle top-k AUROC (measured 0.9432) + within-slide Spearman rho between s_g and oracle marginals. Input: trained model, H; Output: per-slide oracle marginals and rho. 9. Run the controls: (i) randomize s_g within each slide -> AUROC (negative control); (ii) oracle-replace s_g with true LOO marginals -> AUROC (positive control); (iii) per-unit content-stat top-k baseline -> AUROC; (iv) AHGR entropy top-k (measured 0.8629) and random-k (measured 0.9266) as reference arms. Input: frozen trained model + each score source; Output: control AUROC table. 10. Ablations: tau-annealing off, k sweep 1..8 (exclude k=G), refinement r in {1,2,3}, and removing the survivor re-normalization (score from isolated stats) to isolate the structural encoding's contribution. Input: each ablation config; Output: AUROC and rho curves.",
+      "outcome": "applied",
+      "delta_summary": "T1a/T1c/T2/T3: adds pi_0, makes w trainability explicit, records the one-pass identity, the inference-time refinement, the tie-break, the k=G exclusion, and the budget-term caveat in the steps."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "gap_closure[0].how_closed",
+      "value": "closed by the chain on the anchor: relax_discrete_search_to_continuous (C22) relaxes the discrete survivor-subset search into a differentiable top-k selection operator jointly optimized with the classifier (gradient flows through the selection), and the structural_prior_encoding companion hard-wires the CSS re-normalize-over-survivors property into the leave-soft-out marginal score, so the selection is a function of the joint surviving set by construction rather than of per-unit content statistics alone (the score's leading term is a per-unit distance-to-mean, re-scaled and re-centered by the survivor-conditioned mean and total weight).",
+      "outcome": "applied",
+      "delta_summary": "T4 overclaim grading: corrects 'rather than of per-unit content statistics' to 'rather than of per-unit content statistics alone', matching the executed closed-form identity."
+    }
+  ]
+}

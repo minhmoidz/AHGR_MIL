@@ -1,0 +1,891 @@
+[
+ {
+  "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+  "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+  "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+  "tldr": "GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xiangyu Li",
+   "Ran Su"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "paper_id": "dblp:journals/corr/abs-2605-17456",
+  "doi": "10.48550/arXiv.2605.17456",
+  "arxiv_id": "2605.17456",
+  "dblp_key": "journals/corr/abs-2605-17456",
+  "paper_url": "https://www.semanticscholar.org/paper/3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "published_iso": "2026-05-17",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Differentiable Fast Top-K Selection for Large-Scale Recommendation",
+  "title_norm": "differentiable fast top k selection for large scale recommendation",
+  "abstract": "Cascade ranking is a widely adopted paradigm in large-scale information retrieval systems for Top-K item selection. However, the Top-K operator is non-differentiable, hindering end-to-end training. Existing methods include Learning-to-Rank approaches (e.g., LambdaLoss), which optimize ranking metrics like NDCG and suffer from objective misalignment, and differentiable sorting-based methods (e.g., ARF, LCRON), which relax permutation matrices for direct Top-K optimization but introduce gradient conflicts through matrix aggregation. A promising alternative is to directly construct a differentiable approximation of the Top-K selection operator, bypassing the use of soft permutation matrices. However, even state-of-the-art differentiable Top-K operator (e.g., LapSum) require $O(n \\log n)$ complexity due to their dependence on sorting for solving the threshold. Thus, we propose DFTopK, a novel differentiable Top-K operator achieving optimal $O(n)$ time complexity. By relaxing normalization constraints, DFTopK admits a closed-form solution and avoids sorting. DFTopK also avoids the gradient conflicts inherent in differentiable sorting-based methods. We evaluate DFTopK on both the public benchmark RecFLow and an industrial system. Experimental results show that DFTopK significantly improves training efficiency while achieving superior performance, which enables us to scale up training samples more efficiently. In the online A/B test, DFTopK yielded a +1.77% revenue lift with the same computational budget compared to the baseline. To the best of our knowledge, this work is the first to introduce differentiable Top-K operators into recommendation systems and the first to achieve theoretically optimal linear-time complexity for Top-K selection. We have open-sourced our implementation to facilitate future research in both academia and industry.",
+  "tldr": "To the best of the knowledge, this work is the first to introduce differentiable Top-K operators into recommendation systems and the first to achieve theoretically optimal linear-time complexity for Top-K selection.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yanjie Zhu",
+   "Zhen Zhang",
+   "Yunli Wang",
+   "Zhiqiang Wang",
+   "Yu Li",
+   "Rufan Zhou"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "9f01bc4c428ccc30a9127354494d62c296bc7f47",
+  "paper_id": "dblp:journals/corr/abs-2510-11472",
+  "doi": "10.48550/arXiv.2510.11472",
+  "arxiv_id": "2510.11472",
+  "dblp_key": "journals/corr/abs-2510-11472",
+  "paper_url": "https://www.semanticscholar.org/paper/9f01bc4c428ccc30a9127354494d62c296bc7f47",
+  "published_iso": "2025-10-13",
+  "from_query": [
+   "differentiable top-k operator WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Optimizing Field-of-View for Type-1 Retinopathy of Prematurity via Multiple Instance Learning",
+  "title_norm": "optimizing field of view for type 1 retinopathy of prematurity via multiple inst",
+  "abstract": "Purpose The purpose of this study was to cut down on screening time and costs, this study optimizes field-of-view (FOV) combinations for classifying type-1 retinopathy of prematurity (ROP) through multiple-instance learning (MIL) that models clinical decision making. Methods The dataset included 1420 photographs of 284 eyes (204 eyes from Chang Gung Memorial Hospital [CGMH] and 80 eyes from Osaka University), each eye containing five FOVs (temporal, nasal, central, superior, and inferior). We evaluated various FOV combinations and compared two MIL fusion strategies, feature-level and outcome-level, to identify the most effective approach. Feature-level learns a joint representation across views, whereas outcome-level aggregates the predicted probabilities from each view at the decision stage. Model performance was evaluated using five-fold cross-validation, with metrics including accuracy, precision, recall, F1-score, and area under the curve (AUC). Results The feature-level MIL significantly outperformed the outcome-level MIL in all combinations and metrics except the superior view (P < 0.05). Among FOV combinations, the temporal, nasal, and central set achieved the highest performance (accuracy = 0.892 ± 0.043, F1-score = 0.831 ± 0.097). Horizontal (temporal and nasal) and central views individually showed stronger diagnostic power, comparable to multi-view settings, whereas vertical (superior and inferior) views performed significantly worse. Conclusions The feature-level MIL model effectively simulates clinical decision making for type-1 ROP classification. Temporal, nasal, and central views, as well as their combination, achieved superior performance over vertical views or their combination. Notably, feature-level MIL outperformed outcome-level MIL, underscoring the critical role of information fusion strategy. Translational Relevance Clinically aligned MIL with optimized FOV selection enables more efficient artificial intelligence (AI)-assisted telemedicine screening for retinopathy of prematurity.",
+  "tldr": "The feature-level MIL model effectively simulates clinical decision making for type-1 ROP classification and enables more efficient artificial intelligence (AI)-assisted telemedicine screening for retinopathy of prematurity.",
+  "year": 2026,
+  "venue": "Translational Vision Science & Technology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Wen-Hsi Lan",
+   "Chia-Ling Tsai",
+   "Wei-Chi Wu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d4f70b270c70ce0288afe9f09380c6db0dc6e108",
+  "paper_id": "doi:10.1167/tvst.15.8.13",
+  "doi": "10.1167/tvst.15.8.13",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1167/tvst.15.8.13",
+  "published_iso": "2026-08-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "How Effective Can Dropout Be in Multiple Instance Learning ?",
+  "title_norm": "how effective can dropout be in multiple instance learning",
+  "abstract": "Multiple Instance Learning (MIL) is a popular weakly-supervised method for various applications, with a particular interest in histological whole slide image (WSI) classification. Due to the gigapixel resolution of WSI, applications of MIL in WSI typically necessitate a two-stage training scheme: first, extract features from the pre-trained backbone and then perform MIL aggregation. However, it is well-known that this suboptimal training scheme suffers from\"noisy\"feature embeddings from the backbone and inherent weak supervision, hindering MIL from learning rich and generalizable features. However, the most commonly used technique (i.e., dropout) for mitigating this issue has yet to be explored in MIL. In this paper, we empirically explore how effective the dropout can be in MIL. Interestingly, we observe that dropping the top-k most important instances within a bag leads to better performance and generalization even under noise attack. Based on this key observation, we propose a novel MIL-specific dropout method, termed MIL-Dropout, which systematically determines which instances to drop. Experiments on five MIL benchmark datasets and two WSI datasets demonstrate that MIL-Dropout boosts the performance of current MIL methods with a negligible computational cost. The code is available at https://github.com/ChongQingNoSubway/MILDropout.",
+  "tldr": "It is observed that dropping the top-k most important instances within a bag leads to better performance and generalization even under noise attack, and a novel MIL-specific dropout method is proposed, termed MIL-Dropout, which systematically determines which instances to drop.",
+  "year": 2025,
+  "venue": "International Conference on Machine Learning",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Wenhui Zhu",
+   "Peijie Qiu",
+   "Xiwen Chen",
+   "Zhangsihao Yang",
+   "A. Sotiras",
+   "Abolfazl Razi"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "e1c4c02e22b2bb21cfe100667c3969a05e5fa6fe",
+  "paper_id": "dblp:journals/corr/abs-2504-14783",
+  "doi": "10.48550/arXiv.2504.14783",
+  "arxiv_id": "2504.14783",
+  "dblp_key": "journals/corr/abs-2504-14783",
+  "paper_url": "https://www.semanticscholar.org/paper/e1c4c02e22b2bb21cfe100667c3969a05e5fa6fe",
+  "published_iso": "2025-04-21",
+  "from_query": [
+   "differentiable top-k operator WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Flow-Opt: Scalable Centralized Multi-Robot Trajectory Optimization With Flow Matching and Differentiable Optimization",
+  "title_norm": "flow opt scalable centralized multi robot trajectory optimization with flow matc",
+  "abstract": "Centralized trajectory optimization in the joint space of multiple robots allows access to a larger feasible space that can result in smoother trajectories, especially while planning in tight spaces. Unfortunately, it is often computationally intractable beyond a very small swarm size. In this paper, we propose Flow-Opt, a fast learning-based approach for providing high-quality approximations of centralized multi-robot trajectory optimization. Specifically, we reduce the problem to first learning a generative model to sample different candidate trajectories and then using a learned Safety-Filter(SF) to ensure fast inference-time constraint satisfaction. We propose a flow-matching model based on a diffusion transformer (DiT) augmented with state and map encoders, as the generative model. We develop a custom solver for our SF and equip it with a neural network that predicts context-specific initialization. The initialization network is trained in a self-supervised manner, taking advantage of the differentiability of the SF solver. We advance the state-of-the-art in the following respects. First, we show that we can generate trajectories for tens of robots in cluttered environments in a few tens of milliseconds. This is several times faster than existing centralized optimization approaches. Moreover, our approach generates smoother trajectories orders of magnitude faster than competing baselines based on diffusion models. Second, each component of our approach can be batched, allowing us to solve a few tens of problem instances in a fraction of a second. We believe this is the first such result; no existing approach provides such capabilities. Finally, our approach can generate a diverse set of trajectories between a given set of start and goal locations, which can capture different collision-avoidance behaviors. Note to Practitioners—In applications like warehouse automation, the quality of multi-robot trajectories is critical for maximizing throughput and efficiency. While centralized optimizers can produce high-quality, globally coordinated plans, they are often considered too slow for practical use, forcing a trade-off for faster, sub-optimal distributed methods. Our work eliminates this compromise. By leveraging a combination of supervised and self-supervised learning, our approach achieves the best of both worlds: it generates high quality (in terms of smoothness, arc length), fixed-final-time trajectories for tens of robots at near-real-time speeds. This makes it possible to coordinate entire teams of robots in milliseconds, ensuring that they meet precise timing constraints. The speed of our method also unlocks new operational paradigms, such as centralizing and coordinating multiple geographically separate robot teams in parallel within the same warehouse.",
+  "tldr": "Flow-Opt is proposed, a fast learning-based approach for providing high-quality approximations of centralized multi-robot trajectory optimization by leveraging a combination of supervised and self-supervised learning, and generates high quality trajectories for tens of robots at near-real-time speeds.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. Idoko",
+   "Prajyot Jadhav",
+   "A. Singh"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cb2a9a684de63f47dfd0b786350aa9028c9dea79",
+  "paper_id": "dblp:journals/tase/IdokoJS26",
+  "doi": "10.1109/TASE.2026.3696443",
+  "arxiv_id": "2510.09204",
+  "dblp_key": "journals/tase/IdokoJS26",
+  "paper_url": "https://arxiv.org/pdf/2510.09204",
+  "published_iso": "2025-10-10",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+  "title_norm": "learnable token sparsification for efficient gigapixel whole slide image reasoni",
+  "abstract": "The processing of gigapixel whole slide images within vision language models faces a major difficulty due to an excessive number of visual tokens. Existing solutions typically rely on spatial downsampling or heuristic pruning strategies that operate without training, and these methods often discard subtle but clinically meaningful patterns because pathological evidence is scattered irregularly across the tissue. To overcome this limitation, we reformulate token reduction in whole slide images as a trainable sparsification problem, allowing the model to learn an optimal selection strategy instead of following fixed heuristics. We propose a decoupled routing architecture. To enable gradient propagation through the nondifferentiable pruning operation during training, we introduce a component called SparseLearn. This component uses a variance-preserving noise gate that regulates the information flow of each patch via a differentiable Soft Top-K operator, together with a diagonal attention denoiser that recovers perturbed representations without leaking spatial information. At inference time, the SparseLearn module is entirely discarded, and the trained scorer applies a deterministic Hard Top-K operator to keep only the highest scoring 32 tokens, incurring no extra computation. By compressing the visual sequence down to a sparse set of just 32 tokens, which represents as little as 0.78% of the original length, our framework achieves 73.32% overall accuracy on SlideBench (TCGA), consistently surpassing sampling-based baselines and general-purpose vision language models. It also demonstrates strong zero shot generalization on SlideBench (BCNB) and WSI VQA*. By resolving the visual context bottleneck and preventing the dilution of sparse diagnostic evidence, this work provides a highly efficient paradigm for end to end gigapixel whole slide image reasoning.",
+  "tldr": "This work reformulate token reduction in whole slide images as a trainable sparsification problem, allowing the model to learn an optimal selection strategy instead of following fixed heuristics, and provides a highly efficient paradigm for end to end gigapixel whole slide image reasoning.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jingzhi Chen",
+   "Lan He",
+   "Zhuo Chen",
+   "S. Young",
+   "Lijian Xu"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "b5b72d246c868c112fc99081339e2d76a7760d74",
+  "paper_id": "dblp:journals/corr/abs-2606-08641",
+  "doi": "10.48550/arXiv.2606.08641",
+  "arxiv_id": "2606.08641",
+  "dblp_key": "journals/corr/abs-2606-08641",
+  "paper_url": "https://www.semanticscholar.org/paper/b5b72d246c868c112fc99081339e2d76a7760d74",
+  "published_iso": "2026-06-07",
+  "from_query": [
+   "differentiable top-k operator WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "A deep learning‐based channel estimation and joint adaptive hybrid beamforming approach for mm‐wave massive MIMO with group‐of‐subarrays",
+  "title_norm": "a deep learning based channel estimation and joint adaptive hybrid beamforming a",
+  "abstract": "Millimeter‐wave massive multiple‐input‐multiple‐output (MIMO) is a wireless communication that enables communication at extremely high data rates. It is widely used to expand communication bandwidth to improve spectral and energy efficiency. The mm‐wave system is usually based on the radio frequency (RF) chain. Beamforming is used to minimize the interface signal and maximize each user's received signal power. The hybrid beamforming method uses channel estimation and beam generation techniques that improve overall performance and save energy. There are various limitations and disadvantages arising from different techniques of the MIMO system. Hence, the proposed model is introduced to enhance the performance and maximize the spectral and energy efficiency. Initially, the optimal RF chain selection and channel optimization are done by the differential evolution firefly‐assisted optimized channel compression‐reconstruction (DEF_OCCR) network. In this research, the RF chain selection process is done using hybrid differential evolution firefly optimization. A robust autoencoder‐driven deep learning model is proposed for channel estimation after RF chain selection. Finally, the deep learning convolutional joint adaptive hybrid beamforming network (DConvHB) is used for beamforming to maximize spectral efficiency. The overall performance of this work is analyzed using several existing models to describe its superiority. The average system throughput is 12.85 bits, and the spectral efficiency of the proposed model is 5 bits for 10 dB and 32.18 bits for 13 dB. The proposed energy efficiency model is 1.73 bits and 4.96 bits for 10 dB.",
+  "tldr": "The deep learning convolutional joint adaptive hybrid beamforming network (DConvHB) is used for beamforming to maximize spectral efficiency and the overall performance of this work is analyzed using several existing models to describe its superiority.",
+  "year": 2024,
+  "venue": "International Journal of Communication Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "C. Srinivas",
+   "Somasekhar Borugadda"
+  ],
+  "citations": 9,
+  "source": "semanticscholar",
+  "source_id": "3693e25ad5cb856dba6ed3590c42e4afc7eba70e",
+  "paper_id": "dblp:journals/ijcomsys/SrinivasB25",
+  "doi": "10.1002/dac.5994",
+  "arxiv_id": "",
+  "dblp_key": "journals/ijcomsys/SrinivasB25",
+  "paper_url": "https://www.semanticscholar.org/paper/3693e25ad5cb856dba6ed3590c42e4afc7eba70e",
+  "published_iso": "2024-10-08",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "A hybrid framework for unsupervised domain adaptation: Integrating feature alignment, parameter adaptation, and instance selection",
+  "title_norm": "a hybrid framework for unsupervised domain adaptation integrating feature alignm",
+  "abstract": "Unsupervised Domain Adaptation (UDA), a key subfield of Transfer Learning (TL), addresses the performance degradation caused by domain shift that occurs when a model trained on a labeled source domain is applied to an unlabeled target domain. Despite considerable advances, most existing UDA methods suffer from two major limitations: (1) heavy reliance on extracting domain-invariant features without explicitly enhancing their discriminative power for classification or recognition tasks, and (2) confinement to a single adaptation strategy-such as feature-based, instance-based, or parameter-based-overlooking the potential advantages of combining multiple adaptation paradigms. To tackle these issues simultaneously, this paper proposes a novel Hybrid Adaptation of Feature, Parameter, and Instance (HA-FPI) framework for UDA. HA-FPI integrates feature alignment, parameter adaptation, and instance selection into a unified optimization objective, facilitating the extraction of cross-domain invariant yet discriminative features, optimizing shared parameters, and selecting high-confidence target samples. This integrated approach mitigates feature distribution discrepancy and significantly enhances cross-domain knowledge transfer efficiency. The proposed method comprises three stages: discriminative cross-domain invariant feature extraction, classifier parameter adaptation, and fused decision-making. In the first stage, the Cross-Domain Mean Approximation (CDMA) distance is minimized to identify a low-dimensional feature subspace that reduces both marginal and conditional distribution discrepancy between domains. Additionally, CDMA is combined with linear interpolation to construct a cross-domain linear sample generation mechanism, producing transitional samples that smooth the knowledge transfer process. To improve the discriminability of the shared feature representations, a discriminative penalty constraint is applied to both original and synthesized samples, effectively separating heterogeneous samples in the feature subspace. During the classifier parameter adaptation stage, a Least Squares Regression (LSR) is trained on source samples within the shared feature subspace. A unidirectional CDMA is incorporated into its objective function, yielding a source LSR with inherent transfer capability. Using CDMA as a confidence measure, high-confidence target samples are selected and combined with source samples to train a target LSR. In the final fused decision stage, predictions for the test samples are obtained through the joint decisions of both LSRs. Extensive experiments on benchmark domain adaptation datasets including Office+Caltech256, Office-31, USPS+MNIST, and ImageCLEF demonstrate the superior performance of the proposed HA-FPI framework compared to state-of-the-art UDA methods.",
+  "tldr": "A novel Hybrid Adaptation of Feature, Parameter, and Instance (HA-FPI) framework for UDA that integrates feature alignment, parameter adaptation, and instance selection into a unified optimization objective, facilitating the extraction of cross-domain invariant yet discriminative features, optimizing shared parameters, and selecting high-confidence target samples.",
+  "year": 2026,
+  "venue": "Journal of King Saud University: Computer and Information Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shaofei Zang",
+   "Huimin Li",
+   "Guosen Xie",
+   "Xinghai Li",
+   "Nannan Lu",
+   "Jiwei Gao"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a2e4db475e379f0093dfb62c4b46e6619049f870",
+  "paper_id": "dblp:journals/jksucis/ZangLXLLGM26",
+  "doi": "10.1007/s44443-026-00487-y",
+  "arxiv_id": "",
+  "dblp_key": "journals/jksucis/ZangLXLLGM26",
+  "paper_url": "https://doi.org/10.1007/s44443-026-00487-y",
+  "published_iso": "2026-02-24",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Multi-Group Multicasting Using Reconfigurable Intelligent Surfaces: A Deep Learning Approach",
+  "title_norm": "multi group multicasting using reconfigurable intelligent surfaces a deep learni",
+  "abstract": "Thanks to the ability to customize the propagation of wireless signals, reconfigurable intelligent surfaces (RISs) have great potential in enhancing the performance of future wireless communication systems. While the majority of papers in the literature considers single-RIS scenarios, the potential deployment of multiple RISs, that offer ubiquitous connectivity for diverse user demands, calls for further investigation. This paper considers a downlink multi-group multicast system underpinned by multiple RISs and aims to maximize the sum spectral efficiency subject to an overall transmit power constraint. This optimization problem is highly challenging due to the non-convex, non-smooth, and non-differentiable properties of the objective function, as well as the non-convex unit modulus constraint. To address this complex problem, we propose a model-driven deep learning (DL) approach. This involves first solving the joint active and passive beamforming design through an alternating projected gradient (APG) algorithm with an approximate objective function. The APG algorithm is then unfolded into an iterative procedure using multiple layers with trainable parameters. A network training method is proposed to ensure that the performance improves with the number of iterations. Remarkably, our model is also nicely generalizable to the imperfect channel state information (CSI) scenario, without any change to the network architecture, by simply combining the recursive approximation method and adding some long/short-term trainable parameters to accommodate the two-timescale transmission protocol. Our simulation results demonstrate the superiority of our proposed DL method over existing algorithms in terms of both complexity and performance. Specifically, the proposed model-driven DL method reduces the runtime by approximately 80% compared to the APG algorithm and 99.97% compared to the majorization-minimization algorithm, while it also achieves comparable performance. Furthermore, our proposed method for imperfect CSI scenarios reduces the performance loss by 5%-10% compared to the proposed method without considering the influence of imperfect CSI.",
+  "tldr": "A model-driven deep learning approach to maximize the sum spectral efficiency subject to an overall transmit power constraint in a downlink multi-group multicast system underpinned by multiple RISs and demonstrates the superiority of the proposed DL method over existing algorithms in terms of both complexity and performance.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Wireless Communications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Chunxia Ding",
+   "Weijie Jin",
+   "Xiao Li",
+   "M. Matthaiou",
+   "Xinping Yi",
+   "Shi Jin"
+  ],
+  "citations": 9,
+  "source": "semanticscholar",
+  "source_id": "46a79d1a55084b1d3a11845609f65891391fdc70",
+  "paper_id": "dblp:journals/twc/DingJLMYJ25",
+  "doi": "10.1109/TWC.2025.3546747",
+  "arxiv_id": "",
+  "dblp_key": "journals/twc/DingJLMYJ25",
+  "paper_url": "https://pure.qub.ac.uk/en/publications/ed1bf44b-54fc-472c-9510-bae0c8387d22",
+  "published_iso": "2025-06-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Fair Representation in Submodular Subset Selection: A Pareto Optimization Approach",
+  "title_norm": "fair representation in submodular subset selection a pareto optimization approac",
+  "abstract": "",
+  "tldr": "A Pareto optimization approach to SMFR is proposed, which finds a set of solutions to approximate all Pareto-optimal solutions with different trade-offs between the objectives.",
+  "year": 2024,
+  "venue": "Trans. Mach. Learn. Res.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Adriano Fazzone",
+   "Yanhao Wang",
+   "Francesco Bonchi"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "abbdafcdff1a980173f565138c0f9069280f2424",
+  "paper_id": "dblp:journals/tmlr/Fazzone0B24",
+  "doi": "",
+  "arxiv_id": "",
+  "dblp_key": "journals/tmlr/Fazzone0B24",
+  "paper_url": "https://www.semanticscholar.org/paper/abbdafcdff1a980173f565138c0f9069280f2424",
+  "published_iso": null,
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Optimal Sensor Scheduling and Selection for Continuous-Discrete Kalman Filtering with Auxiliary Dynamics",
+  "title_norm": "optimal sensor scheduling and selection for continuous discrete kalman filtering",
+  "abstract": "We study the Continuous-Discrete Kalman Filter (CD-KF) for State-Space Models (SSMs) where continuous-time dynamics are observed via multiple sensors with discrete, irregularly timed measurements. Our focus extends to scenarios in which the measurement process is coupled with the states of an auxiliary SSM. For instance, higher measurement rates may increase energy consumption or heat generation, while a sensor's accuracy can depend on its own spatial trajectory or that of the measured target. Each sensor thus carries distinct costs and constraints associated with its measurement rate and additional constraints and costs on the auxiliary state. We model measurement occurrences as independent Poisson processes with sensor-specific rates and derive an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state. The bound is continuously differentiable with respect to the measurement rates, which enables efficient gradient-based optimization. Exploiting this bound, we propose a finite-horizon optimal control framework to optimize measurement rates and auxiliary-state dynamics jointly. We further introduce a deterministic method for scheduling measurement times from the optimized rates. Empirical results in state-space filtering and dynamic temporal Gaussian process regression demonstrate that our approach achieves improved trade-offs between resource usage and estimation accuracy.",
+  "tldr": "This work models measurement occurrences as independent Poisson processes with sensor-specific rates and derives an upper bound on the mean posterior covariance matrix of the CD-KF along the mean auxiliary state, which enables efficient gradient-based optimization.",
+  "year": 2025,
+  "venue": "International Conference on Machine Learning",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Mohamad Al Ahdab",
+   "John Leth",
+   "Zheng-Hua Tan"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "paper_id": "dblp:conf/icml/AhdabLT25",
+  "doi": "10.5555/3780338.3780366",
+  "arxiv_id": "2507.11240",
+  "dblp_key": "conf/icml/AhdabLT25",
+  "paper_url": "https://www.semanticscholar.org/paper/054c07f0c20929497c4b7e8edc0169cc563cc268",
+  "published_iso": "2025-07-15",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "TSPO: Temporal Sampling Policy Optimization for Long-form Video Language Understanding",
+  "title_norm": "tspo temporal sampling policy optimization for long form video language understa",
+  "abstract": "Multimodal Large Language Models (MLLMs) have demonstrated significant progress in vision-language tasks, yet they still face challenges when processing long-duration video inputs. The limitation arises from MLLMs' context limit and training costs, necessitating sparse frame sampling before feeding videos into MLLMs. However, building a trainable sampling method remains challenging due to the unsupervised and non-differentiable nature of sparse frame sampling in Video-MLLMs. To address these problems, we propose Temporal Sampling Policy Optimization (**TSPO**), advancing MLLMs' long-form video-language understanding via reinforcement learning. Specifically, we first propose a trainable event-aware temporal agent, which captures event-query correlation for performing probabilistic keyframe selection. Then, we propose the TSPO reinforcement learning paradigm, which models keyframe selection and language generation as a joint decision-making process, enabling end-to-end group relative optimization for the temporal sampling policy. Furthermore, we propose a dual-style long video training data construction pipeline, balancing comprehensive temporal understanding and key segment localization. Finally, we incorporate rule-based answering accuracy and temporal locating reward mechanisms to optimize the temporal sampling policy. Comprehensive experiments show that our TSPO achieves state-of-the-art performance across multiple long video understanding benchmarks, and shows transferable ability across different cutting-edge Video-MLLMs.",
+  "tldr": "This work proposes Temporal Sampling Policy Optimization (**TSPO), advancing MLLMs' long-form video-language understanding via reinforcement learning by proposing a trainable event-aware temporal agent and the TSPO reinforcement learning paradigm, which models keyframe selection and language generation as a joint decision-making process.",
+  "year": 2025,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Canhui Tang",
+   "Zifan Han",
+   "Hongbo Sun",
+   "Sanpin Zhou",
+   "Xuchong Zhang",
+   "Xin Wei"
+  ],
+  "citations": 29,
+  "source": "semanticscholar",
+  "source_id": "6c1096e0a179076dc1317bfb4506a277b30c5ef0",
+  "paper_id": "dblp:journals/corr/abs-2508-04369",
+  "doi": "10.48550/arXiv.2508.04369",
+  "arxiv_id": "2508.04369",
+  "dblp_key": "journals/corr/abs-2508-04369",
+  "paper_url": "https://www.semanticscholar.org/paper/6c1096e0a179076dc1317bfb4506a277b30c5ef0",
+  "published_iso": "2025-08-06",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "QMIX-based Multi-agent Reinforcement Learning System for Collaborative Optimization of Course Content and Teaching Strategy in Ideological Courses",
+  "title_norm": "qmix based multi agent reinforcement learning system for collaborative optimizat",
+  "abstract": "Addressing the challenges of fluctuating participation, insufficient long-term retention, and widening group disparities in large-scale ideological and political education classes in universities, this paper constructs a collaborative optimization framework, unifying the processes of \"course content selection—teaching pace scheduling—legal case recommendation\" as a multi-agent collaborative decision-making problem. Methodologically, a QMIX-based centralized training-decentralized execution paradigm is adopted, with tiered rewards designed to simultaneously characterize short-term interaction and long-term knowledge acquisition. Furthermore, a region/class context is introduced into the hybrid network hypernetwork to achieve region-adaptive value decomposition and fairness constraints. Based on offline logs and controlled evaluations from multiple schools and semesters, the results show that compared to a strong baseline, the proposed method achieves improvements of approximately 15.1%, 9.6%, 11.3%, and 19.7% in core metrics such as Engage@K, ACC, LR@2w, and LAW-Q, respectively. The group disparity index (FairGap) is significantly reduced. The learning curve and ablation experiments jointly verify the crucial role of \"regional adaptation + tiered rewards.\" The main contributions of this research are: proposing an auditable collaborative optimization paradigm for real-world classroom environments; deeply coupling value decomposition with long-term goals and group equity; and providing an engineering path combining offline secure learning with policy gateways, thus offering a methodological and evidentiary foundation for the large-scale intelligent governance of public courses.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 International Conference on Data Management and Computer Science (ICDMCS)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Lanlan Ruan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e5f9a934b56274bd1360830b1013674818aa65e5",
+  "paper_id": "doi:10.1109/ICDMCS69443.2025.00013",
+  "doi": "10.1109/ICDMCS69443.2025.00013",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e5f9a934b56274bd1360830b1013674818aa65e5",
+  "published_iso": "2025-12-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "A Coupled Multi-Stage Hybrid Framework for BER Prediction and Beam Angle Optimization in Massive MIMO Systems: Combining Classical Regression with Coupled Deep Learning Approaches",
+  "title_norm": "a coupled multi stage hybrid framework for ber prediction and beam angle optimiz",
+  "abstract": "A coupled multi-stage learning framework is presented for joint bit error rate (BER) prediction and beam angle optimization in massive multiple-input multiple-output (MIMO) systems under a controlled simulation protocol. Unlike purely sequential benchmarking pipelines, the proposed method jointly coordinates BER prediction and beam-angle selection through a shared latent representation, an uncertainty-guided refinement mechanism, a cross-stage consistency loss and alternating optimization. Ten diverse approaches are systematically evaluated across two task-specific stages: Stage 1 examines six classical and adapted methods for BER prediction, including polynomial regression and deep unfolding networks; Stage 2 investigates four machine-learning and generative adversarial network (GAN)-based approaches for angle optimization, including conditional GANs and the proposed Direct-Angle neural network. Stage 3 couples the best-performing methods into a unified hybrid architecture through a shared encoder, explicit consistency regularization and alternating cross-stage updates, thereby producing an integrated beamforming decision strategy rather than an independent cascade. It is shown through the evaluation that the coupled hybrid framework achieves 96.0% overall angle-selection accuracy, a mean BER of 8.0×10−5 and 100% BER tolerance compliance within ±3 dB. In this framework, a differentiable BER surrogate initialized from a second-degree polynomial-regression teacher is coupled with the proposed Direct-Angle-NN for angle optimization. Relative to the strongest reimplemented literature baseline under the same controlled simulation assumptions, a 33.3% reduction in mean BER is achieved. Ablation experiments show that the coupling mechanism provides a modest but consistent improvement over the decoupled sequential baseline, increasing angle-selection accuracy from 93.5% to 96.0% and reducing mean BER from 1.05×10−4 to 8.0×10−5; the shared encoder accounts for the largest part of this gain while the consistency loss adds 0.6 percentage points. These results indicate that the shared encoder, consistency regularization and uncertainty-guided refinement improve the final beamforming decision, although the gain should be interpreted as incremental rather than as a large architectural breakthrough. A spectral efficiency of 38.0 bps/Hz and an energy efficiency of 0.466 Gbps/W are achieved with a power consumption of only 32.6 W. The theoretical discussion is presented as an analytical characterization of BER sensitivity, complemented by a computational-complexity assessment and empirical convergence diagnostics for the alternating optimization, rather than as a formal optimality proof. The effectiveness of the framework across multiple performance metrics is supported by Monte Carlo simulations, while the limitations of the current setup, including perfect CSI, uncoded QPSK, ideal hardware assumptions and a fixed beam codebook, are explicitly discussed. The complete simulation framework, including code and trained models, can be made available by the corresponding author upon reasonable request to facilitate reproducible research in massive MIMO optimization.",
+  "tldr": "A coupled multi-stage learning framework for joint bit error rate (BER) prediction and beam angle optimization in massive multiple-input multiple-output (MIMO) systems under a controlled simulation protocol shows that the shared encoder, consistency regularization and uncertainty-guided refinement improve the final beamforming decision, although the gain should be interpreted as incremental rather than as a large architectural breakthrough.",
+  "year": 2026,
+  "venue": "Network",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Iacovos I. Ioannou",
+   "M. Georgiades",
+   "P. Nagaradjane",
+   "A. Khalifeh",
+   "C. Christophorou",
+   "Marios Raspopoulos"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b2657d3b00a22bff4683fd0562af19a55cbfd9e1",
+  "paper_id": "dblp:journals/mdpinetwork/IoannouGNKCRV26",
+  "doi": "10.3390/network6020035",
+  "arxiv_id": "",
+  "dblp_key": "journals/mdpinetwork/IoannouGNKCRV26",
+  "paper_url": "https://doi.org/10.3390/network6020035",
+  "published_iso": "2026-05-27",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "SMTgazer: Learning to Schedule SMT Algorithms via Bayesian Optimization",
+  "title_norm": "smtgazer learning to schedule smt algorithms via bayesian optimization",
+  "abstract": "Satisfiability Modulo Theories (SMT) plays a critical role in various software engineering applications, including program verification, symbolic execution, and automated test generation. Over the years, a wide range of SMT solvers has been developed, typically designed for general purposes or tailored to specific background theories, such as bit-vectors or nonlinear arithmetic. Due to the diversity and complexity of SMT instances, no single solver consistently outperforms others across all problem domains. This motivates the need for algorithm selection strategies that can adaptively choose solvers based on the characteristics of the instances.To overcome the limitations of single-solver selection, solving SMT as a scheduling problem, enabling a more fault-tolerant and effective use of multiple solvers in sequence. We model algorithm scheduling as a hyperparameter optimization problem, enabling efficient black-box search over solver sequences while treating the dataset as a whole, thus achieving globally optimized and robust scheduling strategies. The resulting scheduler called SMTgazer. To further enhance scheduling efficiency and solver performance, we propose two optimizations: leveraging unsupervised X-means clustering to create semantically coherent instance groups for localized model training, and augmenting the Bayesian optimization surrogate with boosting and bagging ensembles to improve generalization and mitigate overfitting, thereby yielding more reliable performance predictions for the sequential portfolio scheduler.Extensive experiments are conducted to evaluate the performance of SMTgazer, utilizing six SMT benchmarks derived from real-world applications. It shows that our approach consistently outperforms current state-of-the-art methods. Particularly, SMTgazer achieves a 44.65% reduction in PAR-2 score and 69.11% decrease in the number of unsolved instances, compared to the strongest competitor, Sibyl, demonstrating the effectiveness of formulating SMT algorithm scheduling as a hyperparameter optimization problem. We further analyze the generated scheduling sequences to uncover the design principles that explain the success of our method. Finally, we also empirically show that our approach is both robust and generalizable, and the proposed strategies are effective.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Conference on Automated Software Engineering",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Chuan Luo",
+   "Shaoke Cui",
+   "Jianping Song",
+   "Xindi Zhang",
+   "Wei Wu",
+   "Chanjuan Liu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "11ec4e5375d91fa09c92fa6cd7ffe1b3f814dff8",
+  "paper_id": "dblp:conf/kbse/LuoCSZWLCH25",
+  "doi": "10.1109/ASE63991.2025.00109",
+  "arxiv_id": "",
+  "dblp_key": "conf/kbse/LuoCSZWLCH25",
+  "paper_url": "https://www.semanticscholar.org/paper/11ec4e5375d91fa09c92fa6cd7ffe1b3f814dff8",
+  "published_iso": "2025-11-16",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Bi-Level Decision-Focused Causal Learning for Large-Scale Marketing Optimization: Bridging Observational and Experimental Data",
+  "title_norm": "bi level decision focused causal learning for large scale marketing optimization",
+  "abstract": "Online Internet platforms require sophisticated marketing strategies to optimize user retention and platform revenue -- a classical resource allocation problem. Traditional solutions adopt a two-stage pipeline: machine learning (ML) for predicting individual treatment effects to marketing actions, followed by operations research (OR) optimization for decision-making. This paradigm presents two fundamental technical challenges. First, the prediction-decision misalignment: Conventional ML methods focus solely on prediction accuracy without considering downstream optimization objectives, leading to improved predictive metrics that fail to translate to better decisions. Second, the bias-variance dilemma: Observational data suffers from multiple biases (e.g., selection bias, position bias), while experimental data (e.g., randomized controlled trials), though unbiased, is typically scarce and costly -- resulting in high-variance estimates. We propose Bi-level Decision-Focused Causal Learning (Bi-DFCL) that systematically addresses these challenges. First, we develop an unbiased estimator of OR decision quality using experimental data, which guides ML model training through surrogate loss functions that bridge discrete optimization gradients. Second, we establish a bi-level optimization framework that jointly leverages observational and experimental data, solved via implicit differentiation. This novel formulation enables our unbiased OR estimator to correct learning directions from biased observational data, achieving optimal bias-variance tradeoff. Extensive evaluations on public benchmarks, industrial marketing datasets, and large-scale online A/B tests demonstrate the effectiveness of Bi-DFCL, showing statistically significant improvements over state-of-the-art. Currently, Bi-DFCL has been deployed at Meituan, one of the largest online food delivery platforms in the world.",
+  "tldr": "This work develops an unbiased estimator of OR decision quality using experimental data, which guides ML model training through surrogate loss functions that bridge discrete optimization gradients, and establishes a bi-level optimization framework that jointly leverages observational and experimental data, solved via implicit differentiation.",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shuli Zhang",
+   "Hao Zhou",
+   "Jiaqi Zheng",
+   "Guibin Jiang",
+   "Bing Cheng",
+   "Wei Lin"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "a647e559a76e3805b216c53cf4d4a7198c7b25a7",
+  "paper_id": "dblp:journals/corr/abs-2510-19517",
+  "doi": "10.48550/arXiv.2510.19517",
+  "arxiv_id": "2510.19517",
+  "dblp_key": "journals/corr/abs-2510-19517",
+  "paper_url": "https://www.semanticscholar.org/paper/a647e559a76e3805b216c53cf4d4a7198c7b25a7",
+  "published_iso": "2025-10-22",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "An LLM-Based Framework for Beamforming Optimization",
+  "title_norm": "an llm based framework for beamforming optimization",
+  "abstract": "Beamforming optimization is fundamental to maximizing performance in wireless communication systems. However, traditional optimization algorithms are computationally intensive, and conventional deep learning models often struggle with high-dimensional solution spaces. This article introduces a novel large language model (LLM)-based framework for beamforming optimization in multiuser multiple-input single-output (MU-MISO) systems. The proposed approach integrates multi-head attention, low-rank adaptation (LoRA), and structural priors of optimal beamforming to enable efficient and scalable learning. We present three representative use cases. First, the framework is applied to conventional MU-MISO beam-forming optimization to maximize the downlink sum rate under transmit power constraints. Second, to address CSI aging, we extend the model to jointly perform channel prediction and beam-forming. Finally, we incorporate a fluid antenna system (FAS) and develop a joint port selection and beamforming strategy using a differentiable relaxation technique. In all scenarios, the proposed LLM-based approach consistently outperforms conventional neural network baselines in sum rate performance while reducing computational overhead. These results demonstrate the potential of LLMs as a powerful tool for physical-laver optimization in future wireless networks.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Communications Magazine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Wei Guo",
+   "Kai Liang",
+   "Gan Zheng",
+   "Xiaoli Chu",
+   "kai-kit Wong",
+   "Chan-Byoung Chae"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "186a5644fd2199c13d2f934a799aac06f39bd9c3",
+  "paper_id": "dblp:journals/cm/GuoLZCWCG26",
+  "doi": "10.1109/MCOM.001.2500487",
+  "arxiv_id": "",
+  "dblp_key": "journals/cm/GuoLZCWCG26",
+  "paper_url": "https://www.semanticscholar.org/paper/186a5644fd2199c13d2f934a799aac06f39bd9c3",
+  "published_iso": "2026-04-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "NOMA-Assisted Secure Offloading for Vehicular Edge Computing Networks With Asynchronous Deep Reinforcement Learning",
+  "title_norm": "noma assisted secure offloading for vehicular edge computing networks with async",
+  "abstract": "Mobile edge computing (MEC) offers promising solutions for various delay-sensitive vehicular applications by providing high-speed computing services for a large number of user vehicles simultaneously. In this paper, we investigate non-orthogonal multiple access (NOMA) assisted secure offloading for vehicular edge computing (VEC) networks in the presence of multiple malicious eavesdropper vehicles. To secure the wireless offloading from the user vehicles to the MEC server at the base station, the physical layer security (PLS) technology is leveraged, where a group of jammer vehicles is scheduled to form a NOMA cluster with each user vehicle for providing jamming signals to the eavesdropper vehicles while not interfering with the legitimate offloading of the user vehicle. We formulate a joint optimization of the transmit power, the computation resource allocation and the selection of jammer vehicles in each NOMA cluster, with the objective of minimizing the system energy consumption while subjecting to the computation delay constraint. Due to the dynamic characteristics of the wireless fading channel and the high mobility of the vehicles, the joint optimization is formulated as a Markov decision process (MDP). Therefore, we propose an asynchronous advantage actor-critic (A3C) learning algorithm-based energy-efficiency secure offloading (EESO) scheme to solve the MDP problem. Simulation results demonstrate that the agent adopting the A3C-based EESO scheme can rapidly adapt to the highly dynamic VEC networks and improve the system energy efficiency on the premise of ensuring offloading information security and low computation delay.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE transactions on intelligent transportation systems (Print)",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ying Ju",
+   "Zhiwei Cao",
+   "Yuchao Chen",
+   "Lei Liu",
+   "Qingqi Pei",
+   "Shahid Mumtaz"
+  ],
+  "citations": 119,
+  "source": "semanticscholar",
+  "source_id": "d40448ac9bca61378eb6e6fa0cb084a8feca2370",
+  "paper_id": "dblp:journals/tits/JuCCLPMDG24",
+  "doi": "10.1109/TITS.2023.3320861",
+  "arxiv_id": "",
+  "dblp_key": "journals/tits/JuCCLPMDG24",
+  "paper_url": "https://irep.ntu.ac.uk/id/eprint/49993/1/1821197_Mumtaz.pdf",
+  "published_iso": "2024-03-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Latent-GRPO: Group Relative Policy Optimization for Latent Reasoning",
+  "title_norm": "latent grpo group relative policy optimization for latent reasoning",
+  "abstract": "Latent reasoning offers a more efficient alternative to explicit reasoning by compressing intermediate reasoning into continuous representations and substantially shortening reasoning chains. However, existing latent reasoning methods mainly focus on supervised learning, and reinforcement learning in latent space remains highly unstable. We study this problem through the lens of Group Relative Policy Optimization (GRPO), and show that directly adapting GRPO to latent reasoning is fundamentally non-trivial: latent reasoning changes both the probability density and the sampling mechanism, causing three coupled bottlenecks: absence of intrinsic latent manifolds, where unconstrained exploration pushes rollouts off the valid latent manifold; exploration-optimization misalignment, where trajectory-level rewards can induce incorrect token-level updates; and latent mixture non-closure, where jointly reinforcing multiple correct latent paths can produce an invalid averaged state. To address them, we propose \\textbf{Latent-GRPO}, which combines invalid-sample advantage masking, one-sided noise sampling, and optimal correct-path first-token selection. Across four low-difficulty benchmarks (e.g., GSM8K-Aug) and four high-difficulty benchmarks (e.g., AIME), Latent-GRPO improves over its latent initialization by 7.86 Pass@1 points on low-difficulty tasks and surpasses explicit GRPO by 4.27 points on high-difficulty tasks while using 3--4$\\times$ shorter reasoning chains. It also achieves stronger pass@$k$ performance under Gumbel sampling. These results establish Latent-GRPO as an effective approach for stable and efficient latent reasoning.",
+  "tldr": "Latent-GRPO is proposed, which combines invalid-sample advantage masking, one-sided noise sampling, and optimal correct-path first-token selection and achieves stronger pass@k$ performance under Gumbel sampling, and is established as an effective approach for stable and efficient latent reasoning.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jingcheng Deng",
+   "Zihao Wei",
+   "Liang Pang",
+   "Junhong Wu",
+   "Shicheng Xu",
+   "Zenghao Duan"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "0f95a8bbd9b8029dfd3d56aa136e68fd11e03403",
+  "paper_id": "dblp:journals/corr/abs-2604-27998",
+  "doi": "10.48550/arXiv.2604.27998",
+  "arxiv_id": "2604.27998",
+  "dblp_key": "journals/corr/abs-2604-27998",
+  "paper_url": "https://www.semanticscholar.org/paper/0f95a8bbd9b8029dfd3d56aa136e68fd11e03403",
+  "published_iso": "2026-04-30",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "GoodTP: An Effective Data Selection Framework for Enhancing Trajectory Similarity Learning via Monte Carlo Tree Search",
+  "title_norm": "goodtp an effective data selection framework for enhancing trajectory similarity",
+  "abstract": "Trajectory similarity computation is fundamental to spatial data management. Recent representation learning methods have advanced similarity computation through neural embeddings, yet they rely on naive random sampling of training data, overlooking strategic data selection that determines learning effectiveness. Existing data selection paradigms are not suitable due to their requirement for labeled trajectory pairs with prohibitive cost. We present GoodTP, a novel framework that addresses challenges in data selection for trajectory similarity learning. First, the framework reformulates the expensive pair selection into iterative trajectory selection that dynamically constructs and evaluates pairs, eliminating exhaustive pairwise similarity pre-computation. Second, we design a hierarchical clustering tree that organizes trajectories across multiple granularities. We model selection as tree sampling optimization via Monte Carlo Tree Search (MCTS), efficiently navigating the exponential policy space. Third, we bridge the local-to-global optimization gap through two complementary mechanisms: (1) An effective learned policy based on Upper Confidence Bound (UCB) balances exploration-exploitation with provable convergence guarantees. (2) Cache-enhanced bilevel optimization learns instance-specific weights that align new pairs with accumulated global pairs while jointly optimizing model parameters. Extensive experiments across representative trajectory similarity models on real-world datasets demonstrate that GoodTP achieves substantial performance improvements.",
+  "tldr": "This work presents GoodTP, a novel framework that addresses challenges in data selection for trajectory similarity learning by reforming the expensive pair selection into iterative trajectory selection that dynamically constructs and evaluates pairs, eliminating exhaustive pairwise similarity pre-computation.",
+  "year": 2026,
+  "venue": "Proceedings of the ACM on Management of Data",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Haitao Yuan",
+   "Gao Cong"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "19eb1e119c5fa0102b02bfc1b2b803a3616c18e4",
+  "paper_id": "doi:10.1145/3802067",
+  "doi": "10.1145/3802067",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1145/3802067",
+  "published_iso": "2026-05-18",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "High-risk pregnancy prediction using Taguchi-optimized machine learning methods and TOPSIS-based model selection",
+  "title_norm": "high risk pregnancy prediction using taguchi optimized machine learning methods ",
+  "abstract": "High-risk pregnancies pose a major challenge in maternal and neonatal healthcare, defined as conditions where medical, social, or obstetric factors threaten the health of the mother or fetus. Traditional clinical tools often overlook individual complexities and delay identification, especially in resource-limited settings where mortality rates remain high. This study addresses these gaps by developing machine learning (ML) models for high-risk pregnancy prediction using data from 62 pregnant women at an Iranian hospital (2014–2016). Features were categorized into demographics, pregnancy-related, and complete case (all features). Preprocessing, feature selection, and hyperparameters were optimized using the Taguchi method. Five supervised models, K-Nearest Neighbors (KNN), Random Forest (RF), Decision Tree (DT), Support Vector Machine (SVM), and Multilayer Perceptron (MLP), were trained and evaluated using multiple performance and statistical criteria. The study contributes an integrated framework combining feature-group comparison, Taguchi-based optimization, and TOPSIS-based multi-criteria model ranking to support balanced model selection. Using real-world hospital-based data from Iran, it jointly predicts major high-risk pregnancy conditions, including IUFD, IUGR, and preterm birth. Results showed pregnancy-related features as stronger predictors, with KNN achieving 88% accuracy and high recall in this category. TOPSIS ranked SVM highest for demographics, KNN for pregnancy-related, and MLP for the complete case. This framework may support clinicians and maternal health centers in earlier identification and prioritization of high-risk pregnancies.",
+  "tldr": "An integrated framework combining feature-group comparison, Taguchi-based optimization, and TOPSIS-based multi-criteria model ranking to support balanced model selection is contributed to support earlier identification and prioritization of high-risk pregnancies.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Maryam Mousavi Nogholi",
+   "A. Mozdgir",
+   "Y. Javid"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "84f99cbc55d5f8e48025b2fb4c36fcc9d9b4434f",
+  "paper_id": "doi:10.1038/s41598-026-55011-z",
+  "doi": "10.1038/s41598-026-55011-z",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.nature.com/articles/s41598-026-55011-z_reference.pdf",
+  "published_iso": "2026-05-26",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Learning Semantic-Aware Point-Line Features for Localization and Reconstruction",
+  "title_norm": "learning semantic aware point line features for localization and reconstruction",
+  "abstract": "High-precision image matching and localization technology in a 3D environment map is essential for many tasks, such as marine engineering detection, robotics, and autonomous navigation. However, current visual localization and reconstruction methods overly depend on point features, which lack robustness in low-texture environments. To address this limitation, we propose a novel framework for point and line localization and 3D reconstruction with semantic constraints, which integrates multiple innovative components to achieve superior performance. Firstly, we design a point-localization optimization strategy with uniform point sampling and point-based instance segmentation constraints, significantly improving image matching and camera localization accuracy. Secondly, we optimize the selection of 2D-3D lines and line matching using instance segment constraints, leveraging the structural and semantic richness of line features to complement point features. Thirdly, we perform a joint point and line feature 3D reconstruction, enabling the creation of accurate 3D environment maps even in challenging low-texture marine scenes. Our approach has been extensively tested on popular datasets and compared with state-of-the-art methods. This work significantly advances current visual localization and 3D reconstruction techniques by addressing their limitations in low-texture environments, while also providing a robust foundation for future research and applications in marine engineering, robotics, and autonomous navigation.",
+  "tldr": "This work proposes a novel framework for point and line localization and 3D reconstruction with semantic constraints, which integrates multiple innovative components to achieve superior performance and provides a robust foundation for future research and applications in marine engineering, robotics, and autonomous navigation.",
+  "year": 2025,
+  "venue": "IEEE transactions on circuits and systems for video technology (Print)",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jian Yang",
+   "Y. Rao",
+   "H. Fan",
+   "Junyu Dong",
+   "Hui Yu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "7ac8c9023552de37d7d25902d376addc4dbeb351",
+  "paper_id": "dblp:journals/tcsv/YangRFDY25",
+  "doi": "10.1109/TCSVT.2025.3578998",
+  "arxiv_id": "",
+  "dblp_key": "journals/tcsv/YangRFDY25",
+  "paper_url": "https://eprints.gla.ac.uk/view/author/6716.html>",
+  "published_iso": "2025-12-01",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "An LLM-Agent-Based Framework for Age of Information Optimization in Heterogeneous Multiple Access Networks",
+  "title_norm": "an llm agent based framework for age of information optimization in heterogeneou",
+  "abstract": "With the rapid expansion of the Internet of Things (IoT) and heterogeneous wireless networks, Age of Information (AoI) has emerged as a critical metric for evaluating information freshness in real-time systems. AoI-oriented access optimization in heterogeneous multiple access networks is challenging because legacy access mechanisms, such as TDMA and ALOHA, may coexist over a shared channel, while conventional rule-based and learning-based methods often suffer from limited adaptability, slow convergence, and poor interpretability. In this paper, we propose Reflex-Core, an LLM-agent-based framework for AoI-oriented adaptive access in heterogeneous wireless networks. Reflex-Core adopts an “Observe-Reflect-Decide-Execute” closed-loop mechanism to refine transmission strategies through semantic feedback and historical memory. To provide an analytical foundation for reflection-guided strategy refinement, we derive a drift-plus-penalty design principle and construct a reflection-cycle-level reward target that jointly captures weighted AoI reduction and collision cost. This reward target guides reflection selection, reward model training, and PPO-based post-training. Based on Reflex-Core, we develop the Reflexive Multiple Access (RMA) protocol and a priority-aware RMA variant for differentiated freshness requirements. We further discuss an asynchronous edge-assisted implementation, where LLM-based reflection can be offloaded without blocking slot-level random access. Simulation results show that RMA reduces AoI by up to 14.9% compared with representative baselines and maintains robust performance in dynamic and priority-aware scenarios. Additional scalability and backbone-sensitivity experiments further confirm that Reflex-Core remains effective in a 20-node heterogeneous scenario with varied ALOHA loads and is robust when LongChat-7B-16k is replaced by Qwen2.5-7B-Instruct.",
+  "tldr": "Reflex-Core is proposed, an LLM-agent-based framework for AoI-oriented adaptive access in heterogeneous wireless networks that adopts an “Observe-Reflect-Decide-Execute” closed-loop mechanism to refine transmission strategies through semantic feedback and historical memory and develops the Reflexive Multiple Access protocol and a priority-aware RMA variant for differentiated freshness requirements.",
+  "year": 2026,
+  "venue": "IEEE Open Journal of the Communications Society",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Fang Liu",
+   "Erchao Zhu",
+   "Jiedan Tan",
+   "Jingwen Tong",
+   "Taotao Wang",
+   "Shengli Zhang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ec9ab7abca32542b7476d094a69124912fda9a0c",
+  "paper_id": "doi:10.1109/OJCOMS.2026.3718178",
+  "doi": "10.1109/OJCOMS.2026.3718178",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1109/ojcoms.2026.3718178",
+  "published_iso": null,
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "DecomPose: Disentangling Cross-Category Optimization Contention for Category-Level 6D Object Pose Estimation",
+  "title_norm": "decompose disentangling cross category optimization contention for category leve",
+  "abstract": "Category-level 6D object pose estimation is typically formulated as a multi-category joint learning problem with fully shared model parameters. However, pronounced geometric heterogeneity across categories entangles incompatible optimization signals in shared modules, resulting in gradient conflicts and negative transfer during training. To address this challenge, we first introduce gradient-based diagnostics to quantify module-level cross-category contention. Building on results of diagnostics, we propose DecomPose, a difficulty-aware decomposition framework that mitigates optimization contention via: (1) difficulty-aware gradient decoupling, which groups categories using a data-driven difficulty proxy and routes each instance to a group-specific correspondence branch to isolate incompatible updates; and (2) stability-driven asymmetric branching, which assigns higher-capacity branches to structurally simple categories as stable optimization anchors while constraining complex categories with lightweight branches to suppress noisy updates and alleviate negative transfer. Extensive experiments on REAL275, CAMERA25, and HouseCat6D demonstrate that DecomPose effectively reduces cross-category optimization contention and delivers superior pose estimation performance across multiple benchmarks.",
+  "tldr": "DecomPose is proposed, a difficulty-aware decomposition framework that mitigates optimization contention via difficulty-aware gradient decoupling and stability-driven asymmetric branching, which assigns higher-capacity branches to structurally simple categories as stable optimization anchors while constraining complex categories with lightweight branches to suppress noisy updates and alleviate negative transfer.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yifan Gao",
+   "Lu Zou",
+   "Zhangjin Huang",
+   "Guoping Wang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a4a5f4e7ba2537fb0f2e07132428687cafa49fbe",
+  "paper_id": "dblp:journals/corr/abs-2605-15728",
+  "doi": "10.48550/arXiv.2605.15728",
+  "arxiv_id": "2605.15728",
+  "dblp_key": "journals/corr/abs-2605-15728",
+  "paper_url": "https://www.semanticscholar.org/paper/a4a5f4e7ba2537fb0f2e07132428687cafa49fbe",
+  "published_iso": "2026-05-15",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Tuning Reinforcement Learning Parameters for Cluster Selection to Enhance Evolutionary Algorithms",
+  "title_norm": "tuning reinforcement learning parameters for cluster selection to enhance evolut",
+  "abstract": "The ability to find optimal molecular structures with desired properties is a popular challenge, with applications in areas such as drug discovery. Genetic algorithms are a common approach to global minima molecular searches due to their ability to search large regions of the energy landscape and decrease computational time via parallelization. In order to decrease the amount of unstable intermediate structures being produced and increase the overall efficiency of an evolutionary algorithm, clustering was introduced in multiple instances. However, there is little literature detailing the effects of differentiating the selection frequencies between clusters. In order to find a balance between exploration and exploitation in our genetic algorithm, we propose a system of clustering the starting population and choosing clusters for an evolutionary algorithm run via a dynamic probability that is dependent on the fitness of molecules generated by each cluster. We define four parameters, MFavOvrAll-A, MFavClus-B, NoNewFavClus-C, and Select-D, that correspond to a reward for producing the best structure overall, a reward for producing the best structure in its own cluster, a penalty for not producing the best structure, and a penalty based on the selection ratio of the cluster, respectively. A reward increases the probability of a cluster’s future selection, while a penalty decreases it. In order to optimize these four parameters, we used a Gaussian distribution to approximate the evolutionary algorithm performance of each cluster and performed a grid search for different parameter combinations. Results show parameter MFavOvrAll-A (rewarding clusters for producing the best structure overall) and parameter Select-D (appearance penalty) have a significantly larger effect than parameters MFavClus-B and NoNewFavClus-C. In order to produce the most successful models, a balance between MFavOvrAll-A and Select-D must be made that reflects the exploitation vs exploration trade-off often seen in reinforcement learning algorithms. Results show that our reinforcement-learning-based method for selecting clusters outperforms an unclustered evolutionary algorithm for quinoline-like structure searches.",
+  "tldr": "This work proposes a system of clustering the starting population and choosing clusters for an evolutionary algorithm run via a dynamic probability that is dependent on the fitness of molecules generated by each cluster, and shows that the reinforcement-learning-based method for selecting clusters outperforms an unclustered evolutionary algorithm for quinoline-like structure searches.",
+  "year": 2024,
+  "venue": "ACS Engineering Au",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Nathan Villavicencio",
+   "M. N. Groves"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "be51fa012982ec9bd6abab06a3a0fc9b2199d28a",
+  "paper_id": "doi:10.1021/acsengineeringau.3c00068",
+  "doi": "10.1021/acsengineeringau.3c00068",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1021/acsengineeringau.3c00068",
+  "published_iso": "2024-04-15",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Phys-Field: Physics-Enhanced Neural Surfaces for Sim(3) Estimation in Robotic Assembly Using a Single RGB Sensor",
+  "title_norm": "phys field physics enhanced neural surfaces for sim 3 estimation in robotic asse",
+  "abstract": "6-D pose estimation from a monocular RGB sensor is essential for robotic assembly. While deep learning approaches leverage priors from synthetic and labeled real-world data to estimate 6-D poses, their generalizability is often constrained by the limited scale and realism of training datasets. Moreover, scale ambiguity is an inherent issue when image datasets are captured without calibration or depth sensing. To address these limitations, we propose Phys-Field, a physics-aware neural surface framework for joint 6-D pose and scale estimation in robotic assembly without requiring 3-D models or depth sensing. We incorporate an isotropic scale factor into the 6-D pose estimation process, formulating the task as an iterative optimization problem within the <inline-formula> <tex-math notation=\"LaTeX\">$\\text {Sim(3)}$ </tex-math></inline-formula> group. The framework integrates multiple differentiable neural surfaces to estimate the corresponding <inline-formula> <tex-math notation=\"LaTeX\">$\\text {Sim(3)}$ </tex-math></inline-formula> transformations by minimizing photometric differences between rendered and observed images through rendering inversion. To achieve conflict-free compositional rendering and efficient collision detection, we introduce deep convex decomposition (DCD). Concurrently, Phys-Field leverages dynamic simulations with physics parameters derived from large language models (LLMs) to evaluate the plausibility of the estimated <inline-formula> <tex-math notation=\"LaTeX\">$\\text {Sim(3)}$ </tex-math></inline-formula> transformations, effectively resolving scale ambiguity and accelerating convergence. We validate our framework’s effectiveness in a real-world assembly task, with experimental results showing notable improvements in reconstruction fidelity, <inline-formula> <tex-math notation=\"LaTeX\">$\\text {Sim(3)}$ </tex-math></inline-formula> transformations estimation accuracy, and assembly success rate.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Sensors Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Xinzhou Wang",
+   "Fuchun Sun",
+   "Ling Wang",
+   "Kai Sun",
+   "Xudong Zhang",
+   "Xintong Wang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "5bf5f7f43e93891c11f11031685c2440f244307c",
+  "paper_id": "doi:10.1109/JSEN.2025.3531647",
+  "doi": "10.1109/JSEN.2025.3531647",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/5bf5f7f43e93891c11f11031685c2440f244307c",
+  "published_iso": "2025-04-15",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Learning tree-based models with gradient descent",
+  "title_norm": "learning tree based models with gradient descent",
+  "abstract": "Tree-based models are widely recognized for their interpretability and have proven effective in various application domains, particularly in high-stakes domains. However, learning decision trees (DTs) poses a significant challenge due to their combinatorial complexity and discrete, non-differentiable nature. As a result, traditional methods such as CART, which rely on greedy search procedures, remain the most widely used approaches. These methods make locally optimal decisions at each node, constraining the search space and often leading to suboptimal tree structures. Additionally, their demand for custom training methods precludes a seamless integration into modern machine learning (ML) approaches. In this thesis, we propose a novel method for learning hard, axis-aligned DTs through gradient descent. Our approach utilizes backpropagation with a straight-through operator on a dense DT representation, enabling the joint optimization of all tree parameters, thereby addressing the two primary limitations of traditional DT algorithms. First, gradient-based training is not constrained by the sequential selection of locally optimal splits but, instead, jointly optimizes all tree parameters. Second, by leveraging gradient descent for optimization, our approach seamlessly integrates into existing ML approaches e.g., for multimodal and reinforcement learning tasks, which inherently rely on gradient descent. These advancements allow us to achieve state-of-the-art results across multiple domains, including interpretable DTs rees for small tabular datasets, advanced models for complex tabular data, multimodal learning, and interpretable reinforcement learning without information loss. By bridging the gap between DTs and gradient-based optimization, our method significantly enhances the performance and applicability of tree-based models across various ML domains.",
+  "tldr": "This thesis proposes a novel method for learning hard, axis-aligned DTs through gradient descent, bridging the gap between DTs and gradient-based optimization, which significantly enhances the performance and applicability of tree-based models across various ML domains.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sascha Marton"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a70ce7dde563051a11893e4a5f96a773e5ba297e",
+  "paper_id": "dblp:journals/corr/abs-2603-11117",
+  "doi": "10.48550/arXiv.2603.11117",
+  "arxiv_id": "2603.11117",
+  "dblp_key": "journals/corr/abs-2603-11117",
+  "paper_url": "https://www.semanticscholar.org/paper/a70ce7dde563051a11893e4a5f96a773e5ba297e",
+  "published_iso": "2026-03-11",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Cost-Effective Federated Learning: A Unified Approach to Device and Training Scheduling",
+  "title_norm": "cost effective federated learning a unified approach to device and training sche",
+  "abstract": "Federated learning enables decentralized model training across numerous devices without data centralization, leveraging model updates to enhance privacy and reduce communication overhead. Despite its advantages, federated learning systems must be optimized for cost efficiency, considering the limited computational capabilities and battery life of edge devices. Current research often focuses on minimizing either time or energy costs but rarely both, and does not jointly optimize the parameters of device and training scheduling in the presence of system and data heterogeneity. In our paper, we formulate a novel joint optimization problem for device and training scheduling that minimizes the total cost of federated learning while ensuring model convergence. We propose a new device scheduling scheme, Group Scheduling on Orthogonal Frequency-Division Multiple Access (GS-OFDMA), to improve time efficiency and develop an iterative algorithm to tackle the resulting mixed integer nonlinear programming problem. Our experimental results show that our approach significantly reduces the total cost by at least 35 % across different real-world datasets and data distributions in comparison with random participant selection.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "ICC 2024 - IEEE International Conference on Communications",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xiaobing Chen",
+   "Xiangwei Zhou",
+   "Hongchao Zhang",
+   "Mingxuan Sun",
+   "Taibiao Zhao"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "065fba0a8e03b291d167a00b16b1ffbf19888999",
+  "paper_id": "dblp:conf/icc/ChenZZSZ24",
+  "doi": "10.1109/ICC51166.2024.10622716",
+  "arxiv_id": "",
+  "dblp_key": "conf/icc/ChenZZSZ24",
+  "paper_url": "https://www.semanticscholar.org/paper/065fba0a8e03b291d167a00b16b1ffbf19888999",
+  "published_iso": "2024-06-09",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Collab-Solver: Collaborative Solving Policy Learning for Mixed-Integer Linear Programming",
+  "title_norm": "collab solver collaborative solving policy learning for mixed integer linear pro",
+  "abstract": "Mixed-integer linear programming (MILP) has been a fundamental problem in combinatorial optimization. Conventional MILP solving mainly relies on carefully designed heuristics embedded in the branch-and-bound framework. Driven by the strong capabilities of neural networks, recent research is exploring the value of machine learning alongside conventional MILP solving. Although learning-based MILP methods have shown great promise, existing works typically learn policies for individual modules in MILP solvers in isolation, without considering their interdependence, which limits both solving efficiency and solution quality. To address this limitation, we propose Collab-Solver, a novel multi-agent-based policy learning framework for MILP that enables collaborative policy optimization for multiple modules. Specifically, we formulate the collaboration between cut selection and branching in MILP solving as a Stackelberg game. Under this formulation, we develop a two-phase learning paradigm to stabilize collaborative policy learning: the first phase performs data-communicated policy pretraining, and the second phase further orchestrates the policy learning for various modules. Extensive experiments on both synthetic and large-scale real-world MILP datasets demonstrate that the jointly learned policies significantly improve solving performance. Moreover, the policies learned by Collab-Solver have also demonstrated excellent generalization abilities across different instance sets.",
+  "tldr": "Collab-Solver is proposed, a novel multi-agent-based policy learning framework for MILP that enables collaborative policy optimization for multiple modules and forms the collaboration between cut selection and branching in MILP solving as a Stackelberg game.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Siyuan Li",
+   "Yifan Yu",
+   "Yanchen Deng",
+   "Zhihao Zhang",
+   "Mengjing Chen",
+   "Fangzhou Zhu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0b5cdae2710f09695939bb8877c3aaf5c191d878",
+  "paper_id": "dblp:journals/corr/abs-2508-03030",
+  "doi": "10.48550/arXiv.2508.03030",
+  "arxiv_id": "2508.03030",
+  "dblp_key": "journals/corr/abs-2508-03030",
+  "paper_url": "https://www.semanticscholar.org/paper/0b5cdae2710f09695939bb8877c3aaf5c191d878",
+  "published_iso": "2025-08-05",
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Graph Learning-Based Multi-Dimensional Adaptive Scheduling for Multi-QoS Remote Sensing Services in Satellite Networks",
+  "title_norm": "graph learning based multi dimensional adaptive scheduling for multi qos remote ",
+  "abstract": "",
+  "tldr": "",
+  "year": 2026,
+  "venue": "IEEE Transactions on Network Science and Engineering",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zhe Niu",
+   "Hui Yang",
+   "Q. Yao",
+   "Yuxuan Yan",
+   "Buzheng Wei",
+   "Jie Zhang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "4010ad679efab5e1549fb0ff121555d909c89cea",
+  "paper_id": "dblp:journals/tnse/NiuYYYWZ26",
+  "doi": "10.1109/TNSE.2026.3689124",
+  "arxiv_id": "",
+  "dblp_key": "journals/tnse/NiuYYYWZ26",
+  "paper_url": "https://www.semanticscholar.org/paper/4010ad679efab5e1549fb0ff121555d909c89cea",
+  "published_iso": null,
+  "from_query": [
+   "differentiable joint optimization group selection multiple instance learning"
+  ]
+ }
+]

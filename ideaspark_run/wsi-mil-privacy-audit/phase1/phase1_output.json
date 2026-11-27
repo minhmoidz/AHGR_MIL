@@ -1,0 +1,268 @@
+{
+  "intake": {
+    "domain": "computational pathology (weakly-supervised whole-slide-image MIL) × privacy auditing of ML",
+    "venue": "NeurIPS 2026 workshop on Beyond Private Training: The New Landscape of AI Privacy (InfPriv) — tracks 'Benchmarks and Evaluation' and 'AI for Privacy'",
+    "time": "~4 weeks (submission 26 Sep 2026)",
+    "data": [
+      "TCGA-Lung: 1043 diagnostic WSIs, 946 patients, 68 tissue source sites, LUAD 531 / LUSC 512",
+      "UNI2-h frozen patch features, 1536-d, ~7k-16k patches per slide (~74 GB of cached .h5)",
+      "canonical patient-grouped 5-fold splits with SHA256 provenance; 314 slides never used for training in any fold, 704 slides that are training members in 4 of 5 folds",
+      "33 trained aggregator checkpoints (own model family, 5 folds) + 5 baseline MIL architectures (MambaMIL, TransMIL, ACMIL, IBMIL, GMMamba) at fold 0",
+      "199 per-slide prediction files (test split only) and a data-contract / provenance verification layer"
+    ],
+    "compute": "1× RTX 4090 (24 GB, ~10 GB already occupied); the full gigapixel pipeline costs ~12.9 h per fold for 100 epochs, so any shadow-model campaign must run on a reduced-instance surrogate",
+    "expertise": "empirical MIL/WSI benchmarking with an existing provenance, split-contract and calibration/selective-prediction infrastructure; no prior privacy-attack tooling in the codebase",
+    "preference": "empirical",
+    "baseline": "loss/confidence-threshold membership inference and LiRA (dblp:conf/sp/CarliniCN0TT22) as the attack yardstick; DP-SGD and federated MIL in pathology (openalex:W4409481859, semanticscholar:b9983575deeaea22825e9b602abffe825f3ba82f) as the incumbent 'private training' answer",
+    "user_direction": "n_a",
+    "excluded_direction": "n_a",
+    "limitation": "the repository contains no privacy tooling whatsoever; only one cohort (TCGA-Lung) still has live patch features on disk; a single consumer GPU forbids LiRA-scale shadow training on the full pipeline",
+    "contribution_type": "empirical_reveal",
+    "_inferred_fields": ["domain", "expertise", "preference", "baseline", "limitation", "contribution_type"]
+  },
+
+  "bottleneck_statement": "In the weakly-supervised WSI pipeline the only component that is ever trained is a thin aggregator over patch embeddings that a frozen foundation model has already cached, and the data it consumes are nested — patches inside a slide, slides inside a case, cases inside a tissue source site. Both halves of that sentence break the privacy machinery the field imports from flat-record ML. semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488 establishes, by probing encoder feature space directly, that case- and site-identity is already present in the cached features and that downstream parameters can only reweight what the encoder has encoded, never remove it; openalex:W4402621536 establishes that histopathology slides of the same patient are linkable at ~77-80% top-1 within large anonymised cohorts. Meanwhile the protections and the audits are both attached to the trained component and to a single membership unit: openalex:W4409481859 and semanticscholar:b9983575deeaea22825e9b602abffe825f3ba82f add DP or federation to aggregator training and report no attack-side measurement at all, while dblp:conf/sp/CarliniCN0TT22 — the reference audit — presumes many shadow models trained on i.i.d. draws from a flat record set. So for this pipeline there is no procedure that produces a leakage number attributable to a nesting level at all: an auditor picks one unit implicitly, measures the trained head, and the resulting figure is not a bound on what is exposed, because the exposure can be created upstream of the trained component and realised at a level other than the one measured. semanticscholar:f60d09403164173da7afacede5012687f57ea698 shows in a different nested modality that the level chosen changes the risk read by a large factor, which is precisely why an unattributed number cannot be interpreted.",
+
+  "closest_adjacent": [
+    {
+      "paper_id": "semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+      "is_anchor": true,
+      "summary_and_residue": "Formalises the TCGA slide hierarchy (TSS / case / slide / patch) and audits WSI vision-language benchmarks by probing the frozen encoder's feature space directly, arguing that instruction tuning can only reweight identity signal the encoder has already fixed, so encoder-level probing is equivalent to probing every downstream model's visual input. Its residue is that the entire apparatus is pointed at benchmark validity, not at exposure: there is no adversary, no membership definition, no per-case or per-patient risk quantity, and the trained downstream component is deliberately bypassed rather than measured — so the paper demonstrates that hierarchical identity signal exists without ever saying what any particular patient's risk is, or whether protecting the trained component changes it."
+    },
+    {
+      "paper_id": "openalex:W4402621536",
+      "is_anchor": false,
+      "summary_and_residue": "Formulates histopathology re-identification as subject classification and shows that patients can be linked across anonymised TCGA-LUAD/LSCC and an in-house meningioma cohort at 77-80% top-1, including across resections years apart, then converts this into publication-time guidelines. Its residue is that linkage is measured with a purpose-trained re-identification network on images, and stops at linkage: it never connects identity recoverability to membership in a downstream trained model, never examines released foundation-model feature banks as the leaking artefact, and offers no way to compare the identity channel against the training-membership channel on one scale."
+    },
+    {
+      "paper_id": "semanticscholar:f60d09403164173da7afacede5012687f57ea698",
+      "is_anchor": false,
+      "summary_and_residue": "Evaluates membership-inference risk at more than one level of a nested federated EEG setting, showing that the reported risk depends on which level of the trial/subject nesting the auditor reads. Its residue is that the nesting it treats is shallow and homogeneous (repeated trials of one subject), the encoder is trained rather than frozen and public, and no construction is given for a bag-structured example whose instances number in the thousands and are themselves the shareable artefact."
+    },
+    {
+      "paper_id": "dblp:conf/sp/CarliniCN0TT22",
+      "is_anchor": false,
+      "summary_and_residue": "Reframes membership inference as a per-example likelihood-ratio test and shows that only worst-case, low-false-positive-rate evaluation reveals real risk, using many shadow models trained on i.i.d. subsets of a flat record set. Its residue is that both of its structural presumptions fail here: an 'example' is not a flat record but a bag of ~10k instances belonging to a patient who may own several bags, and the shadow-training budget it assumes is unavailable when one training run of the audited pipeline costs half a GPU-day."
+    },
+    {
+      "paper_id": "arxiv:2608.07705v1",
+      "is_anchor": false,
+      "summary_and_residue": "Maps the deployment pathways of clinical foundation models and proposes a two-axis framework for characterising model-mediated leakage by prior information and exposed information. Its residue is that the framework is descriptive: it yields no executable procedure, no metric an auditor could compute on a given released model, and no instantiation for the case where the released artefact is a cached feature bank rather than a queryable model."
+    }
+  ],
+
+  "what_phase_0_did_not_address": [
+    "No retrieved leaf produces a leakage figure that is attributable to a level of the patch/slide/case nesting — a number an auditor could read as 'this much of the exposure is created by the frozen encoder's features and this much by the trained aggregator, at this unit' — so the figures that do exist are not comparable to each other or to a protection applied at one level. — stakes: a pathology group that adds DP or federation to aggregator training (openalex:W4409481859, semanticscholar:b9983575deeaea22825e9b602abffe825f3ba82f) currently cannot tell whether its own intervention moved the exposure at all, and a reviewer cannot tell whether a reported privacy improvement is real or an artefact of the level the authors happened to measure; intellectually, every privacy claim published about this pipeline family rests on an unattributed measurement.",
+
+    "No retrieved paper asks whether the slide is the unit at which membership should be defined at all: every frontier leaf inherits from the attention-MIL ancestor (dblp:journals/corr/abs-2004-09666) the convention that one slide is one training example, and both the protective leaves and the auditing leaves then state their claims at that inherited unit without testing it against the units the data actually nest into. — stakes: the convention is load-bearing rather than cosmetic, because 31 of 946 TCGA-Lung patients contribute 128 slides, so a 'per-example' guarantee stated at slide granularity silently under-states what is guaranteed to a person; if the inherited unit is the wrong one, published per-slide privacy accounting for this pipeline family does not mean what its authors take it to mean.",
+
+    "No retrieved leaf yields a leakage measurement whose cost is bounded below the cost of the artefact being measured: the reference audit (dblp:conf/sp/CarliniCN0TT22) needs a distribution of reference models per example, and arxiv:2603.07567v1 documents that relaxing that requirement degrades the attack rather than removing the need, so in a regime where one training run of the audited pipeline costs half a GPU-day on the auditor's only device, the measurement is simply never produced. — stakes: the practical consequence is not a weaker audit but no audit — hospital and academic groups deploying MIL on frozen features ship with zero empirical leakage evidence, and the field's understanding of this pipeline's risk is therefore built entirely on settings small enough to afford shadow training, which are not the settings anyone deploys."
+  ],
+
+  "method_lineage": {
+    "line": "weakly-supervised slide-level learning over frozen patch embeddings, and the privacy accounting attached to it",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "multiple-instance learning formulation (bag label, unlabelled instances)",
+        "move": "root: define supervision at the bag rather than at the instance",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "the formulation fixes what carries the LABEL but never says what carries the IDENTITY — the data subject is left undefined",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n1",
+        "method": "attention-based deep MIL (ABMIL)",
+        "move": "replace fixed pooling with a learned, differentiable attention over instances",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "per-instance attention becomes a readable per-instance quantity, with no account of what that quantity reveals about the instances themselves",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n2",
+        "method": "CLAM — clustering-constrained attention MIL on gigapixel WSI",
+        "move": "make attention-MIL practical at whole-slide scale with slide-level labels only",
+        "parent": "n1",
+        "provenance": "retrieved:dblp:journals/corr/abs-2004-09666",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "installs the slide as the unit of training and evaluation for the whole field; the case/patient level above it is never made an object of the method",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n3",
+        "method": "frozen general-purpose pathology encoder + cached patch features (UNI)",
+        "move": "stop training the encoder; treat patch embeddings as a fixed, cacheable, shareable input",
+        "parent": "n2",
+        "provenance": "retrieved:doi:10.1038/s41591-024-02857-3",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "whatever the encoder encodes is permanently in the input and is now also a redistributable artefact; the encoder is never itself audited",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n4",
+        "method": "stronger aggregators over frozen features (transformer / state-space / generalised MIL frameworks)",
+        "move": "raise aggregator capacity and context modelling while the encoder stays fixed",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:057cd8469c18c9b32f47e51e6b935d29ec2b6def",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the relation between aggregator capacity and memorisation of its training bags is never examined",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n5",
+        "method": "hierarchical contamination audit of frozen WSI encoders",
+        "move": "formalise TSS/case/slide/patch nesting and probe the frozen feature space to invalidate benchmark scores",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the hierarchy is used to explain inflated accuracy, not exposure: no adversary, no membership definition, no per-case risk quantity, trained component deliberately bypassed",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n6",
+        "method": "privacy-by-private-training in pathology (federated MIL, DP-SGD on the aggregator)",
+        "move": "attach an established training-time protection to the only trainable component",
+        "parent": "n2",
+        "provenance": "retrieved:semanticscholar:b9983575deeaea22825e9b602abffe825f3ba82f",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "protection is scoped to the trained head; the frozen encoder and the cached features are out of scope, and no attack-side verification is reported",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n7",
+        "method": "patient-level controlled benchmarking of pathology foundation-model claims",
+        "move": "make the held-out patient, not the cohort correlation, the unit at which a claim must be demonstrated",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2608.00105v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the unit discipline is adopted for utility claims only and is never carried across to privacy claims about the same encoders",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n8",
+        "method": "membership inference transplanted to new model families (VLA policies, agent memory, retrieval-augmented in-context learning)",
+        "move": "redefine what 'the training set' means for a family whose data does not sit in weights the ordinary way",
+        "parent": null,
+        "provenance": "retrieved:arxiv:2605.07088v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "each transplant still resolves to one flat membership unit per model; none confronts data whose examples are themselves large sets owned by a person",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "n9",
+        "method": "identity recoverable from medical imaging and imaging-derived features",
+        "move": "show that de-identified imaging artefacts still support patient linkage",
+        "parent": null,
+        "provenance": "retrieved:openalex:W4402621536",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "linkage is the endpoint; the result is never connected to membership in a downstream trained model, so identity risk and training-membership risk remain incommensurable",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "c1",
+        "method": "statistical disclosure control / k-anonymity and record linkage",
+        "move": "attack 'who is in this data' through population uniqueness of released attributes rather than through model behaviour",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "assumes a tabular record with enumerable quasi-identifiers; gives no handle on a learned embedding",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "multilevel / hierarchical statistics and cluster-robust inference",
+        "move": "attack nested-unit inference by making the unit of analysis explicit and correcting variance for clustering",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "corrects estimation under clustering but says nothing about adversarial recovery of the clustering variable itself",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "biometric template protection / cancelable biometrics",
+        "move": "attack identity leakage from stored feature templates by transforming the template so identity is not recoverable",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "presumes an enrolment-time template designed for matching, and a utility objective that is itself identity matching",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "batch-effect harmonisation of features (ComBat-style / site-signature removal)",
+        "move": "attack site and scanner signatures in feature space through statistical harmonisation",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "targets a nuisance grouping variable for utility reasons and never asks whether the residual carries person-level identity",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "differential privacy and DP-SGD",
+        "move": "attack membership by bounding any single training example's influence during optimisation",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "the guarantee is defined relative to a chosen unit and covers only the optimisation it wraps; a fixed upstream artefact is outside its scope by construction",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "(1) Provenance discipline: nodes carrying retrieved:<paper_id> are grounded and citable; n0, n1 and all c* nodes are parametric reconstructions used only to prevent regression, not cited as prior art. (2) The shared inherited assumption read off the ancestry chain is n2's installation of the slide as the unit of training and evaluation — every frontier leaf below n3 inherits it, which is what the second gap opens. (3) Collateral nodes matter here because the two most obvious cures are old: 'just report at the patient level' lands on c2 (cluster-robust inference) and 'transform the features so identity is gone' lands on c3 (cancelable biometrics) — a candidate that reduces to either is a regression, not a contribution. (4) The lineage is deliberately shallow at n0/n1 because the privacy line attached to this pipeline is genuinely young; no ancestors were invented to pad it."
+  },
+
+  "domain_pattern_distribution": {
+    "n_total": 91,
+    "n_on_topic": 88,
+    "patterns": [
+      {"pattern_id": "controlled_diagnostic_design", "count": 20, "share": 0.23, "saturation_band": "mid_frequency"},
+      {"pattern_id": "architectural_operator_substitution", "count": 20, "share": 0.23, "saturation_band": "mid_frequency"},
+      {"pattern_id": "assumption_audit_and_pivot", "count": 18, "share": 0.20, "saturation_band": "mid_frequency"},
+      {"pattern_id": "unify_into_shared_representation", "count": 11, "share": 0.12, "saturation_band": "mid_frequency"},
+      {"pattern_id": "structural_prior_encoding", "count": 11, "share": 0.12, "saturation_band": "mid_frequency"},
+      {"pattern_id": "reframe_as_solvable_object", "count": 10, "share": 0.11, "saturation_band": "mid_frequency"},
+      {"pattern_id": "heterogeneous_decomposition", "count": 8, "share": 0.09, "saturation_band": "mid_frequency"},
+      {"pattern_id": "adapt_via_conditioning", "count": 6, "share": 0.07, "saturation_band": "mid_frequency"},
+      {"pattern_id": "decompose_and_delegate", "count": 5, "share": 0.06, "saturation_band": "mid_frequency"},
+      {"pattern_id": "self_supervised_signal_engineering", "count": 5, "share": 0.06, "saturation_band": "mid_frequency"},
+      {"pattern_id": "targeted_self_supervised_objective", "count": 5, "share": 0.06, "saturation_band": "mid_frequency"},
+      {"pattern_id": "generative_process_redesign", "count": 2, "share": 0.02, "saturation_band": "mid_frequency"},
+      {"pattern_id": "characterize_limit_then_surpass", "count": 2, "share": 0.02, "saturation_band": "mid_frequency"},
+      {"pattern_id": "algebraic_equivalence_unification", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "relax_discrete_search_to_continuous", "count": 0, "share": 0.0, "saturation_band": "untested"}
+    ],
+    "saturation_threshold_saturated": 0.50,
+    "saturation_threshold_untested_count": 1,
+    "notes": "No pattern is saturated; controlled_diagnostic_design and architectural_operator_substitution tie at 0.23, and the diagnostic papers among the closest_adjacent share one stopping point — they build a controlled instrument, demonstrate that an unwanted signal is present in the representation, and stop before attaching an adversary or a risk quantity to it."
+  },
+
+  "state": "proceed",
+  "fulltext_degraded": false,
+  "ood_reasons": [],
+  "remedial_steps": []
+}

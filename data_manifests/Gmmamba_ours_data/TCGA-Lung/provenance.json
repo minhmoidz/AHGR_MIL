@@ -1,0 +1,38 @@
+{
+  "dataset": "TCGA-Lung",
+  "feature_dir": "/home/minhtt/Gmmamba_ours/data/TCGA-Lung/all_features",
+  "manifest_path": "/home/minhtt/Gmmamba_ours/data/TCGA-Lung/TCGA-Lung_feature_manifest.json",
+  "manifest_sha256": "7d6d3cdb85293ecf0e29132cbacda2a01d2319916441e9b4a2e6b8afa54ef8d6",
+  "folds": {
+    "fold_0": {
+      "original_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_0.csv",
+      "original_sha256": "97d89c3ec728b948fd6859e3986fdcff1718dd3d96f5d6c27205e77857099523",
+      "redacted_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_0_train_val.csv",
+      "redacted_sha256": "8e08018937a743b8c34178277136c832fb504fe507a804abe7631d39a89d91cc"
+    },
+    "fold_1": {
+      "original_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_1.csv",
+      "original_sha256": "dba70101fb8b689b07ff898db515ca901b7ee584f4a7898202c1799910e8c287",
+      "redacted_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_1_train_val.csv",
+      "redacted_sha256": "4b4b53195264c1470e2dcdb76e4781e040e3e19047d3da595a3534aa4e16c9b1"
+    },
+    "fold_2": {
+      "original_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_2.csv",
+      "original_sha256": "0bb0f18a2f0b4afba50312a810189b72699b065b3a30240f53acf3d95b84ff6f",
+      "redacted_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_2_train_val.csv",
+      "redacted_sha256": "7874fd74cf451ee8acc63e233c555fb3a3ebeba3a58b975074e60cbdf4906bf3"
+    },
+    "fold_3": {
+      "original_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_3.csv",
+      "original_sha256": "ab040b5251c486289f1d23454026ade518848324166f5022431fb200224401de",
+      "redacted_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_3_train_val.csv",
+      "redacted_sha256": "b9503d14dd8332ee956cf560678a2ac8d099adb8fb565d4a4b20c1216e001e08"
+    },
+    "fold_4": {
+      "original_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_4.csv",
+      "original_sha256": "35bb717bd475ac997a113fefdc168ce3f789e6d2ba6c6ff6c122c58e60370fa8",
+      "redacted_path": "/home/minhtt/Gmmamba_ours/splits/TCGA-Lung/fold_4_train_val.csv",
+      "redacted_sha256": "78c1c9f641c13d5dc9441c5b705806a79649f5a72bb392566a648e959d0b9f59"
+    }
+  }
+}

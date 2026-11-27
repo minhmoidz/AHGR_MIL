@@ -1,0 +1,236 @@
+{
+  "user_ref:title:GMMamba: A Versatile Group-based Multiple Instance Learning Framework for Whole Slide Image Classification": {
+    "file": "fulltext/user_ref_title_GMMamba__A_Versatile_Group-based_Multiple_Instance_Learning_Framework_for_Whole_Slide_Image_Classification.md",
+    "title": "[user-supplied anchor] GMMamba: A Versatile Group-based Multiple Instance Learning Framework for Whole Slide Image Classification",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "dblp:conf/miccai/YangWC24": {
+    "file": "fulltext/dblp_conf_miccai_YangWC24.md",
+    "title": "MambaMIL: Enhancing Long Sequence Modeling with Sequence Reordering in Computational Pathology",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4452,
+    "method_chars": 7675,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2606-08641": {
+    "file": "fulltext/dblp_journals_corr_abs-2606-08641.md",
+    "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4095,
+    "method_chars": 11215,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2509-11034": {
+    "file": "fulltext/dblp_journals_corr_abs-2509-11034.md",
+    "title": "Cluster-Level Sparse Multi-Instance Learning for Whole-Slide Images",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 7993,
+    "method_chars": 10899,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2603-06378": {
+    "file": "fulltext/dblp_journals_corr_abs-2603-06378.md",
+    "title": "MoEMambaMIL: Structure-Aware Selective State Space Modeling for Whole-Slide Image Analysis",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 3035,
+    "method_chars": 13311,
+    "warning": null
+  },
+  "openalex:W4410718818": {
+    "file": "fulltext/openalex_W4410718818.md",
+    "title": "Combining graph neural network and Mamba to capture local and global tissue spatial relationships in whole slide images",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4388,
+    "method_chars": 13294,
+    "warning": null
+  },
+  "arxiv:2603.09953v1": {
+    "file": "fulltext/arxiv_2603.09953v1.md",
+    "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 2853,
+    "method_chars": 6055,
+    "warning": null
+  },
+  "arxiv:2608.15970v1": {
+    "file": "fulltext/arxiv_2608.15970v1.md",
+    "title": "BagShift: Measuring How Patch Selection Changes the Evidence Seen by Whole-Slide MIL",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4424,
+    "method_chars": 4662,
+    "warning": null
+  },
+  "semanticscholar:6e5d15491f05036d7c17dd72a75d2e0a9a2c6b54": {
+    "file": "fulltext/semanticscholar_6e5d15491f05036d7c17dd72a75d2e0a9a2c6b54.md",
+    "title": "Rényi Attention Entropy for Patch Pruning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5809,
+    "method_chars": 9670,
+    "warning": null
+  },
+  "openalex:W4404201271": {
+    "file": "fulltext/openalex_W4404201271.md",
+    "title": "Positional encoding-guided transformer-based multiple instance learning for histopathology whole slide images classification",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "arxiv:2607.22687v2": {
+    "file": "fulltext/arxiv_2607.22687v2.md",
+    "title": "DINOv3-MIL: Per-Kidney Multi-Label Tumour and Cyst Detection from Foundation-Model Patch Tokens on KiTS23",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 1553,
+    "method_chars": 1275,
+    "warning": null
+  },
+  "arxiv:2608.14759v1": {
+    "file": "fulltext/arxiv_2608.14759v1.md",
+    "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3177,
+    "method_chars": 7429,
+    "warning": null
+  },
+  "arxiv:2608.22066v1": {
+    "file": "fulltext/arxiv_2608.22066v1.md",
+    "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3188,
+    "method_chars": 4743,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2603-22198": {
+    "file": "fulltext/dblp_journals_corr_abs-2603-22198.md",
+    "title": "Mixture of Mini Experts: Overcoming the Linear Layer Bottleneck in Multiple Instance Learning",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 7131,
+    "method_chars": 8586,
+    "warning": null
+  },
+  "arxiv:2606.23494v1": {
+    "file": "fulltext/arxiv_2606.23494v1.md",
+    "title": "Brain-Adapter: A Dual-Stream Vision-Language MIL Framework for Comprehensive 3D CT Diagnosis of Acute Intracranial Pathologies",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3343,
+    "method_chars": 8742,
+    "warning": null
+  },
+  "semanticscholar:3b3a0bb5364c9643cfe22c86d0cc0ff2e6f78a03": {
+    "file": "fulltext/semanticscholar_3b3a0bb5364c9643cfe22c86d0cc0ff2e6f78a03.md",
+    "title": "Multimodal Fusion Prediction of Radiation Pneumonitis via Key Pre-Radiotherapy Imaging Feature Selection Based on Dual-Layer Attention Multiple-Instance Learning",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1783,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:372798666e4e2f592fb06186a47b6563f13a01ee": {
+    "file": "fulltext/semanticscholar_372798666e4e2f592fb06186a47b6563f13a01ee.md",
+    "title": "GenoPath-MCA: Multimodal masked cross-attention between genomics and pathology for survival prediction",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1388,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:a5cbbf4a04f34c38d0bff3b485ec6b1f3f89915a": {
+    "file": "fulltext/semanticscholar_a5cbbf4a04f34c38d0bff3b485ec6b1f3f89915a.md",
+    "title": "SeCoMIL: Semantic Anchor-Based Context-Aware Multiple Instance Learning for Whole Slide Image Classification",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1612,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4404301943": {
+    "file": "fulltext/openalex_W4404301943.md",
+    "title": "Dual-Attention Multiple Instance Learning Framework for Pathology Whole-Slide Image Classification",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1826,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "dblp:journals/corr/abs-2512-17726": {
+    "file": "fulltext/dblp_journals_corr_abs-2512-17726.md",
+    "title": "MambaMIL+: Modeling Long-Term Contextual Patterns for Gigapixel Whole Slide Image",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4829,
+    "method_chars": 57579,
+    "warning": null
+  },
+  "arxiv:2604.17254v1": {
+    "file": "fulltext/arxiv_2604.17254v1.md",
+    "title": "Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 7765,
+    "method_chars": 30019,
+    "warning": null
+  },
+  "arxiv:2605.12575v1": {
+    "file": "fulltext/arxiv_2605.12575v1.md",
+    "title": "Are Compact Rationales Free? Measuring Tile Selection Headroom in Frozen WSI-MIL",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4403,
+    "method_chars": 13938,
+    "warning": null
+  },
+  "arxiv:2605.17456v1": {
+    "file": "fulltext/arxiv_2605.17456v1.md",
+    "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6151,
+    "method_chars": 11631,
+    "warning": null
+  },
+  "semanticscholar:972962702b0ead5359f0be55971022b6e78d192d": {
+    "file": "fulltext/semanticscholar_972962702b0ead5359f0be55971022b6e78d192d.md",
+    "title": "HistoMILKD: A Multiple Instance Learning based Multi-Teacher Knowledge Distillation Framework for Whole Slide Image Classification",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1529,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:e74a02eb8074e16fbec8638233001dd96bd04b93": {
+    "file": "fulltext/semanticscholar_e74a02eb8074e16fbec8638233001dd96bd04b93.md",
+    "title": "QG-MIL: A Gated Transformer Aggregator for Domain-Agnostic Multiple Instance Learning in Medical Imaging",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 2830,
+    "method_chars": 5471,
+    "warning": null
+  },
+  "openalex:W4403780638": {
+    "file": "fulltext/openalex_W4403780638.md",
+    "title": "SAM-MIL: A Spatial Contextual Aware Multiple Instance Learning Approach for Whole Slide Image Classification",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6830,
+    "method_chars": 15443,
+    "warning": null
+  }
+}

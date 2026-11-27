@@ -1,0 +1,58 @@
+[
+  {
+    "title": "MambaMIL: Enhancing Long Sequence Modeling with Sequence Reordering in Computational Pathology",
+    "id_hint": "2403.06800",
+    "why": "The original Mamba/SSM-for-WSI MIL backbone — load-bearing baseline the candidate's hierarchical Mamba MIL is literally built on and measured against; entirely absent from the pool despite MamMIL/MSMMIL variants being present.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "MambaMIL+: Modeling Long-Term Contextual Patterns for Gigapixel Whole Slide Image",
+    "id_hint": "2512.17726",
+    "why": "Recent (2025-12) direct extension of the Mamba-MIL backbone within the ~12-month window — a primary contemporary baseline the candidate must differentiate against.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "MoEMambaMIL: Structure-Aware Selective State Space Modeling for Whole-Slide Image Analysis",
+    "id_hint": "2603.06378",
+    "why": "Recent (2026-03) Mamba MIL that injects MoE-style routing into SSM dynamics — the closest existing realization of learned routing in the candidate's exact Mamba-MIL setting.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "Cluster-Level Sparse Multi-Instance Learning for Whole-Slide Images",
+    "id_hint": "2509.11034",
+    "why": "Recent (2025-09) sparse group/cluster-level selection MIL — directly on the group-selection axis the learned router targets.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "AEM: Attention Entropy Maximization for Multiple Instance Learning based Whole Slide Image Classification",
+    "id_hint": "2406.15303",
+    "why": "Explicitly treats attention entropy as the object to maximize in MIL — the strongest prior art on the entropy-vs-importance assumption the user's anti-alignment finding attacks.",
+    "relevance": "adjacent",
+    "source": "parametric"
+  },
+  {
+    "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+    "id_hint": "2606.08641",
+    "why": "Recent (2026-06) learned token-selection/sparsification for WSI — contemporary top-k-style selection the router competes with.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "Mixture of Mini Experts: Overcoming the Linear Layer Bottleneck in Multiple Instance Learning",
+    "id_hint": "2603.22198",
+    "why": "Recent (2026-03) MoE-in-MIL that routes instances through specialized experts — nearest learned-routing-MoE-MIL neighbor in the freshness window.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "DTFD-MIL: Double-Tier Feature Distillation Multiple Instance Learning for Histopathology Whole Slide Image Classification",
+    "id_hint": "2203.12081",
+    "why": "Foundational pseudo-bag (hierarchical group) MIL baseline that defines the bag-subgroup decomposition any hierarchical group-selection MIL is measured against.",
+    "relevance": "core",
+    "source": "parametric"
+  }
+]

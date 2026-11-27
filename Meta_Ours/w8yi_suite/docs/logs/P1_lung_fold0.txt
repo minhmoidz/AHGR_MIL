@@ -1,0 +1,88 @@
+P1 Token Economy — cohort=lung fold=0
+
+   model        strategy  budget_ratio  test_auc  test_f1_macro  throughput_sps  peak_mem_mb
+   abmil          random          0.05  0.974097       0.919933        1.982571   459.512320
+   abmil uniform-spatial          0.05  0.973138       0.924865       52.108268   459.512320
+   abmil      fps-coords          0.05  0.977760       0.934371       53.156585   459.512320
+   abmil    kcenter-feat          0.05  0.967382       0.891178       41.621864   459.512320
+   abmil          hybrid          0.05  0.969126       0.905486       40.074139   459.512320
+   abmil          random          0.10  0.973661       0.910693       37.333882   471.526912
+   abmil uniform-spatial          0.10  0.970870       0.929740       50.451754   471.526912
+   abmil      fps-coords          0.10  0.974010       0.919933       50.549873   471.526912
+   abmil    kcenter-feat          0.10  0.969562       0.896035       49.898013   471.526912
+   abmil          hybrid          0.10  0.970260       0.900876        1.982424   451.419648
+   abmil          random          0.20  0.973748       0.915310       44.660899   493.800960
+   abmil uniform-spatial          0.20  0.971743       0.915310       52.552512   493.800960
+   abmil      fps-coords          0.20  0.973400       0.915310       53.236167   493.800960
+   abmil    kcenter-feat          0.20  0.970783       0.905486       51.458205   493.800960
+   abmil          hybrid          0.20  0.972615       0.910316       51.303859   493.800960
+   abmil          random          0.50  0.973051       0.915310       52.373817   560.611328
+   abmil uniform-spatial          0.50  0.973225       0.915310       51.909156   560.611328
+   abmil      fps-coords          0.50  0.972876       0.906081       51.349020   560.611328
+   abmil    kcenter-feat          0.50  0.972789       0.915132       51.794337   560.611328
+   abmil          hybrid          0.50  0.973400       0.915132       50.826429   560.611328
+   abmil          random          1.00  0.972702       0.910693       50.052419   833.603072
+   abmil uniform-spatial          1.00  0.972702       0.910693       50.167679   833.603072
+   abmil      fps-coords          1.00  0.972702       0.910693       51.006279   833.603072
+   abmil    kcenter-feat          1.00  0.972702       0.910693       52.429922   833.603072
+   abmil          hybrid          1.00  0.972702       0.910693       52.735284   833.603072
+transmil          random          0.05  0.983516       0.952851       15.749522  1030.756352
+transmil uniform-spatial          0.05  0.984825       0.943747       15.703246  1030.756352
+transmil      fps-coords          0.05  0.986743       0.948078       15.758744  1030.756352
+transmil    kcenter-feat          0.05  0.986307       0.938334       15.790049  1030.756352
+transmil          hybrid          0.05  0.986831       0.933501       15.737996  1030.756352
+transmil          random          0.10  0.974446       0.898824       15.802471  1043.584512
+transmil uniform-spatial          0.10  0.957614       0.929494       15.727277  1043.584512
+transmil      fps-coords          0.10  0.972615       0.906926       15.749513  1043.584512
+transmil    kcenter-feat          0.10  0.980115       0.953196       15.645681  1043.584512
+transmil          hybrid          0.10  0.987354       0.948192       15.761053  1043.584512
+transmil          random          0.20  0.980551       0.933313       15.787416  1070.618624
+transmil uniform-spatial          0.20  0.980115       0.933991       15.746221  1070.618624
+transmil      fps-coords          0.20  0.984563       0.909361       15.704665  1070.618624
+transmil    kcenter-feat          0.20  0.986133       0.948476       15.721391  1070.618624
+transmil          hybrid          0.20  0.987703       0.934474       15.672516  1070.618624
+transmil          random          0.50  0.988488       0.947954       15.664593  1774.575104
+transmil uniform-spatial          0.50  0.987354       0.938638       15.618467  1774.958080
+transmil      fps-coords          0.50  0.956916       0.924996       15.658377  1774.958080
+transmil    kcenter-feat          0.50  0.990930       0.929029       15.792902  1774.958080
+transmil          hybrid          0.50  0.977935       0.879108       15.769400  1774.958080
+transmil          random          1.00  0.975406       0.919139       12.871618  3376.232960
+transmil uniform-spatial          1.00  0.985784       0.943648       15.770797  3377.281536
+transmil      fps-coords          1.00  0.987179       0.878638       15.744258  3377.281536
+transmil    kcenter-feat          1.00  0.980638       0.909079       15.759116  3377.281536
+transmil          hybrid          1.00  0.977586       0.933840       15.668945  3377.281536
+
+Significance Tests:
+ delta_auc  p_value     ci_lo     ci_hi    model        strategy  budget  fold
+ -0.000986   0.6000 -0.008880  0.006578    abmil uniform-spatial    0.05     0
+  0.003651   0.1585 -0.002647  0.011356    abmil      fps-coords    0.05     0
+ -0.006771   0.9975 -0.012955 -0.002027    abmil    kcenter-feat    0.05     0
+ -0.004981   0.9985 -0.009767 -0.001298    abmil          hybrid    0.05     0
+ -0.002794   0.7135 -0.012994  0.006193    abmil uniform-spatial    0.10     0
+  0.000344   0.3500 -0.001300  0.002210    abmil      fps-coords    0.10     0
+ -0.004149   0.9915 -0.008859 -0.000693    abmil    kcenter-feat    0.10     0
+ -0.003446   0.9665 -0.008312  0.000182    abmil          hybrid    0.10     0
+ -0.002017   0.9785 -0.004553  0.000000    abmil uniform-spatial    0.20     0
+ -0.000340   0.7255 -0.001652  0.000877    abmil      fps-coords    0.20     0
+ -0.003008   0.9805 -0.006788 -0.000088    abmil    kcenter-feat    0.20     0
+ -0.001139   0.7800 -0.004328  0.001601    abmil          hybrid    0.20     0
+  0.000184   0.4340 -0.001407  0.001913    abmil uniform-spatial    0.50     0
+ -0.000155   0.6030 -0.001733  0.001386    abmil      fps-coords    0.50     0
+ -0.000248   0.5950 -0.002468  0.001734    abmil    kcenter-feat    0.50     0
+  0.000375   0.3875 -0.002258  0.002976    abmil          hybrid    0.50     0
+  0.001226   0.4440 -0.007993  0.013696 transmil uniform-spatial    0.05     0
+  0.003055   0.3485 -0.011823  0.019753 transmil      fps-coords    0.05     0
+  0.002774   0.3610 -0.007966  0.017479 transmil    kcenter-feat    0.05     0
+  0.003287   0.3300 -0.007402  0.018490 transmil          hybrid    0.05     0
+ -0.017059   0.9365 -0.043557  0.004020 transmil uniform-spatial    0.10     0
+ -0.001870   0.5635 -0.021757  0.016018 transmil      fps-coords    0.10     0
+  0.005784   0.2085 -0.007194  0.021034 transmil    kcenter-feat    0.10     0
+  0.012787   0.0705 -0.003254  0.033374 transmil          hybrid    0.10     0
+ -0.000519   0.5360 -0.013030  0.012304 transmil uniform-spatial    0.20     0
+  0.003983   0.2715 -0.006849  0.016930 transmil      fps-coords    0.20     0
+  0.005536   0.0565 -0.000787  0.013980 transmil    kcenter-feat    0.20     0
+  0.007031   0.1340 -0.003845  0.021372 transmil          hybrid    0.20     0
+ -0.001060   0.5630 -0.014883  0.013263 transmil uniform-spatial    0.50     0
+ -0.031525   0.9965 -0.060221 -0.006574 transmil      fps-coords    0.50     0
+  0.002438   0.3840 -0.009260  0.017481 transmil    kcenter-feat    0.50     0
+ -0.010535   0.9515 -0.026088  0.001399 transmil          hybrid    0.50     0

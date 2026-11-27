@@ -1,0 +1,76 @@
+# Off-topic papers removed from the gap corpus (Phase 0.4 host partition)
+
+These were retrieved by a connector but the host judged them outside the research direction (cross-domain "memory-augmented" false positives, surveys, unrelated fields). They are archived here for transparency but do NOT feed Phase 1 or the deep-read pool.
+
+- **A Mamba State-Space Sequence Model for AI-Driven Dynamic Aggregation and Predictive Control of Elect** (`semanticscholar:88e3916da9ce250ebf8cfbbff5dd770f7017fff3`)
+  - Mamba for EV-cluster V2G energy management — wrong domain, keyword false positive
+- **Semantic-grouped Mamba and pyramidal multi-granularity feature enhancement in an end-to-end DEIM rea** (`semanticscholar:140f5a88c010bbd404c2a121522ab3155525070d`)
+  - Semantic-grouped Mamba for power-line insulator defect detection — wrong domain
+- **UniSkip-Mamba: A Frequency-Aware State Space Model for Audio-Visual Temporal Forgery Localization** (`semanticscholar:25819df9c844bf61b3f8474a65df42406cfd8abb`)
+  - Frequency-aware Mamba for audio-visual forgery localization — wrong domain
+- **Frequency-Driven Visual State Space Model With Cross-Scale Spatial Aggregation for Hyperspectral and** (`semanticscholar:72773e9ba8a88e22eaec1b757501518e735a5d1f`)
+  - Visual state space model for hyperspectral/LiDAR land-cover classification — wrong domain
+- **MambaResp-KAN: A State Space Model withKolmogorov–Arnold Networks and DiffusionBased Augmentation fo** (`semanticscholar:7f4728c9f2c9ad8184d82ff3ec5ad7fdec13670a`)
+  - Mamba state space model for respiratory auscultation sound classification — wrong domain
+- **PGSMamba: Prompt-Guided Shuffle State Space Model for Hyperspectral Image Classification** (`semanticscholar:bd0d89a1f47b3d778e128f47b659a0f7a59e3f97`)
+  - Prompt-guided Mamba for hyperspectral remote sensing classification — wrong domain
+- **Intent-Level Attention based Multiple Instance Learning for Explainable Hardware Trojan Detection** (`semanticscholar:16860bc2d6617f11e40cd70f93c4f0b44422a3b5`)
+  - Attention-based MIL for hardware Trojan detection — hardware security, unrelated field
+- **PHoM: Effective pan-sharpening via higher-order state-space model** (`semanticscholar:cebc4d08e64da318f985fdcebb973e0fbbdba66d`)
+  - Higher-order state space model for pan-sharpening — remote sensing fusion, wrong domain
+- **Accelerating Transformer Architectures for Automatic Modulation Classification via Gated Activation ** (`semanticscholar:e172c1ef079d078660dedc28237ba2f4e4d7e1d8`)
+  - Gated patch selection for wireless automatic modulation classification — wrong domain
+- **Networking Systems for Video Anomaly Detection: A Tutorial and Survey** (`openalex:W4409507112`)
+  - Tutorial/survey of networking systems for video anomaly detection — unrelated survey
+- **Machine learning in point-of-care testing: innovations, challenges, and opportunities** (`openalex:W4409147844`)
+  - Perspective on ML in point-of-care testing — unrelated overview
+- **Signature-based intrusion detection using machine learning and deep learning approaches empowered wi** (`openalex:W4406291624`)
+  - Signature-based network intrusion detection with ML/DL — unrelated field
+- **DPEM: Dual-Perspective Enhanced Mamba for multivariate time series forecasting** (`openalex:W4410022315`)
+  - Dual-perspective Mamba for multivariate time-series forecasting — wrong domain
+- **DGMamba: Domain Generalization via Generalized State Space Model** (`openalex:W4403791450`)
+  - Mamba for domain generalization in natural image recognition — unrelated task
+- **Hierarchical Information-Guided Spatio-Temporal Mamba for Stock Time Series Forecasting** (`openalex:W4414781676`)
+  - Spatio-temporal Mamba for stock time-series forecasting — wrong domain
+- **Mamba Adaptive Anomaly Transformer with association discrepancy for time series** (`openalex:W4413272212`)
+  - Mamba anomaly transformer for time-series anomaly detection — wrong domain
+- **DeepMine-Mamba: Mitigating Information Dilution in Mamba-Based State Space Models for Document Image** (`arxiv:2606.08781v2`)
+  - Mamba-based document image binarization — wrong domain
+- **Advancing Heliophysics and Space Weather Modeling through Open Science** (`arxiv:2605.30626v1`)
+  - Heliophysics/space-weather modeling open-science plan — unrelated field
+- **Efficient Long-Horizon Learning for Learned Optimization** (`arxiv:2607.06772v4`)
+  - Learned-optimizer meta-training efficiency — unrelated field
+- **Ternary Mamba: Grouped Quantization-Aware Training of W1.58A16 State Space Models** (`arxiv:2606.18114v1`)
+  - Ternary quantization-aware training of SSMs — model compression, unrelated
+- **Parameter-Efficient Fine-Tuning of Large Pretrained Models for Instance Segmentation Tasks** (`arxiv:2606.01947v1`)
+  - Parameter-efficient fine-tuning for instance segmentation — unrelated CV efficiency
+- **Progressive Split Mamba: Effective State Space Modelling for Image Restoration** (`arxiv:2603.09171v1`)
+  - Mamba for image restoration (super-resolution/denoising) — unrelated task
+- **DGSSM: Diffusion guided state-space models for multimodal salient object detection** (`arxiv:2604.17585v1`)
+  - Diffusion-guided state space model for salient object detection — unrelated task
+- **Equilibrium singular dividend control under ambiguity aggregation of heterogeneous discount rates** (`arxiv:2606.25461v1`)
+  - Singular dividend control / financial mathematics — unrelated field
+- **Mamba-3: Improved Sequence Modeling using State Space Principles** (`arxiv:2603.15569v1`)
+  - Mamba-3 SSM for large language models — language modeling, unrelated field
+- **Motif-Mamba: network motif improved mamba for long-range sequence modeling** (`arxiv:2608.00027v1`)
+  - Motif-Mamba for long-sequence language modeling — unrelated field
+- **BVI-Mamba: Video Enhancement Using a Visual State-Space Model for Low-Light and Underwater Environme** (`arxiv:2604.23655v1`)
+  - Visual Mamba for low-light/underwater video enhancement — unrelated task
+- **A Comprehensive Survey of Mamba Architectures for Medical Image Analysis: Classification, Segmentati** (`openalex:W4403882898`)
+  - Survey of Mamba architectures for medical image analysis — pure survey
+- **A Comprehensive Review of Deep Learning: Architectures, Recent Advances, and Applications** (`openalex:W4404756614`)
+  - Comprehensive review of deep learning — pure survey
+- **Deep learning and computer vision in plant disease detection: a comprehensive review of techniques, ** (`openalex:W4406488712`)
+  - Survey of deep learning for plant disease detection — agriculture, unrelated survey
+- **Advances in Medical Image Segmentation: A Comprehensive Review of Traditional, Deep Learning and Hyb** (`openalex:W4403456736`)
+  - Review of medical image segmentation — pure survey
+- **Foundation Models in Computational Pathology: A Review of Challenges, Opportunities, and Impact** (`openalex:W4417315064`)
+  - Review of foundation models in computational pathology — pure survey
+- **A comprehensive survey of deep learning for time series forecasting: architectural diversity and ope** (`openalex:W4409695029`)
+  - Survey of deep learning for time-series forecasting — unrelated survey
+- **Deep learning for time series forecasting: a survey** (`openalex:W4407276595`)
+  - Survey of deep learning for time-series forecasting — unrelated survey
+- **Deep Learning in Medical Image Analysis: A Comprehensive Review of Algorithms, Trends, Applications,** (`openalex:W4416773163`)
+  - Review of deep learning in medical image analysis — pure survey
+- **A comprehensive survey and taxonomy of mamba: Applications, Challenges, and Future Directions** (`openalex:W7116686863`)
+  - Survey and taxonomy of Mamba applications — pure survey

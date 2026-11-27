@@ -1,0 +1,1898 @@
+[
+ {
+  "title": "A unified continuous greedy algorithm for $k$-submodular maximization under a down-monotone constraint",
+  "title_norm": "a unified continuous greedy algorithm for k submodular maximization under a down",
+  "abstract": "A $k$-submodular function is a generalization of the submodular set function. Many practical applications can be modeled as maximizing a $k$-submodular function, such as multi-cooperative games, sensor placement with $k$ type sensors, influence maximization with $k$ topics, and feature selection with $k$ partitions. In this paper, we provide a unified continuous greedy algorithm for $k$-submodular maximization problem under a down-monotone constraint. Our technique involves relaxing the discrete variables in a continuous space by using the multilinear extension of $k$-submodular function to find a fractional solution, and then rounding it to obtain the feasible solution. Our proposed algorithm runs in polynomial time and can be applied to both the non-monotone and monotone cases. When the objective function is non-monotone, our algorithm achieves an approximation ratio of $(1/e-o(1))$; for a monotone $k$-submodular objective function, it achieves an approximation ratio of $(1-1/e-o(1))$.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Hongyang Zhang",
+   "Wenchang Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2311.18239v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2311.18239v2",
+  "published_iso": "2023-11-30T04:10:48Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Beyond Discrete Selection: Continuous Embedding Space Optimization for Generative Feature Selection",
+  "title_norm": "beyond discrete selection continuous embedding space optimization for generative",
+  "abstract": "The goal of Feature Selection - comprising filter, wrapper, and embedded approaches - is to find the optimal feature subset for designated downstream tasks. Nevertheless, current feature selection methods are limited by: 1) the selection criteria of these methods are varied for different domains, making them hard to generalize; 2) the selection performance of these approaches drops significantly when processing high-dimensional feature space coupled with small sample size. In light of these challenges, we pose the question: can selected feature subsets be more robust, accurate, and input dimensionality agnostic? In this paper, we reformulate the feature selection problem as a deep differentiable optimization task and propose a new research perspective: conceptualizing discrete feature subsetting as continuous embedding space optimization. We introduce a novel and principled framework that encompasses a sequential encoder, an accuracy evaluator, a sequential decoder, and a gradient ascent optimizer. This comprehensive framework includes four important steps: preparation of features-accuracy training data, deep feature subset embedding, gradient-optimized search, and feature subset reconstruction. Specifically, we utilize reinforcement feature selection learning to generate diverse and high-quality training data and enhance generalization. By optimizing reconstruction and accuracy losses, we embed feature selection knowledge into a continuous space using an encoder-evaluator-decoder model structure. We employ a gradient ascent search algorithm to find better embeddings in the learned embedding space. Furthermore, we reconstruct feature selection solutions using these embeddings and select the feature subset with the highest performance for downstream tasks as the optimal subset.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Meng Xiao",
+   "Dongjie Wang",
+   "Min Wu",
+   "Pengfei Wang",
+   "Yuanchun Zhou",
+   "Yanjie Fu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2302.13221v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2302.13221v4",
+  "published_iso": "2023-02-26T03:18:45Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "One-Stage Top-$k$ Learning-to-Defer: Score-Based Surrogates with Theoretical Guarantees",
+  "title_norm": "one stage top k learning to defer score based surrogates with theoretical guaran",
+  "abstract": "We introduce the first one-stage Top-$k$ Learning-to-Defer framework, which unifies prediction and deferral by learning a shared score-based model that selects the $k$ most cost-effective entities-labels or experts-per input. While existing one-stage L2D methods are limited to deferring to a single expert, our approach jointly optimizes prediction and deferral across multiple entities through a single end-to-end objective. We define a cost-sensitive loss and derive a novel convex surrogate that is independent of the cardinality parameter $k$, enabling generalization across Top-$k$ regimes without retraining. Our formulation recovers the Top-1 deferral policy of prior score-based methods as a special case, and we prove that our surrogate is both Bayes-consistent and $\\mathcal{H}$-consistent under mild assumptions. We further introduce an adaptive variant, Top-$k(x)$, which dynamically selects the number of consulted entities per input to balance predictive accuracy and consultation cost. Experiments on CIFAR-10 and SVHN confirm that our one-stage Top-$k$ method strictly outperforms Top-1 deferral, while Top-$k(x)$ achieves superior accuracy-cost trade-offs by tailoring allocations to input complexity.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yannis Montreuil",
+   "Axel Carlier",
+   "Lai Xing Ng",
+   "Wei Tsang Ooi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.10160v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.10160v2",
+  "published_iso": "2025-05-15T10:41:16Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Improving Discrete Optimisation Via Decoupled Straight-Through Estimator",
+  "title_norm": "improving discrete optimisation via decoupled straight through estimator",
+  "abstract": "The Straight-Through Estimator (STE) is the dominant method for training neural networks with discrete variables, enabling gradient-based optimisation by routing gradients through a differentiable surrogate. However, existing STE variants conflate two fundamentally distinct concerns: forward-pass stochasticity, which controls exploration and latent space utilisation, and backward-pass gradient dispersion i.e how learning signals are distributed across categories. We show that these concerns are qualitatively different and that tying them to a single temperature parameter leaves significant performance gains untapped. We propose Decoupled Straight-Through (Decoupled ST), a minimal modification that introduces separate temperatures for the forward pass ($τ_f$) and the backward pass ($τ_b$). This simple change enables independent tuning of exploration and gradient dispersion. Across three diverse tasks (Stochastic Binary Networks, Categorical Autoencoders, and Differentiable Logic Gate Networks), Decoupled ST consistently outperforms Identity STE, Softmax STE, and Straight-Through Gumbel-Softmax. Crucially, optimal $(τ_f, τ_b)$ configurations lie far off the diagonal $τ_f = τ_b$, confirming that the two concerns do require different answers and that single-temperature methods are fundamentally constrained.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Rushi Shah",
+   "Mingyuan Yan",
+   "Michael Curtis Mozer",
+   "Dianbo Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2410.13331v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2410.13331v2",
+  "published_iso": "2024-10-17T08:44:57Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "ResQue Greedy: Rewiring Sequential Greedy for Improved Submodular Maximization",
+  "title_norm": "resque greedy rewiring sequential greedy for improved submodular maximization",
+  "abstract": "This paper introduces Rewired Sequential Greedy (ResQue Greedy), an enhanced approach for submodular maximization under cardinality constraints. By integrating a novel set curvature metric within a lattice-based framework, ResQue Greedy identifies and corrects suboptimal decisions made by the standard sequential greedy algorithm. Specifically, a curvature-aware rewiring strategy is employed to dynamically redirect the solution path, leading to improved approximation performance over the conventional sequential greedy algorithm without significantly increasing computational complexity. Numerical experiments demonstrate that ResQue Greedy achieves tighter near-optimality bounds compared to the traditional sequential greedy method.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Joan Vendrell Gallart",
+   "Alan Kuhnle",
+   "Solmaz Kia"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.13670v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.13670v1",
+  "published_iso": "2025-05-19T19:17:25Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Sequential Feature Selection for Efficient Landslide Segmentation from Multi-Spectral Data",
+  "title_norm": "sequential feature selection for efficient landslide segmentation from multi spe",
+  "abstract": "Landslide detection from satellite imagery has advanced through deep learning, yet most models rely on large, highly correlated spectral-topographic inputs whose contributions remain poorly understood. The question of which channels are actually necessary has received surprisingly little attention. This matters: redundant or correlated inputs obscure physical interpretability, inflate computational overhead, and can actively degrade model performance through the Hughes Phenomenon. We present a systematic, explainable channel-selection framework for the Landslide4Sense benchmark, combining Sentinel-2 multispectral and ALOS PALSAR terrain data with 16 engineered spectral and structural indices. Rather than relying on conventional single-band drop tests, which evaluate channels in isolation and miss interaction effects, we apply Sequential Forward Floating Selection (SFFS) to iteratively build and prune a candidate feature pool using a lightweight U-Net++ proxy model. Beyond identifying a compact 8-channel subset that matches or exceeds the segmentation F1 of configurations using up to 30 channels, we use the selection process itself to interrogate which spectral and topographic features landslide models genuinely rely on, and what this reveals about the physical cues driving their predictions. We argue that SFFS represents a principled feature selection approach to input design in Earth observation, in contrast to the prevailing practice of appending every available band and hoping the model learns what to ignore.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Arsalaan Ahmad",
+   "Oktay Karakus",
+   "Paul L. Rosin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.09746v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.09746v2",
+  "published_iso": "2026-05-10T20:46:30Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Is Oracle Pruning the True Oracle?",
+  "title_norm": "is oracle pruning the true oracle",
+  "abstract": "Oracle pruning, which selects unimportant weights by minimizing the pruned train loss, has served as the foundation for most neural network pruning methods for over thirty-five years, while few (if any) have thought about how much the foundation really holds. This paper, for the first time, attempts to systematically examine its validity on deep neural networks through empirical correlation analyses and provides meta-framework reflections on the field of neural network pruning. Specifically, this paper focuses on the pruning algorithms with three stages: training, pruning, and retraining. We analyze the correlation in model performance before and after the retraining stage. Extensive experiments (37K models are trained) across a wide spectrum of models (LeNet5, VGG, ResNets, ViT, MLLM) and datasets (MNIST, CIFAR10/CIFAR100, ImageNet-1K, MLLM data) are conducted. For large-scale experiments, we adopt approximate oracle pruning due to the prohibitive cost of exact oracle pruning. The results point to a counterintuitive conclusion: for deep learning models of nontrivial size (already at the scale of ResNet56 on CIFAR-10), pre-retraining performance is negligibly correlated with post-retraining performance. In other words, the weights identified by oracle pruning can scarcely guarantee strong performance following retraining. This further suggests that existing works that derive pruning criteria from oracle pruning may rest on a questionable foundational premise. Further studies suggest that rising task complexity is a primary factor behind the invalidity of oracle pruning nowadays. Finally, given the evidence, we argue that the retraining stage in a pruning algorithm should be accounted for when developing pruning criteria.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Sicheng Feng",
+   "Keda Tao",
+   "Huan Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2412.00143v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2412.00143v2",
+  "published_iso": "2024-11-28T19:00:28Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Non-parametric estimation of mixed discrete choice models",
+  "title_norm": "non parametric estimation of mixed discrete choice models",
+  "abstract": "In this paper, different strands of literature are combined in order to obtain algorithms for semi-parametric estimation of discrete choice models that include the modelling of unobserved heterogeneity by using mixing distributions for the parameters defining the preferences. The models use the theory on non-parametric maximum likelihood estimation (NP-MLE) that has been developed for general mixing models. The expectation-maximization (EM) techniques used in the NP-MLE literature are combined with strategies for choosing appropriate approximating models using adaptive grid techniques. \\\\ Jointly this leads to techniques for specification and estimation that can be used to obtain a consistent specification of the mixing distribution. Additionally, also algorithms for the estimation are developed that help to decrease problems due to the curse of dimensionality. \\\\ The proposed algorithms are demonstrated in a small scale simulation study to be useful for the specification and estimation of mixture models in the discrete choice context providing some information on the specification of the mixing distribution. The simulations document that some aspects of the mixing distribution such as the expectation can be estimated reliably. They also demonstrate, however, that typically different approximations to the mixing distribution lead to similar values of the likelihood and hence are hard to discriminate. Therefore it does not appear to be possible to reliably infer the most appropriate parametric form for the estimated mixing distribution.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Dietmar Bauer",
+   "Sebastian Büscher",
+   "Manuel Batram"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2212.04855v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2212.04855v1",
+  "published_iso": "2022-12-09T13:51:21Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "GIST: Greedy Independent Set Thresholding for Max-Min Diversification with Submodular Utility",
+  "title_norm": "gist greedy independent set thresholding for max min diversification with submod",
+  "abstract": "This work studies a novel subset selection problem called max-min diversification with monotone submodular utility ($\\textsf{MDMS}$), which has a wide range of applications in machine learning, e.g., data sampling and feature selection. Given a set of points in a metric space, the goal of $\\textsf{MDMS}$ is to maximize $f(S) = g(S) + λ\\cdot \\texttt{div}(S)$ subject to a cardinality constraint $|S| \\le k$, where $g(S)$ is a monotone submodular function and $\\texttt{div}(S) = \\min_{u,v \\in S : u \\ne v} \\text{dist}(u,v)$ is the max-min diversity objective. We propose the $\\texttt{GIST}$ algorithm, which gives a $\\frac{1}{2}$-approximation guarantee for $\\textsf{MDMS}$ by approximating a series of maximum independent set problems with a bicriteria greedy algorithm. We also prove that it is NP-hard to approximate within a factor of $0.5584$. Finally, we show in our empirical study that $\\texttt{GIST}$ outperforms state-of-the-art benchmarks for a single-shot data sampling task on ImageNet.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Matthew Fahrbach",
+   "Srikumar Ramalingam",
+   "Morteza Zadimoghaddam",
+   "Sara Ahmadian",
+   "Gui Citovsky",
+   "Giulia DeSalvo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.18754v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.18754v3",
+  "published_iso": "2024-05-29T04:39:24Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Feature Selection using Sparse Adaptive Bottleneck Centroid-Encoder",
+  "title_norm": "feature selection using sparse adaptive bottleneck centroid encoder",
+  "abstract": "We introduce a novel nonlinear model, Sparse Adaptive Bottleneck Centroid-Encoder (SABCE), for determining the features that discriminate between two or more classes. The algorithm aims to extract discriminatory features in groups while reconstructing the class centroids in the ambient space and simultaneously use additional penalty terms in the bottleneck layer to decrease within-class scatter and increase the separation of different class centroids. The model has a sparsity-promoting layer (SPL) with a one-to-one connection to the input layer. Along with the primary objective, we minimize the $l_{2,1}$-norm of the sparse layer, which filters out unnecessary features from input data. During training, we update class centroids by taking the Hadamard product of the centroids and weights of the sparse layer, thus ignoring the irrelevant features from the target. Therefore the proposed method learns to reconstruct the critical components of class centroids rather than the whole centroids. The algorithm is applied to various real-world data sets, including high-dimensional biological, image, speech, and accelerometer sensor data. We compared our method to different state-of-the-art feature selection techniques, including supervised Concrete Autoencoders (SCAE), Feature Selection Networks (FsNet), Stochastic Gates (STG), and LassoNet. We empirically showed that SABCE features often produced better classification accuracy than other methods on the sequester test sets, setting new state-of-the-art results.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Tomojit Ghosh",
+   "Michael Kirby"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2306.04795v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2306.04795v2",
+  "published_iso": "2023-06-07T21:37:21Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Exploring 3D Dataset Pruning",
+  "title_norm": "exploring 3d dataset pruning",
+  "abstract": "Dataset pruning has been widely studied for 2D images to remove redundancy and accelerate training, while particular pruning methods for 3D data remain largely unexplored. In this work, we study dataset pruning for 3D data, where its observed common long-tail class distribution nature make optimization under conventional evaluation metrics Overall Accuracy (OA) and Mean Accuracy (mAcc) inherently conflicting, and further make pruning particularly challenging. To address this, we formulate pruning as approximating the full-data expected risk with a weighted subset, which reveals two key errors: coverage error from insufficient representativeness and prior-mismatch bias from inconsistency between subset-induced class weights and target metrics. We propose representation-aware subset selection with per-class retention quotas for long-tail coverage, and prior-invariant teacher supervision using calibrated soft labels and embedding-geometry distillation. The retention quota also serves as a switch to control the OA-mAcc trade-off. Extensive experiments on 3D datasets show that our method can improve both metrics across multiple settings while adapting to different downstream preferences. Our code is available at https://github.com/XiaohanZhao123/3D-Dataset-Pruning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaohan Zhao",
+   "Xinyi Shang",
+   "Jiacheng Liu",
+   "Zhiqiang Shen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.00651v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.00651v1",
+  "published_iso": "2026-02-28T13:42:11Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Custom Gradient Estimators are Straight-Through Estimators in Disguise",
+  "title_norm": "custom gradient estimators are straight through estimators in disguise",
+  "abstract": "Quantization-aware training comes with a fundamental challenge: the derivative of quantization functions such as rounding are zero almost everywhere and nonexistent elsewhere. Various differentiable approximations of quantization functions have been proposed to address this issue. In this paper, we prove that when the learning rate is sufficiently small, a large class of weight gradient estimators is equivalent with the straight through estimator (STE). Specifically, after swapping in the STE and adjusting both the weight initialization and the learning rate in SGD, the model will train in almost exactly the same way as it did with the original gradient estimator. Moreover, we show that for adaptive learning rate algorithms like Adam, the same result can be seen without any modifications to the weight initialization and learning rate. We experimentally show that these results hold for both a small convolutional model trained on the MNIST dataset and for a ResNet50 model trained on ImageNet.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Matt Schoenbauer",
+   "Daniele Moro",
+   "Lukasz Lew",
+   "Andrew Howard"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.05171v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.05171v3",
+  "published_iso": "2024-05-08T16:07:56Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Randomized Greedy Methods for Weak Submodular Sensor Selection with Robustness Considerations",
+  "title_norm": "randomized greedy methods for weak submodular sensor selection with robustness c",
+  "abstract": "We study a pair of budget- and performance-constrained weak-submodular maximization problems. For computational efficiency, we explore the use of stochastic greedy algorithms which limit the search space via random sampling instead of the standard greedy procedure which explores the entire feasible search space. We propose a pair of stochastic greedy algorithms, namely, Modified Randomized Greedy (MRG) and Dual Randomized Greedy (DRG) to approximately solve the budget- and performance-constrained problems, respectively. For both algorithms, we derive approximation guarantees that hold with high probability. We then examine the use of DRG in robust optimization problems wherein the objective is to maximize the worst-case of a number of weak submodular objectives and propose the Randomized Weak Submodular Saturation Algorithm (Random-WSSA). We further derive a high-probability guarantee for when Random-WSSA successfully constructs a robust solution. Finally, we showcase the effectiveness of these algorithms in a variety of relevant uses within the context of Earth-observing low Earth orbit satellite constellations which estimate atmospheric weather conditions and provide Earth coverage.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Ege C. Kaya",
+   "Michael Hibbard",
+   "Takashi Tanaka",
+   "Ufuk Topcu",
+   "Abolfazl Hashemi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2404.03740v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2404.03740v2",
+  "published_iso": "2024-04-04T18:24:39Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "CryoSPIN: Improving Ab-Initio Cryo-EM Reconstruction with Semi-Amortized Pose Inference",
+  "title_norm": "cryospin improving ab initio cryo em reconstruction with semi amortized pose inf",
+  "abstract": "Cryo-EM is an increasingly popular method for determining the atomic resolution 3D structure of macromolecular complexes (eg, proteins) from noisy 2D images captured by an electron microscope. The computational task is to reconstruct the 3D density of the particle, along with 3D pose of the particle in each 2D image, for which the posterior pose distribution is highly multi-modal. Recent developments in cryo-EM have focused on deep learning for which amortized inference has been used to predict pose. Here, we address key problems with this approach, and propose a new semi-amortized method, cryoSPIN, in which reconstruction begins with amortized inference and then switches to a form of auto-decoding to refine poses locally using stochastic gradient descent. Through evaluation on synthetic datasets, we demonstrate that cryoSPIN is able to handle multi-modal pose distributions during the amortized inference stage, while the later, more flexible stage of direct pose optimization yields faster and more accurate convergence of poses compared to baselines. On experimental data, we show that cryoSPIN outperforms the state-of-the-art cryoAI in speed and reconstruction quality.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Shayan Shekarforoush",
+   "David B. Lindell",
+   "Marcus A. Brubaker",
+   "David J. Fleet"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.10455v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.10455v2",
+  "published_iso": "2024-06-15T00:44:32Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "IG-Pruning: Input-Guided Block Pruning for Large Language Models",
+  "title_norm": "ig pruning input guided block pruning for large language models",
+  "abstract": "With the growing computational demands of large language models (LLMs), efficient inference has become increasingly critical for practical deployment. Depth pruning has emerged as a promising approach for reducing the computational costs of large language models by removing transformer layers. However, existing methods typically rely on fixed block masks, which can lead to suboptimal performance across different tasks and inputs. In this paper, we propose IG-Pruning, a novel input-aware block-wise pruning method that dynamically selects layer masks at inference time. Our approach consists of two stages: (1) Discovering diverse mask candidates through semantic clustering and L0 optimization, and (2) Implementing efficient dynamic pruning without the need for extensive training. Experimental results demonstrate that our method consistently outperforms state-of-the-art static depth pruning methods, making it particularly suitable for resource-constrained deployment scenarios.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Kangyu Qiao",
+   "Shaolei Zhang",
+   "Yang Feng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.02213v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.02213v1",
+  "published_iso": "2025-11-04T03:05:54Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Straightening Out the Straight-Through Estimator: Overcoming Optimization Challenges in Vector Quantized Networks",
+  "title_norm": "straightening out the straight through estimator overcoming optimization challen",
+  "abstract": "This work examines the challenges of training neural networks using vector quantization using straight-through estimation. We find that a primary cause of training instability is the discrepancy between the model embedding and the code-vector distribution. We identify the factors that contribute to this issue, including the codebook gradient sparsity and the asymmetric nature of the commitment loss, which leads to misaligned code-vector assignments. We propose to address this issue via affine re-parameterization of the code vectors. Additionally, we introduce an alternating optimization to reduce the gradient error introduced by the straight-through estimation. Moreover, we propose an improvement to the commitment loss to ensure better alignment between the codebook representation and the model embedding. These optimization methods improve the mathematical approximation of the straight-through estimation and, ultimately, the model performance. We demonstrate the effectiveness of our methods on several common model architectures, such as AlexNet, ResNet, and ViT, across various tasks, including image classification and generative modeling.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Minyoung Huh",
+   "Brian Cheung",
+   "Pulkit Agrawal",
+   "Phillip Isola"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2305.08842v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2305.08842v1",
+  "published_iso": "2023-05-15T17:56:36Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Maximization under Supermodular Constraint: Greedy Guarantees",
+  "title_norm": "submodular maximization under supermodular constraint greedy guarantees",
+  "abstract": "Motivated by a wide range of applications in data mining and machine learning, we consider the problem of maximizing a submodular function subject to supermodular cost constraints. In contrast to the well-understood setting of cardinality and matroid constraints, where greedy algorithms admit strong guarantees, the supermodular constraint regime remains poorly understood -- guarantees for greedy methods and other efficient algorithmic paradigms are largely open. We study this family of fundamental optimization problems under an upper-bound constraint on a supermodular cost function with curvature parameter $γ$. Our notion of supermodular curvature is less restrictive than prior definitions, substantially expanding the class of admissible cost functions. We show that our greedy algorithm, which iteratively includes elements maximizing the ratio of the objective and constraint functions, achieves a $\\left(1 - e^{-(1-γ)}\\right)$-approximation before stopping. We prove that this approximation is indeed tight for this algorithm. Further, if the objective function has a submodular curvature $c$, then we show that the bound further improves to $\\left(1 - (1- (1-c)(1-γ))^{1/(1-c)}\\right)$, which can be further improved by continuing to violate the constraint. Finally, we show that the Greedy-Ratio-Marginal in conjunction with binary search leads to a bicriteria approximation for the dual problem -- minimizing a supermodular function under a lower bound constraint on a submodular function. We conduct a number of experiments on a simulation of LLM agents debating over multiple rounds -- the task is to select a subset of agents to maximize correctly answered questions. Our algorithm outperforms all other greedy heuristics, and on smaller problems, it achieves the same performance as the optimal set found by exhaustive search.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ajitesh Srivastava",
+   "Shanghua Teng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.16240v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.16240v3",
+  "published_iso": "2026-02-18T07:33:51Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Sparse Linear Centroid-Encoder: A Convex Method for Feature Selection",
+  "title_norm": "sparse linear centroid encoder a convex method for feature selection",
+  "abstract": "We present a novel feature selection technique, Sparse Linear Centroid-Encoder (SLCE). The algorithm uses a linear transformation to reconstruct a point as its class centroid and, at the same time, uses the $\\ell_1$-norm penalty to filter out unnecessary features from the input data. The original formulation of the optimization problem is nonconvex, but we propose a two-step approach, where each step is convex. In the first step, we solve the linear Centroid-Encoder, a convex optimization problem over a matrix $A$. In the second step, we only search for a sparse solution over a diagonal matrix $B$ while keeping $A$ fixed. Unlike other linear methods, e.g., Sparse Support Vector Machines and Lasso, Sparse Linear Centroid-Encoder uses a single model for multi-class data. We present an in-depth empirical analysis of the proposed model and show that it promotes sparsity on various data sets, including high-dimensional biological data. Our experimental results show that SLCE has a performance advantage over some state-of-the-art neural network-based feature selection techniques.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Tomojit Ghosh",
+   "Michael Kirby",
+   "Karim Karimov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2306.04824v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2306.04824v2",
+  "published_iso": "2023-06-07T23:07:55Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Small LLMs: Pruning vs. Training from Scratch",
+  "title_norm": "small llms pruning vs training from scratch",
+  "abstract": "Pruning promises a shortcut to strong small language models. In this work, we examine this promise by pruning Llama-3.1-8B at pruning ratios of 0.5--0.8 with six methods spanning depth, width, and sparse granularities, under two controlled token-matched settings. (1) With the same training token budget, pruned initialization consistently outperforms random initialization. This shows that the parent model provides a strong starting point, although the advantage narrows as the training token budget grows and as the pruning ratio rises, nearly vanishing at the highest pruning ratio we study. (2) When training from scratch is instead given the full token budget consumed by the whole pipeline, pruning at finer granularities still retains an advantage, while coarser structured pruning can be matched or surpassed. This suggests that the parent model transfers knowledge that additional training tokens alone cannot fully recover, but only at fine granularity. Taken together, our results yield a clear recommendation: with a large pretrained model in hand and a limited training token budget, pruning is better than training from scratch; when the training budget is not limited, training from scratch can be competitive for coarser pruning, so a large pretrained parent is not always necessary.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yufeng Xu",
+   "Taiming Lu",
+   "Kunjun Li",
+   "Jiachen Zhu",
+   "Mingjie Sun",
+   "Zhuang Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.14150v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.14150v3",
+  "published_iso": "2026-06-12T06:24:28Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "A Weighted K-Center Algorithm for Data Subset Selection",
+  "title_norm": "a weighted k center algorithm for data subset selection",
+  "abstract": "The success of deep learning hinges on enormous data and large models, which require labor-intensive annotations and heavy computation costs. Subset selection is a fundamental problem that can play a key role in identifying smaller portions of the training data, which can then be used to produce similar models as the ones trained with full data. Two prior methods are shown to achieve impressive results: (1) margin sampling that focuses on selecting points with high uncertainty, and (2) core-sets or clustering methods such as k-center for informative and diverse subsets. We are not aware of any work that combines these methods in a principled manner. To this end, we develop a novel and efficient factor 3-approximation algorithm to compute subsets based on the weighted sum of both k-center and uncertainty sampling objective functions. To handle large datasets, we show a parallel algorithm to run on multiple machines with approximation guarantees. The proposed algorithm achieves similar or better performance compared to other strong baselines on vision datasets such as CIFAR-10, CIFAR-100, and ImageNet.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Srikumar Ramalingam",
+   "Pranjal Awasthi",
+   "Sanjiv Kumar"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2312.10602v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2312.10602v1",
+  "published_iso": "2023-12-17T04:41:07Z",
+  "from_query": [
+   "straight-through estimator subset choice",
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Incremental Submodular Maximization: Better Than Greedy",
+  "title_norm": "incremental submodular maximization better than greedy",
+  "abstract": "We consider submodular maximization under increasing cardinality constraint and ask for a good incremental solution, i.e., an ordering of the ground set such that each prefix of the ordering yields a good solution for its respective cardinality. A classical result in this setting is that the greedy algorithm achieves a competitive ratio, i.e., an approximation guarantee across all cardinalities, of $\\mathrm{e}/(\\mathrm{e}-1) \\approx 1.582$. No better general guarantee was previously known. We present an adaptive scaling algorithm achieving a competitive ratio of $1.373$. We complement our result by a deterministic lower bound of $1.25$ on the best possible competitive ratio for incremental submodular maximization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marcin Bienkowski",
+   "Joakim Blikstad",
+   "Jarosław Byrka",
+   "Martín Costa",
+   "Yann Disser",
+   "Annette Lutz"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.28558v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.28558v1",
+  "published_iso": "2026-06-26T19:20:46Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Cost-sensitive Feature Selection for Support Vector Machines",
+  "title_norm": "cost sensitive feature selection for support vector machines",
+  "abstract": "Feature Selection is a crucial procedure in Data Science tasks such as Classification, since it identifies the relevant variables, making thus the classification procedures more interpretable, cheaper in terms of measurement and more effective by reducing noise and data overfit. The relevance of features in a classification procedure is linked to the fact that misclassifications costs are frequently asymmetric, since false positive and false negative cases may have very different consequences. However, off-the-shelf Feature Selection procedures seldom take into account such cost-sensitivity of errors.\n  In this paper we propose a mathematical-optimization-based Feature Selection procedure embedded in one of the most popular classification procedures, namely, Support Vector Machines, accommodating asymmetric misclassification costs. The key idea is to replace the traditional margin maximization by minimizing the number of features selected, but imposing upper bounds on the false positive and negative rates. The problem is written as an integer linear problem plus a quadratic convex problem for Support Vector Machines with both linear and radial kernels.\n  The reported numerical experience demonstrates the usefulness of the proposed Feature Selection procedure. Indeed, our results on benchmark data sets show that a substantial decrease of the number of features is obtained, whilst the desired trade-off between false positive and false negative rates is achieved.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Sandra Benítez-Peña",
+   "Rafael Blanquero",
+   "Emilio Carrizosa",
+   "Pepa Ramírez-Cobo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2401.07627v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2401.07627v1",
+  "published_iso": "2024-01-15T12:07:52Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Finding Transformer Circuits with Edge Pruning",
+  "title_norm": "finding transformer circuits with edge pruning",
+  "abstract": "The path to interpreting a language model often proceeds via analysis of circuits -- sparse computational subgraphs of the model that capture specific aspects of its behavior. Recent work has automated the task of discovering circuits. Yet, these methods have practical limitations, as they rely either on inefficient search algorithms or inaccurate approximations. In this paper, we frame automated circuit discovery as an optimization problem and propose *Edge Pruning* as an effective and scalable solution. Edge Pruning leverages gradient-based pruning techniques, but instead of removing neurons or components, it prunes the \\emph{edges} between components. Our method finds circuits in GPT-2 that use less than half the number of edges compared to circuits found by previous methods while being equally faithful to the full model predictions on standard circuit-finding tasks. Edge Pruning is efficient even with as many as 100K examples, outperforming previous methods in speed and producing substantially better circuits. It also perfectly recovers the ground-truth circuits in two models compiled with Tracr. Thanks to its efficiency, we scale Edge Pruning to CodeLlama-13B, a model over 100x the scale that prior methods operate on. We use this setting for a case study comparing the mechanisms behind instruction prompting and in-context learning. We find two circuits with more than 99.96% sparsity that match the performance of the full model and reveal that the mechanisms in the two settings overlap substantially. Our case study shows that Edge Pruning is a practical and scalable tool for interpretability and sheds light on behaviors that only emerge in large models.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Adithya Bhaskar",
+   "Alexander Wettig",
+   "Dan Friedman",
+   "Danqi Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.16778v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.16778v3",
+  "published_iso": "2024-06-24T16:40:54Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "High-Dimensional Learning Dynamics of Quantized Models with Straight-Through Estimator",
+  "title_norm": "high dimensional learning dynamics of quantized models with straight through est",
+  "abstract": "Quantized neural network training optimizes a discrete, non-differentiable objective. The straight-through estimator (STE) enables backpropagation through surrogate gradients and is widely used. While previous studies have primarily focused on the properties of surrogate gradients and their convergence, the influence of quantization hyperparameters, such as bit width and quantization range, on learning dynamics remains largely unexplored. We theoretically show that in the high-dimensional limit, STE dynamics converge to a deterministic ordinary differential equation. This reveals that STE training exhibits a plateau followed by a sharp drop in generalization error, with plateau length depending on the quantization range. A fixed-point analysis quantifies the asymptotic deviation from the unquantized linear model. We also extend analytical techniques for stochastic gradient descent to nonlinear transformations of weights and inputs.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yuma Ichikawa",
+   "Shuhei Kashiwamura",
+   "Ayaka Sakata"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.10693v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.10693v1",
+  "published_iso": "2025-10-12T16:43:46Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Curvature Beyond Positivity: Greedy Guarantees for Arbitrary Submodular Functions",
+  "title_norm": "curvature beyond positivity greedy guarantees for arbitrary submodular functions",
+  "abstract": "Submodular functions -- functions exhibiting diminishing returns -- are central to machine learning. When the objective is monotone and non-negative, the greedy algorithm achieves a tight $63\\%$ approximation. But many practical objectives incorporate costs that make them negative on some inputs, and all existing multiplicative guarantees require non-negativity. Prior work handles negativity through additive bounds for the special class of decomposable functions and non-monotonicity through partial-monotonicity parameters, but these address each difficulty in isolation and neither extends the classical structural theory. We extend \\emph{curvature} -- a parameter measuring how far a function deviates from linearity -- to all submodular functions, handling both non-monotonicity and negativity through a single classical concept. A greedy algorithm with pruning achieves a curvature-controlled multiplicative ratio for \\emph{any} submodular function, including those taking negative values -- the first such guarantee beyond monotonicity and non-negativity. In the non-monotone regime $1 \\le c_g < 2.2$, the bound strictly beats the best known uniform ratio of $0.401$ (for non-negative $f$), and it recovers the classical $(1-e^{-c_g})/c_g$ guarantee for monotone functions. A multilinear-extension variant extends the framework to general combinatorial constraints via multilinear relaxation. Experiments on cost-penalized experimental design, coverage, feature selection, and a curvature sweep on Multi-News passage selection support the theory.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yixin Chen",
+   "Alan Kuhnle"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.07902v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.07902v1",
+  "published_iso": "2026-05-08T15:42:14Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Defining Energy Indicators for Impact Identification on Aerospace Composites: A Structured Feature Selection Approach Guided by Domain Knowledge",
+  "title_norm": "defining energy indicators for impact identification on aerospace composites a s",
+  "abstract": "Energy estimation is critical to impact identification on aerospace composites, where low-velocity impacts can induce internal damage that is undetectable at the surface. Data sparsity, signal noise, complex feature interdependencies, non-linear dynamics, massive design spaces, and the ill-posed nature of the inverse problem often constrain current methodologies for energy prediction. Machine learning enriched with prior knowledge is a promising direction for overcoming these constraints. Prior knowledge can be incorporated by acting on the input space, where the choice of data representation directly influences how effectively the model relates measured signals to impact energy. Despite its importance, the selection of effective features lacks a systematic procedure, with no consensus on how to choose among the many candidate descriptors available. The present study addresses that gap through a structured workflow that designs the input space using domain knowledge. Features are extracted from the time, frequency, and time-frequency domains, then filtered for statistical significance, correlation, dimensionality reduction, and robustness to noise. Exploratory data analysis further relates the retained descriptors to the dynamics. The resulting indicators form the input space for a fully connected neural network, which is trained and validated on experimental data from multiple impact scenarios, including pristine and damaged states. The model reduces the prediction error by a factor of three relative to conventional time-series techniques and purely data-driven baselines, while every retained or discarded descriptor remains traceable to the aspect it describes. Overall, the framework advances predictive performance, interpretability, and diagnostic confidence by embedding domain knowledge through targeted feature selection.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Natália Ribeiro Marinho",
+   "Richard Loendersloot",
+   "Frank Grooteman",
+   "Jan Willem Wiegman",
+   "Uraz Odyurt",
+   "Tiedo Tinga"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.01592v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.01592v2",
+  "published_iso": "2025-11-03T13:58:03Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Sink-Aware Pruning for Diffusion Language Models",
+  "title_norm": "sink aware pruning for diffusion language models",
+  "abstract": "Diffusion Language Models (DLMs) incur high inference cost due to iterative denoising, motivating efficient pruning. Existing pruning heuristics largely inherited from autoregressive (AR) LLMs, typically preserve attention sink tokens because AR sinks serve as stable global anchors. We show that this assumption does not hold for DLMs: the attention-sink position exhibits substantially higher variance over the full generation trajectory (measured by how the dominant sink locations shift across timesteps), indicating that sinks are often transient and less structurally essential than in AR models. Based on this observation, we propose ${\\bf \\texttt{Sink-Aware Pruning}}$, which automatically identifies and prunes unstable sinks in DLMs (prior studies usually keep sinks for AR LLMs). Without retraining, our method achieves a better quality-efficiency trade-off and outperforms strong prior pruning baselines under matched compute. Our code is available at https://github.com/VILA-Lab/Sink-Aware-Pruning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aidar Myrzakhan",
+   "Tianyi Li",
+   "Bowei Guo",
+   "Shengkun Tang",
+   "Zhiqiang Shen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.17664v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.17664v1",
+  "published_iso": "2026-02-19T18:59:50Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Coordinated Humanoid Manipulation with Choice Policies",
+  "title_norm": "coordinated humanoid manipulation with choice policies",
+  "abstract": "Humanoid robots hold great promise for operating in human-centric environments, yet achieving robust whole-body coordination across the head, hands, and legs remains a major challenge. We present a system that combines a modular teleoperation interface with a scalable learning framework to address this problem. Our teleoperation design decomposes humanoid control into intuitive submodules, which include hand-eye coordination, grasp primitives, arm end-effector tracking, and locomotion. This modularity allows us to collect high-quality demonstrations efficiently. Building on this, we introduce Choice Policy, an imitation learning approach that generates multiple candidate actions and learns to score them. This architecture enables both fast inference and effective modeling of multimodal behaviors. We validate our approach on two real-world tasks: dishwasher loading and whole-body loco-manipulation for whiteboard wiping. Experiments show that Choice Policy significantly outperforms diffusion policies and standard behavior cloning. Furthermore, our results indicate that hand-eye coordination is critical for success in long-horizon tasks. Our work demonstrates a practical path toward scalable data collection and learning for coordinated humanoid manipulation in unstructured environments.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Haozhi Qi",
+   "Yen-Jen Wang",
+   "Toru Lin",
+   "Brent Yi",
+   "Yi Ma",
+   "Koushil Sreenath",
+   "Jitendra Malik"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.25072v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.25072v1",
+  "published_iso": "2025-12-31T18:59:53Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Evaluation Subset Selection in Automatic Prompt Optimization",
+  "title_norm": "submodular evaluation subset selection in automatic prompt optimization",
+  "abstract": "Automatic prompt optimization reduces manual prompt engineering, but relies on task performance measured on a small, often randomly sampled evaluation subset as its main source of feedback signal. Despite this, how to select that evaluation subset is usually treated as an implementation detail. We study evaluation subset selection for prompt optimization from a principled perspective and propose SESS, a submodular evaluation subset selection method. We frame selection as maximizing an objective set function and show that, under mild conditions, it is monotone and submodular, enabling greedy selection with theoretical guarantees. Across GSM8K, MATH, and GPQA-Diamond, submodularly selected evaluation subsets can yield better optimized prompts than random or heuristic baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jinming Nian",
+   "Zhiyuan Peng",
+   "Hongwei Shang",
+   "Dae Hoon Park",
+   "Yi Fang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.03493v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.03493v1",
+  "published_iso": "2026-01-07T01:12:45Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Enhancing Diversity in Multi-objective Feature Selection",
+  "title_norm": "enhancing diversity in multi objective feature selection",
+  "abstract": "Feature selection plays a pivotal role in the data preprocessing and model-building pipeline, significantly enhancing model performance, interpretability, and resource efficiency across diverse domains. In population-based optimization methods, the generation of diverse individuals holds utmost importance for adequately exploring the problem landscape, particularly in highly multi-modal multi-objective optimization problems. Our study reveals that, in line with findings from several prior research papers, commonly employed crossover and mutation operations lack the capability to generate high-quality diverse individuals and tend to become confined to limited areas around various local optima. This paper introduces an augmentation to the diversity of the population in the well-established multi-objective scheme of the genetic algorithm, NSGA-II. This enhancement is achieved through two key components: the genuine initialization method and the substitution of the worst individuals with new randomly generated individuals as a re-initialization approach in each generation. The proposed multi-objective feature selection method undergoes testing on twelve real-world classification problems, with the number of features ranging from 2,400 to nearly 50,000. The results demonstrate that replacing the last front of the population with an equivalent number of new random individuals generated using the genuine initialization method and featuring a limited number of features substantially improves the population's quality and, consequently, enhances the performance of the multi-objective algorithm.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Sevil Zanjani Miyandoab",
+   "Shahryar Rahnamayan",
+   "Azam Asilian Bidgoli",
+   "Sevda Ebrahimi",
+   "Masoud Makrehchi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2407.17795v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2407.17795v2",
+  "published_iso": "2024-07-25T06:09:44Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "StreamIndex: Memory-Bounded Compressed Sparse Attention via Streaming Top-k",
+  "title_norm": "streamindex memory bounded compressed sparse attention via streaming top k",
+  "abstract": "DeepSeek-V3.2 and V4 introduce Compressed Sparse Attention (CSA): a lightning indexer (a learned scoring projection over compressed keys) scores them, the top-k are selected per query, and a sparse attention kernel reads only those. Public CSA implementations materialize a [B, S, H_I, T] FP32 score tensor before the top-k reduction. With H_I=64 indexer heads and the V4-Flash compression ratio m=4, that intermediate is 256 GB at sequence length S=65,536, exceeding any single-GPU high-bandwidth-memory (HBM) budget. We present StreamIndex, a Triton implementation of the CSA pipeline whose central component is a chunked partition-merge top-k driver that never materializes the full intermediate. On synthetic-but-realistic V4-shaped inputs at the indexer-step (layer) level on a single NVIDIA H200, the materialize path runs out of memory (OOMs) at S=65,536 with V4-Flash dimensions; StreamIndex runs the same indexer to S=1,048,576 with 6.21 GB peak HBM, a 32x regime extension. Set-overlap recall against the materialize ground truth is bit-exact at small S where both fit; across three 5-point design-space sweeps (chunk size, key-tile size, top-k), mean recall rounds to 1.0000 with min recall at least 0.9980 in every cell. The chunked driver composes with TileLang's pipelined attention kernel: at S=262,144 with V4-Flash dimensions, the materialize indexer paired with TileLang attention OOMs while the chunked indexer paired with the same attention runs in 1.97 s at 18.56 GB peak. Our contribution targets the indexer step; we make no claim of a faster attention kernel or of real-checkpoint end-to-end behavior. Code: https://github.com/RightNow-AI/StreamIndex.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jaber Jaber",
+   "Osama Jaber"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.02568v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.02568v1",
+  "published_iso": "2026-05-04T13:19:29Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Improving the Straight-Through Estimator with Zeroth-Order Information",
+  "title_norm": "improving the straight through estimator with zeroth order information",
+  "abstract": "We study the problem of training neural networks with quantized parameters. Learning low-precision quantized parameters by enabling computation of gradients via the Straight-Through Estimator (STE) can be challenging. While the STE enables back-propagation, which is a first-order method, recent works have explored the use of zeroth-order (ZO) gradient descent for fine-tuning. We note that the STE provides high-quality biased gradients, and ZO gradients are unbiased but can be expensive. We thus propose First-Order-Guided Zeroth-Order Gradient Descent (FOGZO) that reduces STE bias while reducing computations relative to ZO methods. Empirically, we show FOGZO improves the tradeoff between quality and training time in Quantization-Aware Pre-Training. Specifically, versus STE at the same number of iterations, we show a 1-8\\% accuracy improvement for DeiT Tiny/Small, 1-2\\% accuracy improvement on ResNet 18/50, and 1-22 perplexity point improvement for LLaMA models with up to 0.3 billion parameters. For the same loss, FOGZO yields a 796$\\times$ reduction in computation versus n-SPSA for a 2-layer MLP on MNIST. Code is available at https://github.com/1733116199/fogzo.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Ningfeng Yang",
+   "Tor M. Aamodt"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.23926v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.23926v1",
+  "published_iso": "2025-10-27T23:14:59Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Complement Submodular Information Measures for Balanced and Robust Data Selection",
+  "title_norm": "complement submodular information measures for balanced and robust data selectio",
+  "abstract": "Submodular optimization has become a fundamental paradigm for data selection, retrieval, summarization, and representation learning due to its ability to model coverage, diversity, and representativeness. However, classical submodular objectives optimize only the selected subset and do not explicitly preserve structural information between the selected subset and the remaining data. In many modern machine learning applications, including train/validation/test splitting, benchmark construction, and robust subset selection, the quality of a selection depends critically on preserving balanced structure across both the selected subset and its complement.\n  In this work, we introduce Complement Submodular Information (CSI), a new class of complement-aware submodular objectives that quantify shared structural information between a subset and its complement. Our framework induces complement-aware variants of several classical submodular functions including Facility Location, Graph Cut, LogDet, Saturated Coverage, Set Cover, Probabilistic Set Cover, and Feature Based Functions. We analyze the theoretical properties of CSI objectives and show that they exhibit approximate monotonicity under bounded curvature conditions, leading to near-$(1-1/e)$ greedy approximation guarantees.\n  Empirically, CSI objectives consistently outperform standard submodular objectives on robust hidden-slice-aware subset selection. In particular, CSI objectives significantly improve preservation of coherent rare/tail semantic structure while simultaneously suppressing noisy and isolated outliers, leading to substantially improved downstream predictive performance. Synthetic experiments further illustrate how different CSI instantiations capture complementary notions of representativeness, diversity, connectivity, and balanced neighborhood preservation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Rishabh Iyer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.24779v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.24779v1",
+  "published_iso": "2026-05-23T23:43:24Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Permutation-Invariant Representation Learning for Robust and Privacy-Preserving Feature Selection",
+  "title_norm": "permutation invariant representation learning for robust and privacy preserving ",
+  "abstract": "Feature selection eliminates redundancy among features to improve downstream task performance while reducing computational overhead. Existing methods often struggle to capture intricate feature interactions and adapt across diverse application scenarios. Recent advances employ generative intelligence to alleviate these drawbacks. However, these methods remain constrained by permutation sensitivity in embedding and reliance on convexity assumptions in gradient-based search. To address these limitations, our initial work introduces a novel framework that integrates permutation-invariant embedding with policy-guided search. Although effective, it still left opportunities to adapt to realistic distributed scenarios. In practice, data across local clients is highly imbalanced, heterogeneous and constrained by strict privacy regulations, limiting direct sharing. These challenges highlight the need for a framework that can integrate feature selection knowledge across clients without exposing sensitive information. In this extended journal version, we advance the framework from two perspectives: 1) developing a privacy-preserving knowledge fusion strategy to derive a unified representation space without sharing sensitive raw data. 2) incorporating a sample-aware weighting strategy to address distributional imbalance among heterogeneous local clients. Extensive experiments validate the effectiveness, robustness, and efficiency of our framework. The results further demonstrate its strong generalization ability in federated learning scenarios. The code and data are publicly available: https://anonymous.4open.science/r/FedCAPS-08BF.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Rui Liu",
+   "Tao Zhe",
+   "Yanjie Fu",
+   "Feng Xia",
+   "Ted Senator",
+   "Dongjie Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.05535v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.05535v3",
+  "published_iso": "2025-10-07T02:53:32Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Fast, Differentiable and Sparse Top-k: a Convex Analysis Perspective",
+  "title_norm": "fast differentiable and sparse top k a convex analysis perspective",
+  "abstract": "The top-k operator returns a sparse vector, where the non-zero values correspond to the k largest values of the input. Unfortunately, because it is a discontinuous function, it is difficult to incorporate in neural networks trained end-to-end with backpropagation. Recent works have considered differentiable relaxations, based either on regularization or perturbation techniques. However, to date, no approach is fully differentiable and sparse. In this paper, we propose new differentiable and sparse top-k operators. We view the top-k operator as a linear program over the permutahedron, the convex hull of permutations. We then introduce a p-norm regularization term to smooth out the operator, and show that its computation can be reduced to isotonic optimization. Our framework is significantly more general than the existing one and allows for example to express top-k operators that select values in magnitude. On the algorithmic side, in addition to pool adjacent violator (PAV) algorithms, we propose a new GPU/TPU-friendly Dykstra algorithm to solve isotonic optimization problems. We successfully use our operators to prune weights in neural networks, to fine-tune vision transformers, and as a router in sparse mixture of experts.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Michael E. Sander",
+   "Joan Puigcerver",
+   "Josip Djolonga",
+   "Gabriel Peyré",
+   "Mathieu Blondel"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2302.01425v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2302.01425v3",
+  "published_iso": "2023-02-02T21:32:13Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Estimator Meets Equilibrium Perspective: A Rectified Straight Through Estimator for Binary Neural Networks Training",
+  "title_norm": "estimator meets equilibrium perspective a rectified straight through estimator f",
+  "abstract": "Binarization of neural networks is a dominant paradigm in neural networks compression. The pioneering work BinaryConnect uses Straight Through Estimator (STE) to mimic the gradients of the sign function, but it also causes the crucial inconsistency problem. Most of the previous methods design different estimators instead of STE to mitigate it. However, they ignore the fact that when reducing the estimating error, the gradient stability will decrease concomitantly. These highly divergent gradients will harm the model training and increase the risk of gradient vanishing and gradient exploding. To fully take the gradient stability into consideration, we present a new perspective to the BNNs training, regarding it as the equilibrium between the estimating error and the gradient stability. In this view, we firstly design two indicators to quantitatively demonstrate the equilibrium phenomenon. In addition, in order to balance the estimating error and the gradient stability well, we revise the original straight through estimator and propose a power function based estimator, Rectified Straight Through Estimator (ReSTE for short). Comparing to other estimators, ReSTE is rational and capable of flexibly balancing the estimating error with the gradient stability. Extensive experiments on CIFAR-10 and ImageNet datasets show that ReSTE has excellent performance and surpasses the state-of-the-art methods without any auxiliary modules or losses.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Xiao-Ming Wu",
+   "Dian Zheng",
+   "Zuhao Liu",
+   "Wei-Shi Zheng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2308.06689v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2308.06689v2",
+  "published_iso": "2023-08-13T05:38:47Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection",
+  "title_norm": "neural estimation of submodular functions with applications to differentiable su",
+  "abstract": "Submodular functions and variants, through their ability to characterize diversity and coverage, have emerged as a key tool for data selection and summarization. Many recent approaches to learn submodular functions suffer from limited expressiveness. In this work, we propose FLEXSUBNET, a family of flexible neural models for both monotone and non-monotone submodular functions. To fit a latent submodular function from (set, value) observations, FLEXSUBNET applies a concave function on modular functions in a recursive manner. We do not draw the concave function from a restricted family, but rather learn from data using a highly expressive neural network that implements a differentiable quadrature procedure. Such an expressive neural model for concave functions may be of independent interest. Next, we extend this setup to provide a novel characterization of monotone α-submodular functions, a recently introduced notion of approximate submodular functions. We then use this characterization to design a novel neural model for such functions. Finally, we consider learning submodular set functions under distant supervision in the form of (perimeter-set, high-value-subset) pairs. This yields a novel subset selection method based on an order-invariant, yet greedy sampler built around the above neural set functions. Our experiments on synthetic and real data show that FLEXSUBNET outperforms several baselines.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Abir De",
+   "Soumen Chakrabarti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2210.11033v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2210.11033v1",
+  "published_iso": "2022-10-20T06:00:45Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Mutual information and sensitivity analysis for feature selection in customer targeting: a comparative study",
+  "title_norm": "mutual information and sensitivity analysis for feature selection in customer ta",
+  "abstract": "Feature selection is a highly relevant task in a data-driven knowledge discovery project. Several techniques have been developed aiming at finding the features that influence most an outcome to predict, including mutual information and, in recent years, the data-based sensitivity analysis. The present research focus on analyzing the advantages and disadvantages of each of these two techniques, by applying both to a bank telemarketing case. Thereafter, a logistic regression model is built on the tuned set of features identified by each of the two techniques as the most influencing set of features on the success of a telemarketing contact, in a total of 13 features for mutual information and 9 features for the data-based sensitivity analysis. The latter performs better for lower values of false positives while the former is slightly better for a higher false positive ratio. Thus, mutual information becomes a better choice if bank managers intend to reduce slightly the cost of contacts without risking losing a high number of successes. Such results show that mutual information, although not recent, is still a valid method for feature selection. On the other side, the data-based sensitivity analysis selection achieved good prediction results with less features.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nestor Barraza",
+   "Sergio Moro",
+   "Marcelo Ferreyra",
+   "Adolfo de la Peña"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.20447v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.20447v1",
+  "published_iso": "2026-08-20T17:00:19Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "A Comprehensive Study of Structural Pruning for Vision Models",
+  "title_norm": "a comprehensive study of structural pruning for vision models",
+  "abstract": "Structural pruning has emerged as a promising approach for producing more efficient models. Nevertheless, the community suffers from a lack of standardized benchmarks and metrics, leaving the progress in this area not fully comprehended. To fill this gap, we present the first comprehensive benchmark, termed PruningBench, for structural pruning. PruningBench showcases the following three characteristics: 1) PruningBench employs a unified and consistent framework for evaluating the effectiveness of diverse structural pruning techniques; 2) PruningBench systematically evaluates 16 existing pruning methods, encompassing a wide array of models (e.g., CNNs and ViTs) and tasks (e.g., classification and detection); 3) PruningBench provides easily implementable interfaces to facilitate the implementation of future pruning methods, and enables the subsequent researchers to incorporate their work into our leaderboards. We provide an online pruning platform for customizing pruning tasks and reproducing all results in this paper. Leaderboard results can also be available.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Changhao Li",
+   "Haoling Li",
+   "Mengqi Xue",
+   "Gongfan Fang",
+   "Sheng Zhou",
+   "Zunlei Feng",
+   "Huiqiong Wang",
+   "Mingli Song",
+   "Jie Song"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.12315v7",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.12315v7",
+  "published_iso": "2024-06-18T06:37:26Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Injecting Logical Constraints into Neural Networks via Straight-Through Estimators",
+  "title_norm": "injecting logical constraints into neural networks via straight through estimato",
+  "abstract": "Injecting discrete logical constraints into neural network learning is one of the main challenges in neuro-symbolic AI. We find that a straight-through-estimator, a method introduced to train binary neural networks, could effectively be applied to incorporate logical constraints into neural network learning. More specifically, we design a systematic way to represent discrete logical constraints as a loss function; minimizing this loss using gradient descent via a straight-through-estimator updates the neural network's weights in the direction that the binarized outputs satisfy the logical constraints. The experimental results show that by leveraging GPUs and batch training, this method scales significantly better than existing neuro-symbolic methods that require heavy symbolic computation for computing gradients. Also, we demonstrate that our method applies to different types of neural networks, such as MLP, CNN, and GNN, making them learn with no or fewer labeled data by learning directly from known constraints.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Zhun Yang",
+   "Joohyung Lee",
+   "Chiyoun Park"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.04347v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.04347v1",
+  "published_iso": "2023-07-10T05:12:05Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Greedy Selection for Heterogeneous Sensors",
+  "title_norm": "greedy selection for heterogeneous sensors",
+  "abstract": "Simultaneous operation of all sensors in a large-scale sensor network is power-consuming and computationally expensive. Hence, it is desirable to select fewer sensors. A greedy algorithm is widely used for sensor selection in homogeneous networks with a theoretical worst-case performance of (1-1/e) ~ 63% of the optimal performance when optimizing submodular metrics. For heterogeneous sensor networks (HSNs) comprising multiple sets of sensors, most of the existing sensor selection methods optimize the performance constrained by a budget on the total value of the selected sensors. However, in many applications, the number of sensors to select from each set is known apriori, and solutions are not well-explored. For this problem, we propose a joint greedy heterogeneous sensor selection algorithm. Theoretically, we show that the worst-case performance of the proposed algorithm is bounded to 50% of the optimum for submodular cost metrics. In the special case of HSNs with two sensor networks, the performance guarantee can be improved to 63% when the number of sensors to select from one set is much smaller than the other. To validate our results experimentally, we propose a submodular metric based on the frame potential measure that considers both the correlation among the sensor measurements and their heterogeneity. We prove theoretical bounds for the mean squared error of the solution when this performance metric is used. We validate our results through simulation experiments considering both linear and non-linear measurement models corrupted by additive noise and quantization errors. Our experiments show that the proposed algorithm results in 4-10 dB lower error than existing methods.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Kaushani Majumder",
+   "SibiRaj B. Pillai",
+   "Satish Mulleti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.00840v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.00840v2",
+  "published_iso": "2023-07-03T08:26:49Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Block Selection Method for Using Feature Norm in Out-of-distribution Detection",
+  "title_norm": "block selection method for using feature norm in out of distribution detection",
+  "abstract": "Detecting out-of-distribution (OOD) inputs during the inference stage is crucial for deploying neural networks in the real world. Previous methods commonly relied on the output of a network derived from the highly activated feature map. In this study, we first revealed that a norm of the feature map obtained from the other block than the last block can be a better indicator of OOD detection. Motivated by this, we propose a simple framework consisting of FeatureNorm: a norm of the feature map and NormRatio: a ratio of FeatureNorm for ID and OOD to measure the OOD detection performance of each block. In particular, to select the block that provides the largest difference between FeatureNorm of ID and FeatureNorm of OOD, we create Jigsaw puzzle images as pseudo OOD from ID training samples and calculate NormRatio, and the block with the largest value is selected. After the suitable block is selected, OOD detection with the FeatureNorm outperforms other OOD detection methods by reducing FPR95 by up to 52.77% on CIFAR10 benchmark and by up to 48.53% on ImageNet benchmark. We demonstrate that our framework can generalize to various architectures and the importance of block selection, which can improve previous OOD detection methods as well.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Yeonguk Yu",
+   "Sungho Shin",
+   "Seongju Lee",
+   "Changhyun Jun",
+   "Kyoobin Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2212.02295v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2212.02295v3",
+  "published_iso": "2022-12-05T14:19:21Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Fewer Weights, More Problems: A Practical Attack on LLM Pruning",
+  "title_norm": "fewer weights more problems a practical attack on llm pruning",
+  "abstract": "Model pruning, i.e., removing a subset of model weights, has become a prominent approach to reducing the memory footprint of large language models (LLMs) during inference. Notably, popular inference engines, such as vLLM, enable users to conveniently prune downloaded models before they are deployed. While the utility and efficiency of pruning methods have improved significantly, the security implications of pruning remain underexplored. In this work, for the first time, we show that modern LLM pruning methods can be maliciously exploited. In particular, an adversary can construct a model that appears benign yet, once pruned, exhibits malicious behaviors. Our method is based on the idea that the adversary can compute a proxy metric that estimates how likely each parameter is to be pruned. With this information, the adversary can first inject a malicious behavior into those parameters that are unlikely to be pruned. Then, they can repair the model by using parameters that are likely to be pruned, effectively canceling out the injected behavior in the unpruned model. We demonstrate the severity of our attack through extensive evaluation on five models; after any of the pruning in vLLM are applied (Magnitude, Wanda, and SparseGPT), it consistently exhibits strong malicious behaviors in a diverse set of attack scenarios (success rates of up to $95.7\\%$ for jailbreak, $98.7\\%$ for benign instruction refusal, and $99.5\\%$ for targeted content injection). Our results reveal a critical deployment-time security gap and underscore the urgent need for stronger security awareness in model compression.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Kazuki Egashira",
+   "Robin Staab",
+   "Thibaud Gloaguen",
+   "Mark Vero",
+   "Martin Vechev"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.07985v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.07985v3",
+  "published_iso": "2025-10-09T09:17:35Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Beyond Discreteness: Sample Complexity Analysis of Straight-Through Estimator for 1-bit Quantization",
+  "title_norm": "beyond discreteness sample complexity analysis of straight through estimator for",
+  "abstract": "Training quantized neural networks requires addressing the non-differentiable and discrete nature of the underlying optimization problem. To tackle this challenge, the straight-through estimator (STE) has become the most widely adopted heuristic, allowing backpropagation through discrete operations by introducing biased yet valid surrogate gradients. However, its theoretical properties remain largely unexplored, with few existing analyses focus on the generalization error by assuming an infinite amount of training data. In contrast, this work presents the first sample complexity analysis of STE in the context of neural network quantization. Our theoretical results highlight the critical role of sample size in the success of STE, a key insight absent from existing studies. Specifically, by analyzing the quantization-aware training of a two-layer neural network with binary weights and activations, we derive the sample complexity bounds in terms of the data dimensionality that guarantee the convergence of STE-based optimization to the global minimum for both ergodic and non-ergodic analyses. Moreover, in the presence of label noises, we prove an intriguing recurrence property of STE-gradient method, where the iterate repeatedly escape from and return to the optimal binary weights. Finally, we empirically demonstrate that STE fails for general non-Gaussian data but its effectiveness can be restored through normalization, underscoring its practical importance in effective quantization.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Halyun Jeong",
+   "Jack Xin",
+   "Penghang Yin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.18113v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.18113v2",
+  "published_iso": "2025-05-23T17:11:22Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Submodular Information Selection for Hypothesis Testing with Misclassification Penalties",
+  "title_norm": "submodular information selection for hypothesis testing with misclassification p",
+  "abstract": "We consider the problem of selecting an optimal subset of information sources for a hypothesis testing/classification task where the goal is to identify the true state of the world from a finite set of hypotheses, based on finite observation samples from the sources. In order to characterize the learning performance, we propose a misclassification penalty framework, which enables nonuniform treatment of different misclassification errors. In a centralized Bayesian learning setting, we study two variants of the subset selection problem: (i) selecting a minimum cost information set to ensure that the maximum penalty of misclassifying the true hypothesis is below a desired bound and (ii) selecting an optimal information set under a limited budget to minimize the maximum penalty of misclassifying the true hypothesis. Under certain assumptions, we prove that the objective (or constraints) of these combinatorial optimization problems are weak (or approximate) submodular, and establish high-probability performance guarantees for greedy algorithms. Further, we propose an alternate metric for information set selection which is based on the total penalty of misclassification. We prove that this metric is submodular and establish near-optimal guarantees for the greedy algorithms for both the information set selection problems. Finally, we present numerical simulations to validate our theoretical results over several randomly generated instances.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Jayanth Bhargav",
+   "Mahsa Ghasemi",
+   "Shreyas Sundaram"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.10930v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.10930v3",
+  "published_iso": "2024-05-17T17:31:02Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "PSO Fuzzy XGBoost Classifier Boosted with Neural Gas Features on EEG Signals in Emotion Recognition",
+  "title_norm": "pso fuzzy xgboost classifier boosted with neural gas features on eeg signals in ",
+  "abstract": "Emotion recognition is the technology-driven process of identifying and categorizing human emotions from various data sources, such as facial expressions, voice patterns, body motion, and physiological signals, such as EEG. These physiological indicators, though rich in data, present challenges due to their complexity and variability, necessitating sophisticated feature selection and extraction methods. NGN, an unsupervised learning algorithm, effectively adapts to input spaces without predefined grid structures, improving feature extraction from physiological data. Furthermore, the incorporation of fuzzy logic enables the handling of fuzzy data by introducing reasoning that mimics human decision-making. The combination of PSO with XGBoost aids in optimizing model performance through efficient hyperparameter tuning and decision process optimization. This study explores the integration of Neural-Gas Network (NGN), XGBoost, Particle Swarm Optimization (PSO), and fuzzy logic to enhance emotion recognition using physiological signals. Our research addresses three critical questions concerning the improvement of XGBoost with PSO and fuzzy logic, NGN's effectiveness in feature selection, and the performance comparison of the PSO-fuzzy XGBoost classifier with standard benchmarks. Acquired results indicate that our methodologies enhance the accuracy of emotion recognition systems and outperform other feature selection techniques using the majority of classifiers, offering significant implications for both theoretical advancement and practical application in emotion recognition technology.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Seyed Muhammad Hossein Mousavi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2407.09950v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2407.09950v2",
+  "published_iso": "2024-07-13T17:15:23Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Learning to Rank with Top-$K$ Fairness",
+  "title_norm": "learning to rank with top k fairness",
+  "abstract": "Fairness in ranking models is crucial, as disparities in exposure can disproportionately affect protected groups. Most fairness-aware ranking systems focus on ensuring comparable average exposure for groups across the entire ranked list, which may not fully address real-world concerns. For example, when a ranking model is used for allocating resources among candidates or disaster hotspots, decision-makers often prioritize only the top-$K$ ranked items, while the ranking beyond top-$K$ becomes less relevant. In this paper, we propose a list-wise learning-to-rank framework that addresses the issues of inequalities in top-$K$ rankings at training time. Specifically, we propose a top-$K$ exposure disparity measure that extends the classic exposure disparity metric in a ranked list. We then learn a ranker to balance relevance and fairness in top-$K$ rankings. Since direct top-$K$ selection is computationally expensive for a large number of items, we transform the non-differentiable selection process into a differentiable objective function and develop efficient stochastic optimization algorithms to achieve both high accuracy and sufficient fairness. Extensive experiments demonstrate that our method outperforms existing methods.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Boyang Zhang",
+   "Quanqi Hu",
+   "Mingxuan Sun",
+   "Qihang Lin",
+   "Tianbao Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2509.18067v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2509.18067v1",
+  "published_iso": "2025-09-22T17:47:10Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Separation and Encodability in Mixed Choice Multiparty Sessions (Technical Report)",
+  "title_norm": "separation and encodability in mixed choice multiparty sessions technical report",
+  "abstract": "Multiparty session types (MP) are a type discipline for enforcing the structured, deadlock-free communication of concurrent and message-passing programs. Traditional MP have a limited form of choice in which alternative communication possibilities are offered by a single participant and selected by another. Mixed choice multiparty session types (MCMP) extend the choice construct to include both selections and offers in the same choice. This paper first proposes a general typing system for a mixed choice synchronous multiparty session calculus, and prove type soundness, communication safety, and deadlock-freedom.\n  Next we compare expressiveness of nine subcalcli of MCMP-calculus by examining their encodability (there exists a good encoding from one to another) and separation (there exists no good encoding from one calculus to another). We prove 8 new encodablity results and 20 new separation results. In summary, MCMP is strictly more expressive than classical multiparty sessions (MP) and mixed choice in mixed sessions. This contrasts earlier results where mixed sessions do not add any expressiveness to non-mixed fundamental sessions, shedding a light on expressiveness of multiparty mixed choice.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Kirstin Peters",
+   "Nobuko Yoshida"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.08104v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.08104v2",
+  "published_iso": "2024-05-13T18:30:53Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Randomized Greedy Learning for Non-monotone Stochastic Submodular Maximization Under Full-bandit Feedback",
+  "title_norm": "randomized greedy learning for non monotone stochastic submodular maximization u",
+  "abstract": "We investigate the problem of unconstrained combinatorial multi-armed bandits with full-bandit feedback and stochastic rewards for submodular maximization. Previous works investigate the same problem assuming a submodular and monotone reward function. In this work, we study a more general problem, i.e., when the reward function is not necessarily monotone, and the submodularity is assumed only in expectation. We propose Randomized Greedy Learning (RGL) algorithm and theoretically prove that it achieves a $\\frac{1}{2}$-regret upper bound of $\\tilde{\\mathcal{O}}(n T^{\\frac{2}{3}})$ for horizon $T$ and number of arms $n$. We also show in experiments that RGL empirically outperforms other full-bandit variants in submodular and non-submodular settings.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Fares Fourati",
+   "Vaneet Aggarwal",
+   "Christopher John Quinn",
+   "Mohamed-Slim Alouini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2302.01324v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2302.01324v1",
+  "published_iso": "2023-02-02T18:52:14Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Comprehend, Divide, and Conquer: Feature Subspace Exploration via Multi-Agent Hierarchical Reinforcement Learning",
+  "title_norm": "comprehend divide and conquer feature subspace exploration via multi agent hiera",
+  "abstract": "Feature selection aims to preprocess the target dataset, find an optimal and most streamlined feature subset, and enhance the downstream machine learning task. Among filter, wrapper, and embedded-based approaches, the reinforcement learning (RL)-based subspace exploration strategy provides a novel objective optimization-directed perspective and promising performance. Nevertheless, even with improved performance, current reinforcement learning approaches face challenges similar to conventional methods when dealing with complex datasets. These challenges stem from the inefficient paradigm of using one agent per feature and the inherent complexities present in the datasets. This observation motivates us to investigate and address the above issue and propose a novel approach, namely HRLFS. Our methodology initially employs a Large Language Model (LLM)-based hybrid state extractor to capture each feature's mathematical and semantic characteristics. Based on this information, features are clustered, facilitating the construction of hierarchical agents for each cluster and sub-cluster. Extensive experiments demonstrate the efficiency, scalability, and robustness of our approach. Compared to contemporary or the one-feature-one-agent RL-based approaches, HRLFS improves the downstream ML performance with iterative feature subspace exploration while accelerating total run time by reducing the number of agents involved.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Weiliang Zhang",
+   "Xiaohan Huang",
+   "Yi Du",
+   "Ziyue Qiao",
+   "Qingqing Long",
+   "Zhen Meng",
+   "Yuanchun Zhou",
+   "Meng Xiao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.17356v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.17356v3",
+  "published_iso": "2025-04-24T08:16:36Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Differentiable Fast Top-K Selection for Large-Scale Recommendation",
+  "title_norm": "differentiable fast top k selection for large scale recommendation",
+  "abstract": "Cascade ranking is a widely adopted paradigm in large-scale information retrieval systems for Top-K item selection. However, the Top-K operator is non-differentiable, hindering end-to-end training. Existing methods include Learning-to-Rank approaches (e.g., LambdaLoss), which optimize ranking metrics like NDCG and suffer from objective misalignment, and differentiable sorting-based methods (e.g., ARF, LCRON), which relax permutation matrices for direct Top-K optimization but introduce gradient conflicts through matrix aggregation. A promising alternative is to directly construct a differentiable approximation of the Top-K selection operator, bypassing the use of soft permutation matrices. However, even state-of-the-art differentiable Top-K operator (e.g., LapSum) require $O(n \\log n)$ complexity due to their dependence on sorting for solving the threshold. Thus, we propose DFTopK, a novel differentiable Top-K operator achieving optimal $O(n)$ time complexity. By relaxing normalization constraints, DFTopK admits a closed-form solution and avoids sorting. DFTopK also avoids the gradient conflicts inherent in differentiable sorting-based methods. We evaluate DFTopK on both the public benchmark RecFLow and an industrial system. Experimental results show that DFTopK significantly improves training efficiency while achieving superior performance, which enables us to scale up training samples more efficiently. In the online A/B test, DFTopK yielded a +1.77% revenue lift with the same computational budget compared to the baseline. To the best of our knowledge, this work is the first to introduce differentiable Top-K operators into recommendation systems and the first to achieve theoretically optimal linear-time complexity for Top-K selection. We have open-sourced our implementation to facilitate future research in both academia and industry.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yanjie Zhu",
+   "Zhen Zhang",
+   "Yunli Wang",
+   "Zhiqiang Wang",
+   "Yu Li",
+   "Rufan Zhou",
+   "Shiyang Wen",
+   "Peng Jiang",
+   "Chenhao Lin",
+   "Jian Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.11472v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.11472v2",
+  "published_iso": "2025-10-13T14:40:49Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Extending Straight-Through Estimation for Robust Neural Networks on Analog CIM Hardware",
+  "title_norm": "extending straight through estimation for robust neural networks on analog cim h",
+  "abstract": "Analog Compute-In-Memory (CIM) architectures promise significant energy efficiency gains for neural network inference, but suffer from complex hardware-induced noise that poses major challenges for deployment. While noise-aware training methods have been proposed to address this issue, they typically rely on idealized and differentiable noise models that fail to capture the full complexity of analog CIM hardware variations. Motivated by the Straight-Through Estimator (STE) framework in quantization, we decouple forward noise simulation from backward gradient computation, enabling noise-aware training with more accurate but computationally intractable noise modeling in analog CIM systems. We provide theoretical analysis demonstrating that our approach preserves essential gradient directional information while maintaining computational tractability and optimization stability. Extensive experiments show that our extended STE framework achieves up to 5.3% accuracy improvement on image classification, 0.72 perplexity reduction on text generation, 2.2$\\times$ speedup in training time, and 37.9% lower peak memory usage compared to standard noise-aware training methods.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yuannuo Feng",
+   "Wenyong Zhou",
+   "Yuexi Lyu",
+   "Yixiang Zhang",
+   "Zhengwu Liu",
+   "Ngai Wong",
+   "Wang Kang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2508.11940v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2508.11940v1",
+  "published_iso": "2025-08-16T06:53:44Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Approximation spaces, greedy classes and Lorentz spaces",
+  "title_norm": "approximation spaces greedy classes and lorentz spaces",
+  "abstract": "We characterize the approximation spaces of a broad class of bases - which includes almost greedy bases - in terms of weighted Lorentz spaces. For those bases, we also find necessary and sufficient conditions under which the approximation spaces and greedy classes are the same.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Miguel Berasategui",
+   "Pablo M. Berná",
+   "Andrea García"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2411.13678v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2411.13678v4",
+  "published_iso": "2024-11-20T19:53:55Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Mostly Text, Smart Visuals: Asymmetric Text-Visual Pruning for Large Vision-Language Models",
+  "title_norm": "mostly text smart visuals asymmetric text visual pruning for large vision langua",
+  "abstract": "Network pruning is an effective technique for enabling lightweight Large Vision-Language Models (LVLMs), which primarily incorporates both weights and activations into the importance metric. However, existing efforts typically process calibration data from different modalities in a unified manner, overlooking modality-specific behaviors. This raises a critical challenge: how to address the divergent behaviors of textual and visual tokens for accurate pruning of LVLMs. To this end, we systematically investigate the sensitivity of visual and textual tokens to the pruning operation by decoupling their corresponding weights, revealing that: (i) the textual pathway should be calibrated via text tokens, since it exhibits higher sensitivity than the visual pathway; (ii) the visual pathway exhibits high redundancy, permitting even 50% sparsity. Motivated by these insights, we propose a simple yet effective Asymmetric Text-Visual Weight Pruning method for LVLMs, dubbed ATV-Pruning, which establishes the importance metric for accurate weight pruning by selecting the informative tokens from both textual and visual pathways. Specifically, ATV-Pruning integrates two primary innovations: first, a calibration pool is adaptively constructed by drawing on all textual tokens and a subset of visual tokens; second, we devise a layer-adaptive selection strategy to yield important visual tokens. Finally, extensive experiments across standard multimodal benchmarks verify the superiority of our ATV-Pruning over state-of-the-art methods.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sijie Li",
+   "Biao Qian",
+   "Jungong Han"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.16001v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.16001v1",
+  "published_iso": "2026-03-16T23:23:05Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Agentic AI and Retrieval-Augmented Models in Straight-Through Underwriting",
+  "title_norm": "agentic ai and retrieval augmented models in straight through underwriting",
+  "abstract": "Artificial intelligence (AI) is beginning to reshape actuarial practice, particularly in domains that require reasoning over unstructured documents, heterogeneous data sources, and regulated decision workflows. Actuaries now face a design space that ranges from traditional rule-based automation to large language models (LLMs), retrieval-augmented generation (RAG), and multi-agent ``agentic'' systems that plan, retrieve, call tools, and reflect. This paper examines how these emerging architectures can support actuarial priorities such as transparency, auditability, and human-in-the-loop governance, with a focus on straight-through decision processes. To make these ideas concrete, we develop and analyze an agentic AI framework for straight-through underwriting of small commercial Business Owner Policies (BOPs). We construct a synthetic but realistic experimental environment and compare three underwriting pipelines: (i) a single-LLM baseline, (ii) a naive RAG system, and (iii) a multi-agent ``Agentic RAG'' pipeline that combines targeted retrieval, third-party data checks, and explicit multi-step rule evaluation. The agentic system performs best overall, with the largest gains in multi-step and missing-information scenarios, where structured retrieval and reflection help the model avoid unsupported straight-through decisions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Robert Richardson",
+   "Josh Meyers",
+   "Brian Hartman",
+   "David Sandberg"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.07858v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.07858v1",
+  "published_iso": "2026-07-08T18:43:34Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Lower Bound on the Greedy Approximation Ratio for Adaptive Submodular Cover",
+  "title_norm": "lower bound on the greedy approximation ratio for adaptive submodular cover",
+  "abstract": "We show that the greedy algorithm for adaptive-submodular cover has approximation ratio at least 1.3*(1+ln Q). Moreover, the instance demonstrating this gap has Q=1. So, it invalidates a prior result in the paper ``Adaptive Submodularity: A New Approach to Active Learning and Stochastic Optimization'' by Golovin-Krause, that claimed a (1+ln Q)^2 approximation ratio for the same algorithm.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Blake Harris",
+   "Viswanath Nagarajan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.14995v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.14995v1",
+  "published_iso": "2024-05-23T18:56:46Z",
+  "from_query": [
+   "submodular greedy set selection"
+  ]
+ },
+ {
+  "title": "Stochastic Amortization: A Unified Approach to Accelerate Feature and Data Attribution",
+  "title_norm": "stochastic amortization a unified approach to accelerate feature and data attrib",
+  "abstract": "Many tasks in explainable machine learning, such as data valuation and feature attribution, perform expensive computation for each data point and are intractable for large datasets. These methods require efficient approximations, and although amortizing the process by learning a network to directly predict the desired output is a promising solution, training such models with exact labels is often infeasible. We therefore explore training amortized models with noisy labels, and we find that this is inexpensive and surprisingly effective. Through theoretical analysis of the label noise and experiments with various models and datasets, we show that this approach tolerates high noise levels and significantly accelerates several feature attribution and data valuation methods, often yielding an order of magnitude speedup over existing approaches.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Ian Covert",
+   "Chanwoo Kim",
+   "Su-In Lee",
+   "James Zou",
+   "Tatsunori Hashimoto"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2401.15866v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2401.15866v2",
+  "published_iso": "2024-01-29T03:42:37Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Causal Mechanism Reduction: Mechanism Replacement for Neural Network Pruning and Abstraction",
+  "title_norm": "causal mechanism reduction mechanism replacement for neural network pruning and ",
+  "abstract": "Which internal mechanisms of a neural network can be replaced while preserving the computation it performs? Structured pruning asks for smaller deployable networks; causal abstraction asks for high-level models that commute with interventions. We introduce causal mechanism reduction (CMR), a framework that treats a trained network as a deterministic structural causal model and replaces selected internal variables by constants or affine functions of retained variables. These replacements compile exactly into smaller dense networks by bias and weight folding, and induce reduced causal models testable with interchange interventions. We derive a unified second-order replacement-risk objective whose special cases recover mean replacement, variance-based pruning (VBP), logit-distortion scoring, and affine neuron merging, together with a margin-based certificate linking logit distortion to interchange-intervention agreement. The framework also exposes a basic invariance requirement: functionally identical ReLU networks should induce the same reduction. Under exact positive-scaling reparameterizations, VBP's kept set collapses to chance-level overlap while the logit-distortion score is exactly invariant. Empirically, CMR variants are competitive with VBP under matched fine-tuning of DeiT-Tiny on ImageNet-100; the clearer separation appears in the invariance and interchange tests, where the logit-distortion score preserves kept sets and consistently improves distributional fidelity. CMR thus gives pruning, compilation, and causal-abstraction verification a common object to optimize and verify.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Amir Asiaee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.24266v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.24266v2",
+  "published_iso": "2026-02-27T18:35:10Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Propensity Straight-Through Gradients for Discrete Stochastic Systems",
+  "title_norm": "propensity straight through gradients for discrete stochastic systems",
+  "abstract": "Continuous-time Markov chains (CTMCs) provide the backbone for modeling discrete stochastic dynamics across applied, physical, and biological sciences. Their integration with modern gradient-based machine learning, however, is limited by the hard categorical event selection intrinsic to Gillespie-type simulation algorithms. We exploit the affine state update to obtain the exact one-step conditional-mean sensitivity by differentiating normalized reaction propensities. We pair this backward rule with exact forward trajectories to define the propensity straight-through (PST) estimator. At the trajectory level, we show that one-step sensitivities composed across events can depart from the exact multistep sensitivity. We derive the resulting per-step discrepancy in closed form and prove that it vanishes identically for affine downstream dependence. PST matches the accuracy of Gumbel-Softmax straight-through across all benchmarks: reversible dimerization (0.06% error), a genetic oscillator (1.7% error), a 50-task repressilator suite (0.17% median error), and patch-clamp ion-channel recordings ($R^2$ = 0.988). Under matched settings, PST converges 3.0-fold faster on the oscillator and 2.1-fold faster on the ion channel. At deep-learning scale, PST trains a 203,796-parameter stochastic reaction network with hard sampling, reaching 98.22% MNIST digit classification accuracy. By differentiating an exact conditional mean rather than a relaxed sample, PST offers a temperature- and Gumbel-free path to scalable gradient-based learning through exact stochastic trajectories.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jose M. G. Vilar",
+   "Leonor Saiz"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.25631v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.25631v1",
+  "published_iso": "2026-08-26T10:59:25Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Handling the Selection Monad (Full Version)",
+  "title_norm": "handling the selection monad full version",
+  "abstract": "The selection monad on a set consists of selection functions. These select an element from the set, based on a loss (dually, reward) function giving the loss resulting from a choice of an element. Abadi and Plotkin used the monad to model a language with operations making choices of computations taking account of the loss that would arise from each choice. However, their choices were optimal, and they asked if they could instead be programmer provided.\n  In this work, we present a novel design enabling programmers to do so. We present a version of algebraic effect handlers enriched by computational ideas inspired by the selection monad. Specifically, as well as the usual delimited continuations, our new kind of handlers additionally have access to choice continuations, that give the possible future losses. In this way programmers can write operations implementing optimisation algorithms that are aware of the losses arising from their possible choices.\n  We give an operational semantics for a higher-order model language $λC$, and establish desirable properties including progress, type soundness, and termination for a subset with a mild hierarchical constraint on allowable operation types. We give this subset a selection monad denotational semantics, and prove soundness and adequacy results. We also present a Haskell implementation and give a variety of programming examples.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Gordon Plotkin",
+   "Ningning Xie"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.03890v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.03890v1",
+  "published_iso": "2025-04-04T19:30:14Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "How Pruning Reshapes Features: Sparse Autoencoder Analysis of Weight-Pruned Language Models",
+  "title_norm": "how pruning reshapes features sparse autoencoder analysis of weight pruned langu",
+  "abstract": "Weight pruning is a standard technique for compressing large language models, yet its effect on learned internal representations remains poorly understood. We present the first systematic study of how unstructured pruning reshapes the feature geometry of language models, using Sparse Autoencoders (SAEs) as interpretability probes. Across three model families (Gemma 3 1B, Gemma 2 2B, Llama 3.2 1B), two pruning methods (magnitude and Wanda), and six sparsity levels (0--60%), we investigate five research questions spanning seed stability, feature survival, SAE transferability, feature fragility, and causal relevance. Our most striking finding is that rare SAE features--those with low firing rates--survive pruning far better than frequent ones, with within-condition Spearman correlations of rho = -1.0 in 11 of 17 experimental conditions. This counter-intuitive result suggests that pruning acts as implicit feature selection, preferentially destroying high-frequency generic features while preserving specialized rare ones. We further show that Wanda pruning preserves feature structure up to 3.7x better than magnitude pruning, that pre-trained SAEs remain viable on Wanda-pruned models up to 50% sparsity, and that geometric feature survival does not predict causal importance--a dissociation with implications for interpretability under compression.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hector Borobia",
+   "Elies Seguí-Mas",
+   "Guillermina Tormo-Carbó"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.25325v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.25325v1",
+  "published_iso": "2026-03-26T11:12:42Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "SIMPLE: A Gradient Estimator for $k$-Subset Sampling",
+  "title_norm": "simple a gradient estimator for k subset sampling",
+  "abstract": "$k$-subset sampling is ubiquitous in machine learning, enabling regularization and interpretability through sparsity. The challenge lies in rendering $k$-subset sampling amenable to end-to-end learning. This has typically involved relaxing the reparameterized samples to allow for backpropagation, with the risk of introducing high bias and high variance. In this work, we fall back to discrete $k$-subset sampling on the forward pass. This is coupled with using the gradient with respect to the exact marginals, computed efficiently, as a proxy for the true gradient. We show that our gradient estimator, SIMPLE, exhibits lower bias and variance compared to state-of-the-art estimators, including the straight-through Gumbel estimator when $k = 1$. Empirical results show improved performance on learning to explain and sparse linear regression. We provide an algorithm for computing the exact ELBO for the $k$-subset distribution, obtaining significantly lower loss compared to SOTA.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Kareem Ahmed",
+   "Zhe Zeng",
+   "Mathias Niepert",
+   "Guy Van den Broeck"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2210.01941v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2210.01941v2",
+  "published_iso": "2022-10-04T22:33:16Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Overcoming Selection Bias in Statistical Studies With Amortized Bayesian Inference",
+  "title_norm": "overcoming selection bias in statistical studies with amortized bayesian inferen",
+  "abstract": "Selection bias arises when the probability that an observation enters a dataset depends on variables related to the quantities of interest, leading to systematic distortions in estimation and uncertainty quantification. For example, in epidemiological or survey settings, individuals with certain outcomes may be more likely to be included, resulting in biased prevalence estimates with potentially substantial downstream impact. Classical corrections, such as inverse-probability weighting or explicit likelihood-based models of the selection process, rely on tractable likelihoods, which limits their applicability in complex stochastic models with latent dynamics or high-dimensional structure. Simulation-based inference enables Bayesian analysis without tractable likelihoods but typically assumes missingness at random and thus fails when selection depends on unobserved outcomes or covariates. Here, we develop a bias-aware simulation-based inference framework that explicitly incorporates selection into neural posterior estimation. By embedding the selection mechanism directly into the generative simulator, the approach enables amortized Bayesian inference without requiring tractable likelihoods. This recasting of selection bias as part of the simulation process allows us to both obtain debiased estimates and explicitly test for the presence of bias. The framework integrates diagnostics to detect discrepancies between simulated and observed data and to assess posterior calibration. The method recovers well-calibrated posterior distributions across three statistical applications with diverse selection mechanisms, including settings in which likelihood-based approaches yield biased estimates. These results recast the correction of selection bias as a simulation problem and establish simulation-based inference as a practical and testable strategy for parameter estimation under selection bias.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jonas Arruda",
+   "Sophie Chervet",
+   "Paula Staudt",
+   "Andreas Wieser",
+   "Michael Hoelscher",
+   "Isabelle Sermet-Gaudelus",
+   "Nadine Binder",
+   "Lulla Opatowski",
+   "Jan Hasenauer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.18319v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.18319v1",
+  "published_iso": "2026-04-20T14:20:16Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Pruning Very Deep Neural Network Channels for Efficient Inference",
+  "title_norm": "pruning very deep neural network channels for efficient inference",
+  "abstract": "In this paper, we introduce a new channel pruning method to accelerate very deep convolutional neural networks. Given a trained CNN model, we propose an iterative two-step algorithm to effectively prune each layer, by a LASSO regression based channel selection and least square reconstruction. We further generalize this algorithm to multi-layer and multi-branch cases. Our method reduces the accumulated error and enhances the compatibility with various architectures. Our pruned VGG-16 achieves the state-of-the-art results by 5x speed-up along with only 0.3% increase of error. More importantly, our method is able to accelerate modern networks like ResNet, Xception and suffers only 1.4%, 1.0% accuracy loss under 2x speed-up respectively, which is significant. Our code has been made publicly available.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Yihui He"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2211.08339v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2211.08339v1",
+  "published_iso": "2022-11-14T06:48:33Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "An Interpretable Determinantal Choice Model for Subset Selection",
+  "title_norm": "an interpretable determinantal choice model for subset selection",
+  "abstract": "Understanding how subsets of items are chosen from offered sets is critical to assortment planning, wireless network planning, and many other applications. There are two seemingly unrelated subset choice models that capture dependencies between items: intuitive and interpretable random utility models; and tractable determinantal point processes (DPPs). This paper connects the two. First, all DPPs are shown to be random utility models. Next, a determinantal choice model that enjoys the best of both worlds is specified; the model is shown to subsume logistic regression when dependence is minimal, and MNL when dependence is maximally negative. This makes the model interpretable, while retaining the tractability of DPPs. A simulation study verifies that the model can learn a continuum of negative dependencies from data, and an applied study using original experimental data produces novel insights on wireless interference in LoRa networks.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Sander Aarts",
+   "David B. Shmoys",
+   "Alex Coy"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2302.11477v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2302.11477v1",
+  "published_iso": "2023-02-22T16:26:38Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Towards Feature Engineering with Human and AI's Knowledge: Understanding Data Science Practitioners' Perceptions in Human&AI-Assisted Feature Engineering Design",
+  "title_norm": "towards feature engineering with human and ai s knowledge understanding data sci",
+  "abstract": "As AI technology continues to advance, the importance of human-AI collaboration becomes increasingly evident, with numerous studies exploring its potential in various fields. One vital field is data science, including feature engineering (FE), where both human ingenuity and AI capabilities play pivotal roles. Despite the existence of AI-generated recommendations for FE, there remains a limited understanding of how to effectively integrate and utilize humans' and AI's knowledge. To address this gap, we design a readily-usable prototype, human\\&AI-assisted FE in Jupyter notebooks. It harnesses the strengths of humans and AI to provide feature suggestions to users, seamlessly integrating these recommendations into practical workflows. Using the prototype as a research probe, we conducted an exploratory study to gain valuable insights into data science practitioners' perceptions, usage patterns, and their potential needs when presented with feature suggestions from both humans and AI. Through qualitative analysis, we discovered that the Creator of the feature (i.e., AI or human) significantly influences users' feature selection, and the semantic clarity of the suggested feature greatly impacts its adoption rate. Furthermore, our findings indicate that users perceive both differences and complementarity between features generated by humans and those generated by AI. Lastly, based on our study results, we derived a set of design recommendations for future human&AI FE design. Our findings show the collaborative potential between humans and AI in the field of FE.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Qian Zhu",
+   "Dakuo Wang",
+   "Shuai Ma",
+   "April Yi Wang",
+   "Zixin Chen",
+   "Udayan Khurana",
+   "Xiaojuan Ma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.14107v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.14107v1",
+  "published_iso": "2024-05-23T02:26:14Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Fast LapSum: Exact Differentiable Top-k at Million Scale",
+  "title_norm": "fast lapsum exact differentiable top k at million scale",
+  "abstract": "The top-$k$ operation is a fundamental building block of modern sparse computation, enabling token routing, expert activation, memory selection, and attention pruning. Yet standard hard top-$k$ blocks gradients, while existing continuous (soft) relaxations remain too costly for large-scale models. We introduce Fast LapSum, an exact-budget soft top-$k$ primitive whose GPU solver runs in linear time after sorting. Unlike prior linear-time methods such as DFTopK, which relax the normalization constraint, Fast LapSum is, to our knowledge, the first method to preserve an exact selection mass of $k$ while remaining fully differentiable end-to-end. Our solver combines a linear-time threshold computation with an analytical vector--Jacobian product, and for extreme scales employs probabilistic bracketing to sort only the uncertain middle band of kernel-noised scores. The resulting overhead is almost negligible: the solver processes $10^6$, $10^7$, and $10^8$ scores in $0.41$, $1.15$, and $5.23$\\,ms, respectively. This makes exact soft top-$k$ practical for sparse routing, retrieval, and large-scale optimization. We demonstrate Fast LapSum on two demanding applications operating over millions of coordinates inside the training loop: generating megapixel sparse adversarial examples with an exact soft budget of ${\\sim}0.02\\%$ of an image's pixels, achieving an order-of-magnitude speedup over state-of-the-art methods, and training a fully differentiable sparse image coder from scratch.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Łukasz Struski",
+   "Joanna Wojciechowicz",
+   "Jakub Antczak",
+   "Marcin Mazur",
+   "Kamil Książek",
+   "Jacek Tabor"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.06912v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.06912v1",
+  "published_iso": "2026-08-07T07:44:35Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Certificate-Sensitive Subset Sum: Realizing Instance Complexity",
+  "title_norm": "certificate sensitive subset sum realizing instance complexity",
+  "abstract": "The Subset Sum problem is a classical NP-complete problem with a long-standing $O^*(2^{n/2})$ deterministic bound due to Horowitz and Sahni. We present results at two distinct levels of generality.\n  First (instance-sensitive bound), we introduce, to our knowledge, the first deterministic algorithm whose runtime provably scales with the certificate size $U = |Σ(S)|$, the number of distinct subset sums. Our enumerator constructs all such sums in time $O(U \\cdot n^2)$, with a randomized variant achieving expected time $O(U \\cdot n)$. This provides a constructive link to Instance Complexity by tying runtime to the size of an information-theoretically minimal certificate.\n  Second (unconditional worst-case bound), by combining this enumerator with a double meet-in-the-middle strategy and a Controlled Aliasing technique that enforces a simple canonical-normal-form (CNF) expansion policy on aliased states, we obtain a deterministic solver running in $O^*(2^{n/2-\\varepsilon})$ time with $\\varepsilon=\\log_2(\\frac{4}{3})$ - the first unconditional deterministic improvement over the classical $O^*(2^{n/2})$ bound for all sufficiently large $n$.\n  Finally, we refine fine-grained hardness for Subset Sum by making explicit the structural regime (high collision entropy / near collision-free) implicitly assumed by SETH-based reductions, i.e., instances with near-maximal $U$.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Jesus Salas"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2507.15511v6",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2507.15511v6",
+  "published_iso": "2025-07-21T11:26:38Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Learning to Maximize Mutual Information for Dynamic Feature Selection",
+  "title_norm": "learning to maximize mutual information for dynamic feature selection",
+  "abstract": "Feature selection helps reduce data acquisition costs in ML, but the standard approach is to train models with static feature subsets. Here, we consider the dynamic feature selection (DFS) problem where a model sequentially queries features based on the presently available information. DFS is often addressed with reinforcement learning, but we explore a simpler approach of greedily selecting features based on their conditional mutual information. This method is theoretically appealing but requires oracle access to the data distribution, so we develop a learning approach based on amortized optimization. The proposed method is shown to recover the greedy policy when trained to optimality, and it outperforms numerous existing feature selection methods in our experiments, thus validating it as a simple but powerful approach for this problem.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Ian Covert",
+   "Wei Qiu",
+   "Mingyu Lu",
+   "Nayoon Kim",
+   "Nathan White",
+   "Su-In Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2301.00557v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2301.00557v2",
+  "published_iso": "2023-01-02T08:31:56Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Shortened LLaMA: Depth Pruning for Large Language Models with Comparison of Retraining Methods",
+  "title_norm": "shortened llama depth pruning for large language models with comparison of retra",
+  "abstract": "Structured pruning of modern large language models (LLMs) has emerged as a way of decreasing their high computational needs. Width pruning reduces the size of projection weight matrices (e.g., by removing attention heads) while maintaining the number of layers. Depth pruning, in contrast, removes entire layers or blocks, while keeping the size of the remaining weights unchanged. Most current research focuses on either width-only or a blend of width and depth pruning, with little comparative analysis between the two units (width vs. depth) concerning their impact on LLM inference efficiency. In this work, we show that simple depth pruning can effectively compress LLMs while achieving comparable or superior performance to recent width pruning studies. Our pruning method boosts inference speeds, especially under memory-constrained conditions that require limited batch sizes for running LLMs, where width pruning is ineffective. In retraining pruned models for quality recovery, continued pretraining on a large corpus markedly outperforms LoRA-based tuning, particularly at severe pruning ratios. We hope this work can help build compact yet capable LLMs. Code and models can be found at: https://github.com/Nota-NetsPresso/shortened-llm",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Bo-Kyeong Kim",
+   "Geonmin Kim",
+   "Tae-Ho Kim",
+   "Thibault Castells",
+   "Shinkook Choi",
+   "Junho Shin",
+   "Hyoung-Kyu Song"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2402.02834v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2402.02834v2",
+  "published_iso": "2024-02-05T09:44:49Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "An Improved Pseudopolynomial Time Algorithm for Subset Sum",
+  "title_norm": "an improved pseudopolynomial time algorithm for subset sum",
+  "abstract": "We investigate pseudo-polynomial time algorithms for Subset Sum. Given a multi-set $X$ of $n$ positive integers and a target $t$, Subset Sum asks whether some subset of $X$ sums to $t$. Bringmann proposes an $\\tilde{O}(n + t)$-time algorithm [Bringmann SODA'17], and an open question has naturally arisen: can Subset Sum be solved in $O(n + w)$ time? Here $w$ is the maximum integer in $X$. We make a progress towards resolving the open question by proposing an $\\tilde{O}(n + \\sqrt{wt})$-time algorithm.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Lin Chen",
+   "Jiayi Lian",
+   "Yuchen Mao",
+   "Guochuan Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2402.14493v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2402.14493v3",
+  "published_iso": "2024-02-22T12:38:42Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models",
+  "title_norm": "sparse feature circuits discovering and editing interpretable causal graphs in l",
+  "abstract": "We introduce methods for discovering and applying sparse feature circuits. These are causally implicated subnetworks of human-interpretable features for explaining language model behaviors. Circuits identified in prior work consist of polysemantic and difficult-to-interpret units like attention heads or neurons, rendering them unsuitable for many downstream applications. In contrast, sparse feature circuits enable detailed understanding of unanticipated mechanisms. Because they are based on fine-grained units, sparse feature circuits are useful for downstream tasks: We introduce SHIFT, where we improve the generalization of a classifier by ablating features that a human judges to be task-irrelevant. Finally, we demonstrate an entirely unsupervised and scalable interpretability pipeline by discovering thousands of sparse feature circuits for automatically discovered model behaviors.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Samuel Marks",
+   "Can Rager",
+   "Eric J. Michaud",
+   "Yonatan Belinkov",
+   "David Bau",
+   "Aaron Mueller"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2403.19647v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2403.19647v3",
+  "published_iso": "2024-03-28T17:56:07Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Token Pruning in Audio Transformers: Optimizing Performance and Decoding Patch Importance",
+  "title_norm": "token pruning in audio transformers optimizing performance and decoding patch im",
+  "abstract": "Vision Transformers (ViTs) have achieved state-of-the-art performance across various computer vision tasks, but their high computational cost remains a challenge. Token pruning has been proposed to reduce this cost by selectively removing less important tokens. While effective in vision tasks by discarding non-object regions, applying this technique to audio tasks presents unique challenges, as distinguishing relevant from irrelevant regions in time-frequency representations is less straightforward. In this study, for the first time, we applied token pruning to ViT-based audio classification models using Mel-spectrograms and analyzed the trade-offs between model performance and computational cost: TopK token pruning can reduce MAC operations of AudioMAE and AST by 30-40%, with less than a 1% drop in accuracy. Our analysis reveals that while high-intensity or high-variation tokens contribute significantly to model accuracy, low-intensity or low variation tokens also remain important when token pruning is applied; pruning solely based on the intensity or variation of signals in a patch leads to a noticeable drop in accuracy. We support our claim by measuring high correlation between attention scores and these statistical features and by showing retained tokens consistently receive distinct attention compared to pruned ones. We also show that AudioMAE retains more low-intensity tokens than AST. This can be explained by AudioMAE's self-supervised reconstruction objective, which encourages attention to all patches, whereas AST's supervised training focuses on label-relevant tokens.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Taehan Lee",
+   "Hyukjun Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.01690v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.01690v2",
+  "published_iso": "2025-04-02T12:44:38Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "PV-Tuning: Beyond Straight-Through Estimation for Extreme LLM Compression",
+  "title_norm": "pv tuning beyond straight through estimation for extreme llm compression",
+  "abstract": "There has been significant interest in \"extreme\" compression of large language models (LLMs), i.e., to 1-2 bits per parameter, which allows such models to be executed efficiently on resource-constrained devices. Existing work focused on improved one-shot quantization techniques and weight representations; yet, purely post-training approaches are reaching diminishing returns in terms of the accuracy-vs-bit-width trade-off. State-of-the-art quantization methods such as QuIP# and AQLM include fine-tuning (part of) the compressed parameters over a limited amount of calibration data; however, such fine-tuning techniques over compressed weights often make exclusive use of straight-through estimators (STE), whose performance is not well-understood in this setting. In this work, we question the use of STE for extreme LLM compression, showing that it can be sub-optimal, and perform a systematic study of quantization-aware fine-tuning strategies for LLMs. We propose PV-Tuning - a representation-agnostic framework that generalizes and improves upon existing fine-tuning strategies, and provides convergence guarantees in restricted cases. On the practical side, when used for 1-2 bit vector quantization, PV-Tuning outperforms prior techniques for highly-performant models such as Llama and Mistral. Using PV-Tuning, we achieve the first Pareto-optimal quantization for Llama 2 family models at 2 bits per parameter.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Vladimir Malinovskii",
+   "Denis Mazur",
+   "Ivan Ilin",
+   "Denis Kuznedelev",
+   "Konstantin Burlachenko",
+   "Kai Yi",
+   "Dan Alistarh",
+   "Peter Richtarik"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2405.14852v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2405.14852v2",
+  "published_iso": "2024-05-23T17:57:04Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Bilevel MCTS for Amortized O(1) Node Selection in Classical Planning",
+  "title_norm": "bilevel mcts for amortized o 1 node selection in classical planning",
+  "abstract": "We study an efficient implementation of Multi-Armed Bandit (MAB)-based Monte-Carlo Tree Search (MCTS) for classical planning. One weakness of MCTS is that it spends a significant time deciding which node to expand next. While selecting a node from an OPEN list with $N$ nodes has $O(1)$ runtime complexity with traditional array-based priority-queues for dense integer keys, the tree-based OPEN list used by MCTS requires $O(\\log N)$, which roughly corresponds to the search depth $d$. In classical planning, $d$ is arbitrarily large (e.g., $2^k-1$ in $k$-disk Tower-of-Hanoi) and the runtime for node selection is significant, unlike in game tree search, where the cost is negligible compared to the node evaluation (rollouts) because $d$ is inherently limited by the game (e.g., $d\\leq 361$ in Go). To improve this bottleneck, we propose a bilevel modification to MCTS that runs a best-first search from each selected leaf node with an expansion budget proportional to $d$, which achieves amortized $O(1)$ runtime for node selection, equivalent to the traditional queue-based OPEN list. In addition, we introduce Tree Collapsing, an enhancement that reduces action selection steps and further improves the performance.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Masataro Asai"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2508.08385v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2508.08385v2",
+  "published_iso": "2025-08-11T18:12:40Z",
+  "from_query": [
+   "amortized L2X INVASE feature selection"
+  ]
+ },
+ {
+  "title": "Differentiable Transportation Pruning",
+  "title_norm": "differentiable transportation pruning",
+  "abstract": "Deep learning algorithms are increasingly employed at the edge. However, edge devices are resource constrained and thus require efficient deployment of deep neural networks. Pruning methods are a key tool for edge deployment as they can improve storage, compute, memory bandwidth, and energy usage. In this paper we propose a novel accurate pruning technique that allows precise control over the output network size. Our method uses an efficient optimal transportation scheme which we make end-to-end differentiable and which automatically tunes the exploration-exploitation behavior of the algorithm to find accurate sparse sub-networks. We show that our method achieves state-of-the-art performance compared to previous pruning methods on 3 different datasets, using 5 different models, across a wide range of pruning ratios, and with two types of sparsity budgets and pruning granularities.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Yunqiang Li",
+   "Jan C. van Gemert",
+   "Torsten Hoefler",
+   "Bert Moons",
+   "Evangelos Eleftheriou",
+   "Bram-Ernst Verhoef"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.08483v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.08483v2",
+  "published_iso": "2023-07-17T13:44:11Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Can large language models assist choice modelling? Insights into prompting strategies and current models' capabilities",
+  "title_norm": "can large language models assist choice modelling insights into prompting strate",
+  "abstract": "Large Language Models (LLMs) are becoming widely used to support various workflows across different disciplines, yet their potential in discrete choice modelling remains relatively unexplored. This work examines the potential of LLMs as assistive agents in the specification and, where technically feasible, estimation of Multinomial Logit models. We implement a systematic experimental framework involving twelve versions of seven leading LLMs (ChatGPT, Claude, DeepSeek, Gemini, Gemma, Llama, and Mistral) evaluated under five experimental configurations. These configurations vary along three dimensions: (i) modelling goal (suggesting vs. suggesting and estimating MNL models); (ii) prompting strategy (Zero-Shot vs. Chain-of-Thoughts (CoT)); and (iii) information availability (full dataset vs. data dictionary summarising variable names and types). Each specification suggested by the LLMs is implemented, estimated, and evaluated based on goodness-of-fit metrics, behavioural plausibility, and model complexity. Our findings reveal that proprietary LLMs can generate valid and behaviourally sound utility specifications, particularly when guided by structured prompts (CoT). Open-weight models such as Llama and Gemma struggled to produce meaningful specifications. Notably, some LLMs performed better when provided with just data dictionary, suggesting that limiting raw data access may enhance internal reasoning capabilities. Among all LLMs, GPT o3, operating in an agentic setting, was uniquely capable of correctly estimating its own specifications by executing self-generated code. Overall, the results demonstrate both the promise and current limitations of LLMs as assistive agents in discrete choice modelling, not only for model specification but also for supporting modelling decision and estimation, and provide practical guidance for integrating these tools into choice modellers' workflows.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Georges Sfeir",
+   "Gabriel Nova",
+   "Stephane Hess",
+   "Sander van Cranenburgh"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2507.21790v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2507.21790v3",
+  "published_iso": "2025-07-29T13:24:44Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "Separate, Dynamic and Differentiable (SMART) Pruner for Block/Output Channel Pruning on Computer Vision Tasks",
+  "title_norm": "separate dynamic and differentiable smart pruner for block output channel prunin",
+  "abstract": "Block pruning, which eliminates contiguous blocks of weights, is a structural pruning method that can significantly enhance the performance of neural processing units (NPUs). In industrial applications, an ideal block pruning algorithm should meet three key requirements: (1) maintain high accuracy across diverse models and tasks, as machine learning deployments on edge devices are typically accuracy-critical; (2) offer precise control over resource constraints to facilitate user adoption; and (3) provide convergence guarantees to prevent performance instability. However, to the best of our knowledge, no existing block pruning algorithm satisfies all three requirements simultaneously. In this paper, we introduce SMART (Separate, Dynamic, and Differentiable) pruning, a novel algorithm designed to address this gap. SMART leverages both weight and activation information to enhance accuracy, employs a differentiable top-k operator for precise control of resource constraints, and offers convergence guarantees under mild conditions. Extensive experiments involving seven models, four datasets, three different block types, and three computer vision tasks demonstrate that SMART pruning achieves state-of-the-art performance in block pruning.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Guanhua Ding",
+   "Zexi Ye",
+   "Zhen Zhong",
+   "Gang Li",
+   "David Shao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2403.19969v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2403.19969v2",
+  "published_iso": "2024-03-29T04:28:06Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Answer, Assemble, Ace: Understanding How LMs Answer Multiple Choice Questions",
+  "title_norm": "answer assemble ace understanding how lms answer multiple choice questions",
+  "abstract": "Multiple-choice question answering (MCQA) is a key competence of performant transformer language models that is tested by mainstream benchmarks. However, recent evidence shows that models can have quite a range of performance, particularly when the task format is diversified slightly (such as by shuffling answer choice order). In this work we ask: how do successful models perform formatted MCQA? We employ vocabulary projection and activation patching methods to localize key hidden states that encode relevant information for predicting the correct answer. We find that the prediction of a specific answer symbol is causally attributed to a few middle layers, and specifically their multi-head self-attention mechanisms. We show that subsequent layers increase the probability of the predicted answer symbol in vocabulary space, and that this probability increase is associated with a sparse set of attention heads with unique roles. We additionally uncover differences in how different models adjust to alternative symbols. Finally, we demonstrate that a synthetic task can disentangle sources of model error to pinpoint when a model has learned formatted MCQA, and show that logit differences between answer choice tokens continue to grow over the course of training.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Sarah Wiegreffe",
+   "Oyvind Tafjord",
+   "Yonatan Belinkov",
+   "Hannaneh Hajishirzi",
+   "Ashish Sabharwal"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2407.15018v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2407.15018v2",
+  "published_iso": "2024-07-21T00:10:23Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "A Differentiable Approach to Multi-scale Brain Modeling",
+  "title_norm": "a differentiable approach to multi scale brain modeling",
+  "abstract": "We present a multi-scale differentiable brain modeling workflow utilizing BrainPy, a unique differentiable brain simulator that combines accurate brain simulation with powerful gradient-based optimization. We leverage this capability of BrainPy across different brain scales. At the single-neuron level, we implement differentiable neuron models and employ gradient methods to optimize their fit to electrophysiological data. On the network level, we incorporate connectomic data to construct biologically constrained network models. Finally, to replicate animal behavior, we train these models on cognitive tasks using gradient-based learning rules. Experiments demonstrate that our approach achieves superior performance and speed in fitting generalized leaky integrate-and-fire and Hodgkin-Huxley single neuron models. Additionally, training a biologically-informed network of excitatory and inhibitory spiking neurons on working memory tasks successfully replicates observed neural activity and synaptic weight distributions. Overall, our differentiable multi-scale simulation approach offers a promising tool to bridge neuroscience data across electrophysiological, anatomical, and behavioral scales.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Chaoming Wang",
+   "Muyang Lyu",
+   "Tianqiu Zhang",
+   "Sichao He",
+   "Si Wu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.19708v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.19708v3",
+  "published_iso": "2024-06-28T07:41:31Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Are Straight-Through gradients and Soft-Thresholding all you need for Sparse Training?",
+  "title_norm": "are straight through gradients and soft thresholding all you need for sparse tra",
+  "abstract": "Turning the weights to zero when training a neural network helps in reducing the computational complexity at inference. To progressively increase the sparsity ratio in the network without causing sharp weight discontinuities during training, our work combines soft-thresholding and straight-through gradient estimation to update the raw, i.e. non-thresholded, version of zeroed weights. Our method, named ST-3 for straight-through/soft-thresholding/sparse-training, obtains SoA results, both in terms of accuracy/sparsity and accuracy/FLOPS trade-offs, when progressively increasing the sparsity ratio in a single training cycle. In particular, despite its simplicity, ST-3 favorably compares to the most recent methods, adopting differentiable formulations or bio-inspired neuroregeneration principles. This suggests that the key ingredients for effective sparsification primarily lie in the ability to give the weights the freedom to evolve smoothly across the zero state while progressively increasing the sparsity ratio. Source code and weights available at https://github.com/vanderschuea/stthree",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Antoine Vanderschueren",
+   "Christophe De Vleeschouwer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2212.01076v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2212.01076v1",
+  "published_iso": "2022-12-02T10:32:44Z",
+  "from_query": [
+   "straight-through estimator subset choice"
+  ]
+ },
+ {
+  "title": "SequentialAttention++ for Block Sparsification: Differentiable Pruning Meets Combinatorial Optimization",
+  "title_norm": "sequentialattention for block sparsification differentiable pruning meets combin",
+  "abstract": "Neural network pruning is a key technique towards engineering large yet scalable, interpretable, and generalizable models. Prior work on the subject has developed largely along two orthogonal directions: (1) differentiable pruning for efficiently and accurately scoring the importance of parameters, and (2) combinatorial optimization for efficiently searching over the space of sparse models. We unite the two approaches, both theoretically and empirically, to produce a coherent framework for structured neural network pruning in which differentiable pruning guides combinatorial optimization algorithms to select the most important sparse set of parameters. Theoretically, we show how many existing differentiable pruning techniques can be understood as nonconvex regularization for group sparse optimization, and prove that for a wide class of nonconvex regularizers, the global optimum is unique, group-sparse, and provably yields an approximate solution to a sparse convex optimization problem. The resulting algorithm that we propose, SequentialAttention++, advances the state of the art in large-scale neural network block-wise pruning tasks on the ImageNet and Criteo datasets.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Taisuke Yasuda",
+   "Kyriakos Axiotis",
+   "Gang Fu",
+   "MohammadHossein Bateni",
+   "Vahab Mirrokni"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2402.17902v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2402.17902v2",
+  "published_iso": "2024-02-27T21:42:18Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Differentiable Shadow Mapping for Efficient Inverse Graphics",
+  "title_norm": "differentiable shadow mapping for efficient inverse graphics",
+  "abstract": "We show how shadows can be efficiently generated in differentiable rendering of triangle meshes. Our central observation is that pre-filtered shadow mapping, a technique for approximating shadows based on rendering from the perspective of a light, can be combined with existing differentiable rasterizers to yield differentiable visibility information. We demonstrate at several inverse graphics problems that differentiable shadow maps are orders of magnitude faster than differentiable light transport simulation with similar accuracy -- while differentiable rasterization without shadows often fails to converge.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Markus Worchel",
+   "Marc Alexa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2308.10896v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2308.10896v1",
+  "published_iso": "2023-08-21T17:58:43Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "Fragile Knowledge, Robust Instruction-Following: The Width Pruning Dichotomy in Llama-3.2",
+  "title_norm": "fragile knowledge robust instruction following the width pruning dichotomy in ll",
+  "abstract": "Structured width pruning of GLU-MLP layers in Llama-3.2 models, guided by the Peak-to-Peak Magnitude (PPM) criterion, reveals a systematic dichotomy in how reducing the expansion ratio affects different model capabilities. While performance on tasks relying on parametric knowledge (e.g., MMLU, GSM8K) and perplexity metrics degrades predictably with decreasing expansion ratios, instruction-following capabilities improve at the 2.4x equilibrium ratio (IFEval: +4.8 points / +46% in Llama-3.2-1B and +3.7 points / +39% in Llama-3.2-3B), and multi-step reasoning remains robust (MUSR). This pattern, observed consistently across both evaluated model sizes, challenges the prevailing assumption in compression research that pruning induces uniform degradation. To investigate this, we evaluated seven expansion ratio configurations using comprehensive benchmark suites that assess factual knowledge, mathematical reasoning, language comprehension, instruction-following, and truthfulness. Our analysis identifies the expansion ratio as a critical architectural parameter that selectively reshapes the model's task performance profile, rather than merely serving as a compression metric.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Pere Martra"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.22671v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.22671v3",
+  "published_iso": "2025-12-27T18:09:57Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "ADFA: Attention-augmented Differentiable top-k Feature Adaptation for Unsupervised Medical Anomaly Detection",
+  "title_norm": "adfa attention augmented differentiable top k feature adaptation for unsupervise",
+  "abstract": "The scarcity of annotated data, particularly for rare diseases, limits the variability of training data and the range of detectable lesions, presenting a significant challenge for supervised anomaly detection in medical imaging. To solve this problem, we propose a novel unsupervised method for medical image anomaly detection: Attention-Augmented Differentiable top-k Feature Adaptation (ADFA). The method utilizes Wide-ResNet50-2 (WR50) network pre-trained on ImageNet to extract initial feature representations. To reduce the channel dimensionality while preserving relevant channel information, we employ an attention-augmented patch descriptor on the extracted features. We then apply differentiable top-k feature adaptation to train the patch descriptor, mapping the extracted feature representations to a new vector space, enabling effective detection of anomalies. Experiments show that ADFA outperforms state-of-the-art (SOTA) methods on multiple challenging medical image datasets, confirming its effectiveness in medical anomaly detection.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Yiming Huang",
+   "Guole Liu",
+   "Yaoru Luo",
+   "Ge Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2308.15280v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2308.15280v1",
+  "published_iso": "2023-08-29T13:10:53Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ },
+ {
+  "title": "(Almost) Smooth Sailing: Towards Numerical Stability of Neural Networks Through Differentiable Regularization of the Condition Number",
+  "title_norm": "almost smooth sailing towards numerical stability of neural networks through dif",
+  "abstract": "Maintaining numerical stability in machine learning models is crucial for their reliability and performance. One approach to maintain stability of a network layer is to integrate the condition number of the weight matrix as a regularizing term into the optimization algorithm. However, due to its discontinuous nature and lack of differentiability the condition number is not suitable for a gradient descent approach. This paper introduces a novel regularizer that is provably differentiable almost everywhere and promotes matrices with low condition numbers. In particular, we derive a formula for the gradient of this regularizer which can be easily implemented and integrated into existing optimization algorithms. We show the advantages of this approach for noisy classification and denoising of MNIST images.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Rossen Nenov",
+   "Daniel Haider",
+   "Peter Balazs"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2410.00169v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2410.00169v1",
+  "published_iso": "2024-09-30T19:18:15Z",
+  "from_query": [
+   "perturbed top-k differentiable pruning"
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "paper_id": "dblp:journals/npjdm/NebbiaKMBCCMSK25",
+    "title": "Re-identification of patients from imaging features extracted by foundation models",
+    "retrieved_via": "host_web",
+    "why": "2025, npj Digital Medicine — the closest recent prior on the exact channel in question (identity recoverable from frozen foundation-model features); the pool retrieved only the older image-level histopathology re-ID paper"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2606-28697",
+    "title": "Mitigating Batch Effects in Histopathology via Language-Mediated Robust Embedding Generation",
+    "retrieved_via": "host_web",
+    "why": "2026 — the frozen pathology embeddings the pipeline consumes are shown to carry site/scanner signatures; that confound is exactly what any identity- or membership-leakage claim must be controlled against"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2411-05489",
+    "title": "Do Histopathological Foundation Models Eliminate Batch Effects? A Comparative Study",
+    "retrieved_via": "host_web",
+    "why": "the reference measurement that hospital/site signatures survive in pathology foundation-model embeddings — the null hypothesis a patient-identity result must beat"
+  },
+  {
+    "paper_id": "doi:10.1038/s41467-023-37991-y",
+    "title": "Privacy risks of whole-slide image sharing in digital pathology",
+    "retrieved_via": "host_web",
+    "why": "the field's threat-model reference for what sharing WSI-derived data exposes; load-bearing framing the retrieval pool missed entirely"
+  },
+  {
+    "paper_id": "dblp:conf/sp/CarliniCN0TT22",
+    "title": "Membership Inference Attacks From First Principles",
+    "retrieved_via": "host_recall",
+    "why": "older but load-bearing: LiRA is the attack any audit protocol is measured against, and the pool retrieved only the 2026 paper that revisits its assumptions"
+  },
+  {
+    "paper_id": "doi:10.1038/s41591-024-02857-3",
+    "title": "Towards a General-Purpose Foundation Model for Computational Pathology",
+    "retrieved_via": "host_recall",
+    "why": "older but load-bearing: UNI is the frozen patch encoder the audited pipeline literally runs on; named by the user and left unresolved by the connector"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2004-09666",
+    "title": "Data-efficient and weakly supervised computational pathology on whole-slide images",
+    "retrieved_via": "host_recall",
+    "why": "older but load-bearing: CLAM is the canonical attention-MIL aggregator every audited architecture descends from and the baseline the audit is run over"
+  }
+]

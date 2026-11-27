@@ -40,8 +40,13 @@ chk("Brier well-calib -> low reliability", bd['reliability']<0.005, f"rel={bd['r
 bd2 = brier_decomposition(yy, np.clip(p*0.5,1e-6,1-1e-6), n_bins=20)
 chk("Brier miscalib -> higher reliability", bd2['reliability']>bd['reliability']*5, f"{bd2['reliability']:.4f}")
 
-# --- 6. ECE: perfect calibration ~ 0
-chk("ECE calibrated small", expected_calibration_erro
-<truncated 10529 bytes>
+# --- 6. ECE: calibrated probabilities should beat a shifted predictor
+ece = expected_calibration_error(yy, p, n_bins=20)
+ece_bad = expected_calibration_error(
+    yy, np.clip(p * 0.5, 1e-6, 1 - 1e-6), n_bins=20
+)
+chk("ECE calibrated small", ece < 0.05, f"ece={ece:.4f}")
+chk("ECE detects miscalibration", ece_bad > ece, f"bad={ece_bad:.4f}")
 
-NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.
+if fails:
+    raise AssertionError(f"mil_stats checks failed: {fails}")

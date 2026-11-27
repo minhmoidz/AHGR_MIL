@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{Jointly-Optimized Differentiable Group Selection for Hierarchical Mamba MIL}
+\textbf{Method.} Jointly-Optimized Differentiable Group Selection (JODGS)
+\section*{Motivation}
+The setting is multiple instance learning (MIL) on whole-slide images (WSI) --- digital pathology's standard framing, where one slide is one 'bag' made of many smaller patches and the slide-level label is the only supervision. We use a hierarchical version: patches are first grouped into units called groups, and a cross-group aggregator combines the groups' representations into the final slide prediction. The crucial point is that this combination is not a plain average over independent pieces. The aggregator (called the CSS aggregator, the model's cross-group aggregation step) re-normalizes its per-group weights over the current set of surviving groups, so removing one group redistributes that group's weight among the survivors and shifts the whole slide representation. Consequently, a group's marginal importance --- how much removing it changes the prediction --- is a property of the joint configuration of the groups that remain, not a fixed label attached to the group's own content.
+
+This matters because any router that scores groups from their isolated content statistics cannot see this joint signal. The consequences are already measured in our setting: an entropy-based router is anti-aligned with the groups an oracle would keep --- within-slide Spearman \(\rho  =\) -0.257, negative on 69.6\% of slides;\allowbreak{} a separately trained surrogate that only sees frozen per-group statistics is nearly uninformative \((\rho  \approx \) 0.079);\allowbreak{} and yet an oracle that removes groups jointly raises slide-level AUROC (area under the receiver operating characteristic curve) by +0.025, from 0.9266 with random-k selection to 0.9432. Real headroom exists, but it lives in a signal that isolated per-group statistics never contain.
+
+The closest prior work stops just short of this. GCE-MIL makes selection trainable but pins it to a fixed submodular coverage prior over frozen anchors;\allowbreak{} Learnable Token Sparsification makes top-k differentiable but scores each token independently;\allowbreak{} DeCo-MIL computes group-level counterfactual marginals but with a frozen judge. None of them reads the selection signal from the learned aggregator's own re-normalization over survivors.
+
+The gap is closable now for three converging reasons. First, the operator machinery has matured: Fast LapSum provides an exact-budget differentiable top-k at million scale, and a closed-form leave-soft-out identity computes a group's marginal in one forward pass instead of one forward pass per group. Second, recent neighbors independently converged on the survivor-conditioning intuition --- Stepwise Token Selection conditions on previously selected units, HFS argues that set-level selection is inherently interaction-dependent yet encodes it as a separately-parameterized query-conditioned set objective, DeCo-MIL computes group-level marginals --- but all stop short of deriving the marginal from the learned aggregation in one pass. Third, the leave-one-out oracle audit supplies a direct, per-slide diagnostic (within-slide Spearman \(\rho )\) that turns surrogate fidelity from an unverifiable claim into a falsifiable measurement.
+
+The constructive move is to treat group selection as continuous optimization of a survivor-conditioned set function, where the set function is not hand-designed but is the aggregator's own leave-soft-out marginal. Because that marginal has a closed form, selection becomes end-to-end differentiable and is optimized jointly with the classifier: the task gradient flows from the loss through the selection into the aggregation, with no separate predictor. When the gap closes, joint dependence stops being a reason routers fail and becomes a closed-form readout available to any re-normalizing aggregator --- GCE-MIL's faithful-evidence objective becomes reachable without a frozen coverage prior, and BagShift's deployment concern (that group selection changes the evidence a fixed MIL sees) becomes something that is trained rather than measured afterwards.
+\section*{Method}
+\subsection*{Background}
+\emph{Pre-existing setup the contribution is built on: the frozen instance encoder and group-Mamba that produce cached per-slide group representations `H`, plus initialization of the trainable per-group weight layer `w(pi)`.}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item Freeze the patch-level encoder (e.g. ResNet50 or CTransPath pretrained on ImageNet or pathology data) and the group-level Mamba model. For every slide, run the full frozen encoder once to produce the group representations `H \(= \{h_{g}\) in \(R^{512}\}`\) and cache the result on GPU --- never re-run the encoder during training. Initialize a learnable scalar weight for each group (a vector of shape `[G]` storing per-group base weights, initialized to `1/G`). These base weights are the only trainable parameters of the selection mechanism itself (the classifier adds its own parameters).
+\par\emph{Why:} It fixes the representation space so the differentiable selection operator is the only thing that moves during training, isolating the new mechanism from representation drift and making the operator reusable across experiments.
+\end{enumerate}
+\subsection*{M1}
+\emph{The contribution's core score: the survivor-conditioned CSS aggregation and the one-pass closed-form leave-soft-out marginal \(`s_{g}`\) that makes the score depend on which groups survive.}
+\begin{enumerate}[leftmargin=*,start=2]
+  \item For the current soft survivor mask `pi` (a `[G]`-shaped vector of values in `[0,1]`), compute the survivor-conditioned CSS aggregation mean: `mu(pi) \(= sum_{g} pi_{g} * alpha_{g} * h_{g} / (sum_{g} pi_{g} * alpha_{g} +\) epsilon)`. The numerator is the soft-mask-gated weighted sum of group representations;\allowbreak{} the denominator is the total soft weight of currently surviving groups, which re-normalizes the aggregation over the survivors. Add a small epsilon (1e-8) to avoid division by zero. Output both the mean vector `mu(pi)` (shape `[d]`) and the effective soft weights \(`w_{eff} =\) pi * alpha` (shape `[G]`).
+\noindent\emph{Survivor-conditioned CSS aggregation mean: the cross-group mean of group representations re-normalized over the soft survivor set pi, where \(`w_{g}(pi)`\) is the aggregation's per-group weight re-normalized over current survivors.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \mu(\pi) \;=\; \frac{\sum_{g}\,\pi_g\, w_g(\pi)\, h_g}{\sum_{g}\,\pi_g\, w_g(\pi)}$} \tag{1}
+\end{equation}
+\par\emph{Why:} It makes the aggregation a function of the joint survivor configuration --- exactly the property that per-unit scoring cannot see, which is the gap the method targets.
+  \item Compute the total soft weight `S \(= sum_{g} pi_{g} * alpha_{g}`\). Then for each group g, compute its leave-soft-out marginal score: \(`s_{g} = (pi_{g} * alpha_{g} * ||h_{g} -\) mu(pi)||\_2) / (S \(- pi_{g} * alpha_{g} +\) epsilon)`. This closed-form identity gives the same result as removing group g, recomputing the CSS mean, and measuring the L2 distance --- but in one forward pass instead of G separate passes. The score is large when the group's representation is far from the survivor-conditioned mean, scaled by its soft weight. Add epsilon for numerical stability. Output the score vector `s` of shape `[G]`.
+\noindent\emph{Leave-soft-out marginal score: the closed-form identity expressing the marginal contribution of group g as its distance to the survivor-conditioned mean, rescaled by its soft weight share, so \(`s_{g}`\) depends on which other groups survive (through the survivor-conditioned mean and total soft weight) while computed in one pass.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle s_g(\pi) \;=\; \frac{\pi_g\, w_g(\pi)\,\left\|\,h_g - \mu(\pi)\,\right\|_2}{S(\pi) - \pi_g\, w_g(\pi)}\,,\qquad S(\pi) = \sum_{g'}\,\pi_{g'}\, w_{g'}(\pi)$} \tag{2}
+\end{equation}
+\par\emph{Why:} It produces the load-bearing variable of the whole claim --- a score that depends on which other groups survive --- at a cost that makes survivor-conditioned scoring affordable.
+\end{enumerate}
+\subsection*{M2}
+\emph{The selection operator: an exact-budget differentiable top-k (Fast LapSum, with DFTopK/Gumbel-Softmax fallbacks) and r=2 fixed-point refinement that makes the score self-referential.}
+\begin{enumerate}[leftmargin=*,start=4]
+  \item Apply a differentiable top-k operator to the score vector `s` with budget k=3 (the number of groups to keep). Use Fast LapSum as the primary implementation;\allowbreak{} if unavailable, fall back to DFTopK or Gumbel-Softmax top-k with straight-through estimation. The temperature tau starts at 1.0 and decreases linearly to 0.1 over training. The output is a soft mask `pi'` in \(`[0,1]^{G}`\) whose entries sum to approximately k. Because the operator is differentiable, the task gradient can flow through the selection decision back into the score and the aggregation weights --- this is the core mechanism that enables joint optimization of selection and classifier.
+\noindent\emph{Differentiable exact-budget top-k (Fast LapSum) over the marginal score vector, returning a soft mask in \([0,1]^{G}\) that preserves the exact budget k under temperature tau;\allowbreak{} used as the continuous relaxation of the discrete survivor-subset search.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \pi' \;=\; \mathrm{TopK}_{\tau}\!\left(\,s(\pi)\,;\; k \right)$} \tag{3}
+\end{equation}
+\par\emph{Why:} It converts the discrete selection into a continuous operation so gradients can flow through the choice, replacing the greedy or fixed-prior selection used by the closest prior work.
+  \item Run the fixed-point refinement loop for r=2 iterations. Start with \(`pi_{0} =\) [1, 1, ..., 1]` (all groups active). At each iteration: (1) compute the survivor-conditioned CSS mean from the current soft mask (step 2 (For the current soft survivor \(mask\dots ))\);\allowbreak{} (2) compute the leave-soft-out marginal scores (step 3 (Compute the total soft weight `S \(=\dots ))\);\allowbreak{} (3) apply the differentiable top-k (step 4 (Apply a differentiable \(top-k\dots ))\) to get the next soft mask. After 2 iterations, the final soft mask is used for aggregation and classification. A group that is dropped (score not in the top-k) gets \(pi_{g}=0\), which zeros its contribution to the mean and its score in the next iteration, so it cannot re-enter --- this is the monotone contraction property. The full 2-iteration refinement is differentiable end-to-end.
+\noindent\emph{Survivor-set refinement fixed point: starting from all groups active, re-select and re-score so the marginal reflects the actual survivors;\allowbreak{} the map is a monotone contraction because a dropped group has score zero and cannot re-enter.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \pi_{t+1} \;=\; \mathrm{TopK}_{\tau}\!\left(\,s(\pi_t)\,;\; k \right),\qquad \pi_0 = \mathbf{1}$} \tag{4}
+\end{equation}
+\par\emph{Why:} It makes the score self-referential --- the score depends on the survivor set it produces --- which is what distinguishes survivor-conditioning from fixed priors or independently scored units.
+\end{enumerate}
+\subsection*{M3}
+\emph{Training and inference: jointly optimizing selection and classifier by gradient flow through the top-k and score, then evaluating with hard top-k at inference on the shared fixed point.}
+\begin{enumerate}[leftmargin=*,start=6]
+  \item Aggregate the final soft survivors into the slide representation: `a \(= mu(pi_{T})`\) (the CSS mean from step 2 (For the current soft survivor \(mask\dots )\) applied to the refined mask). Pass `a` through a linear classifier (a single linear layer mapping from 512 dimensions to the number of classes). Compute the cross-entropy loss against the slide label. Add a budget regularization term: \(`lambda_{b} *\) max(0, \(sum_{g} pi_{T,g} - k)^{2}`\) with \(`lambda_{b}=1.0`\) --- this is zero under the exact-budget top-k and only activates if a fallback approximate top-k is used. The total loss is the sum of cross-entropy and budget terms. Backpropagate through the full pipeline: classifier, aggregation, the 2-iteration refinement, the score computation, and into the per-group base weights. Use the AdamW optimizer with learning rate 1e-4 and weight decay 1e-5.
+\noindent\emph{Joint training loss: cross-entropy on the survivor-aggregated slide representation plus a budget term that is identically zero under exact-budget top-k and acts as a safety net for non-exact-budget fallbacks;\allowbreak{} the gradient flows from the loss through the top-k, through the score, into the aggregation weights.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L} \;=\; \mathrm{CE}\!\left(\,C\big(A(\pi_T)\big),\, y \right)\;+\; \lambda_b\, \max\!\Big(0,\; \textstyle\sum_g \pi_{T,g} - k\Big)^2$} \tag{5}
+\end{equation}
+\par\emph{Why:} It closes the loop earlier work left open: the task gradient flows through the selection itself, so the chosen groups, the aggregated representation, and the prediction are optimized together with no separate predictor.
+  \item At inference, use the same 2-iteration refinement as training, but replace the differentiable top-k with a hard (non-differentiable) top-k: keep the exactly k groups with the highest scores (ties broken by group index). Start from all groups active, iterate twice: compute CSS mean, compute scores, apply hard top-k. Then aggregate the final survivors and classify. Inference is deterministic --- same slide and same model weights always produce the same prediction.
+\par\emph{Why:} It keeps training and inference consistent --- both share the same fixed point --- so the jointness seen in training is what is actually measured at evaluation.
+\end{enumerate}
+\subsection*{M4\_validation}
+\emph{Validation apparatus: the oracle leave-one-out audit measuring score-to-oracle alignment (within-slide Spearman rho) and the score-source intervention controls (randomize / oracle-replace / isolation baseline).}
+\begin{enumerate}[leftmargin=*,start=8]
+  \item On the trained model (frozen, evaluation mode), compute the oracle leave-one-out logit marginals per slide. For each slide: (1) aggregate all groups (no selection) and get the classifier's logit;\allowbreak{} (2) for each group g, remove it, re-aggregate the remaining groups, and get the new logit;\allowbreak{} (3) the oracle marginal for group g is the difference between the full-set logit and the logit without g. This requires G forward passes per slide (one per group removed). Then compute the within-slide Spearman rank correlation between the learned scores (from the inference refinement, step 7 (At inference)) and these oracle marginals. Report per-slide rho values and their mean. The Spearman rho measures whether the learned score ranks groups in the same order as the true leave-one-out importance.
+\noindent\emph{Alignment metric: the within-slide Spearman rho between the learned leave-soft-out score and the oracle leave-one-out logit marginal \(delta_{g}\) on the aggregated slide prediction phi;\allowbreak{} the load-bearing falsification measurement.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \rho \;=\; \mathrm{corr}\!\left(\,\{s_g(\pi_T)\}_{g}\,,\; \{\delta_g\}_{g}\right),\qquad \delta_g = \phi\big(A(S)\big) - \phi\big(A(S\setminus\{g\})\big)$} \tag{6}
+\end{equation}
+\par\emph{Why:} It supplies a direct alignment measurement that turns the premise that the score is a faithful surrogate from an unverifiable claim into a falsifiable, per-slide quantity.
+  \item On the frozen trained model, systematically replace the score source in the inference pipeline (step 7 (At inference)) with three alternatives and measure the 5-fold slide-level AUROC for each: (1) Randomize: shuffle the learned scores within each slide before top-k selection. (2) Oracle-replace: use the oracle leave-one-out logit marginals (from step 8 (On the trained model)) as the scores. (3) Content-statistic: use the L2 norm of each group's representation \(`||h_{g}||_{2}`\) as the score. Also report the random-k baseline (randomly pick k groups) and the oracle upper bound (pick the k groups with the highest oracle marginals). If the learned score alignment is load-bearing, randomizing it should drop AUROC toward the random-k level, while the oracle-replace should recover AUROC near the upper bound.
+\par\emph{Why:} It turns the jointness claim into a mechanism test: if the learned score's alignment is load-bearing, randomizing it should collapse AUROC toward the random/per-unit region, while the oracle-replace control bounds the recoverable headroom near the measured upper bound.
+\end{enumerate}
+\end{document}

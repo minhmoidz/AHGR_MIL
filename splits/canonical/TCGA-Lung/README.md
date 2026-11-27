@@ -8,7 +8,9 @@ Copy từ `Meta_Ours/w8yi_suite/common/splits/TCGA-Lung/`.
 Checksums: xem `CHECKSUMS.md5`.
 
 ## Đặc tả
-- 1043 WSI chẩn đoán, 946 bệnh nhân (97 bệnh nhân có 2 slide)
+- 1043 WSI chẩn đoán, 946 bệnh nhân. Có 31 bệnh nhân multi-slide
+  (12 có 2 slide; số slide tối đa/bệnh nhân là 10), tạo 97 slide dư so với
+  ánh xạ 1:1. Không diễn giải nhầm "1043−946=97" thành 97 bệnh nhân có 2 slide.
 - Class: 531 / 512 (prevalence 49%)
 - 5-fold CV, phân tầng theo BỆNH NHÂN — không bệnh nhân nào xuất hiện ở
   hai split trong cùng một fold

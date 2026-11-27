@@ -1,0 +1,104 @@
+Cohort family: LUNG | K=50
+Number of slides: 1043
+Average spatial compactness: 18210.35 pixels
+Latency profile (mp, ch, sk, bf): 0.30ms, 101.01ms, 367.72ms, 676.79ms
+======================================================================
+
+--- Mean-pool Cosine (Baseline) ---
+Recall@1: 0.7690 ± 0.0363
+Recall@5: 0.9772 ± 0.0174
+Recall@10: 0.9953 ± 0.0047
+mAP: 0.5633 ± 0.0063
+
+--- Random-pool Cosine (K=50 Patches) ---
+Recall@1: 0.7797 ± 0.0337
+Recall@5: 0.9809 ± 0.0130
+Recall@10: 0.9972 ± 0.0026
+mAP: 0.5647 ± 0.0064
+
+--- Region-Prototype (Ours - Chamfer) ---
+Recall@1: 0.7837 ± 0.0537
+Recall@5: 0.9839 ± 0.0155
+Recall@10: 0.9934 ± 0.0078
+mAP: 0.5714 ± 0.0076
+
+--- Weighted Region-Prototype (Ours - Weighted Chamfer) ---
+Recall@1: 0.8041 ± 0.0527
+Recall@5: 0.9792 ± 0.0170
+Recall@10: 0.9944 ± 0.0061
+mAP: 0.5766 ± 0.0073
+
+--- Optimal Transport / EMD (Ours - Sinkhorn Distance) ---
+Recall@1: 0.7979 ± 0.0285
+Recall@5: 0.9753 ± 0.0135
+Recall@10: 0.9934 ± 0.0078
+mAP: 0.5839 ± 0.0074
+
+--- Yottixel-style Medoid Cosine (Baseline) ---
+Recall@1: 0.7810 ± 0.0656
+Recall@5: 0.9715 ± 0.0218
+Recall@10: 0.9925 ± 0.0096
+mAP: 0.5748 ± 0.0085
+
+--- Hybrid α=0.3 (30% cosine + 70% Chamfer) ---
+Recall@1: 0.7894 ± 0.0498
+Recall@5: 0.9838 ± 0.0089
+Recall@10: 0.9963 ± 0.0061
+mAP: 0.5694 ± 0.0072
+
+--- Hybrid α=0.5 (50/50 Chamfer) ---
+Recall@1: 0.7844 ± 0.0480
+Recall@5: 0.9791 ± 0.0147
+Recall@10: 0.9953 ± 0.0047
+mAP: 0.5677 ± 0.0069
+
+--- Hybrid α=0.7 (70% cosine + 30% Chamfer) ---
+Recall@1: 0.7795 ± 0.0446
+Recall@5: 0.9791 ± 0.0142
+Recall@10: 0.9953 ± 0.0058
+mAP: 0.5660 ± 0.0067
+
+--- Hybrid Sinkhorn α=0.5 (50/50 Sinkhorn) ---
+Recall@1: 0.7843 ± 0.0304
+Recall@5: 0.9781 ± 0.0106
+Recall@10: 0.9943 ± 0.0062
+mAP: 0.5728 ± 0.0068
+
+======================================================================
+Bootstrap Significance Tests (Method - Mean-pool):
+
+>>> random_pool:
+  mAP: Delta=+0.0014, CI=[0.0007, 0.0020], p=0.0000
+  Recall@5: Delta=+0.0038, CI=[-0.0029, 0.0105], p=0.3400
+
+>>> prototype:
+  mAP: Delta=+0.0081, CI=[0.0063, 0.0098], p=0.0000
+  Recall@5: Delta=+0.0067, CI=[-0.0029, 0.0163], p=0.1890
+
+>>> weighted_prototype:
+  mAP: Delta=+0.0133, CI=[0.0117, 0.0149], p=0.0000
+  Recall@5: Delta=+0.0019, CI=[-0.0067, 0.0105], p=0.7470
+
+>>> optimal_transport:
+  mAP: Delta=+0.0206, CI=[0.0190, 0.0220], p=0.0000
+  Recall@5: Delta=-0.0019, CI=[-0.0105, 0.0077], p=0.7440
+
+>>> medoid:
+  mAP: Delta=+0.0114, CI=[0.0092, 0.0138], p=0.0000
+  Recall@5: Delta=-0.0058, CI=[-0.0163, 0.0048], p=0.3320
+
+>>> hybrid_0.3:
+  mAP: Delta=+0.0061, CI=[0.0049, 0.0072], p=0.0000
+  Recall@5: Delta=+0.0067, CI=[-0.0010, 0.0153], p=0.1040
+
+>>> hybrid_0.5:
+  mAP: Delta=+0.0044, CI=[0.0036, 0.0052], p=0.0000
+  Recall@5: Delta=+0.0019, CI=[-0.0048, 0.0086], p=0.6470
+
+>>> hybrid_0.7:
+  mAP: Delta=+0.0027, CI=[0.0022, 0.0031], p=0.0000
+  Recall@5: Delta=+0.0019, CI=[-0.0029, 0.0077], p=0.6040
+
+>>> hybrid_sinkhorn_0.5:
+  mAP: Delta=+0.0095, CI=[0.0087, 0.0102], p=0.0000
+  Recall@5: Delta=+0.0010, CI=[-0.0058, 0.0077], p=0.8880

@@ -1,0 +1,1854 @@
+[
+ {
+  "title": "Deep learning quantifies pathologists’ visual patterns for whole slide image diagnosis",
+  "title_norm": "deep learning quantifies pathologists visual patterns for whole slide image diag",
+  "abstract": "Based on the expertise of pathologists, the pixelwise manual annotation has provided substantial support for training deep learning models of whole slide images (WSI)-assisted diagnostic. However, the collection of pixelwise annotation demands massive annotation time from pathologists, leading to a high burden of medical manpower resources, hindering to construct larger datasets and more precise diagnostic models. To obtain pathologists’ expertise with minimal pathologist workloads then achieve precise diagnostics, we collect the image review patterns of pathologists by eye-tracking devices. Simultaneously, we design a deep learning system: Pathology Expertise Acquisition Network (PEAN), based on the collected visual patterns, which can decode pathologists’ expertise and then diagnose WSIs. Eye-trackers reduce the time required for annotating WSIs to 4%, of the manual annotation. We evaluate PEAN on 5881 WSIs and 5 categories of skin lesions, achieving a high area under the curve of 0.992 and an accuracy of 96.3% on diagnostic prediction. This study fills the gap in existing models’ inability to learn from the diagnostic processes of pathologists. Its efficient data annotation and precise diagnostics provide assistance in both large-scale data collection and clinical care. This study uses deep learning and gaze-tracking to track pathologists' work and learn how they review tissue images. This “learned expertise” was applied to guide artificial intelligence models, such as weakly supervised learning and reinforcement learning, to achieve accurate diagnosis of Whole Slide Images.",
+  "year": 2025,
+  "venue": "Nature Communications",
+  "authors": [
+   "Tianhang Nan",
+   "Song Zheng",
+   "Siyuan Qiao",
+   "Quan Hao",
+   "Xin Gao",
+   "Xin Gao"
+  ],
+  "citations": 37,
+  "source": "openalex",
+  "source_id": "W4411846035",
+  "doi": "10.1038/s41467-025-60307-1",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41467-025-60307-1.pdf",
+  "published_iso": "2025-07-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "CAMIL: channel attention-based multiple instance learning for whole slide image classification",
+  "title_norm": "camil channel attention based multiple instance learning for whole slide image c",
+  "abstract": "MOTIVATION: The classification task based on whole-slide images (WSIs) is a classic problem in computational pathology. Multiple instance learning (MIL) provides a robust framework for analyzing whole slide images with slide-level labels at gigapixel resolution. However, existing MIL models typically focus on modeling the relationships between instances while neglecting the variability across the channel dimensions of instances, which prevents the model from fully capturing critical information in the channel dimension. RESULTS: To address this issue, we propose a plug-and-play module called Multi-scale Channel Attention Block (MCAB), which models the interdependencies between channels by leveraging local features with different receptive fields. By alternately stacking four layers of Transformer and MCAB, we designed a channel attention-based MIL model (CAMIL) capable of simultaneously modeling both inter-instance relationships and intra-channel dependencies. To verify the performance of the proposed CAMIL in classification tasks, several comprehensive experiments were conducted across three datasets: Camelyon16, TCGA-NSCLC, and TCGA-RCC. Empirical results demonstrate that, whether the feature extractor is pretrained on natural images or on WSIs, our CAMIL surpasses current state-of-the-art MIL models across multiple evaluation metrics. AVAILABILITY AND IMPLEMENTATION: All implementation code is available at https://github.com/maojy0914/CAMIL.",
+  "year": 2025,
+  "venue": "Bioinformatics",
+  "authors": [
+   "Jinyang Mao",
+   "Junlin Xu",
+   "Xianfang Tang",
+   "Yong-Jin Liu",
+   "Heaven Zhao",
+   "Geng Tian"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4406485051",
+  "doi": "10.1093/bioinformatics/btaf024",
+  "arxiv_id": null,
+  "paper_url": "https://academic.oup.com/bioinformatics/advance-article-pdf/doi/10.1093/bioinformatics/btaf024/61461331/btaf024.pdf",
+  "published_iso": "2025-01-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A moment-based pooling approach in convolutional neural networks for breast cancer histopathology image classification",
+  "title_norm": "a moment based pooling approach in convolutional neural networks for breast canc",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Neural Computing and Applications",
+  "authors": [
+   "Arvind Kumar",
+   "Chandan Singh",
+   "Manoj Kumar Sachan"
+  ],
+  "citations": 7,
+  "source": "openalex",
+  "source_id": "W4404427871",
+  "doi": "10.1007/s00521-024-10406-9",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s00521-024-10406-9.pdf",
+  "published_iso": "2024-11-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Deep learning-based time series forecasting",
+  "title_norm": "deep learning based time series forecasting",
+  "abstract": "With the advancement of deep learning algorithms and the growing availability of computational power, deep learning-based forecasting methods have gained significant importance in the domain of time series forecasting. In the past decade, there has been a rapid rise in time series forecasting approaches. This paper comprehensively reviews the advancements in deep learning-based forecasting models spanning 2014 to 2024. We provide a comprehensive examination of the capabilities of these models in capturing correlations among time steps and time series variables. Additionally, we explore methods to enhance the efficiency of long-term time series forecasting and summarize the diverse loss functions employed in these models. Moreover, this study systematically evaluates the effectiveness of these approaches in both univariate and multivariate time series forecasting tasks across diverse domains. We comprehensively discuss the strengths and limitations of various algorithms from multiple perspectives, analyze their capacity to capture different types of time series information, including trend and season patterns, and compare methods for enhancing the computational efficiency of these models. Finally, we summarize the experimental results and discuss the future directions in time series forecasting. Codes and datasets are available at https://github.com/TCCofWANG/Deep-Learning-based-Time-Series-Forecasting .",
+  "year": 2024,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Xiaobao Song",
+   "Liwei Deng",
+   "Hao Wang",
+   "Yaoan Zhang",
+   "Yuxin He",
+   "Wenming Cao"
+  ],
+  "citations": 105,
+  "source": "openalex",
+  "source_id": "W4404668105",
+  "doi": "10.1007/s10462-024-10989-8",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-10989-8.pdf",
+  "published_iso": "2024-11-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Detection, localization, and staging of breast cancer lymph node metastasis in digital pathology whole slide images using selective neighborhood attention-based deep learning",
+  "title_norm": "detection localization and staging of breast cancer lymph node metastasis in dig",
+  "abstract": "Accurate detection, localization, and staging of breast cancer lymph node metastases are critical for guiding treatment decisions and predicting patient outcomes. This study presents a selective neighborhood attention-based deep learning framework that combines nuclei-level features with high-level tissue embeddings to detect, annotate and stage breast cancer metastases in whole-slide images (WSIs) of lymph node biopsy specimens precisely. The proposed framework leverages a dual-path feature extractor, incorporating both nuclei segmentation/classification outputs and transformer-based tissue features, alongside a dynamic attention mechanism that selects and emphasizes neighboring patches based on similarity to the target patch. Experimental results on the CAMELYON16 test set demonstrate high performance in patch-level tumor detection, with sensitivity of 96.2 ± 1.5%, precision of 95.3 ± 2.4%, and an F1-score of 95.7 ± 3.1%. The model achieves accurate tumor boundary delineation, evidenced by a Dice score of 90.5 ± 2.0% and a Jaccard index of 82.6 ± 0.8%, along with a lesion-level free-response receiver operating characteristic (FROC) score of 84.6 ± 2.8%. Additionally, the slide-level classification achieves an area under the receiver operating characteristic (ROC) curve (AUC) of 0.96 ± 0.01, highlighting the system's strong diagnostic capability. Out-of-distribution evaluation on the CAMELYON17 dataset confirms the framework's generalizability, yielding an F1-score of 87.0 ± 1.8% at the patch level and an AUC of 0.88 ± 0.03 at the slide level. Furthermore, the proposed model achieves a kappa score of 0.94 ± 0.02 for automated pN-staging at the patient level, indicating near-expert concordance in detecting and classifying the extent of nodal metastasis. Ablation analyses underscore the importance of incorporating nuclei-based features and selective neighborhood attention, with noticeable performance degradation observed when either element is removed. By integrating cellular-level insights with tissue-level contextual information, the proposed framework replicates key aspects of human pathological assessment effectively and shows promise as a decision-support tool in the era of digital pathology.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Abdullah Tauqeer",
+   "Amir Asif",
+   "Ali Sadeghi‐Naini"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4415667207",
+  "doi": "10.1038/s41598-025-21787-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-21787-9.pdf",
+  "published_iso": "2025-10-29",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Sustainability or Greenwashing: Evidence from the Asset Market for Industrial Pollution",
+  "title_norm": "sustainability or greenwashing evidence from the asset market for industrial pol",
+  "abstract": "ABSTRACT We study the asset market for pollutive plants. Firms divest pollutive plants in response to environmental pressures. Buyers are firms facing weaker environmental pressures that have supply chain relationships or joint ventures with the sellers. While pollution levels do not decline following divestitures, sellers highlight their sustainable policies in subsequent conference calls, earn higher returns as they sell more pollutive plants, and benefit from higher Environmental, Social, and Governance (ESG) ratings and lower compliance costs. Overall, the asset market allows firms to redraw their boundaries in a manner perceived as environmentally friendly without real consequences for pollution but with substantial gains from trade.",
+  "year": 2024,
+  "venue": "The Journal of Finance",
+  "authors": [
+   "Ran Duchin",
+   "Janet Gao",
+   "Qiping Xu"
+  ],
+  "citations": 152,
+  "source": "openalex",
+  "source_id": "W4405955651",
+  "doi": "10.1111/jofi.13412",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jofi.13412",
+  "published_iso": "2024-12-30",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A comprehensive investigation of multimodal deep learning fusion strategies for breast cancer classification",
+  "title_norm": "a comprehensive investigation of multimodal deep learning fusion strategies for ",
+  "abstract": "In breast cancer research, diverse data types and formats, such as radiological images, clinical records, histological data, and expression analysis, are employed. Given the intricate nature of natural phenomena, relying on the features of a single modality is seldom sufficient for comprehensive analysis. Therefore, it is possible to guarantee medical relevance and achieve improved clinical outcomes by combining several modalities. The presen study carefully maps and reviews 47 primary articles from six well-known digital libraries that were published between 2018 and 2023 for breast cancer classification based on multimodal deep learning fusion (MDLF) techniques. This systematic literature review encompasses various aspects, including the medical modalities combined, the datasets utilized in these studies, the techniques, models, and architectures used in MDLF and it also discusses the advantages and limitations of each approach. The analysis of selected papers has revealed a compelling trend: the emergence of new modalities and combinations that were previously unexplored in the context of breast cancer classification. This exploration has not only expanded the scope of predictive models but also introduced fresh perspectives for addressing diverse targets, ranging from screening to diagnosis and prognosis. The practical advantages of MDLF are evident in its ability to enhance the predictive capabilities of machine learning models, resulting in improved accuracy across diverse applications. The prevalence of deep learning models underscores their success in autonomously discerning complex patterns, offering a substantial departure from traditional machine learning approaches. Furthermore, the paper explores the challenges and future directions in this field, including the need for larger datasets, the use of ensemble learning methods, and the interpretation of multimodal models.",
+  "year": 2024,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Fatima-Zahrae Nakach",
+   "Ali Idri",
+   "Evgin Göçeri"
+  ],
+  "citations": 124,
+  "source": "openalex",
+  "source_id": "W4403343918",
+  "doi": "10.1007/s10462-024-10984-z",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-10984-z.pdf",
+  "published_iso": "2024-10-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation",
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "A systematic review of generalization research in medical image classification",
+  "title_norm": "a systematic review of generalization research in medical image classification",
+  "abstract": "Numerous Deep Learning (DL) classification models have been developed for a large spectrum of medical image analysis applications, which promises to reshape various facets of medical practice. Despite early advances in DL model validation and implementation, which encourage healthcare institutions to adopt them, a fundamental questions remain: how can these models effectively handle domain shift? This question is crucial to limit DL models performance degradation. Medical data are dynamic and prone to domain shift, due to multiple factors. Two main shift types can occur over time: (1) covariate shift mainly arising due to updates to medical equipment and (2) concept shift caused by inter-grader variability. To mitigate the problem of domain shift, existing surveys mainly focus on domain adaptation techniques, with an emphasis on covariate shift. More generally, no work has reviewed the state-of-the-art solutions while focusing on the shift types. This paper aims to explore existing domain generalization methods for DL-based classification models through a systematic review of literature. It proposes a taxonomy based on the shift type they aim to solve. Papers were searched and gathered on Scopus till 10 April 2023, and after the eligibility screening and quality evaluation, 77 articles were identified. Exclusion criteria included: lack of methodological novelty (e.g., reviews, benchmarks), experiments conducted on a single mono-center dataset, or articles not written in English. The results of this paper show that learning based methods are emerging, for both shift types. Finally, we discuss future challenges, including the need for improved evaluation protocols and benchmarks, and envisioned future developments to achieve robust, generalized models for medical image classification.",
+  "year": 2024,
+  "venue": "Computers in Biology and Medicine",
+  "authors": [
+   "Sarah Matta",
+   "M. Lamard",
+   "Philippe Zhang",
+   "Alexandre Le Guilcher",
+   "Laurent Borderie",
+   "Béatrice Cochener"
+  ],
+  "citations": 54,
+  "source": "openalex",
+  "source_id": "W4403572798",
+  "doi": "10.1016/j.compbiomed.2024.109256",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403572798",
+  "published_iso": "2024-10-20",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Is Separate Still Unequal? New Evidence on School Segregation and Racial Academic Achievement Gaps",
+  "title_norm": "is separate still unequal new evidence on school segregation and racial academic",
+  "abstract": "U.S. public schools are racially and economically segregated. Prior research shows that the desegregation of Southern schools beginning in the 1960s led to significant benefits for Black students. Less clear, however, is whether segregation today has the same harmful effects as it did 50 years ago and through what mechanisms segregation continues to affect achievement. We estimate the effects of current-day school segregation on racial achievement gaps using 11 years of data from all U.S. public school districts. We find that racial segregation is strongly associated with the magnitude of achievement gaps in 3rd grade and the rate at which gaps grow from 3rd to 8th grade. The association of racial segregation with achievement-gap growth is completely accounted for by racial differences in school poverty. Thus, racial segregation is harmful because it concentrates minority students in high-poverty schools, which are, on average, less effective than lower-poverty schools. Exploratory analyses show that segregation-related between-school differences in teacher characteristics are associated with unequal learning rates and account for roughly 20 percent of the effect of Black–White racial differences in exposure to poverty. Further research is needed to identify mechanisms linking school segregation to achievement-gap growth.",
+  "year": 2024,
+  "venue": "American Sociological Review",
+  "authors": [
+   "Sean F. Reardon",
+   "Ericka S. Weathers",
+   "Erin M. Fahle",
+   "Heewon Jang",
+   "Demetra Kalogrides"
+  ],
+  "citations": 100,
+  "source": "openalex",
+  "source_id": "W3033128340",
+  "doi": "10.1177/00031224241297263",
+  "arxiv_id": null,
+  "paper_url": "https://journals.sagepub.com/doi/pdf/10.1177/00031224241297263?download=true",
+  "published_iso": "2024-11-30",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "AI-based methods for modelling whole-slide imaging data in cancer diagnosis and transcriptome profile prediction",
+  "title_norm": "ai based methods for modelling whole slide imaging data in cancer diagnosis and ",
+  "abstract": "Whole Slide Imaging (WSI) has transformed digital pathology by enabling digitization of histological slides at gigapixel resolution. Artificial intelligence (AI), particularly deep learning (DL), models have leveraged WSIs to improve cancer diagnostics and, more recently, to infer transcriptomic profiles directly from tissue morphology. Although image analysis methods have made rapid progress and been widely reviewed before, specific challenges arise in dealing with domain-specific issues in WSI data. This review systematically surveys recent progress in AI-based analysis, focusing on two key predictive tasks namely, (i) cancer diagnosis and characterization and (ii) transcriptome or gene expression profile prediction from WSI samples. Giving a brief overview of WSI data collection and analysis in historical perspective, we review the techniques developed for diagnostic tasks, in the areas of model architectures such as Convolutional Neural Networks (CNNs), Vision Transformers, and Multiple Instance Learning (MIL). For the less studied but emerging problem of transcriptomic prediction, we discuss leading models such as HE2RNA, SEQUOIA, and tRNAsformer, their generalizability, and evaluation metrics (e.g. AUC, C-index, Pearson correlation). We highlight how AI models have achieved high diagnostic accuracy through specific, pan-cancer and multimodal foundation models and how the field is likely to evolve. AI-enabled WSI analysis shows substantial promise for both diagnostic and molecular inference tasks in oncology. However, key limitations such as spatial resolution constraints, lack of external validation, biological interpretability and clinical integration barriers need further development of methodologies in both directions. Specifically, future efforts need to address multimodal data integration, improved interpretability, and rigorous validation in diverse cohorts to realise the full potential of their clinical translation.",
+  "year": 2025,
+  "venue": "BMC Artificial Intelligence",
+  "authors": [
+   "Arfa Jabin",
+   "Jyoti Singh Kirar",
+   "Shandar Ahmad"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W7117579561",
+  "doi": "10.1186/s44398-025-00018-1",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1186/s44398-025-00018-1.pdf",
+  "published_iso": "2025-12-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation",
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "An interpretable framework for gastric cancer classification using multi-channel attention mechanisms and transfer learning approach on histopathology images",
+  "title_norm": "an interpretable framework for gastric cancer classification using multi channel",
+  "abstract": "The importance of gastric cancer (GC) and the role of deep learning techniques in categorizing GC histopathology images have recently increased. Identifying the drawbacks of traditional deep learning models, including lack of interpretability, inability to capture complex patterns, lack of adaptability, and sensitivity to noise. A multi-channel attention mechanism-based framework is proposed that can overcome the limitations of conventional deep learning models by dynamically focusing on relevant features, enhancing extraction, and capturing complex relationships in medical data. The proposed framework uses three different attention mechanism channels and convolutional neural networks to extract multichannel features during the classification process. The proposed framework's strong performance is confirmed by competitive experiments conducted on a publicly available Gastric Histopathology Sub-size Image Database, which yielded remarkable classification accuracies of 99.07% and 98.48% on the validation and testing sets, respectively. Additionally, on the HCRF dataset, the framework achieved high classification accuracy of 99.84% and 99.65% on the validation and testing sets, respectively. The effectiveness and interchangeability of the three channels are further confirmed by ablation and interchangeability experiments, highlighting the remarkable performance of the framework in GC histopathological image classification tasks. This offers an advanced and pragmatic artificial intelligence solution that addresses challenges posed by unique medical image characteristics for intricate image analysis. The proposed approach in artificial intelligence medical engineering demonstrates significant potential for enhancing diagnostic precision by achieving high classification accuracy and treatment outcomes.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Muhammad Zubair",
+   "Muhammad Owais",
+   "Taimur Hassan",
+   "Malika Bendechache",
+   "Muzammil Hussain",
+   "Irfan Hussain"
+  ],
+  "citations": 34,
+  "source": "openalex",
+  "source_id": "W4409483171",
+  "doi": "10.1038/s41598-025-97256-0",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-97256-0.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image",
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Learnable Context in Multiple Instance Learning for Whole Slide Image Classification and Segmentation",
+  "title_norm": "learnable context in multiple instance learning for whole slide image classifica",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Journal of Imaging Informatics in Medicine",
+  "authors": [
+   "Yu-Yuan Huang",
+   "Wei-Ta Chu"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4404024163",
+  "doi": "10.1007/s10278-024-01302-8",
+  "arxiv_id": null,
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12343447/pdf/10278_2024_Article_1302.pdf",
+  "published_iso": "2024-11-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Tumor Bud Classification in Colorectal Cancer Using Attention-Based Deep Multiple Instance Learning and Domain-Specific Foundation Models",
+  "title_norm": "tumor bud classification in colorectal cancer using attention based deep multipl",
+  "abstract": "BACKGROUND/OBJECTIVES: Identifying tumor budding (TB) in colorectal cancer (CRC) is vital for better prognostic assessment as it may signify the initial stage of metastasis. Despite its importance, TB detection remains challenging due to subjectivity in manual evaluations. Identifying TBs remains difficult, especially at high magnification levels, leading to inconsistencies in prognosis. To address these issues, we propose an automated system for TB classification using deep learning. METHODS: We trained a deep learning model to identify TBs through weakly supervised learning by aggregating positive and negative bags from the tumor invasive front. We assessed various foundation models for feature extraction and compared their performance. Attention heatmaps generated by attention-based multi-instance learning (ABMIL) were analyzed to verify alignment with TBs, providing insights into the interpretability of the features. The dataset includes 29 WSIs for training and 70 whole slide images (WSIs) for the hold-out test set. RESULTS: In six-fold cross-validation, Phikon-v2 achieved the highest average AUC (0.984 ± 0.003), precision (0.876 ± 0.004), and recall (0.947 ± 0.009). Phikon-v2 again achieved the highest AUC (0.979) and precision (0.980) on the external hold-out test set. Moreover, its recall rate (0.910) was still higher than that of UNI's (0.879). UNI exhibited a balanced performance on the hold-out test set, with an AUC of 0.960 and a precision of 0.968. CtransPath showed strong precision on the external hold-out test set (0.947) but had a slightly lower recall (0.911). CONCLUSIONS: The proposed technique enhances the accuracy of TB assessment, offering potential applications for CRC and other cancer types.",
+  "year": 2025,
+  "venue": "Cancers",
+  "authors": [
+   "Mesut Şeker",
+   "M. Khalid Khan Niazi",
+   "Wei Chen",
+   "Wendy L. Frankel",
+   "Metin N. Gürcan"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4409210175",
+  "doi": "10.3390/cancers17071245",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2072-6694/17/7/1245/pdf?version=1743998378",
+  "published_iso": "2025-04-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "SMMILe enables accurate spatial quantification in digital pathology using multiple-instance learning",
+  "title_norm": "smmile enables accurate spatial quantification in digital pathology using multip",
+  "abstract": "Spatial quantification is a critical step in most computational pathology tasks, from guiding pathologists to areas of clinical interest to discovering tissue phenotypes behind novel biomarkers. To circumvent the need for manual annotations, modern computational pathology methods have favored multiple-instance learning approaches that can accurately predict whole-slide image labels, albeit at the expense of losing their spatial awareness. Here we prove mathematically that a model using instance-level aggregation could achieve superior spatial quantification without compromising on whole-slide image prediction performance. We then introduce a superpatch-based measurable multiple-instance learning method, SMMILe, and evaluate it across 6 cancer types, 3 highly diverse classification tasks and 8 datasets involving 3,850 whole-slide images. We benchmark SMMILe against nine existing methods using two different encoders-an ImageNet pretrained and a pathology-specific foundation model-and show that in all cases SMMILe matches or exceeds state-of-the-art whole-slide image classification performance while simultaneously achieving outstanding spatial quantification.",
+  "year": 2025,
+  "venue": "Nature Cancer",
+  "authors": [
+   "Zeyu Gao",
+   "Anyu Mao",
+   "Yuxing Dong",
+   "Hannah Clayton",
+   "Jialun Wu",
+   "Jiashuai Liu"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4416353841",
+  "doi": "10.1038/s43018-025-01060-8",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s43018-025-01060-8.pdf",
+  "published_iso": "2025-11-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "A Comprehensive Survey of Machine Learning Techniques and Models for Object Detection",
+  "title_norm": "a comprehensive survey of machine learning techniques and models for object dete",
+  "abstract": "Object detection is a pivotal research domain within computer vision, with applications spanning from autonomous vehicles to medical diagnostics. This comprehensive survey presents an in-depth analysis of the evolution and significant advancements in object detection, emphasizing the critical role of machine learning (ML) and deep learning (DL) techniques. We explore a wide spectrum of methodologies, ranging from traditional approaches to the latest DL models, thoroughly evaluating their performance, strengths, and limitations. Additionally, the survey delves into various metrics for assessing model effectiveness, including precision, recall, and intersection over union (IoU), while addressing ongoing challenges in the field, such as managing occlusions, varying object scales, and improving real-time processing capabilities. Furthermore, we critically examine recent breakthroughs, including advanced architectures like Transformers, and discuss challenges and future research directions aimed at overcoming existing barriers. By synthesizing current advancements, this survey provides valuable insights for enhancing the robustness, accuracy, and efficiency of object detection systems across diverse and challenging applications.",
+  "year": 2025,
+  "venue": "Sensors",
+  "authors": [
+   "Μαρία Τρίγκα",
+   "Ηλίας Δρίτσας"
+  ],
+  "citations": 82,
+  "source": "openalex",
+  "source_id": "W4405993380",
+  "doi": "10.3390/s25010214",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1424-8220/25/1/214/pdf?version=1735808107",
+  "published_iso": "2025-01-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Graph neural networks in histopathology: Emerging trends and future directions",
+  "title_norm": "graph neural networks in histopathology emerging trends and future directions",
+  "abstract": "Histopathological analysis of whole slide images (WSIs) has seen a surge in the utilization of deep learning methods, particularly Convolutional Neural Networks (CNNs). However, CNNs often fail to capture the intricate spatial dependencies inherent in WSIs. Graph Neural Networks (GNNs) present a promising alternative, adept at directly modeling pairwise interactions and effectively discerning the topological tissue and cellular structures within WSIs. Recognizing the pressing need for deep learning techniques that harness the topological structure of WSIs, the application of GNNs in histopathology has experienced rapid growth. In this comprehensive review, we survey GNNs in histopathology, discuss their applications, and explore emerging trends that pave the way for future advancements in the field. We begin by elucidating the fundamentals of GNNs and their potential applications in histopathology. Leveraging quantitative literature analysis, we explore four emerging trends: Hierarchical GNNs , Adaptive Graph Structure Learning , Multimodal GNNs , and Higher-order GNNs . Through an in-depth exploration of these trends, we offer insights into the evolving landscape of GNNs in histopathological analysis. Based on our findings, we propose future directions to propel the field forward. Our analysis serves to guide researchers and practitioners towards innovative approaches and methodologies, fostering advancements in histopathological analysis through the lens of graph neural networks. • Graph neural networks (GNNs) are an increasingly popular modeling technique in histopathology, offering several advantages over traditional deep learning approaches. • We provide a theoretical and methodological background on the applications of GNNs in histopathology. • Using quantitative literature analysis, we identify four emerging trends which we explore further. • Based on our gained insight, we provide future directions for the field.",
+  "year": 2025,
+  "venue": "Medical Image Analysis",
+  "authors": [
+   "Siemen Brussee",
+   "Giorgio Buzzanca",
+   "Anne M.R. Schrader",
+   "Jesper Kers"
+  ],
+  "citations": 42,
+  "source": "openalex",
+  "source_id": "W4406140776",
+  "doi": "10.1016/j.media.2024.103444",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406140776",
+  "published_iso": "2025-01-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Engineering rGO–Driven Z-Scheme Charge Dynamics in NH 2 -MIL-125(Ti)/ZIF-67 for Superior Green Energy Applications",
+  "title_norm": "engineering rgo driven z scheme charge dynamics in nh 2 mil 125 ti zif 67 for su",
+  "abstract": "High Resolution Image Download MS PowerPoint Slide Photocatalytic H 2 O 2 and H 2 production address the energy crisis but demand efficient photocatalysts with broad solar absorption and reduced electron–hole recombination. However, pristine MOF-based photocatalysts often suffer from poor visible light absorption and fast charge recombination, limiting their efficiency. This study investigates the design and evaluation of a ternary-hybrid all-solid-state Z-scheme system composed of NH 2 -MIL-125(TI)(Ti) and ZIF-67, synthesized through a facile solvothermal approach followed by room temperature stirring. Integrating highly conductive rGO nanosheets as electron mediators promoted charge transfer and ROS generation, significantly improving photocatalytic efficiency. The hybrid catalyst achieved a H 2 O 2 production rate of 2583 μmol/g/h with an apparent quantum efficiency of 5.47% at 400 nm and a H 2 generation rate of 471 μmol/h, each marking a four-fold increase compared to the performance of the pristine MOFs. The synergetic interplay between rGO and the NH 2 -MIL-125(TI)/ZIF-67 binary framework was well-supported by PXRD studies, RAMAN spectra, EPR analysis, and electron microscopy studies, which is responsible for the superior visible light efficiency, better charge carrier separation, and a broader light absorption range of the ternary hybrid. The elemental composition was confirmed using ICP-OES analysis, CHNO analysis, and EDX spectra. The mechanistic investigation showed that in the ternary hybrid, electrons flow from NH 2 -MIL-125(TI)(Ti) to ZIF-67 through a Z-scheme charge dynamics via a solid-state electron mediator, rGO, and the charge transfer pathway was corroborated by analyses including XPS analysis, PL spectra, TRPL studies, and radical trapping experiments. This study offers valuable insights into designing efficient photocatalysts for sustainable green energy solutions.",
+  "year": 2025,
+  "venue": "ACS Applied Energy Materials",
+  "authors": [
+   "Priyanka Priyadarshini",
+   "Anshumika Mishra",
+   "Abhisek Majhi",
+   "Kaushik Parida",
+   "Kulamani Parida"
+  ],
+  "citations": 31,
+  "source": "openalex",
+  "source_id": "W4409356026",
+  "doi": "10.1021/acsaem.4c03267",
+  "arxiv_id": null,
+  "paper_url": "https://pubs.acs.org/doi/pdf/10.1021/acsaem.4c03267?ref=article_openPDF",
+  "published_iso": "2025-04-11",
+  "oa_field": "Energy",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Applications of Machine Learning in Cancer Imaging: A Review of Diagnostic Methods for Six Major Cancer Types",
+  "title_norm": "applications of machine learning in cancer imaging a review of diagnostic method",
+  "abstract": "Machine learning (ML) methods have revolutionized cancer analysis by enhancing the accuracy of diagnosis, prognosis, and treatment strategies. This paper presents an extensive study on the applications of machine learning in cancer analysis, with a focus on three primary areas: a comparative analysis of medical imaging techniques (including X-rays, mammography, ultrasound, CT, MRI, and PET), various AI and ML techniques (such as deep learning, transfer learning, and ensemble learning), and the challenges and limitations associated with utilizing ML in cancer analysis. The study highlights the potential of ML to improve early detection and patient outcomes while also addressing the technical and practical challenges that must be overcome for its effective clinical integration. Finally, the paper discusses future directions and opportunities for advancing ML applications in cancer research.",
+  "year": 2024,
+  "venue": "Electronics",
+  "authors": [
+   "Andreea Ionela Dumachi",
+   "Cătălin Buiu"
+  ],
+  "citations": 14,
+  "source": "openalex",
+  "source_id": "W4404755089",
+  "doi": "10.3390/electronics13234697",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/13/23/4697/pdf?version=1732720405",
+  "published_iso": "2024-11-27",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Oriented object detection in optical remote sensing images using deep learning: a survey",
+  "title_norm": "oriented object detection in optical remote sensing images using deep learning a",
+  "abstract": "Oriented object detection is a fundamental yet challenging task in remote sensing (RS), aiming to locate and classify objects with arbitrary orientations. Recent advancements in deep learning have significantly enhanced the capabilities of oriented object detection methods. Given the rapid development of this field, a comprehensive survey of the recent advances in oriented object detection is presented in this paper. Specifically, we begin by tracing the technical evolution from horizontal object detection to oriented object detection and highlighting the specific related challenges, including feature misalignment, spatial misalignment, oriented bounding box (OBB) regression problems, and common issues encountered in RS. Subsequently, we further categorize the existing methods into detection frameworks, OBB regression techniques, feature representation approaches, and solutions to common issues and provide an in-depth discussion of how these methods address the above challenges. In addition, we cover several publicly available datasets and evaluation protocols. Furthermore, we provide a comprehensive comparison and analysis involving the state-of-the-art methods. Toward the end of this paper, we identify several future directions for oriented object detection research.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Kun Wang",
+   "Zi Wang",
+   "Zhang Li",
+   "Ang Su",
+   "Xichao Teng",
+   "Erting Pan"
+  ],
+  "citations": 42,
+  "source": "openalex",
+  "source_id": "W4413392042",
+  "doi": "10.1007/s10462-025-11256-0",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11256-0.pdf",
+  "published_iso": "2025-08-21",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Multimodal Data Fusion for Whole-Slide Histopathology Image Classification",
+  "title_norm": "multimodal data fusion for whole slide histopathology image classification",
+  "abstract": "Abstract Whole slide images (WSIs) are critical for cancer diagnosis but pose computational challenges due to their gigapixel resolution. While automated AI tools can accelerate diagnostic workflows, they often rely on precise annotations and require substantial training data. Integrating multimodal data—such as WSIs and corresponding pathology reports—offers a promising solution to improve classification accuracy and reduce diagnostic variability. In this study, we introduce MPath-Net, an end-to-end multimodal framework that combines WSIs and pathology reports for enhanced cancer subtype classification. Using the TCGA dataset (1684 cases: 916 kidney, 768 lung), we applied multiple-instance learning (MIL) for WSI feature extraction and Sentence-BERT for report encoding, followed by joint fine-tuning for tumor classification. MPath-Net achieved 94.65% accuracy, 0.9553 precision, 0.9472 recall, and 0.9473 F1-score, significantly outperforming baseline models ( P < 0.05). In addition, attention heatmaps provided interpretable tumor tissue localization, demonstrating the clinical utility of our approach. These findings suggest that MPath-Net can support pathologists by improving diagnostic accuracy, reducing inter-reader variability, and advancing precision medicine through multimodal AI integration.",
+  "year": 2025,
+  "venue": "Journal of Healthcare Informatics Research",
+  "authors": [
+   "Yiran Song",
+   "Mousumi Roy",
+   "Minghao Zhong",
+   "Liam Chen",
+   "Mingquan Lin",
+   "Rui Zhang"
+  ],
+  "citations": 14,
+  "source": "openalex",
+  "source_id": "W4413964310",
+  "doi": "10.1007/s41666-025-00212-w",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s41666-025-00212-w.pdf",
+  "published_iso": "2025-09-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "2.5D deep learning radiomics and clinical data for predicting occult lymph node metastasis in lung adenocarcinoma",
+  "title_norm": "2 5d deep learning radiomics and clinical data for predicting occult lymph node ",
+  "abstract": "BACKGROUND: Occult lymph node metastasis (OLNM) refers to lymph node involvement that remains undetectable by conventional imaging techniques, posing a significant challenge in the accurate staging of lung adenocarcinoma. This study aims to investigate the potential of combining 2.5D deep learning radiomics with clinical data to predict OLNM in lung adenocarcinoma. METHODS: Retrospective contrast-enhanced CT images were collected from 1,099 patients diagnosed with lung adenocarcinoma across two centers. Multivariable analysis was performed to identify independent clinical risk factors for constructing clinical signatures. Radiomics features were extracted from the enhanced CT images to develop radiomics signatures. A 2.5D deep learning approach was used to extract deep learning features from the images, which were then aggregated using multi-instance learning (MIL) to construct MIL signatures. Deep learning radiomics (DLRad) signatures were developed by integrating the deep learning features with radiomic features. These were subsequently combined with clinical features to form the combined signatures. The performance of the resulting signatures was evaluated using the area under the curve (AUC). RESULTS: The clinical model achieved AUCs of 0.903, 0.866, and 0.785 in the training, validation, and external test cohorts The radiomics model yielded AUCs of 0.865, 0.892, and 0.796 in the training, validation, and external test cohorts. The MIL model demonstrated AUCs of 0.903, 0.900, and 0.852 in the training, validation, and external test cohorts, respectively. The DLRad model showed AUCs of 0.910, 0.908, and 0.875 in the training, validation, and external test cohorts. Notably, the combined model consistently outperformed all other models, achieving AUCs of 0.940, 0.923, and 0.898 in the training, validation, and external test cohorts. CONCLUSION: The integration of 2.5D deep learning radiomics with clinical data demonstrates strong capability for OLNM in lung adenocarcinoma, potentially aiding clinicians in developing more personalized treatment strategies.",
+  "year": 2025,
+  "venue": "BMC Medical Imaging",
+  "authors": [
+   "Xiaoxin Huang",
+   "Xiaoxiao Huang",
+   "Kui Wang",
+   "Haosheng Bai",
+   "Xinwu Lu",
+   "Guanqiao Jin"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4411896178",
+  "doi": "10.1186/s12880-025-01759-1",
+  "arxiv_id": null,
+  "paper_url": "https://bmcmedimaging.biomedcentral.com/counter/pdf/10.1186/s12880-025-01759-1",
+  "published_iso": "2025-07-01",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Exploring privacy mechanisms and metrics in federated learning",
+  "title_norm": "exploring privacy mechanisms and metrics in federated learning",
+  "abstract": "Abstract The federated learning (FL) principle ensures multiple clients jointly develop a machine learning model without exchanging their local data. Various government enacted prohibition policies on data exchange between organizations have led to the need for privacy-preserved federated learning. Many industries have cultivated this idea of model development through federated learning to enhance performance and accuracy. This paper offers a detailed overview of the background of FL, highlighting existing aggregation algorithms, frameworks, implementation aspects, and dataset repositories, establishing itself as an essential reference for researchers in the field. The paper thoroughly reviews existing centralized and decentralized FL approaches proposed in the literature and gives an overview about the methodology, privacy techniques implemented and limitations to guide other researchers to advance their research in the field of federated learning. The paper discusses the critical role of privacy-enhancing technologies like differential privacy (DP), homomorphic encryption (HE), and secure multiparty computation (SMPC) in federated learning highlighting their effectiveness in safeguarding sensitive data while optimizing the balance between privacy, communication efficiency, and computational cost. The paper explores the applications of federated learning in privacy-sensitive areas like natural language processing (NLP), healthcare, and Internet of Things (IoT) with edge computing. We believe our work provides a novel addition by identifying privacy evaluation metrics and spotlighting the measures in terms of data privacy and correctness, communication cost, computational cost and scalability. Furthermore, it identifies emerging challenges and suggests promising research directions in the federated learning domain.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "D. Shweta Shenoy",
+   "Radhakrishna Bhat",
+   "Krishna Prakash"
+  ],
+  "citations": 46,
+  "source": "openalex",
+  "source_id": "W4410062040",
+  "doi": "10.1007/s10462-025-11170-5",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11170-5.pdf",
+  "published_iso": "2025-05-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Self-supervised learning for data augmentation in histopathology image segmentation",
+  "title_norm": "self supervised learning for data augmentation in histopathology image segmentat",
+  "abstract": "Histopathology image segmentation faces critical challenges due to the scarcity of pixel-level annotations and limited generalization across diverse tissue types and institutional settings. This paper introduces a novel self-supervised learning framework that integrates masked image modeling with contrastive learning and adaptive semantic-aware data augmentation to address these fundamental limitations. Our approach features three key innovations the first is a multi-resolution hierarchical architecture specifically designed for gigapixel whole slide images that captures both cellular-level details and tissue-level context and the second is a hybrid self-supervised learning strategy combining masked autoencoder reconstruction with multi-scale contrastive learning to learn robust feature representations without extensive annotations, and an adaptive augmentation network that preserves histological semantics while maximizing data diversity through learned transformation policies. The framework employs a progressive fine-tuning protocol with semantic-aware masking strategies and boundary-focused loss functions optimized for dense prediction tasks. Comprehensive evaluation on five diverse histopathology datasets [TCGA-BRCA, TCGA-LUAD, TCGA-COAD, CAMELYON16, and PanNuke] demonstrates substantial improvements over state-of-the-art methods, achieving a Dice coefficient of 0.825 [4.3% improvement], mIoU of 0.742 [7.8% enhancement], and significant reductions in boundary error metrics [10.7% in Hausdorff Distance, 9.5% in Average Surface Distance]. Notably, our method exhibits exceptional data efficiency, requiring only 25% of labeled data to achieve 95.6% of full performance compared to 85.2% for supervised baselines, representing a 70% reduction in annotation requirements. Cross-dataset generalization analysis reveals 13.9% improvement over existing approaches, while clinical validation by expert pathologists confirms diagnostic utility with ratings of 4.3/5.0 for clinical applicability and 4.1/5.0 for boundary accuracy. The proposed framework establishes a new paradigm for self-supervised learning in computational pathology, offering significant potential for clinical deployment where annotation resources are limited while maintaining high diagnostic accuracy across diverse institutional environments.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Haidar Almubarak"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4416149221",
+  "doi": "10.1038/s41598-025-23280-9",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-23280-9.pdf",
+  "published_iso": "2025-11-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Dual-Attention Multiple Instance Learning Framework for Pathology Whole-Slide Image Classification",
+  "title_norm": "dual attention multiple instance learning framework for pathology whole slide im",
+  "abstract": "Conventional methods for tumor diagnosis suffer from two inherent limitations: they are time-consuming and subjective. Computer-aided diagnosis (CAD) is an important approach for addressing these limitations. Pathology whole-slide images (WSIs) are high-resolution tissue images that have made significant contributions to cancer diagnosis and prognosis assessment. Due to the complexity of WSIs and the availability of only slide-level labels, multiple instance learning (MIL) has become the primary framework for WSI classification. However, most MIL methods fail to capture the interdependence among image patches within a WSI, which is crucial for accurate classification prediction. Moreover, due to the weak supervision of slide-level labels, overfitting may occur during the training process. To address these issues, this paper proposes a dual-attention-based multiple instance learning framework (DAMIL). DAMIL leverages the spatial relationships and channel information between WSI patches for classification prediction, without detailed pixel-level tumor annotations. The output of the model preserves the semantic variations in the latent space, enhances semantic disturbance invariance, and provides reliable class identification for the final slide-level representation. We validate the effectiveness of DAMIL on the most commonly used public dataset, Camelyon16. The results demonstrate that DAMIL outperforms the state-of-the-art methods in terms of classification accuracy (ACC), area under the curve (AUC), and F1-Score. Our model also allows for the examination of its interpretability by visualizing the dual-attention weights. To the best of our knowledge, this is the first attempt to use a dual-attention mechanism, considering both spatial and channel information, for whole-slide image classification.",
+  "year": 2024,
+  "venue": "Electronics",
+  "authors": [
+   "Dehua Liu",
+   "Chengming Li",
+   "Xiping Hu",
+   "Bin Hu"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4404301943",
+  "doi": "10.3390/electronics13224445",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/13/22/4445/pdf?version=1731490353",
+  "published_iso": "2024-11-13",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Distilling knowledge from graph neural networks trained on cell graphs to non-neural student models",
+  "title_norm": "distilling knowledge from graph neural networks trained on cell graphs to non ne",
+  "abstract": "The development and refinement of artificial intelligence (AI) and machine learning algorithms have been an area of intense research in radiology and pathology, particularly for automated or computer-aided diagnosis. Whole Slide Imaging (WSI) has emerged as a promising tool for developing and utilizing such algorithms in diagnostic and experimental pathology. However, patch-wise analysis of WSIs often falls short of capturing the intricate cell-level interactions within local microenvironment. A robust alternative to address this limitation involves leveraging cell graph representations, thereby enabling a more detailed analysis of local cell interactions. These cell graphs encapsulate the local spatial arrangement of cells in histopathology images, a factor proven to have significant prognostic value. Graph Neural Networks (GNNs) can effectively utilize these spatial feature representations and other features, demonstrating promising performance across classification tasks of varying complexities. It is also feasible to distill the knowledge acquired by deep neural networks to smaller student models through knowledge distillation (KD), achieving goals such as model compression and performance enhancement. Traditional approaches for constructing cell graphs generally rely on edge thresholds defined by sparsity/density or the assumption that nearby cells interact. However, such methods may fail to capture biologically meaningful interactions. Additionally, existing works in knowledge distillation primarily focus on distilling knowledge between neural networks. We designed cell graphs with biologically informed edge thresholds or criteria to address these limitations, moving beyond density/sparsity-based definitions. Furthermore, we demonstrated that student models do not need to be neural networks. Even non-neural models can learn from a neural network teacher. We evaluated our approach across varying dataset complexities, including the presence or absence of distribution shifts, varying degrees of imbalance, and different levels of graph complexity for training GNNs. We also investigated whether softened probabilities obtained from calibrated logits offered better guidance than raw logits. Our experiments revealed that the teacher's guidance was effective when distribution shifts existed in the data. The teacher model demonstrated decent performance due to its higher complexity and ability to use cell graph structures and features. Its logits provided rich information and regularization to students, mitigating the risk of overfitting the training distribution. We also examined the differences in feature importance between student models trained with the teacher's logits and their counterparts trained on hard labels. In particular, the student model demonstrated a stronger emphasis on morphological features in the Tuberculosis (TB) dataset than the models trained with hard labels. This emphasis aligns closely with the features that pathologists typically prioritize for diagnostic purposes. Future work could explore designing alternative teacher models, evaluating the proposed approach on larger datasets, and investigating causal knowledge distillation as a potential extension.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Vasundhara Acharya",
+   "Bülent Yener",
+   "Gillian Beamer"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4413100585",
+  "doi": "10.1038/s41598-025-13697-7",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-13697-7.pdf",
+  "published_iso": "2025-08-10",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Advances in instance segmentation: Technologies, metrics and applications in computer vision",
+  "title_norm": "advances in instance segmentation technologies metrics and applications in compu",
+  "abstract": "Instance segmentation is an advanced technique in computer vision that focuses on identifying and classifying each individual object in an image at the pixel level . Unlike semantic segmentation , which groups pixels of similar objects without distinguishing between different instances, instance segmentation assigns unique labels to each object, even if they are of the same class. This makes it possible not only to detect the presence and category of objects in an image but also to locate each specific instance and clearly distinguish them from each other. This problem not only advances the technical and theoretical understanding of how machines see and process digital images, but also has a direct impact on various industries and sectors where computer vision is an essential part of the system. In this paper, we present the current deep learning-based technologies, the metrics used for their evaluation, and a review of general and concrete datasets in general and drone-specific contexts. The results of this study provide a compendium of easily deployable deep learning-based technologies. This review paper aims to accelerate the process of understanding and using instance segmentation technologies for the reader.",
+  "year": 2025,
+  "venue": "Neurocomputing",
+  "authors": [
+   "José M. Molina",
+   "Juan Pedro Llerena",
+   "Luis Usero",
+   "Miguel Á. Patricio"
+  ],
+  "citations": 30,
+  "source": "openalex",
+  "source_id": "W4406867249",
+  "doi": "10.1016/j.neucom.2025.129584",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406867249",
+  "published_iso": "2025-01-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "From classical machine learning to emerging foundation models: review on multimodal data integration for cancer research",
+  "title_norm": "from classical machine learning to emerging foundation models review on multimod",
+  "abstract": "Abstract Cancer research is increasingly driven by the integration of diverse data modalities, spanning from genomics and proteomics to imaging and clinical factors. However, extracting actionable insights from these vast and heterogeneous datasets remains a key challenge. The rise of foundation models (FMs) large deep-learning models pretrained on extensive amounts of data serving as a backbone for a wide range of downstream tasks—offers new avenues for discovering biomarkers, improving diagnosis, and personalizing treatment. This paper presents a comprehensive review of widely adopted integration strategies of multimodal data to assist advance the computational approaches for data-driven discoveries in oncology. We examine emerging trends in machine learning (ML) and deep learning (DL), including methodological frameworks, validation protocols, and open-source resources targeting cancer subtype classification, biomarker discovery, treatment guidance, and outcome prediction. This study also comprehensively covers the shift from traditional ML to FMs for multimodal integration. We present a holistic view of recent FMs advancements and challenges faced during the integration of multi-omics with advanced imaging data. We identify state-of-the-art FMs, publicly available multi-modal repositories, and advanced tools and methods for data integration. We argue that current state-of-the-art integration methods provide the essential groundwork for developing the next generation of large-scale, pre-trained models poised to further revolutionize oncology. To the best of our knowledge, this is the first review to systematically map the transition from conventional ML to advanced FM for multimodal data integration in oncology, while also framing these developments as foundational for the forthcoming era of large-scale AI models in cancer research. The GitHub repo of this project available at https://github.com/WuLabMDA/Medical-Foundation-Models .",
+  "year": 2026,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Amgad Muneer",
+   "Muhammad Waqas",
+   "Maliazurina B. Saad",
+   "Eman Showkatian",
+   "Rukhmini Bandyopadhyay",
+   "Hui Xu"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W7130819561",
+  "doi": "10.1007/s10462-026-11522-9",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7130819561",
+  "published_iso": "2026-02-21",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Refining breast cancer classification: Customized attention integration approaches with dense and residual networks for enhanced detection",
+  "title_norm": "refining breast cancer classification customized attention integration approache",
+  "abstract": "Objective: Breast cancer detection is critical for timely and effective treatment, and automatic detection systems can significantly reduce human error and improve diagnosis speed. This study aims to develop an accurate and robust framework for classifying breast cancer into benign and malignant categories using a novel machine learning architecture. Methods: We propose a dense-ResNet attention integration (DRAI) architecture that combines DenseNet and ResNet models with three attention mechanisms to enhance feature extraction from the BreakHis dataset. The attention mechanisms focus on regionally important features, improving classification accuracy. A triple-level ensemble (TLE) method combines the performance of multiple models, further enhancing prediction accuracy. Results: The proposed DRAI architecture with TLE achieves an accuracy of 99.58% in classifying breast cancer into benign and malignant categories, surpassing existing methodologies. This high accuracy demonstrates the effectiveness of the fusion architecture and its ability to reduce manual errors in breast cancer diagnosis. Conclusion: The DRAI architecture with TLE provides a robust, automated framework for breast cancer classification. Its exceptional accuracy lays a solid foundation for future advancements in automated diagnostics and offers a reliable method for aiding early breast cancer detection.",
+  "year": 2025,
+  "venue": "Digital Health",
+  "authors": [
+   "Mohammad Sakif Alam",
+   "Anwar Hossain Efat",
+   "S. M. Mahedy Hasan",
+   "Md Palash Uddin"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4406129951",
+  "doi": "10.1177/20552076241309947",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4406129951",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Graph Learning in Bioinformatics: A Survey of Graph Neural Network Architectures, Biological Graph Construction and Bioinformatics Applications",
+  "title_norm": "graph learning in bioinformatics a survey of graph neural network architectures ",
+  "abstract": "Graph Neural Networks (GNNs) have become a central methodology for modelling biological systems where entities and their interactions form inherently non-Euclidean structures. From protein interaction networks and gene regulatory circuits to molecular graphs and multi-omics integration, the relational nature of biological data makes GNNs particularly well-suited for capturing complex dependencies that traditional deep learning methods fail to represent. Despite their rapid adoption, the effectiveness of GNNs in bioinformatics depends not only on model design but also on how biological graphs are constructed, parameterised and trained. In this review, we provide a structured framework for understanding and applying GNNs in bioinformatics, organised around three key dimensions: (1) graph construction and representation, including strategies for deriving biological networks from heterogeneous sources and selecting biologically meaningful node and edge features; (2) GNN architectures, covering spectral and spatial formulations, representative models such as Graph Convolutional Networks (GCNs), Graph Attention Networks (GATs), Graph Sample and AggregatE (GraphSAGE) and Graph Isomorphism Network (GIN), and recent advances including transformer-based and self-supervised paradigms; and (3) applications in biomedical domains, spanning disease-gene association prediction, drug discovery, protein structure and function analysis, multi-omics integration and biomedical knowledge graphs. We further examine training considerations, including optimisation techniques, regularisation strategies and challenges posed by data sparsity and noise in biological settings. By synthesising methodological foundations with domain-specific applications, this review clarifies how graph quality, architectural choice and training dynamics jointly influence model performance. We also highlight emerging challenges such as modelling temporal biological processes, improving interpretability, and enabling robust multimodal fusion that will shape the next generation of GNNs in computational biology.",
+  "year": 2026,
+  "venue": "Biomolecules",
+  "authors": [
+   "Lijia Deng",
+   "Ziyang Dong",
+   "Zhengling Yang",
+   "Bo Gong",
+   "Le Zhang"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W7131134550",
+  "doi": "10.3390/biom16020333",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2218-273X/16/2/333/pdf?version=1771831071",
+  "published_iso": "2026-02-23",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "A hybrid multi-instance learning-based identification of gastric adenocarcinoma differentiation on whole-slide images",
+  "title_norm": "a hybrid multi instance learning based identification of gastric adenocarcinoma ",
+  "abstract": "OBJECTIVE: To investigate the potential of a hybrid multi-instance learning model (TGMIL) combining Transformer and graph attention networks for classifying gastric adenocarcinoma differentiation on whole-slide images (WSIs) without manual annotation. METHODS AND MATERIALS: A hybrid multi-instance learning model is proposed based on the Transformer and the graph attention network, called TGMIL, to classify the differentiation of gastric adenocarcinoma. A total of 613 WSIs from patients with gastric adenocarcinoma were retrospectively collected from two different hospitals. According to the differentiation of gastric adenocarcinoma, the data were divided into four groups: normal group (n = 254), well differentiation group (n = 166), moderately differentiation group (n = 75), and poorly differentiation group (n = 118). The gold standard of differentiation classification was blindly established by two gastrointestinal pathologists. The WSIs were randomly split into a training dataset consisting of 494 images and a testing dataset consisting of 119 images. Within the training set, the WSI count of the normal, well, moderately, and poorly differential groups was 203, 131, 62, and 98 individuals, respectively. Within the test set, the corresponding WSI count was 51, 35, 13, and 20 individuals. RESULTS: The TGMIL model developed for the differential prediction task exhibited remarkable efficiency when considering sensitivity, specificity, and the area under the curve (AUC) values. We also conducted a comparative analysis to assess the efficiency of five other models, namely MIL, CLAM_SB, CLAM_MB, DSMIL, and TransMIL, in classifying the differentiation of gastric cancer. The TGMIL model achieved a sensitivity of 73.33% and a specificity of 91.11%, with an AUC value of 0.86. CONCLUSIONS: The hybrid multi-instance learning model TGMIL could accurately classify the differentiation of gastric adenocarcinoma using WSI without the need for labor-intensive and time-consuming manual annotations, which will improve the efficiency and objectivity of diagnosis.",
+  "year": 2025,
+  "venue": "BioMedical Engineering OnLine",
+  "authors": [
+   "Mudan Zhang",
+   "Xinhuan Sun",
+   "Wuchao Li",
+   "Yin Cao",
+   "Chen Liu",
+   "Guilan Tu"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4411642610",
+  "doi": "10.1186/s12938-025-01407-3",
+  "arxiv_id": null,
+  "paper_url": "https://biomedical-engineering-online.biomedcentral.com/counter/pdf/10.1186/s12938-025-01407-3",
+  "published_iso": "2025-06-25",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "A comprehensive review of tubule formation in histopathology images: advancement in tubule and tumor detection techniques",
+  "title_norm": "a comprehensive review of tubule formation in histopathology images advancement ",
+  "abstract": "Abstract Breast cancer, the earliest documented cancer in history, stands as a foremost cause of mortality, accounting for 684,996 deaths globally in 2020 (15.5% of all female cancer cases). Irrespective of socioeconomic factors, geographic locations, race, or ethnicity, breast cancer ranks as the most frequently diagnosed cancer in women. The standard grading for breast cancer utilizes the Nottingham Histopathology Grading (NHG) system, which considers three crucial features: mitotic counts, nuclear pleomorphism, and tubule formation. Comprehensive reviews on features, for example, mitotic count and nuclear pleomorphism have been available thus far. Nevertheless, a thorough investigation specifically focusing on tubule formation aligned with the NHG system is currently lacking. Motivated by this gap, the present study aims to unravel tubule formation in histopathology images via a comprehensive review of detection approaches involving tubule and tumor features. Without temporal constraints, a structured methodology is established in line with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines, resulting in 12 articles for tubule detection and 67 included articles for tumor detection. Despite the primary focus on breast cancer, the structured search string extends beyond this domain to encompass any cancer type utilizing histopathology images as input, focusing on tubule and tumor detection. This broadened scope is essential. Insights from approaches in tubule and tumor detection for various cancers can be assimilated, integrated, and contributed to an enhanced understanding of tubule formation in breast histopathology images. This study compiles evidence-based analyses into a cohesive document, offering comprehensive information to a diverse audience, including newcomers, experienced researchers, and stakeholders interested in the subject matter.",
+  "year": 2024,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Joseph Jiun Wen Siet",
+   "Xiao Jian Tan",
+   "Wai Loon Cheor",
+   "Khairul Shakir Ab Rahman",
+   "Ee Meng Cheng",
+   "Wan Zuki Azman Wan Muhamad"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4402463451",
+  "doi": "10.1007/s10462-024-10887-z",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-10887-z.pdf",
+  "published_iso": "2024-09-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "DeepFocusNet: An Attention-Augmented Deep Neural Framework for Robust Colorectal Cancer Classification in Whole-Slide Histology Images",
+  "title_norm": "deepfocusnet an attention augmented deep neural framework for robust colorectal ",
+  "abstract": "A major cause of cancer-related mortality globally is colorectal cancer, which emphasises the critical need for state-of-the-art diagnostic tools for early identification and categorisation. We use deep learning methodology to classify colorectal cancer histology images into eight different categories automatically. To improve classification accuracy and maximise feature extraction, we create a DeepFocusNet architecture with attention approaches using a dataset of 5000 high-resolution (150 × 150) histological images. To improve model generalisation, we combine data augmentation, fine-tuning, and freezing early layers into our progressive training approach. Additionally, we create full-scale images using heatmaps and multi-class overlays after breaking up large-scale histology images (5000 × 5000) into smaller windows for classification using a special tiling technique. Attention mechanisms are added to improve the model’s performance and interpretability, as they are proven to focus on the most important histopathological traits. The model provides pathologists with high-resolution probability maps that aid in precise and speedy patient identification. The robustness of our methodology is demonstrated by empirical findings, opening the door for clinical applications of AI-driven histopathological investigation. Pathologists can receive precise and efficient diagnostic support from the final system thanks to its high-resolution probability maps and 97% classification accuracy. Empirical results provide evidence of our methodology’s robustness and show its potential for real-world clinical applications in AI-assisted histopathology.",
+  "year": 2025,
+  "venue": "Electronics",
+  "authors": [
+   "Shah Md Aftab Uddin",
+   "Muhammad Yaseen",
+   "Md Minhaz Chowdhury",
+   "Rubina Akter Rabeya",
+   "Shah Muhammad Imtiyaj Uddin",
+   "Hee‐Cheol Kim"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4414386465",
+  "doi": "10.3390/electronics14183731",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/14/18/3731/pdf?version=1758442427",
+  "published_iso": "2025-09-21",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "A Comprehensive Survey of Mamba Architectures for Medical Image Analysis: Classification, Segmentation, Restoration and Beyond",
+  "title_norm": "a comprehensive survey of mamba architectures for medical image analysis classif",
+  "abstract": "Mamba, a special case of the State Space Model, is gaining popularity as an alternative to template-based deep learning approaches in medical image analysis. While transformers are powerful architectures, they have drawbacks, including quadratic computational complexity and an inability to address long-range dependencies efficiently. This limitation affects the analysis of large and complex datasets in medical imaging, where there are many spatial and temporal relationships. In contrast, Mamba offers benefits that make it well-suited for medical image analysis. It has linear time complexity, which is a significant improvement over transformers. Mamba processes longer sequences without attention mechanisms, enabling faster inference and requiring less memory. Mamba also demonstrates strong performance in merging multimodal data, improving diagnosis accuracy and patient outcomes. The organization of this paper allows readers to appreciate the capabilities of Mamba in medical imaging step by step. We begin by defining core concepts of SSMs and models, including S4, S5, and S6, followed by an exploration of Mamba architectures such as pure Mamba, U-Net variants, and hybrid models with convolutional neural networks, transformers, and Graph Neural Networks. We also cover Mamba optimizations, techniques and adaptations, scanning, datasets, applications, experimental results, and conclude with its challenges and future directions in medical imaging. This review aims to demonstrate the transformative potential of Mamba in overcoming existing barriers within medical imaging while paving the way for innovative advancements in the field. A comprehensive list of Mamba architectures applied in the medical field, reviewed in this work, is available at Github.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Shubhi Bansal",
+   "A Sreeharish",
+   "Mart iacute nez-Murcia Francisco J.",
+   "S Manikandan",
+   "Sreekanth Madisetty",
+   "Mohammad Zia Ur Rehman"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4403882898",
+  "doi": "10.48550/arxiv.2410.02362",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2410.02362",
+  "published_iso": "2024-10-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Blockchain and federated learning based on aggregation techniques for industrial IoT: A contemporary survey",
+  "title_norm": "blockchain and federated learning based on aggregation techniques for industrial",
+  "abstract": "Abstract The Industrial Internet of Things (IIoT) applications have been recognized as an advancement of the conventional wireless network that concentrates on incorporating processes and machines specifically for industrial applications. These Industrial applications frequently use centralized machine learning (ML) approaches not only to enhance their functionality but also to evaluate sensor data for a variety of purposes, including digitizing operations in manufacturers, forecasting maintenance requirements in industrial equipment, and detecting anomalies for security monitoring, they may adversely affect overall system performance due to high cost of computing power and privacy concerns, as so much data is stored on a cloud server. Federated Learning (FL) has emerged as a new benchmark for centralized ML methods. It sends models to user devices without transferring private data to third-party or central servers; it is one of the promising solutions to data leakage issues. This work introduces a comprehensive overview of the advancements, challenges, and future directions in FL adoption with edge devices. It covers security threats and mitigation strategies, emphasizing its categories, privacy and concerns, communication overhead obstacles, heterogeneity issues, aggregation techniques, and associated development tools. This review paper delves into FL-related topics, including system platforms, offering a comprehensive overview of best practice systems in real-world FL applications. To ensure security in IIoT applications, reviewing threats and mitigation strategies by integrating FL with state-of-the-art technologies such as blockchain, federated reinforcement learning, and federated meta-learning has been explored. Finally, the recent research is taking place to determine new future directions and opportunities for FL security defense mechanisms has been considered at the end of this review paper.",
+  "year": 2025,
+  "venue": "Peer-to-Peer Networking and Applications",
+  "authors": [
+   "Mai Shawkat",
+   "Ali El-desoky",
+   "Zainab H. Ali",
+   "Mofreh Salem"
+  ],
+  "citations": 14,
+  "source": "openalex",
+  "source_id": "W4410750684",
+  "doi": "10.1007/s12083-025-01991-0",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s12083-025-01991-0.pdf",
+  "published_iso": "2025-05-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Deep-learning-based breast cancer stage prediction from H&E-stained whole-slide images in resource-constrained settings",
+  "title_norm": "deep learning based breast cancer stage prediction from h e stained whole slide ",
+  "abstract": "Artificial intelligence shows promise for evaluating primary breast cancer, including nodal status and molecular subtype. Here, we present a resource-aware deep learning pipeline that combines a Vision Transformer feature extractor with an attention-based multiple instance learning (MIL) aggregator to predict pathological tumor-node-metastasis (pTNM) stage from hematoxylin and eosin whole-slide images (WSIs). Motivated by deployment in constrained settings, we operate at 2.5× magnification (≈4.0 μm/pixel), well below the 20–40× typically used in computational pathology. For feature extraction, we evaluated three backbones: (1) the UNI foundation model, (2) UNI fine-tuned on the BReAst Carcinoma Subtyping (BRACS) dataset, and (3) a ResNet-50 fine-tuned on BRACS. The embeddings from the best-performing UNI fine-tuned network were used as input to the MIL model, which was trained and validated on 247 WSIs from 214 patients in the internal cohort. Performance was assessed on three test sets: an internal hold-out from the same cohort (82 WSIs from 72 patients), curated subsets of the Nightingale High-Risk Breast Cancer Prediction (NG) dataset (9489 WSIs from 574 patients), and TCGA-BRCA (731 WSIs from 678 patients), all preprocessed identically at 2.5×. The pipeline achieved area under the receiver operating characteristic curve values of 0.663, 0.672, and 0.632 for the internal, NG, and TCGA-BRCA test sets, respectively. Whereas operating at 2.5× may limit access to fine cellular cues, our results indicate that stage-relevant information can still be captured at this resolution. This study provides a transparent, compute-efficient WSI-only baseline for pTNM stage prediction from WSIs, supporting feasibility in resource-constrained environments. • Demonstrated WSI-only pTNM stage prediction at 2.5× for stages I–III. • Delivered a transparent, compute-efficient baseline for low-resource settings. • Combined UNI foundation model with BRACS fine-tuning and attention MIL. • Externally validated on Nightingale (NG) and TCGA-BRCA with consistent 2.5× preprocessing. • Achieve ROC AUCs: 0.663 (internal), 0.672 (NG), 0.632 (TCGA-BRCA).",
+  "year": 2026,
+  "venue": "Journal of Pathology Informatics",
+  "authors": [
+   "Zsolt Bedőházi",
+   "András Biricz",
+   "Oz Kilim",
+   "Nick Foster",
+   "Barbara Gregus",
+   "Anna-Mária Tőkés"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W7125798386",
+  "doi": "10.1016/j.jpi.2026.100644",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7125798386",
+  "published_iso": "2026-01-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Pediatric brain tumor classification using digital pathology and deep learning: Evaluation of SOTA methods on a multi‐center Swedish cohort",
+  "title_norm": "pediatric brain tumor classification using digital pathology and deep learning e",
+  "abstract": "Brain tumors are the most common solid tumors in children and young adults, but the scarcity of large histopathology datasets has limited the application of computational pathology in this group. This study implements two weakly supervised multiple-instance learning (MIL) approaches on patch features obtained from state-of-the-art histology-specific foundation models to classify pediatric brain tumors in hematoxylin and eosin whole slide images (WSIs) from a multi-center Swedish cohort. WSIs from 540 subjects (age 8.5 ± 4.9 years) diagnosed with brain tumors were gathered from the six Swedish university hospitals. Instance (patch)-level features were obtained from WSIs using three pre-trained feature extractors: ResNet50, UNI, and CONCH. Instances were aggregated using attention-based MIL (ABMIL) or clustering-constrained attention MIL (CLAM) for patient-level classification. Models were evaluated on three classification tasks based on the hierarchical classification of pediatric brain tumors: tumor category, family, and type. Model generalization was assessed by training on data from two of the centers and testing on data from four other centers. Model interpretability was evaluated through attention mapping. The highest classification performance was achieved using UNI features and ABMIL aggregation, with Matthew's correlation coefficient of 0.76 ± 0.04, 0.63 ± 0.04, and 0.60 ± 0.05 for tumor category, family, and type classification, respectively. When evaluating generalization, models utilizing UNI and CONCH features outperformed those using ResNet50. However, the drop in performance from the in-site to out-of-site testing was similar across feature extractors. These results show the potential of state-of-the-art computational pathology methods in diagnosing pediatric brain tumors at different hierarchical levels with fair generalizability on a multi-center national dataset.",
+  "year": 2025,
+  "venue": "Brain Pathology",
+  "authors": [
+   "Iulian Emil Tampu",
+   "Per Olof Nyman",
+   "Christoforos Spyretos",
+   "Ida Blystad",
+   "Alia Shamikh",
+   "Gabriela Prochazka"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4411912871",
+  "doi": "10.1111/bpa.70029",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bpa.70029",
+  "published_iso": "2025-06-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Artificial Intelligence Techniques for Thyroid Cancer Classification: A Systematic Review",
+  "title_norm": "artificial intelligence techniques for thyroid cancer classification a systemati",
+  "abstract": "Artificial intelligence (AI), particularly machine learning and deep learning architectures, has been widely applied to support thyroid cancer diagnosis, but existing evidence on its performance and limitations remains scattered across techniques, tasks, and data types. This systematic review synthesizes recent work on knowledge extraction from heterogeneous imaging and clinical data for thyroid cancer diagnosis and detection published between 2021 and 2025. We searched eight major databases, applied predefined inclusion and exclusion criteria, and assessed study quality using the Newcastle–Ottawa Scale. A total of 150 primary studies were included and analyzed with respect to AI techniques, diagnostic tasks, imaging and non-imaging modalities, model generalization, explainable AI, and recommended future directions. We found that deep learning, particularly convolutional neural networks, U-Net variants, and transformer-based models, dominated recent work, mainly for ultrasound-based benign–malignant classification, nodule detection, and segmentation, while classical machine learning, ensembles, and advanced paradigms remained important in specific structured-data settings. Ultrasound was the primary modality, complemented by cytology, histopathology, cross-sectional imaging, molecular data, and multimodal combinations. Key limitations included diagnostic ambiguity, small and imbalanced datasets, limited external validation, gaps in model generalization, and the use of largely non-interpretable black-box models with only partial use of explainable AI techniques. This review provides a structured, machine learning-oriented evidence map that highlights opportunities for more robust representation learning, workflow-ready automation, and trustworthy AI systems for thyroid oncology.",
+  "year": 2026,
+  "venue": "Machine Learning and Knowledge Extraction",
+  "authors": [
+   "Yanche Ari Kustiawan",
+   "Khairil Imran Ghauth",
+   "Sakina Ghauth",
+   "Liew Yew Toong",
+   "Sien Hui Tan"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W7125511452",
+  "doi": "10.3390/make8020027",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2504-4990/8/2/27/pdf",
+  "published_iso": "2026-01-23",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation",
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Federated learning with differential privacy for breast cancer diagnosis enabling secure data sharing and model integrity",
+  "title_norm": "federated learning with differential privacy for breast cancer diagnosis enablin",
+  "abstract": "In the digital age, privacy preservation is of paramount importance while processing health-related sensitive information. This paper explores the integration of Federated Learning (FL) and Differential Privacy (DP) for breast cancer detection, leveraging FL's decentralized architecture to enable collaborative model training across healthcare organizations without exposing raw patient data. To enhance privacy, DP injects statistical noise into the updates made by the model. This mitigates adversarial attacks and prevents data leakage. The proposed work uses the Breast Cancer Wisconsin Diagnostic dataset to address critical challenges such as data heterogeneity, privacy-accuracy trade-offs, and computational overhead. From the experimental results, FL combined with DP achieves 96.1% accuracy with a privacy budget of ε = 1.9, ensuring strong privacy preservation with minimal performance trade-offs. In comparison, the traditional non-FL model achieved 96.0% accuracy, but at the cost of requiring centralized data storage, which poses significant privacy risks. These findings validate the feasibility of privacy-preserving artificial intelligence models in real-world clinical applications, effectively balancing data protection with reliable medical predictions.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Shubhi Shukla",
+   "Suraksha Rajkumar",
+   "Aditi Sinha",
+   "Mohamed Esha",
+   "Konguvel Elango",
+   "Vidhya Sampath"
+  ],
+  "citations": 82,
+  "source": "openalex",
+  "source_id": "W4409481859",
+  "doi": "10.1038/s41598-025-95858-2",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-95858-2.pdf",
+  "published_iso": "2025-04-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Federated Learning for Histopathology Image Classification: A Systematic Review",
+  "title_norm": "federated learning for histopathology image classification a systematic review",
+  "abstract": "Background/Objective: The integration of machine learning (ML) and deep learning (DL) has significantly enhanced medical image classification, especially in histopathology, by improving diagnostic accuracy and aiding clinical decision making. However, data privacy concerns and restrictions on sharing patient data limit the development of effective DL models. Federated learning (FL) offers a promising solution by enabling collaborative model training across institutions without exposing sensitive data. This systematic review aims to comprehensively evaluate the current state of FL applications in histopathological image classification by identifying prevailing methodologies, datasets, and performance metrics and highlighting existing challenges and future research directions. Methods: Following PRISMA guidelines, 24 studies published between 2020 and 2025 were analyzed. The literature was retrieved from ScienceDirect, IEEE Xplore, MDPI, Springer Nature Link, PubMed, and arXiv. Eligible studies focused on FL-based deep learning models for histopathology image classification with reported performance metrics. Studies unrelated to FL in histopathology or lacking accessible full texts were excluded. Results: The included studies utilized 10 datasets (8 public, 1 private, and 1 unspecified) and reported classification accuracies ranging from 69.37% to 99.72%. FedAvg was the most commonly used aggregation algorithm (14 studies), followed by FedProx, FedDropoutAvg, and custom approaches. Only two studies reported their FL frameworks (Flower and OpenFL). Frequently employed model architectures included VGG, ResNet, DenseNet, and EfficientNet. Performance was typically evaluated using accuracy, precision, recall, and F1-score. Federated learning demonstrates strong potential for privacy-preserving digital pathology applications. However, key challenges remain, including communication overhead, computational demands, and inconsistent reporting standards. Addressing these issues is essential for broader clinical adoption. Conclusions: Future work should prioritize standardized evaluation protocols, efficient aggregation methods, model personalization, robustness, and interpretability, with validation across multi-institutional clinical environments to fully realize the benefits of FL in histopathological image classification.",
+  "year": 2026,
+  "venue": "Diagnostics",
+  "authors": [
+   "Meriem Touhami",
+   "Mohammad Faizal Ahmad Fauzi",
+   "Zaka Ur Rehman",
+   "Sarina Mansor"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W7117960878",
+  "doi": "10.3390/diagnostics16010137",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2075-4418/16/1/137/pdf?version=1767262687",
+  "published_iso": "2026-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "AI for colon cancer: A focus on classification, detection, and predictive modeling",
+  "title_norm": "ai for colon cancer a focus on classification detection and predictive modeling",
+  "abstract": "PURPOSE: Artificial Intelligence (AI) is increasingly recognized for its potential in improving the detection, classification, prediction, and segmentation of colon cancer. Yet, the reliability of these applications depends on the quality and completeness of the underlying studies. This systematic review evaluates the current state of AI applications in colon cancer research, focusing on their impact on diagnostic accuracy, treatment planning, and patient outcomes. METHODS: A comprehensive search was conducted in PubMed, Scopus, and Web of Science for articles published between 2020 and 2024. The quality of the included studies was assessed using standardized criteria. A meta-analysis was performed where applicable, and a subgroup analysis was conducted based on the type of AI technology (e.g., deep learning, machine learning) and its application (detection, classification, etc.). Additionally, we recorded whether each study incorporated Explainable AI (XAI) techniques or Generative AI (e.g., GANs) as part of its methodology. RESULTS: In 80 articles, AI models showed significant improvements in diagnostic accuracy, particularly in polyp detection during colonoscopies and histopathological analysis. Deep learning approaches often outperformed traditional methods. However, clinical integration remains challenging due to data and validation gaps. CONCLUSION: AI holds great promise in colon cancer diagnosis and treatment. Future work should focus on integrating AI tools into clinical workflows through explainable models and standardized validation.",
+  "year": 2025,
+  "venue": "International Journal of Medical Informatics",
+  "authors": [
+   "Asma Merabet",
+   "Asma Saighi",
+   "Saad Harous",
+   "Mohamed Abderraouf Ferradji",
+   "Zakaria Laboudi",
+   "Abdulaziz T. Almaktoom"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4415103916",
+  "doi": "10.1016/j.ijmedinf.2025.106115",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4415103916",
+  "published_iso": "2025-09-27",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Automated Gleason Grading of Prostate Cancer from Low-Resolution Histopathology Images Using an Ensemble Network of CNN and Transformer Models",
+  "title_norm": "automated gleason grading of prostate cancer from low resolution histopathology ",
+  "abstract": "One in every eight men in the US is diagnosed with prostate cancer, making it the most common cancer in men. Gleason grading is one of the most essential diagnostic and prognostic factors for planning the treatment of prostat... | Find, read and cite all the research you need on Tech Science Press",
+  "year": 2025,
+  "venue": "Computers, materials & continua/Computers, materials & continua (Print)",
+  "authors": [
+   "Md Shakhawat Hossain",
+   "Md Sahilur Rahman",
+   "Munim Ahmed",
+   "Anowar Hussen",
+   "Zahid Ullah",
+   "Mona Jamjoom"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4411071901",
+  "doi": "10.32604/cmc.2025.065230",
+  "arxiv_id": null,
+  "paper_url": "https://cdn.techscience.press/files/cmc/2025/TSP_CMC-84-2/TSP_CMC_65230/TSP_CMC_65230.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Application of Machine Learning Models in Optimizing Wastewater Treatment Processes: A Review",
+  "title_norm": "application of machine learning models in optimizing wastewater treatment proces",
+  "abstract": "The treatment processes from a wastewater treatment plant (WWTP) are known for their complexity and highly nonlinear behavior, which makes them challenging to analyze, model, and especially, to control. This research studies how machine learning (ML) with a focus on deep learning (DL) techniques can be applied to optimize the treatment processes of WWTPs, highlighting those case studies that propose ML and DL methods that directly address this issue. This research aims to study the ML and DL systematic applications in optimizing the wastewater treatment processes from an industrial plant, such as the modeling of complex physical–chemical processes, real-time monitoring and prediction of critical wastewater quality indicators, chemical reactants consumption reduction, minimization of plant energy consumption, plant effluent quality prediction, development of data-driven type models as support in the decision-making process, etc. To perform a detailed analysis, 87 articles were included from an initial set of 324, using criteria such as wastewater combined with ML, DL, and artificial intelligence (AI), for articles from 2010 or newer. From the initial set of 324 scientific articles, 300 were identified using Litmaps, obtained from five important scientific databases, all focusing on addressing the specific problem proposed for investigation. Thus, this paper identifies gaps in the current research, discusses ML and DL algorithms in the context of optimizing wastewater treatment processes, and identifies future directions for optimizing these processes through data-driven methods. As opposed to traditional models, IA models (ML, DL, hybrid and ensemble models, digital twin, IoT, etc.) demonstrated significant advantages in wastewater quality indicator prediction and forecasting, in energy consumption forecasting, in temporal pattern recognition, and in optimal interpretability for normative compliance. Integrating advanced ML and DL technologies into the various processes involved in wastewater treatment improves the plant systems’ predictive capabilities and ensures a higher level of compliance with environmental standards.",
+  "year": 2025,
+  "venue": "Applied Sciences",
+  "authors": [
+   "Florin Zamfir",
+   "Mădălina Cărbureanu",
+   "Sanda Florentina Mihalache"
+  ],
+  "citations": 61,
+  "source": "openalex",
+  "source_id": "W4412700346",
+  "doi": "10.3390/app15158360",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2076-3417/15/15/8360/pdf?version=1753621571",
+  "published_iso": "2025-07-27",
+  "oa_field": "Environmental Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "HCLmNet: A Unified Hybrid Continual Learning Strategy Multimodal Network for Lung Cancer Survival Prediction",
+  "title_norm": "hclmnet a unified hybrid continual learning strategy multimodal network for lung",
+  "abstract": "Abstract Lung cancer survival prediction is a critical task in healthcare, where accurate and timely predictions can significantly impact patient outcomes. In hospital settings, new patient data is constantly generated, requiring predictive models to adapt without forgetting previously learned knowledge. This challenge is intensified by the need to seamlessly integrate complex multimodal data, such as imaging, DNA, and patient records. Traditional Deep Learning (DL) models, while powerful, often suffer from catastrophic forgetting during incremental learning, further complicating the task of reliable survival prediction in dynamic environments. To address these challenges, we introduce a hybrid Continual Learning (CL) framework that integrates Elastic Weight Consolidation (EWC) with replay-based modules, including EWC Experience Replay (ER), Instance-Level Correlation Replay (EICR), and Class-Level Correlation Replay (ECCR). The ER module preserves knowledge by replaying representative samples from previous data, mitigating interference from new data. The EICR module ensures the retention of fine-grained feature patterns through inter-instance relationship modeling, while the ECCR module consolidates global knowledge across tasks using random triplet probabilities to preserve inter-class correlations. Together, these components create a robust framework, addressing catastrophic forgetting while enhancing adaptability for real-time survival prediction. Another critical challenge is the limitations of Convolutional Neural Networks (CNNs), which tend to miss ground-glass opacities or tiny tumor features in CT and PET images due to their reliance on datasets similar to their pretraining data. To overcome this, we propose a Swin Transformer (SwinT)-based method to extract critical features, addressing CNN shortcomings in such multimodal scenarios. Additionally, XLNet-permutation enriches multimodal analysis by effectively handling small DNA datasets and capturing latent patterns, whereas Fully Connected Network (FCN) process clinical features. A cross-attention fusion mechanism integrates clinical, CT, PET, and DNA data, producing a robust survival prediction model. The final prediction is guided by FCN and Cox Proportional Hazards (CoxPH) techniques, achieves state-of-the-art performance with a 7.7% concordance index (C-Index) improvement (0.84), a mean absolute error (MAE) reduction to 140 days, and minimized forgetting to 0.08. Ablation studies demonstrate the importance of the DNA modality, cross-attention mechanism, and CL strategies, advancing adaptive survival prediction and stability.",
+  "year": 2024,
+  "venue": "medRxiv",
+  "authors": [
+   "Md Ilias Bappi",
+   "David J. Richter",
+   "Shivani Sanjay Kolekar",
+   "Kyungbaek Kim"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4405641068",
+  "doi": "10.1101/2024.12.14.24319041",
+  "arxiv_id": null,
+  "paper_url": "https://www.medrxiv.org/content/medrxiv/early/2024/12/16/2024.12.14.24319041.full.pdf",
+  "published_iso": "2024-12-16",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Graph-based analysis of histopathological images for lung cancer classification using GLCM features and enhanced graph",
+  "title_norm": "graph based analysis of histopathological images for lung cancer classification ",
+  "abstract": "Lung cancer remains a leading cause of global cancer mortality, demanding precise diagnostic tools for accurate subtype classification. This paper introduces a novel Enhanced GraphSAGE (E-GraphSAGE) framework that integrates graph-based deep learning (GBDL) with traditional image processing to classify lung cancer subtypes-Adenocarcinoma (ACA), Squamous Cell Carcinoma (SCC), and Benign Tissue (BNT)-from H&E-stained Whole-Slide Images (WSIs). Our methodology leverages Gray-Level Co-occurrence Matrix (GLCM) features to quantify tissue texture, constructs a Sparse Cosine Similarity Matrix (SCSM) to model spatial relationships, and employs DeepWalk embeddings to capture topological patterns. The E-GraphSAGE architecture optimizes neighborhood aggregation, incorporates dropout regularization to mitigate overfitting, and utilizes Principal Component Analysis (PCA) for dimensionality reduction, ensuring computational efficiency without sacrificing diagnostic fidelity. The model is validated on multicell Lymphocytic cancer classification of Diffuse Large B-cell lymphoma (DLBCL), Follicular Lymphoma (FL) and Small Lymphocytic Lymphoma (SLL), experimental results demonstrate superior performance, achieving 96% training accuracy and 90% validation accuracy, with an F1-score of 0.91 and AUC-ROC of 0.95 (DLBCL), 0.92 (FL), and 0.89 (SLL). Comparative analysis against state-of-the-art models (GAT, GCN, ResNet-50, ViT) reveals our framework's dominance, attaining an overall accuracy of 0.90, F1-score of 0.905, and macro-average AUC-ROC of 0.93. While maintaining 25.7 sec/slide inference speed-significantly faster than competing methods. This study advances computational pathology by unifying Graph Neural Networks (GNN) with interpretable feature engineering, offering a scalable, efficient solution for cancer subtype classification. The framework's ability to model multi-scale histopathological patterns-from cellular interactions to tissue architecture-positions it as a promising tool for clinical decision support, enhancing diagnostic precision and patient outcomes in hemato-pathology.",
+  "year": 2025,
+  "venue": "Frontiers in Oncology",
+  "authors": [
+   "Imam Dad",
+   "Jia He",
+   "Zulqarnain Baloch"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4410907088",
+  "doi": "10.3389/fonc.2025.1546635",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2025.1546635/pdf",
+  "published_iso": "2025-05-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "MultiScale hierarchical attention network for stain free breast cancer detection in microscopic hyperspectral imaging",
+  "title_norm": "multiscale hierarchical attention network for stain free breast cancer detection",
+  "abstract": "Microscopic hyperspectral imaging (MHSI) of unstained tissue provides quantitative, label-free cues for pathology, but practical diagnosis is hindered by weak morphological contrast and high-dimensional spectra. Patch-wise classification is therefore unstable: discriminative spectral signatures are subtle, spatially sparse, and easily confounded by noise and tissue heterogeneity. To address this, we construct a new unstained breast MHSI dataset and formulate slice-level diagnosis as a multiple instance learning (MIL) problem. We propose a Multi-Scale Hierarchical Attention Network (MS-HAN) tailored to hyperspectral MIL. Each instance (patch) is encoded by an Inception-like multi-branch extractor that operates at a fixed spatial resolution using parallel convolution kernels to capture spectral-spatial patterns at different receptive fields. To reduce high intra-class spectral variability, we introduce a prototype-based clustering regularization that softly assigns instance embeddings to learnable centers and refines the representation. We then apply dual attention directly on the spatial feature map: channel (spectral) attention generates band-wise weights from global spatial descriptors, explicitly modeling inter-band dependencies, followed by spatial attention producing a 2D attention map to localize informative cellular regions. These modules are trained end-to-end with only slice-level labels. Finally, a hierarchical aggregator models inter-patch dependencies via self-attention and performs attention pooling to obtain the slice representation for classification. On a strictly patient-split cohort of 60 patients, MS-HAN achieved 86.7% accuracy and 0.92 AUC, outperforming strong MIL baselines (e.g., TransMIL and DS-MIL). McNemar's test demonstrated statistically significant improvements over ABMIL ([Formula: see text]) and DS-MIL ([Formula: see text]), with marginal significance against CLAM and TransMIL ([Formula: see text]). Ablations verified the necessity of the prototype regularization and hyperspectral-specific attention. Attention visualizations highlighted regions consistent with tumor-related morphology and emphasized informative spectral ranges without pixel-level annotations, pending expert validation. MS-HAN suggests that hyperspectral-specific feature refinement and hierarchical MIL aggregation may improve robust, stain-free breast cancer detection from microscopic MHSI. Further multi-center validation and expert review of attention explanations are needed to establish clinical utility.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Zehao Chen",
+   "Qingyu Yang",
+   "Geng Qin",
+   "Xiaoying Ma",
+   "Zhuo Lu",
+   "Haiyan Li"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7129086703",
+  "doi": "10.1038/s41598-026-39267-z",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7129086703",
+  "published_iso": "2026-02-17",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Vector field attention for deformable image registration",
+  "title_norm": "vector field attention for deformable image registration",
+  "abstract": "Purpose: Deformable image registration establishes non-linear spatial correspondences between fixed and moving images. Deep learning-based deformable registration methods have been widely studied in recent years due to their speed advantage over traditional algorithms as well as their better accuracy. Most existing deep learning-based methods require neural networks to encode location information in their feature maps and predict displacement or deformation fields through convolutional or fully connected layers from these high-dimensional feature maps. We present vector field attention (VFA), a novel framework that enhances the efficiency of the existing network design by enabling direct retrieval of location correspondences. Approach: VFA uses neural networks to extract multi-resolution feature maps from the fixed and moving images and then retrieves pixel-level correspondences based on feature similarity. The retrieval is achieved with a novel attention module without the need for learnable parameters. VFA is trained end-to-end in either a supervised or unsupervised manner. Results: We evaluated VFA for intra- and inter-modality registration and unsupervised and semi-supervised registration using public datasets as well as the Learn2Reg challenge. VFA demonstrated comparable or superior registration accuracy compared with several state-of-the-art methods. Conclusions: VFA offers a novel approach to deformable image registration by directly retrieving spatial correspondences from feature maps, leading to improved performance in registration tasks. It holds potential for broader applications.",
+  "year": 2024,
+  "venue": "Journal of medical imaging",
+  "authors": [
+   "Yihao Liu",
+   "Junyu Chen",
+   "Lianrui Zuo",
+   "Aaron Carass",
+   "Jerry L. Prince"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4404105481",
+  "doi": "10.1117/1.jmi.11.6.064001",
+  "arxiv_id": null,
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11540117/pdf/JMI-011-064001.pdf",
+  "published_iso": "2024-11-06",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Deep Learning in Medical Image Analysis: A Comprehensive Review of Algorithms, Trends, Applications, and Challenges",
+  "title_norm": "deep learning in medical image analysis a comprehensive review of algorithms tre",
+  "abstract": "Medical image analysis has become a cornerstone of modern healthcare, driven by the exponential growth of data from imaging modalities such as MRI, CT, PET, ultrasound, and X-ray. Traditional machine learning methods have mad... | Find, read and cite all the research you need on Tech Science Press",
+  "year": 2025,
+  "venue": "Computer Modeling in Engineering & Sciences",
+  "authors": [
+   "Dawa Chyophel Lepcha",
+   "Bhawna Goyal",
+   "Ayush Dogra",
+   "Ahmed Alkhayyat",
+   "Prabhat Kumar Sahu",
+   "Aaliya Ali"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4416773163",
+  "doi": "10.32604/cmes.2025.070964",
+  "arxiv_id": null,
+  "paper_url": "https://cdn.techscience.press/files/CMES/2025/TSP_CMES-145-2/TSP_CMES_70964/TSP_CMES_70964.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "The development of an efficient artificial intelligence-based classification approach for colorectal cancer response to radiochemotherapy: deep learning vs. machine learning",
+  "title_norm": "the development of an efficient artificial intelligence based classification app",
+  "abstract": "Colorectal cancer (CRC) is a form of cancer that impacts both the rectum and colon. Typically, it begins with a small abnormal growth known as a polyp, which can either be non-cancerous or cancerous. Therefore, early detection of colorectal cancer as the second deadliest cancer after lung cancer, can be highly beneficial. Moreover, the standard treatment for locally advanced colorectal cancer, which is widely accepted around the world, is chemoradiotherapy. Then, in this study, seven artificial intelligence models including decision tree, K-nearest neighbors, Adaboost, random forest, Gradient Boosting, multi-layer perceptron, and convolutional neural network were implemented to detect patients responder and non-responder to radiochemotherapy. For finding the potential predictors (genes), three feature selection strategies were employed including mutual information, F-classif, and Chi-Square. Based on feature selection models, four different scenarios were developed and five, ten, twenty and thirty features selected for designing a more accurate classification paradigm. The results of this study confirm that random forest, Gradient Boosting, decision tree, and K-nearest neighbors provided more accurate results in terms of accuracy, by 93.8%. Moreover, Among the feature selection methods, mutual information and F-classif showed the best results, while Chi-Square produced the worst results. Therefore, the suggested artificial intelligence models can be successfully applied as a robust approach for classification of colorectal cancer response to radiochemotherapy for medical studies.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Fatemeh Bahrambanan",
+   "Meysam Alizamir",
+   "Kayhan Moradveisi",
+   "Salim Heddam",
+   "Sungwon Kim",
+   "Seung Hyun Kim"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4406024481",
+  "doi": "10.1038/s41598-024-84023-w",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-024-84023-w.pdf",
+  "published_iso": "2025-01-02",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "ReaMIL: Reasoning- and Evidence-Aware Multiple Instance Learning for Whole-Slide Histopathology",
+  "title_norm": "reamil reasoning and evidence aware multiple instance learning for whole slide h",
+  "abstract": "We introduce ReaMIL (Reasoning- and Evidence-Aware MIL), a multiple instance learning approach for whole-slide histopathology that adds a light selection head to a strong MIL backbone. The head produces soft per-tile gates and is trained with a budgeted-sufficiency objective: a hinge loss that enforces the true-class probability to be $\\geq τ$ using only the kept evidence, under a sparsity budget on the number of selected tiles. The budgeted-sufficiency objective yields small, spatially compact evidence sets without sacrificing baseline performance. Across TCGA-NSCLC (LUAD vs. LUSC), TCGA-BRCA (IDC vs. Others), and PANDA, ReaMIL matches or slightly improves baseline AUC and provides quantitative evidence-efficiency diagnostics. On NSCLC, it attains AUC 0.983 with a mean minimal sufficient K (MSK) $\\approx 8.2$ tiles at $τ= 0.90$ and AUKC $\\approx 0.864$, showing that class confidence rises sharply and stabilizes once a small set of tiles is kept. The method requires no extra supervision, integrates seamlessly with standard MIL training, and naturally yields slide-level overlays. We report accuracy alongside MSK, AUKC, and contiguity for rigorous evaluation of model behavior on WSIs.",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Hyun Hwan Jung",
+   "Jungwon Choi",
+   "Hwiyoung Kim"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7124513745",
+  "doi": "",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2601.10073",
+  "published_iso": "2026-01-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "State-of-the-Art Deep Learning Methods for Microscopic Image Segmentation: Applications to Cells, Nuclei, and Tissues",
+  "title_norm": "state of the art deep learning methods for microscopic image segmentation applic",
+  "abstract": "Microscopic image segmentation (MIS) is a fundamental task in medical imaging and biological research, essential for precise analysis of cellular structures and tissues. Despite its importance, the segmentation process encounters significant challenges, including variability in imaging conditions, complex biological structures, and artefacts (e.g., noise), which can compromise the accuracy of traditional methods. The emergence of deep learning (DL) has catalyzed substantial advancements in addressing these issues. This systematic literature review (SLR) provides a comprehensive overview of state-of-the-art DL methods developed over the past six years for the segmentation of microscopic images. We critically analyze key contributions, emphasizing how these methods specifically tackle challenges in cell, nucleus, and tissue segmentation. Additionally, we evaluate the datasets and performance metrics employed in these studies. By synthesizing current advancements and identifying gaps in existing approaches, this review not only highlights the transformative potential of DL in enhancing diagnostic accuracy and research efficiency but also suggests directions for future research. The findings of this study have significant implications for improving methodologies in medical and biological applications, ultimately fostering better patient outcomes and advancing scientific understanding.",
+  "year": 2024,
+  "venue": "Journal of Imaging",
+  "authors": [
+   "Fatma Krikid",
+   "Hugo Rositi",
+   "Antoine Vacavant"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4405111901",
+  "doi": "10.3390/jimaging10120311",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2313-433X/10/12/311/pdf?version=1733479086",
+  "published_iso": "2024-12-06",
+  "oa_field": "Biochemistry, Genetics and Molecular Biology",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "Multimodal Deep Learning and Data Fusion in Precision Breast Oncology: Clinical Applications, Fusion Strategies, and Future Directions",
+  "title_norm": "multimodal deep learning and data fusion in precision breast oncology clinical a",
+  "abstract": "Multimodal deep learning and data fusion represent a transformative approach in precision breast oncology, addressing the disease's profound biological and clinical heterogeneity. This review synthesizes recent advances in integrating diverse data streams—including radiology, histopathology, multi-omics, and clinical records—to enhance prediction models for key clinical tasks. We detail the taxonomy of fusion strategies, from early feature-level to intermediate representation-level and late decision-level fusion, highlighting the increasing adoption of attention-based and hybrid architectures. The application of these models consistently demonstrates superior performance over unimodal alternatives in predicting neoadjuvant therapy response (pathological complete response), stratifying prognosis and recurrence risk, improving diagnostic classification, and inferring molecular subtypes directly from imaging. Despite these promising results, challenges in data harmonization, interpretability, and robust clinical validation persist. Future directions must prioritize the development of standardized benchmarks, the incorporation of dynamic biomarkers like circulating tumor DNA, and the adoption of privacy-preserving federated learning frameworks. Ultimately, for multimodal artificial intelligence to realize its full potential, it must evolve into clinically deployed, pathway-aligned decision-support systems that are rigorously validated in prospective trials to demonstrate tangible improvements in patient care and outcomes.",
+  "year": 2025,
+  "venue": "InfoScience Trends",
+  "authors": [
+   "Fatemeh Haghighat",
+   "Zahra Nemati",
+   "Amirshahryar Rambodrad",
+   "Paniz Negareshifard",
+   "Elham Jafari"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4416951290",
+  "doi": "10.61882/ist.202502.10.06",
+  "arxiv_id": null,
+  "paper_url": "https://www.isjtrend.com/article_235364_a6f959544dfd135debecb0720aa358c9.pdf",
+  "published_iso": "2025-11-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "CTA-Net: A CNN-Transformer Aggregation Network for Improving Multi-Scale Feature Extraction",
+  "title_norm": "cta net a cnn transformer aggregation network for improving multi scale feature ",
+  "abstract": "Convolutional neural networks (CNNs) and vision transformers (ViTs) have become essential in computer vision for local and global feature extraction. However, aggregating these architectures in existing methods often results in inefficiencies. To address this, the CNN-Transformer Aggregation Network (CTA-Net) was developed. CTA-Net combines CNNs and ViTs, with transformers capturing long-range dependencies and CNNs extracting localized features. This integration enables efficient processing of detailed local and broader contextual information. CTA-Net introduces the Light Weight Multi-Scale Feature Fusion Multi-Head Self-Attention (LMF-MHSA) module for effective multi-scale feature integration with reduced parameters. Additionally, the Reverse Reconstruction CNN-Variants (RRCV) module enhances the embedding of CNNs within the transformer architecture. Extensive experiments on small-scale datasets with fewer than 100,000 samples show that CTA-Net achieves superior performance (TOP-1 Acc 86.76\\%), fewer parameters (20.32M), and greater efficiency (FLOPs 2.83B), making it a highly efficient and lightweight solution for visual tasks on small-scale datasets (fewer than 100,000).",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Chunlei Meng",
+   "Jiacheng Yang",
+   "Wei Lin",
+   "Bowen Liu",
+   "Hongda Zhang",
+   "Chun Ouyang"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4403574107",
+  "doi": "10.48550/arxiv.2410.11428",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2410.11428",
+  "published_iso": "2024-10-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Dynamic Hypergraph Representation for Bone Metastasis Cancer Analysis",
+  "title_norm": "dynamic hypergraph representation for bone metastasis cancer analysis",
+  "abstract": "Bone metastasis analysis is a significant challenge in pathology and plays a critical role in determining patient quality of life and treatment strategies. The microenvironment and specific tissue structures are essential for pathologists to predict the primary bone cancer origins and primary bone cancer subtyping. By digitizing bone tissue sections into whole slide images (WSIs) and leveraging deep learning to model slide embeddings, this analysis can be enhanced. However, tumor metastasis involves complex multivariate interactions with diverse bone tissue structures, which traditional WSI analysis methods such as multiple instance learning (MIL) fail to capture. Moreover, graph neural networks (GNNs), limited to modeling pairwise relationships, are hard to represent high-order biological associations. To address these challenges, we propose a dynamic hypergraph neural network (DyHG) that overcomes the edge construction limitations of traditional graph representations by connecting multiple nodes via hyperedges. A low-rank strategy is used to reduce the complexity of parameters in learning hypergraph structures, while a Gumbel-Softmax-based sampling strategy optimizes the patch distribution across hyperedges. An MIL aggregator is then used to derive a graph-level embedding for comprehensive WSI analysis. To evaluate the effectiveness of DyHG, we construct two large-scale datasets for primary bone cancer origins and subtyping classification based on real-world bone metastasis scenarios. Extensive experiments demonstrate that DyHG significantly outperforms state-of-the-art (SOTA) baselines, showcasing its ability to model complex biological interactions and improve the accuracy of bone metastasis analysis.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Yuxuan Chen",
+   "Jiawen Li",
+   "Huijuan Shi",
+   "Xu Yang",
+   "Tian Guan",
+   "Lianghui Zhu"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4406959501",
+  "doi": "10.48550/arxiv.2501.16787",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2501.16787",
+  "published_iso": "2025-01-28",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "YOLO advances to its genesis: a decadal and comprehensive review of the You Only Look Once (YOLO) series",
+  "title_norm": "yolo advances to its genesis a decadal and comprehensive review of the you only ",
+  "abstract": "Abstract This review systematically examines the progression of the You Only Look Once (YOLO) object detection algorithms from YOLOv1 to the recently unveiled YOLOv12. Employing a reverse chronological analysis, this study examines the advancements introduced by YOLO algorithms, beginning with YOLOv12 and progressing through YOLO11 (or YOLOv11), YOLOv10, YOLOv9, YOLOv8, and subsequent versions to explore each version’s contributions to enhancing speed, detection accuracy, and computational efficiency in real-time object detection. Additionally, this study reviews the alternative versions derived from YOLO architectural advancements of YOLO-NAS, YOLO-X, YOLO-R, DAMO-YOLO, and Gold-YOLO. Moreover, the study highlights the transformative impact of YOLO models across five critical application areas: autonomous vehicles and traffic safety, healthcare and medical imaging, industrial manufacturing, surveillance and security, and agriculture. By detailing the incremental technological advancements in subsequent YOLO versions, this review chronicles the evolution of YOLO, and discusses the challenges and limitations in each of the earlier versions. The evolution signifies a path towards integrating YOLO with multimodal, context-aware, and Artificial General Intelligence (AGI) systems for the next YOLO decade, promising significant implications for future developments in AI-driven applications.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Ranjan Sapkota",
+   "Marco Flores-Calero",
+   "Rizwan Qureshi",
+   "Chetan Badjugar",
+   "Upesh Nepal",
+   "Alwin Poulose"
+  ],
+  "citations": 255,
+  "source": "openalex",
+  "source_id": "W4400266963",
+  "doi": "10.1007/s10462-025-11253-3",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11253-3.pdf",
+  "published_iso": "2025-06-10",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "scTransMIL Bridges Patient-Level Phenotypes and Single-Cell Transcriptomics for Cancer Screening and Heterogeneity Inference",
+  "title_norm": "sctransmil bridges patient level phenotypes and single cell transcriptomics for ",
+  "abstract": "Abstract Single-cell sequencing technology has revolutionized cancer research by revealing unprecedented insights into tumor heterogeneity. However, reliably connecting patient-level cancer phenotypes with single-cell transcriptomic profiles remains challenging, due to technical constraints and labeling ambiguity. This further hinders the precise cancer screening and intensive study of tumor mechanism based on single-cell sequencing. To bridge this gap, we introduce scTransMIL, a sc RNA-seq Trans former-based M ulti- I nstance L earning framework that learns whole-genome context to deliver comprehensive cancer insights at the sample, cell, and gene levels across three biological scales: (1) accurate patient-level cancer phenotype prediction, (2) precise single-cell disease scoring (validated on 4 million single cells), and (3) genome-wide biomarker discovery. Benchmark experiments demonstrate scTransMIL’s exceptional performance, including robust out-of-distribution generalization and clinically relevant prediction of metastatic tissue-of-origin, a crucial capability for identifying cancers of unknow primary. At single-cell resolution, scTransMIL identified both known and novel biomarkers for tumor B cells that conventional differential expression analysis failed to detect while maintaining consistent concordance with malignant cell annotations. scTransMIL’s adaptability is exemplified in acute myelocytic leukemia, where minimal fine-tuning with only a few patient sample labels enabled: (i) discovery of novel disease subtypes with distinct clinical outcomes, (ii) reconstruction of differentiation trajectories at the single-cell resolution, and (iii) identification of subtype-specific gene signatures. In summary, by systematically linking cellular and molecular profiles with clinical disease phenotypes, scTransMIL emerges as a transformative tool poised to advance both basic cancer research and precision oncology applications.",
+  "year": 2025,
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "authors": [
+   "Zhenchao Tang",
+   "Fang Wang",
+   "Fengtang Yang",
+   "Jiangning Song",
+   "Calvin Yu‐Chian Chen",
+   "Jianhua Yao"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4409836830",
+  "doi": "10.1101/2025.04.22.649948",
+  "arxiv_id": null,
+  "paper_url": "https://www.biorxiv.org/content/biorxiv/early/2025/04/26/2025.04.22.649948.full.pdf",
+  "published_iso": "2025-04-26",
+  "oa_field": "Biochemistry, Genetics and Molecular Biology",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Dual-Stream Attention-Enhanced Memory Networks for Video Anomaly Detection",
+  "title_norm": "dual stream attention enhanced memory networks for video anomaly detection",
+  "abstract": "Weakly supervised video anomaly detection (WSVAD) aims to identify unusual events using only video-level labels. However, current methods face several key challenges, including ineffective modelling of complex temporal dependencies, indistinct feature boundaries between visually similar normal and abnormal events, and high false alarm rates caused by an inability to distinguish salient events from complex background noise. This paper proposes a novel method that systematically enhances feature representation and discrimination to address these challenges. The proposed method first builds robust temporal representations by employing a hierarchical multi-scale temporal encoder and a position-aware global relation network to capture both local and long-range dependencies. The core of this method is the dual-stream attention-enhanced memory network, which achieves precise discrimination by learning distinct normal and abnormal patterns via dual memory banks, while utilising bidirectional spatial attention to mitigate background noise and focus on salient events before memory querying. The models underwent a comprehensive evaluation utilising solely RGB features on two demanding public datasets, UCF-Crime and XD-Violence. The experimental findings indicate that the proposed method attains state-of-the-art performance, achieving 87.43% AUC on UCF-Crime and 85.51% AP on XD-Violence. This result demonstrates that the proposed \"attention-guided prototype matching\" paradigm effectively resolves the aforementioned challenges, enabling robust and precise anomaly detection.",
+  "year": 2025,
+  "venue": "Sensors",
+  "authors": [
+   "Wei Gao",
+   "Xiaoyin Wang",
+   "Ye Wang",
+   "Xiaochuan Jing"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4413994618",
+  "doi": "10.3390/s25175496",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1424-8220/25/17/5496/pdf?version=1756959827",
+  "published_iso": "2025-09-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Few-Shot Learning from Gigapixel Images via Hierarchical Vision-Language Alignment and Modeling",
+  "title_norm": "few shot learning from gigapixel images via hierarchical vision language alignme",
+  "abstract": "Vision-language models (VLMs) have recently been integrated into multiple instance learning (MIL) frameworks to address the challenge of few-shot, weakly supervised classification of whole slide images (WSIs). A key trend involves leveraging multi-scale information to better represent hierarchical tissue structures. However, existing methods often face two key limitations: (1) insufficient modeling of interactions within the same modalities across scales (e.g., 5x and 20x) and (2) inadequate alignment between visual and textual modalities on the same scale. To address these gaps, we propose HiVE-MIL, a hierarchical vision-language framework that constructs a unified graph consisting of (1) parent-child links between coarse (5x) and fine (20x) visual/textual nodes to capture hierarchical relationships, and (2) heterogeneous intra-scale edges linking visual and textual nodes on the same scale. To further enhance semantic consistency, HiVE-MIL incorporates a two-stage, text-guided dynamic filtering mechanism that removes weakly correlated patch-text pairs, and introduces a hierarchical contrastive loss to align textual semantics across scales. Extensive experiments on TCGA breast, lung, and kidney cancer datasets demonstrate that HiVE-MIL consistently outperforms both traditional MIL and recent VLM-based MIL approaches, achieving gains of up to 4.1% in macro F1 under 16-shot settings. Our results demonstrate the value of jointly modeling hierarchical structure and multimodal alignment for efficient and scalable learning from limited pathology data. The code is available at https://github.com/bryanwong17/HiVE-MIL.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Bryan M. Wong",
+   "Jong Woo Kim",
+   "Huazhu Fu",
+   "Mun Yong Yi"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4416045943",
+  "doi": "10.52202/085713-2397",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2505.17982",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Explainable Artificial Intelligence for Medical Applications: A Review",
+  "title_norm": "explainable artificial intelligence for medical applications a review",
+  "abstract": "The continuous development of artificial intelligence (AI) theory has propelled this field to unprecedented heights, owing to the relentless efforts of scholars and researchers. In the medical realm, AI takes a pivotal role, leveraging robust machine learning (ML) algorithms. AI technology in medical imaging aids physicians in X-ray, computed tomography (CT) scans, and magnetic resonance imaging (MRI) diagnoses, conducts pattern recognition and disease prediction based on acoustic data, delivers prognoses on disease types and developmental trends for patients, and employs intelligent health management wearable devices with human-computer interaction technology to name but a few. While these well-established applications have significantly assisted in medical field diagnoses, clinical decision-making, and management, collaboration between the medical and AI sectors faces an urgent challenge: How to substantiate the reliability of decision-making? The underlying issue stems from the conflict between the demand for accountability and result transparency in medical scenarios and the black-box model traits of AI. This article reviews recent research grounded in explainable artificial intelligence (XAI), with an emphasis on medical practices within the visual, audio, and multimodal perspectives. We endeavour to categorise and synthesise these practices, aiming to provide support and guidance for future researchers and healthcare professionals.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Qiyang Sun",
+   "Alican Akman",
+   "Björn W. Schuller"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4405033145",
+  "doi": "10.48550/arxiv.2412.01829",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2412.01829",
+  "published_iso": "2024-11-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Harnessing the Power of Multiple-Instance Learning for Conversion Therapy Outcome Prediction from Pretreatment CT images of Patients with Gastric Cancer",
+  "title_norm": "harnessing the power of multiple instance learning for conversion therapy outcom",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Research Square",
+  "authors": [
+   "Wenzhuo Deng",
+   "Saiyi Han",
+   "Tong Zhang",
+   "Shaoliang Han",
+   "Beier Jiang",
+   "Honghao Wu"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4410215777",
+  "doi": "10.21203/rs.3.rs-6343089/v1",
+  "arxiv_id": null,
+  "paper_url": "https://www.researchsquare.com/article/rs-6343089/latest.pdf",
+  "published_iso": "2025-05-08",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "differentiable soft pooling end-to-end WSI bag aggregation"
+  ]
+ },
+ {
+  "title": "Context-aware recommendation using hierarchical attention and positional encoding based on multiple item attributes (CARA)",
+  "title_norm": "context aware recommendation using hierarchical attention and positional encodin",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Signal Image and Video Processing",
+  "authors": [
+   "Hadise Vaghari",
+   "Mehdi Hosseinzadeh Aghdam",
+   "Hojjat Emami"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4414409503",
+  "doi": "10.1007/s11760-025-04765-6",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s11760-025-04765-6.pdf",
+  "published_iso": "2025-09-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "soft attention group aggregation multiple instance learning whole slide image"
+  ]
+ },
+ {
+  "title": "From patches to WSIs: A systematic review of deep Multiple Instance Learning in computational pathology",
+  "title_norm": "from patches to wsis a systematic review of deep multiple instance learning in c",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Information Fusion",
+  "authors": [
+   "Yuchen Zhang",
+   "Zeyu Gao",
+   "Kai He",
+   "Chen Li",
+   "Rui Mao"
+  ],
+  "citations": 17,
+  "source": "openalex",
+  "source_id": "W4407684655",
+  "doi": "10.1016/j.inffus.2025.103027",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4407684655",
+  "published_iso": "2025-02-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "SSR-Mam2MIL: Spatial sequence reordering Mamba2 based multiple instance learning for computational pathology",
+  "title_norm": "ssr mam2mil spatial sequence reordering mamba2 based multiple instance learning ",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Biomedical Signal Processing and Control",
+  "authors": [
+   "Haolin Zhang",
+   "Han Xu",
+   "Ruichan Lv"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W7104031300",
+  "doi": "10.1016/j.bspc.2025.109063",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7104031300",
+  "published_iso": "2025-11-05",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "SAM-MIL: A Spatial Contextual Aware Multiple Instance Learning Approach for Whole Slide Image Classification",
+  "title_norm": "sam mil a spatial contextual aware multiple instance learning approach for whole",
+  "abstract": "Multiple Instance Learning (MIL) represents the predominant framework in Whole Slide Image (WSI) classification, covering aspects such as sub-typing, diagnosis, and beyond. Current MIL models predominantly rely on instance-level features derived from pretrained models such as ResNet. These models segment each WSI into independent patches and extract features from these local patches, leading to a significant loss of global spatial context and restricting the model's focus to merely local features. To address this issue, we propose a novel MIL framework, named SAM-MIL, that emphasizes spatial contextual awareness and explicitly incorporates spatial context by extracting comprehensive, image-level information. The Segment Anything Model (SAM) represents a pioneering visual segmentation foundational model that can capture segmentation features without the need for additional fine-tuning, rendering it an outstanding tool for extracting spatial context directly from raw WSIs. Our approach includes the design of group feature extraction based on spatial context and a SAM-Guided Group Masking strategy to mitigate class imbalance issues. We implement a dynamic mask ratio for different segmentation categories and supplement these with representative group features of categories. Moreover, SAM-MIL divides instances to generate additional pseudo-bags, thereby augmenting the training set, and introduces consistency of spatial context across pseudo-bags to further enhance the model's performance. Experimental results on the CAMELYON-16 and TCGA Lung Cancer datasets demonstrate that our proposed SAM-MIL model outperforms existing mainstream methods in WSIs classification. Our open-source implementation code is is available at https://github.com/FangHeng/SAM-MIL.",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Heng Fang",
+   "Sheng Huang",
+   "Wenhao Tang",
+   "Luwen Huangfu",
+   "Bo Liu"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4403780638",
+  "doi": "10.1145/3664647.3681534",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403780638",
+  "published_iso": "2024-10-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "MoMIL: Multi-order enhanced multiple instance learning for computational pathology",
+  "title_norm": "momil multi order enhanced multiple instance learning for computational patholog",
+  "abstract": "",
+  "year": 2026,
+  "venue": "Image and Vision Computing",
+  "authors": [
+   "Yuqi Zhang",
+   "Xiaoqian Zhang",
+   "Jiakai Wang",
+   "Baoyu Liang",
+   "Yuancheng Yang",
+   "Chao Tong"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W7125959140",
+  "doi": "10.1016/j.imavis.2026.105918",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7125959140",
+  "published_iso": "2026-01-28",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "A Spatially-Aware Multiple Instance Learning Framework for Digital Pathology",
+  "title_norm": "a spatially aware multiple instance learning framework for digital pathology",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "authors": [
+   "KeshvariKhojasteh, Hassan",
+   "Veta, Mitko",
+   "Pluim, Josien",
+   "Hess, Sibylle",
+   "Mitrea, Mihail"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7082145206",
+  "doi": "10.5281/zenodo.15274219",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7082145206",
+  "published_iso": "2025-04-24",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "BPMambaMIL: A Bio-Inspired Prototype-Guided Multiple Instance Learning for Oncotype DX Risk Assessment in Histopathology",
+  "title_norm": "bpmambamil a bio inspired prototype guided multiple instance learning for oncoty",
+  "abstract": "",
+  "year": 2025,
+  "venue": "SSRN Electronic Journal",
+  "authors": [
+   "Yongxin Guo",
+   "Ziyu Su",
+   "Onur Can Koyun",
+   "Hao Lü",
+   "Robert Wesolowski",
+   "Gary Tozbikian"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4409493111",
+  "doi": "10.2139/ssrn.5213036",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4409493111",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "learned instance weighting without hard selection MIL pathology"
+  ]
+ },
+ {
+  "title": "AEM: Attention Entropy Maximization for Multiple Instance Learning Based Whole Slide Image Classification",
+  "title_norm": "aem attention entropy maximization for multiple instance learning based whole sl",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Yunlong Zhang",
+   "Honglin Li",
+   "Yuxuan Sun",
+   "Zhongyi Shui",
+   "Jingxiong Li",
+   "Chenglu Zhu"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4414364965",
+  "doi": "10.1007/978-3-032-04981-0_5",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4414364965",
+  "published_iso": "2025-09-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Convex Mixture Criterion Based Evidential Set-Valued Classification",
+  "title_norm": "convex mixture criterion based evidential set valued classification",
+  "abstract": "Imperfect data have to be processed in a different way when they are involved in classification or regression tasks. For instance, in sensitive domains, e.g., medical field, predicting a subset of candidate classes when imperfect data are present is preferable to predicting a single class using point prediction methods which offer less guarantee. Of course, the corresponding classifier should be cautious, i.e., the predicted subset of candidate classes contains the true class, but also relevant or precise, i.e., its size is not too large. This paper focuses on the adaptation of the Strong Dominance criterion (SD) to a more flexible classifier by combining it to the pignistic criterion (PC) within the framework of belief functions. Indeed, SD is a good candidate for cautious classification tasks as a robust method but in some situations it predicts subsets that are too large. The proposed set-valued classifier, based on a convex mixture (CM) between SD and PC, allows the control of the granularity of the partial order that is returned by SD regarding the desire of the decision-maker. The outputs of PC, SD and CM classifiers are theoretically studied and compared. Experimental results on fashion mnist data show that the proposed classifier might lead to better performances for the measures that more reward precision.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Abdelhak Imoussaten"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4414123516",
+  "doi": "10.1109/fuzz62266.2025.11152101",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4414123516",
+  "published_iso": "2025-07-06",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Enhanced medical image segmentation via dynamic and static attention aggregation",
+  "title_norm": "enhanced medical image segmentation via dynamic and static attention aggregation",
+  "abstract": "",
+  "year": 2025,
+  "venue": "The Visual Computer",
+  "authors": [
+   "Chunhui Jiang",
+   "Qingni Yuan",
+   "Yi Wang",
+   "Heng Li",
+   "Guo Yu Qiu"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4410212963",
+  "doi": "10.1007/s00371-025-03919-4",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4410212963",
+  "published_iso": "2025-05-08",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "ICAMM: Iterative Cross-Attention Guided Macro and Micro Feature Fusion for Image Classification",
+  "title_norm": "icamm iterative cross attention guided macro and micro feature fusion for image ",
+  "abstract": "",
+  "year": 2025,
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "You Wu",
+   "Gang Wang",
+   "Yu Yang",
+   "Jixin Zou",
+   "Bin Chen"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4412626780",
+  "doi": "10.1007/978-981-96-9908-7_34",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4412626780",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Evidence combination with multi-granularity belief structure for pattern classification",
+  "title_norm": "evidence combination with multi granularity belief structure for pattern classif",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Information Sciences",
+  "authors": [
+   "Kezhu Zuo",
+   "Xinde Li",
+   "Le Yu",
+   "Tao Shen",
+   "Yilin Dong",
+   "Jean Dezert"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4403780004",
+  "doi": "10.1016/j.ins.2024.121577",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4403780004",
+  "published_iso": "2024-10-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ },
+ {
+  "title": "Enhancing LULC Classification with Attention-Based Fusion of Handcrafted and Deep Features",
+  "title_norm": "enhancing lulc classification with attention based fusion of handcrafted and dee",
+  "abstract": "",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Vian Ahmed",
+   "Khaled Jouini",
+   "Ouajdi Korbaa"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4408063270",
+  "doi": "10.5220/0013098500003890",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4408063270",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "robust evidence aggregation attention MIL classification"
+  ]
+ }
+]

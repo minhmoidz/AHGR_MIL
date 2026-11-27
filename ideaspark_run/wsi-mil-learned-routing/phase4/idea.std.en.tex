@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{Group Selection from Leave-One-Out Bag Contributions for Hierarchical Mamba WSI-MIL}
+\textbf{Method.} Contribution-Gated Group Router (CGGR)
+\section*{Motivation}
+Pathology slides are enormous scanned tissue images, and whole-slide image (WSI) classification asks one question per slide: does this tissue show the disease? Because a slide is too large for a model to look at all at once, multiple instance learning (MIL) treats it as a ''bag'' of small image patches (''instances'');\allowbreak{} only the whole slide carries a label, so the model must decide which patches matter. In hierarchical Mamba-based MIL, patches are grouped into tissue groups and a Mamba layer scans the instances to produce the slide-level score. Some designs ''hard-select'' groups before the scan: a small scoring function keeps only a few groups and discards the rest, so discarded groups never reach the aggregator at all.
+
+The current generation of these scoring functions computes each group's score from the model's own internal state --- its attention, its gating weights, or its entropy. The problem is that a model can be uncertain about a group for two opposite reasons: the group contains nothing informative, or it holds decisive but contested evidence. A score derived from the model's uncertainty cannot tell those two apart, so decisive groups get discarded. The user's GMMamba baseline shows this sharply: its entropy-based group score is anti-aligned with true group importance (Spearman \(\rho \approx -0.255\);\allowbreak{} the correlation is negative on 69.6\% of slides), its top-k selection by entropy is worse than random, and an oracle that picks groups by their true measured contribution recovers \(\approx +0.02\) in area under the receiver operating characteristic curve (AUROC). The root cause is a measurement gap: none of these selectors ever defines what ''group importance'' means causally. The natural definition is the leave-one-out (LOO) marginal contribution \(\delta _{g} =\) |l(x) \(-  l(x_{- g})|\) --- the absolute change in the slide-level score l(x) when group g's instances are removed. Related methods in the same family --- AEM's entropy objective, MoEMambaMIL's utilization-balanced gating, Cluster-Level Sparse MIL's group lasso --- all score groups from within-model statistics, so the anti-alignment is a property of the shared assumption (''the model's weight equals the group's importance''), not a bug of any single implementation.
+
+Why now: within the past year the family moved to explicit learned routers (MoEMambaMIL;\allowbreak{} Region-Graph Optimal Transport routing for mixture-of-experts (MoE) WSI), and those routers confirm the failure mode --- unconstrained learned routing collapses to near-single-pathway, and balancing expert usage is orthogonal to importance --- without ever constructing a contribution-grounded label. Adjacent WSI work \((R\acute{e}nyi\) attention-entropy patch pruning;\allowbreak{} BagShift) established that patch/group-selection statistics can be audited against their effect on the bag decision --- exactly the audit the router is trained on. And the user's codebase makes the target measurable: frozen pre-extracted embeddings and a measured oracle ceiling (top-3 by LOO margins \(\approx \) +0.02 AUROC) mean the labels are available at negligible extra compute, and the whole campaign fits on a single GPU.
+
+Why previous work stopped: MoEMambaMIL never defined or computed a ground truth for group importance, and its utilization-balancing objective is structurally orthogonal to importance. AEM assumed --- but never tested --- that higher attention entropy correlates with better classification, a premise the \(\rho \approx -0.255\) measurement falsifies at the group level. Cluster-Level Sparse MIL grounds selection in a sparsity prior with a fixed number of clusters, which has no channel for a group's causal effect on the decision.
+
+What changes when the gap closes: the field gains a group selector whose discard decision is grounded in the group's measured effect on the slide decision, independent of the model's uncertainty --- a defensible answer to ''why was this tissue discarded''. It also gains a reusable primitive --- leave-one-out bag-logit margins as supervised routing labels --- that contribution-routing and evidence-auditing work can adopt.
+\section*{Method}
+\subsection*{M1\_background}
+\emph{Train the base GMMamba aggregator with AHGR and fix the reference model and gold leave-one-out oracle against which every later label, feature, and estimate is defined.}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item Train the base GMMamba aggregator for whole-slide image (WSI) multiple-instance learning (MIL) the same way the baseline does: for each of the 5 folds, train on slide-level labels (cross-entropy loss) using the already-extracted, frozen instance embeddings, keeping the baseline's AHGR (entropy-guided hard group reweighting) head so the reference reproduces the reported baseline area under the receiver operating characteristic curve (AUROC). This step fixes three things: the reference model and its slide-level pre-softmax output, each slide's group partition (which instances belong to which group and how many groups each slide has),【author decision: pin down the concrete grouping procedure --- how instances are assigned to groups, how the per-slide group count is set, and whether the partition is recomputed per fold --- because every later step's notion of a group and the group-budget bounds inherit it】 and the oracle ceiling: selecting the top-3 groups per slide by leave-one-out (LOO) margins and measuring held-out slide AUROC, matching the previously measured \(\approx \) +0.02 AUROC gain. Everything after this step is defined relative to this frozen reference model.
+\par\emph{Why:} Every later label, feature, and estimate is defined relative to this model, and the oracle ceiling is the target the router must approach;\allowbreak{} the reference must be stable before labels are manufactured.
+\end{enumerate}
+\subsection*{M2\_loo\_labels}
+\emph{Manufacture the supervised labels --- the leave-one-out marginal contribution \(\delta _{g}\) of each group to the bag logit --- for every (slide, group) pair.}
+\begin{enumerate}[leftmargin=*,start=2]
+  \item For each slide in the training fold, compute each group's leave-one-out (LOO) marginal contribution: first run the reference model once on the full slide and take its positive-class pre-softmax logit (a single scalar output), then, for each group, run the exact same forward pass once more but with that group's instances removed, and take the absolute difference between the two logit values as that group's label. A slide with m groups therefore costs m+1 forward passes (1 full-bag pass, cached and reused, plus m removal passes). If a slide has more than 32 groups, randomly sample 32 of them and only compute labels for those --- the labels are just training targets, and the router scores every group from its features at inference, so unsampled groups need no label. Also compute these labels for the held-out and test folds (using the model trained on the training fold) so the alignment check in the later step has out-of-sample labels.
+\noindent\emph{Leave-one-out marginal contribution of group g: absolute change in the positive-class pre-softmax bag logit \(l(\cdot )\) when group g's instances are removed from bag x.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \delta_g = |l(x) - l(x_{-g})|$} \tag{1}
+\end{equation}
+\par\emph{Why:} This is the missing measurement primitive that prior routers lacked: a supervised target that turns group selection into a regression problem. Without a contribution ground truth, no router can be contribution-grounded.
+\end{enumerate}
+\subsection*{M3\_content\_features}
+\emph{Build causally-separated group-content features \(z_{g}\) (mean/max/std of each group's frozen embeddings), excluding all uncertainty statistics.}
+\begin{enumerate}[leftmargin=*,start=3]
+  \item For each group, build a feature vector from the group's frozen instance embeddings: take the element-wise mean, the element-wise maximum, and the standard deviation (computed per dimension across the instances in the group) of those embeddings, and concatenate the three. If the embeddings have d dimensions, the feature vector has \(3\cdot d\) dimensions (three statistics, each d-dimensional). A group containing a single instance gets a standard deviation of 0 in every dimension. Keep the input to exactly these three content statistics and deliberately leave out attention entropy, gating sharpness, and any other uncertainty statistic, because features drawn from the model's own state would carry the anti-alignment this method is fixing.
+\noindent\emph{Group-content feature vector: mean, max, and std of the frozen instance embeddings \(h_{i}\) within group g, deliberately excluding entropy, gating, and attention statistics.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle z_g = [\mathrm{mean}_{i \in g}(h_i),\; \max_{i \in g}(h_i),\; \mathrm{std}_{i \in g}(h_i)]$} \tag{2}
+\end{equation}
+\par\emph{Why:} This causal separation is the mechanism claim: an entropy-based input would impose the anti-alignment the method is fixing, so the input is restricted to content statistics that the model's uncertainty does not contaminate.
+\end{enumerate}
+\subsection*{M4\_predictor}
+\emph{Train the lightweight MLP \(\phi \) to regress \(z_{g} \to  \delta _{g}\);\allowbreak{} the trained \(\phi \) is the contribution-grounded router.}
+\begin{enumerate}[leftmargin=*,start=4]
+  \item Train the router: a small multi-layer perceptron (MLP) with 2 hidden layers of 256 units, ReLU activations, and dropout 0.1, regressing the group-content features onto the leave-one-out marginal labels, minimizing mean squared error. Before training, divide each label by the largest label value in its fold so labels lie in [0,1] (if the largest is 0, all labels stay 0), and standardize each feature dimension to zero mean and unit variance using the training fold's statistics (reuse those statistics at inference). Optimize with Adam at learning rate 1e-3, batch size 256, a fixed random seed, and stop early when the held-out fold's prediction error stops improving (10 epochs of patience). The trained MLP is the router;\allowbreak{} since it only ranks groups, its raw output needs no re-scaling at inference.
+\noindent\emph{MLP predictor \(\phi \) (2 hidden layers, width 256, ReLU, dropout 0.1) regressed on \((z_{g}, \delta _{g})\) under L2 loss with per-fold max normalization.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \hat{\delta}_g = \phi(z_g)$} \tag{3}
+\end{equation}
+\par\emph{Why:} This closes the gap by regressing selection on the causally-grounded target rather than on a within-model statistic, replacing the anti-aligned entropy score with a learned, contribution-aligned score.
+\end{enumerate}
+\subsection*{M5\_topk\_router}
+\emph{Replace the entropy score with \(s_{g} = \phi (z_{g})\), hard-select the top-k groups before the Mamba scan, and re-train/re-calibrate so the margins stay faithful to the deployed model.}
+\begin{enumerate}[leftmargin=*,start=5]
+  \item Swap the router's selection score: instead of the AHGR entropy score, each group is now ranked by the router's predicted score \(s_{g} = \phi (z_{g})\). Keep the top-k groups per slide (default k = 3, always at most the slide's group count m, and sweep k over the full range 1..m), hard-discard the rest, and run the Mamba scan --- and therefore the slide's output logit --- only over the kept groups' instances. This fully replaces the entropy-based selection;\allowbreak{} the kept groups are not additionally entropy-weighted. In practice: at inference the router scores every group from its features (no labels needed), the kept instances are fed to the scan in their original in-slide order, and ties at the k boundary are broken deterministically. The k-sweep is measured on the final re-calibrated model by varying the kept-group budget at inference, without re-training for each k.
+\noindent\emph{Router-integrated logit: the bag logit is computed over the Mamba scan of only the instances in the top-k groups selected by \(s_{g}\), hard-discarding the rest.}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle l'(x) = l\Big(x \,\Big|\, \bigcup_{g \in \mathrm{top}\text{-}k} g\Big)$} \tag{4}
+\end{equation}
+\par\emph{Why:} This is the intervention under test: it changes what the aggregator sees at inference, exactly the point where entropy-based selection was measured to be worse than random while the oracle recovered +0.02 AUROC.
+  \item Re-train the aggregator head (the classifier and the Mamba layers) per fold with the router in the loop: keep the router frozen, run every training forward pass through the top-k selection of the previous step (so the head learns to work with only the selected groups), and keep the same slide-level cross-entropy objective as the base model. After re-training, regenerate the leave-one-out marginal labels with the re-trained head on the training folds (the same one-pass-per-group procedure and the same 32-group cap), then re-train the router on the fresh labels. The router's input features do not change, because the instance embeddings --- and therefore the group features --- are frozen;\allowbreak{} only the label target changes. Freeze the re-trained router for final evaluation. This is a single re-calibration round, exactly as specified.
+\par\emph{Why:} The oracle is non-stationary: once the router changes bag composition at inference, the pre-router margins shift, so \(\phi \) must be re-calibrated against the deployed model's fresh oracle to keep the alignment and AUROC estimates faithful to the actual system.
+\end{enumerate}
+\subsection*{M6\_validation}
+\emph{Validate alignment on held-out groups and run the causal controls (label-permutation, entropy-input, oracle, random-k) to attribute any AUROC gain to contribution grounding.}
+\begin{enumerate}[leftmargin=*,start=7]
+  \item On the held-out and test folds, measure how well the router ranks groups: compute the Spearman rank correlation between the router's predicted score for each group and that group's true leave-one-out marginal label, over all held-out (slide, group) pairs that have labels, using the router trained on the training fold (so this is an out-of-sample check). Attach a 95\% lower confidence bound with a cluster bootstrap: resample whole slides 1000 times (this keeps the correlation between groups of the same slide), recompute the correlation each time, and take the 2.5th percentile as the lower bound. Report this gate as pass or fail, but never let it stop the pipeline --- continue with the later steps either way so the downstream AUROC is always reported.
+\noindent\emph{Alignment estimand: Spearman rank correlation between the predicted score \(s_{g} = \phi (z_{g})\) and the LOO marginals over held-out (slide, group) pairs;\allowbreak{} diagnostic only, since it is non-negative by construction for any trained \(\phi \).}
+\begin{equation}
+\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{$\displaystyle \rho(s_g, \delta_g) = \mathrm{Spearman}(s_g,\; \delta_g)$} \tag{5}
+\end{equation}
+\par\emph{Why:} This diagnostic reports whether \(\phi \) ranks groups consistently with true contribution. It carries no falsification weight by itself (the correlation is non-negative by construction for any trained \(\phi )\), but it anchors the empirical claim and keeps downstream AUROC as the decisive signal.
+  \item Run four control experiments, each through the full re-calibration pipeline (head re-trained with that arm's router in the loop) so that only the selection score differs: (a) Label-permutation negative control --- within each fold, shuffle the leave-one-out marginal labels across (slide, group) pairs with a fixed random seed, train the router on the shuffled labels, and check that the downstream slide AUROC drops back to the baseline AHGR level (this tests whether the score is genuinely grounded in contribution rather than just being a trained model);\allowbreak{} (b) entropy-input control --- train the router with the identical architecture and labels but using the baseline's per-group attention-entropy as the only input;\allowbreak{} it must fail to beat the baseline, which isolates causal separation of the input as the operative mechanism;\allowbreak{} (c) oracle positive control --- select groups by their true leave-one-out marginal contributions at inference (computing them for every group so the true top-k is well-defined), which is the \(\approx \) +0.02 AUROC ceiling the method aims for;\allowbreak{} (d) random floor --- select k groups uniformly at random (seeded). Report, per dataset (TCGA-NSCLC as the primary test;\allowbreak{} TCGA-RCC and CAMELYON16 for replication), the 5-fold \(mean \pm \) standard deviation slide AUROC for each arm and for the baseline, the alignment correlation, and the k-sweep.
+\par\emph{Why:} The sole falsification signal is downstream AUROC under these controls: the label-permutation arm tests the score's grounding rather than the architecture, and the entropy-input arm isolates causal separation of the input as the mechanism.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,114 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved mechanism computes a group-importance signal grounded in instances' contribution to the bag decision, independent of the model's internal uncertainty — every router (AEM entropy, MoEMambaMIL gating, Cluster-Level sparsity) derives selection from the same model state it regulates, so uncertainty becomes grounds for discarding the evidence needed to resolve it. — stakes: practitioners deploying hard group-selection MIL on heterogeneous WSIs discard diagnostically valuable tissue groups (micro-metastases, tumor-stroma interfaces) because the model's entropy there is high, reducing clinical sensitivity.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "Treating the reframing as a mechanical wrapper — supplying the computation but not the justification: no causal validation that the identified components drive behavior (only correlation), no axiomatic or soundness argument for why the proposed definition is the 'real' importance, and no confound control. A second variant under-specifies the object so the central claim is unverifiable, and a third surveys or recombines existing tools without a decisive experiment.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The reframing target δ_g (leave-one-out bag-logit marginal) is a newly defined quantity computed from the model's own forward passes and its fidelity is validated (step-5 alignment gate + oracle control), not an off-the-shelf tool pointed at a coarser granularity; the group unit is native to the GMMamba partition."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "no",
+            "reasoning": "LOO's cost is addressed explicitly (m_cap = 32 random group sampling) and comparisons to alternatives are spelled out in step 8 (entropy-input, oracle, random-k, label-permute controls), so alternatives are not omitted."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "no",
+            "reasoning": "δ_g is defended as the causal effect of the group on the bag decision and anchored to the user's measured oracle gain (+0.02 AUROC); the untested top-k-completeness caveat (P2) is flagged as a falsification target rather than hidden."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "borderline",
+            "reasoning": "The hook's central surprise — ρ(s_g, δ_g) flipping positive — is non-negative by construction for any trained surrogate regressor (cov(δ_g, E[δ_g|z_g]) = Var(E[δ_g|z_g]) ≥ 0), a fact the candidate itself invokes to reject the trained-entropy control in step 8(b); the step-5 bootstrap gate is therefore satisfiable a priori, so the genuine surprise must rest on the AUROC + label-permutation control rather than the alignment flip."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "Not a suppression or privacy method; the candidate is a selection mechanism with an explicit falsification commitment, not an unformalized guarantee."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "A single mechanism with decisive controlled experiments (step 8) and an explicit alignment gate; no survey/recombination framing."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The single gap_closure entry (main_pattern reframe_as_solvable_object, sub_pattern C00) is borderline, driven by reject lesson 4 ('Conflating a methodological artifact ... with genuine signal'): the hook headlines a ρ(s_g, δ_g) flip that is guaranteed non-negative for any trained regressor (the candidate's own step 8(b) argument applied to its primary arm), placing the by-construction alignment artifact in the load-bearing surprise slot. No lesson is fully triggered."
+  },
+
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved mechanism computes a group-importance signal grounded in instances' contribution to the bag decision, independent of the model's internal uncertainty — every router (AEM entropy, MoEMambaMIL gating, Cluster-Level sparsity) derives selection from the same model state it regulates, so uncertainty becomes grounds for discarding the evidence needed to resolve it. — stakes: practitioners deploying hard group-selection MIL on heterogeneous WSIs discard diagnostically valuable tissue groups (micro-metastases, tumor-stroma interfaces) because the model's entropy there is high, reducing clinical sensitivity.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "Recasts an opaque transparency question about an already-trained model as a concrete measurement over a well-studied object (an influence/Shapley-style score), where the decisive move is choosing the right unit of analysis and the right faithfulness constraint so the scores reflect the model's actual computation, with fidelity certified by a causal intervention that flips model behavior when the identified object is perturbed or by a soundness/optimality proof rather than visual plausibility.",
+        "instantiation_in_core_mechanism": "The signature move is instantiated in specific steps: step 2 manufactures δ_g = |l(x) − l(x_{−g})| from the base model's actual bag forward passes (unit of analysis = the GMMamba group; faithfulness = the model's own pre-softmax logit under real removal); steps 3–4 impose the faithfulness constraint by fixing z_g = [mean, max, std] of frozen instance embeddings and excluding entropy/gating/attention statistics; step 5 (alignment gate) and step 8 (label-permutation + oracle + random-k controls judged on downstream AUROC) certify fidelity by causal intervention rather than plausibility. The cluster's distinctive move is performed, not bypassed.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The single entry's LOO-marginal-contribution measurement object, causal-separation faithfulness constraint, and causal validation controls map directly onto C00's 'right unit + right faithfulness constraint + certify by perturbing the model' signature move across core_mechanism steps 2–8."
+  },
+
+  "anti_pattern_check": {
+    "composition_set": ["reframe_as_solvable_object", "self_supervised_signal_engineering"],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "No 2-way subset of {reframe_as_solvable_object, self_supervised_signal_engineering} matches any of the three documented reject-favored compositions (audit_decomp_supervisor / audit_decomp_prior / audit_decomp_operator), all of which require heterogeneous_decomposition; the mildly reject-favored watch-list pair heterogeneous_decomposition + reframe_as_solvable_object is also absent."
+  },
+
+  "paper_pointed_threat": {
+    "threat_paper_id": "semanticscholar:9dd2fe1bdfba35cdafb7f020e6684de159913022",
+    "threat_source": "collision_hits",
+    "threat_channel": "signature",
+    "subsumption_argument": "Boundary-Aligned Contribution Routing for Robust Optical-SAR Object Detection (signature channel, relevance 6) already publishes the core validation primitive the candidate sells as surprising: a learned, task-conditioned contribution router whose routing weights are shown to correlate with model-specific leave-one-modality-out utility (Spearman 0.45–0.66). 'A learned router aligned to leave-one-out contribution' is therefore an established mechanism in a neighboring domain (optical–SAR fusion), and the candidate's positive-alignment claim is additionally non-surprising for a trained surrogate regressor (ρ ≥ 0 by construction). The candidate's distinctiveness must therefore rest entirely on the WSI-MIL specifics: hard top-k group selection inside a hierarchical-Mamba bag, LOO bag-logit marginals as regression training labels (versus the threat paper's detection-supervision-only training with post-hoc correlation), the causal-separation input constraint, and the entropy anti-alignment diagnosis. A secondary evaluation-level threat is arxiv:2608.15970v1 (BagShift, lit_table), which shows patch-selector changes alter the evidence distribution seen by WSI-MIL even at fixed patch counts, so the headline AUROC delta must be defended against a case-mix / evidence-shift confound (the candidate's label-permute and random-k controls partially speak to this but it is not named as a confound).",
+    "addressable_via": "extend differentiation_from_lit to add Boundary-Aligned Contribution Routing and state the delta explicitly: LOO marginals as the supervised training target vs. post-hoc correlation validation, hard top-k group selection under a causal-separation input constraint inside hierarchical-Mamba WSI-MIL, and the entropy anti-alignment framing — a field-level edit, not exact-mechanism overlap.",
+    "parametric_family_concern": "Learned performance predictors / surrogate-assisted selection: the candidate's MLP φ is a cheap regressor trained on labels manufactured by an expensive oracle (LOO bag-logit marginals), the same shape as predictor-based neural architecture search ('performance predictors'), learned fitness surrogates in surrogate-assisted (expensive) optimization, and oracle-supervised pruning/selection scorers trained on loss-delta labels — an older, named family the retrieved pool (which surfaced LOO-contribution scoring and differentiable hard selection across RL/LLM/attribution domains, but not this family) did not surface. Scoop-check vocabulary to query: 'learned surrogate for expensive selection oracle', 'performance predictor trained on oracle labels'."
+  },
+
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the predicted group score s_g = φ(z_g)",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "none",
+    "verdict": "sound",
+    "reasoning": "Names a concrete minimal experiment (train base on 5-fold GMMamba over TCGA-NSCLC, manufacture LOO labels, train φ, evaluate against entropy-AHGR on test folds), names the outcome metrics with direction (Spearman alignment flip + 5-fold AUROC improvement), quotes the single load-bearing variable s_g = φ(z_g), and the label-permutation negative control intervenes on that variable's labels and predicts the DOWNSTREAM AUROC returns to baseline — explicitly anti-tautological. All outcome bars are qualitative direction statements; the numeric content (ρ≈-0.255, 69.6%, +0.02 AUROC) is reference/ceiling values attributed to the user's audit, not bare invented bars, so no bar lacks provenance."
+  },
+
+  "blocking_findings_disposition": [],
+
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "No hard floor fires: gap_closure_reject_check is borderline not triggered, anti_pattern_check matched_pattern_id is null, and the paper_pointed_threat is addressable (not exact-mechanism overlap). Two soft findings force revise: (1) gap_closure_reject_check.entries[0].reject_lessons_evaluated[3] (lesson 'Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal') lands borderline on a load-bearing property — the hook's headline ρ-flip and the step-5 alignment gate are non-negative by construction for any trained regressor, per the candidate's own step 8(b) reasoning; (2) paper_pointed_threat.subsumption_argument shows Boundary-Aligned Contribution Routing already validates learned routing weights against leave-one-modality-out utility (Spearman 0.45–0.66), an addressable-but-required differentiation via differentiation_from_lit. falsification_structure_check is sound and recipe_application_check is applied, so the mechanism itself survives with scoped edits rather than abandonment.",
+  "revision_targets": [
+    {
+      "scope": "tactical",
+      "field": "hook_shape_rationale",
+      "issue": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[3] — ρ(s_g, δ_g) ≥ 0 is by-construction for any trained surrogate regressor (cov(δ_g, E[δ_g|z_g]) = Var(E[δ_g|z_g]) ≥ 0), so the 'flip to positive alignment' is a methodological artifact when sold as the surprise, and the step-5 bootstrap gate is satisfiable a priori.",
+      "fix_direction": "Rescope the hook to lead with the empirically falsifiable claims — entropy's measured anti-alignment (ρ≈-0.255) and the downstream AUROC recovery under the label-permutation control — and demote the ρ-flip to an explicitly diagnostic statement (not a headline surprise), keeping the shape (a)/(b) structure intact."
+    },
+    {
+      "scope": "tactical",
+      "field": "differentiation_from_lit",
+      "issue": "paper_pointed_threat — Boundary-Aligned Contribution Routing already demonstrates learned contribution routing validated against leave-one-modality-out utility (Spearman 0.45–0.66) under task supervision.",
+      "fix_direction": "Add semanticscholar:9dd2fe1bdfba35cdafb7f020e6684de159913022 as a prior-work row with the delta: it validates correlation post hoc and never regresses the router on LOO marginals as training labels, performs no hard top-k group selection inside a bag, and has no causal-separation constraint on the router input; also name BagShift (arxiv:2608.15970v1) as a defended confound in the evaluation."
+    },
+    {
+      "scope": "falsification",
+      "field": "falsification_prediction",
+      "issue": "gap_closure_reject_check borderline — the alignment gate is non-informative by construction, and the trained-φ-on-E_g arm (the cleanest causal-separation control: identical architecture and label set, only input features differ) is currently excluded.",
+      "fix_direction": "STRENGTHEN-ONLY: add an explicit by-construction caveat that ρ(s_g, δ_g) ≥ 0 holds for any trained φ (so the alignment gate is diagnostic only and the sole falsification signal is downstream AUROC under the label-permutation control), and add a trained-φ-on-E_g control arm judged on AUROC to isolate the causal-separation claim — additions only; the experiment, metric, claim, and all existing controls stay verbatim."
+    }
+  ]
+}

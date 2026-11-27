@@ -24,5 +24,8 @@
 1. **do not** run any feature-extraction script that overwrites `all_features/*.h5`.
 2. If a new feature store is needed (e.g. UNI3), create a NEW sibling folder (e.g.
    `all_features_uni3/`), never overwrite.
-3. Data provenance (creator, encoder checkpoint, extraction date) is **not yet recorded** in-repo;
-   that is a planned addition (see `PROPOSED_TIER2_CHANGES.md`).
+3. Data provenance is now RECORDED in `data/README.md` (2026-08-23): source =
+   Hugging Face dataset `W8Yi/tcga-wsi-uni2h-features` (pre-extracted UNI2-h,
+   1536-D); supply chain verified 1043/1043 links resolve (LUAD 531 + LUSC 512).
+   Upstream extraction metadata (encoder revision) is not recoverable — cite the
+   HF dataset card in the paper; do not claim in-house extraction.

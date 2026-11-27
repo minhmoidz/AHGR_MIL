@@ -1,0 +1,687 @@
+[
+ {
+  "paper_id": "semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+  "relevance": "core",
+  "reason": "audits data leakage in WSI benchmarks \u2014 leakage auditing in exactly this modality"
+ },
+ {
+  "paper_id": "semanticscholar:b2a60a1eb1bf67f3d53ec5d4cf22585c8db35e95",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:f2dbadd02d5af2381ccdb2af6532801608acaf92",
+  "relevance": "off_topic",
+  "reason": "blockchain EMR exchange \u2014 different problem class"
+ },
+ {
+  "paper_id": "semanticscholar:e74a02eb8074e16fbec8638233001dd96bd04b93",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:bdf8548527ad4318f3e1375eff6cf2d7a29d145e",
+  "relevance": "core",
+  "reason": "federated distillation for WSI MIL \u2014 private-training branch"
+ },
+ {
+  "paper_id": "semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:0b4a1cfc49f071f97ca6a4dd9a2080732a4bc5f3",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:b111d6b54ceb0f20fc6c97962d2fbd9aea504bab",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:aea55f825909ddfb855df962d2d8e97fdb5fcfa6",
+  "relevance": "core",
+  "reason": "federated privacy-preserving digital pathology framework"
+ },
+ {
+  "paper_id": "semanticscholar:1a31f51a11011fd9f378c7efa83ad78dd9d62e4f",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:9e7fbff87b021ffe8f1fc06633dd8d06cb554d69",
+  "relevance": "core",
+  "reason": "privacy-preserving histopathology prediction via HE \u2014 the protection branch in this modality"
+ },
+ {
+  "paper_id": "semanticscholar:37ea26f562ebe569bafc288290e5337f0414067d",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:288861ffcd4d3e495f84d777e8685ccdc1c39fab",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:f60d09403164173da7afacede5012687f57ea698",
+  "relevance": "core",
+  "reason": "multi-level membership inference risk in federated EEG \u2014 the multi-granularity membership question itself"
+ },
+ {
+  "paper_id": "semanticscholar:024d2b4c1c349acaf73522699f929e710580bb2c",
+  "relevance": "off_topic",
+  "reason": "functional encryption for IoT healthcare sharing \u2014 cryptosystems, wrong direction"
+ },
+ {
+  "paper_id": "semanticscholar:50490e9b859204a964e6187b65386aa1f08489b4",
+  "relevance": "off_topic",
+  "reason": "DP federated training for cloud autoscaling \u2014 wrong domain"
+ },
+ {
+  "paper_id": "semanticscholar:aac202b1b7c491df51b327491e8bf97cfef73ec3",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:637116d7b417b239606b65a98a07d21ffabe879c",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:fa0797a18d96b8a3447c851192ffd2b426349d0b",
+  "relevance": "off_topic",
+  "reason": "federated ECG myocardial-infarction detection \u2014 different modality, generic FL"
+ },
+ {
+  "paper_id": "semanticscholar:ece84c44ddd3b1f1926ff2902ec496dae578157f",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:4dec4ad34346947e690a5c173ee21e1b89c14824",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:92944721e76fedbf685ac3cafd8f934d8158150b",
+  "relevance": "core",
+  "reason": "interaction-level MIA against private embeddings \u2014 membership on embeddings, not on the trained model"
+ },
+ {
+  "paper_id": "semanticscholar:e7234712fdadbee03a04dd42ac5c51e4380c5767",
+  "relevance": "off_topic",
+  "reason": "federated GNN communication efficiency \u2014 wrong domain"
+ },
+ {
+  "paper_id": "semanticscholar:6a274d25192e4c1eeb2e9b1469ce98ea35f8c011",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:f9b4b8eb59fa3ee6cbdb56b6b354113ba07a0e3c",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:887ebd5563f2b3fbedebb4bb6cf11c3e554c9d6d",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:80f4d51bcb9ed733be0967274c6bf5df6be8021c",
+  "relevance": "off_topic",
+  "reason": "cross-domain federated recommendation \u2014 keyword false positive"
+ },
+ {
+  "paper_id": "semanticscholar:46a77c7e3bc6b3c47b2d39d58aa9b5672be3309f",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:b5753b79096ec1283316617ba66f511f4d1bc482",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:dd36e7e0da7ac682f52939f9744666ecff8392f1",
+  "relevance": "core",
+  "reason": "perceptual-loss MIA \u2014 attack-signal design, directly reusable"
+ },
+ {
+  "paper_id": "semanticscholar:0b4ebbfec4da1fe4d5cc76f5b0383d28a0d509e7",
+  "relevance": "core",
+  "reason": "HistoFS \u2014 federated MIL on WSI, the 'private training' status quo"
+ },
+ {
+  "paper_id": "semanticscholar:a657116079fb0fc2336043f4f82990c1cd0d7b1b",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:6d0a6414a5b0823053cee953f166b7e1cd101f67",
+  "relevance": "off_topic",
+  "reason": "searchable encryption for cloud group sharing \u2014 wrong field"
+ },
+ {
+  "paper_id": "semanticscholar:a37b15380f9ecc3ea59f27ceb0ebcde02f96e323",
+  "relevance": "core",
+  "reason": "FedWSIDD \u2014 federated WSI classification, private-training branch"
+ },
+ {
+  "paper_id": "semanticscholar:e64a031f900a1fb9cfc2c9604c72c3f7bbfe44f6",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:f2511d8b0008b34f17f0d48879de8c0fd2f4c539",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:622caebc28b4a9111e78ba2f7f8f224853428a4d",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:5c99df3e2e62b2b221e551b73c38e2d59e575444",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:df892e2d91ae1e07dcf8b0a88598ab60b2ab422a",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:856c0bc17786a4fa5c01dd6b4f3e15a6ba3b8884",
+  "relevance": "off_topic",
+  "reason": "IoT entity-embedding data integration \u2014 wrong field"
+ },
+ {
+  "paper_id": "semanticscholar:057cd8469c18c9b32f47e51e6b935d29ec2b6def",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:b9983575deeaea22825e9b602abffe825f3ba82f",
+  "relevance": "core",
+  "reason": "HFed-MIL \u2014 federated attention-distillation MIL, private-training branch"
+ },
+ {
+  "paper_id": "semanticscholar:ff250236fa680122df04cf4c983e7661c70d2364",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:4eb4edc7d0bea4216b1004c6605dd4f8850b69ed",
+  "relevance": "off_topic",
+  "reason": "federated embedding learning for RAG \u2014 wrong domain"
+ },
+ {
+  "paper_id": "semanticscholar:814e01bd6ba7e9e97c5dd59c943113fdb5f21d0f",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:2dc14d75b94d8a3b5d81b794404aa7503cf87b06",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:6efa27c7530b47cb2744f569042e2305f2232140",
+  "relevance": "off_topic",
+  "reason": "federated prompt-injection detection \u2014 wrong domain"
+ },
+ {
+  "paper_id": "semanticscholar:538938a29a092ed0d0a6c61274781db0d91a4ecd",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:bc65aa0327a6c57e236ed26347931ac3675a5618",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:5aea2b848e5f6cb67e5d8a2d65e76aacb1a929dd",
+  "relevance": "off_topic",
+  "reason": "VANET outsourced decryption \u2014 wrong field"
+ },
+ {
+  "paper_id": "semanticscholar:8ef3ebbbecbc7f41c9bd7f9370ca74a39db5804a",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:1827db308ba9f1b6e00799f94517ebc978eb0530",
+  "relevance": "off_topic",
+  "reason": "revocable medical data sharing scheme \u2014 cryptosystems, wrong direction"
+ },
+ {
+  "paper_id": "semanticscholar:fa8857d7737927646a8b58bbcc4a4fde4f080661",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:6d4ae51de1bbe08a1a38e6d18f02fb9ffbca5d45",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "semanticscholar:1c0fa123a6dbaf5bb53cd0df6713c02f627520ab",
+  "relevance": "core",
+  "reason": "histopathology latent diffusion as privacy-preserving augmenter \u2014 synthetic-data protection branch"
+ },
+ {
+  "paper_id": "semanticscholar:4a7c300de29d8b9399a537c4f67341b22a8c196f",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4409481859",
+  "relevance": "core",
+  "reason": "federated learning with DP for cancer diagnosis \u2014 medical DP training baseline"
+ },
+ {
+  "paper_id": "openalex:W4402827768",
+  "relevance": "off_topic",
+  "reason": "drug repurposing foundation model \u2014 unrelated"
+ },
+ {
+  "paper_id": "openalex:W4413847375",
+  "relevance": "off_topic",
+  "reason": "survey of federated learning for healthcare data sharing"
+ },
+ {
+  "paper_id": "openalex:W4402666098",
+  "relevance": "off_topic",
+  "reason": "federated learning survey"
+ },
+ {
+  "paper_id": "openalex:W4404127725",
+  "relevance": "off_topic",
+  "reason": "adversarial robustness in medical diagnostics \u2014 different threat model, review"
+ },
+ {
+  "paper_id": "openalex:W4404584849",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4410062040",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4411977900",
+  "relevance": "off_topic",
+  "reason": "DDoS detection in transport systems \u2014 wrong field"
+ },
+ {
+  "paper_id": "openalex:W4406186620",
+  "relevance": "off_topic",
+  "reason": "pathology foundation models review \u2014 pure survey"
+ },
+ {
+  "paper_id": "openalex:W4414413410",
+  "relevance": "off_topic",
+  "reason": "AI in healthcare review"
+ },
+ {
+  "paper_id": "openalex:W4410040324",
+  "relevance": "off_topic",
+  "reason": "blockchain scalability/security \u2014 wrong field"
+ },
+ {
+  "paper_id": "openalex:W4403789768",
+  "relevance": "off_topic",
+  "reason": "foundation models in bioinformatics review"
+ },
+ {
+  "paper_id": "openalex:W4413291117",
+  "relevance": "off_topic",
+  "reason": "federated learning for medical imaging review"
+ },
+ {
+  "paper_id": "openalex:W4404652934",
+  "relevance": "off_topic",
+  "reason": "anomaly detection in cyber-physical systems review"
+ },
+ {
+  "paper_id": "openalex:W4404874089",
+  "relevance": "off_topic",
+  "reason": "immune digital twins \u2014 unrelated"
+ },
+ {
+  "paper_id": "openalex:W4415384710",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4414687708",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4409974568",
+  "relevance": "off_topic",
+  "reason": "AI in cybersecurity review"
+ },
+ {
+  "paper_id": "openalex:W4410111755",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4403601431",
+  "relevance": "off_topic",
+  "reason": "fuzzy logic review \u2014 unrelated"
+ },
+ {
+  "paper_id": "openalex:W4404754574",
+  "relevance": "off_topic",
+  "reason": "CAR-T clinical trial \u2014 unrelated"
+ },
+ {
+  "paper_id": "openalex:W4409488923",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4403726636",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4402621536",
+  "relevance": "core",
+  "reason": "re-identification from histopathology images with a patient risk-assessment scheme \u2014 closest prior on the re-ID channel"
+ },
+ {
+  "paper_id": "openalex:W4403048067",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4404878767",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4406816084",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2605.04116v1",
+  "relevance": "core",
+  "reason": "MIA for retrieval-based ICL \u2014 leakage without gradient training, exactly the frozen-component case"
+ },
+ {
+  "paper_id": "arxiv:2603.27048v3",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2607.08092v1",
+  "relevance": "off_topic",
+  "reason": "quantum DP clustering \u2014 wrong field"
+ },
+ {
+  "paper_id": "arxiv:2606.01908v2",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2603.25384v1",
+  "relevance": "off_topic",
+  "reason": "quantum blind source separation for satellite imagery \u2014 wrong field"
+ },
+ {
+  "paper_id": "arxiv:2605.12335v1",
+  "relevance": "off_topic",
+  "reason": "EHR retrieval foundation model \u2014 no privacy audit content"
+ },
+ {
+  "paper_id": "arxiv:2608.23012v1",
+  "relevance": "core",
+  "reason": "privacy-preserving keypoint detector against feature-inversion \u2014 feature-level leakage and its fix"
+ },
+ {
+  "paper_id": "arxiv:2603.04894v1",
+  "relevance": "core",
+  "reason": "differentially private multimodal in-context learning \u2014 DP where nothing is trained"
+ },
+ {
+  "paper_id": "arxiv:2606.08641v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2605.07088v1",
+  "relevance": "core",
+  "reason": "MIA on VLA models \u2014 MIA transplanted to a new architecture family, the same move as MIL"
+ },
+ {
+  "paper_id": "arxiv:2608.00105v1",
+  "relevance": "core",
+  "reason": "patient-level controlled benchmark for pathology FM atlases \u2014 patient as evaluation unit in this exact corpus family"
+ },
+ {
+  "paper_id": "arxiv:2606.02348v2",
+  "relevance": "off_topic",
+  "reason": "oligopoly information-sharing mechanism design \u2014 economics"
+ },
+ {
+  "paper_id": "arxiv:2604.20596v1",
+  "relevance": "off_topic",
+  "reason": "DP clustered federated learning \u2014 generic FL method, wrong setting"
+ },
+ {
+  "paper_id": "arxiv:2608.14759v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2605.27825v1",
+  "relevance": "core",
+  "reason": "MIA on chat-agent memory \u2014 membership when the 'training set' is not the training set"
+ },
+ {
+  "paper_id": "arxiv:2608.17872v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2608.16488v1",
+  "relevance": "off_topic",
+  "reason": "privacy-preserving vector-database ANN search \u2014 systems/crypto, wrong direction"
+ },
+ {
+  "paper_id": "arxiv:2605.16219v1",
+  "relevance": "off_topic",
+  "reason": "DP CVaR tail-risk theory \u2014 wrong setting"
+ },
+ {
+  "paper_id": "arxiv:2608.16607v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2608.07705v1",
+  "relevance": "core",
+  "reason": "model-mediated privacy leakage in clinical foundation models \u2014 the 'leakage is not in the trained head' framing"
+ },
+ {
+  "paper_id": "arxiv:2607.08595v1",
+  "relevance": "off_topic",
+  "reason": "federated cardiovascular risk prediction \u2014 different modality, generic FL"
+ },
+ {
+  "paper_id": "arxiv:2608.14757v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2603.07567v1",
+  "relevance": "core",
+  "reason": "LiRA under realistic assumptions \u2014 shadow-model budget realism, core to any audit protocol"
+ },
+ {
+  "paper_id": "arxiv:2608.24688v1",
+  "relevance": "off_topic",
+  "reason": "oncology longitudinal foundation model \u2014 no privacy audit content"
+ },
+ {
+  "paper_id": "arxiv:2603.20107v1",
+  "relevance": "off_topic",
+  "reason": "distributed privacy-preserving runtime monitoring \u2014 formal methods"
+ },
+ {
+  "paper_id": "arxiv:2606.26772v1",
+  "relevance": "core",
+  "reason": "DP learning with a hypernetwork \u2014 escape from DP-SGD parameter noise"
+ },
+ {
+  "paper_id": "arxiv:2603.09953v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2603.25802v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2605.27801v1",
+  "relevance": "off_topic",
+  "reason": "privacy law survey \u2014 not a technical contribution"
+ },
+ {
+  "paper_id": "arxiv:2606.31474v1",
+  "relevance": "core",
+  "reason": "TabPATE \u2014 MIA succeeds against in-context records; DP without training"
+ },
+ {
+  "paper_id": "arxiv:2604.24911v1",
+  "relevance": "off_topic",
+  "reason": "variational Bayes with linear constraints \u2014 unrelated"
+ },
+ {
+  "paper_id": "arxiv:2606.30236v1",
+  "relevance": "off_topic",
+  "reason": "clinical-trial dosing-error NLP \u2014 unrelated"
+ },
+ {
+  "paper_id": "arxiv:2604.00326v1",
+  "relevance": "off_topic",
+  "reason": "privacy-preserving deletion in databases \u2014 wrong field"
+ },
+ {
+  "paper_id": "arxiv:2605.29388v2",
+  "relevance": "off_topic",
+  "reason": "Gaussian DP e-values theory \u2014 unrelated to the audit setting"
+ },
+ {
+  "paper_id": "arxiv:2604.19891v1",
+  "relevance": "core",
+  "reason": "data-free MIA on federated learning \u2014 attack under restricted access"
+ },
+ {
+  "paper_id": "arxiv:2607.09375v1",
+  "relevance": "off_topic",
+  "reason": "MoE LLM technical report \u2014 unrelated"
+ },
+ {
+  "paper_id": "arxiv:2605.00076v1",
+  "relevance": "off_topic",
+  "reason": "zero-knowledge SBOM sharing \u2014 wrong field"
+ },
+ {
+  "paper_id": "arxiv:2605.07049v1",
+  "relevance": "off_topic",
+  "reason": "DP reinforcement learning theory \u2014 wrong setting"
+ },
+ {
+  "paper_id": "arxiv:2606.15165v1",
+  "relevance": "core",
+  "reason": "VLALeaks \u2014 MIA against VLA, same transplant pattern"
+ },
+ {
+  "paper_id": "arxiv:2605.08276v1",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "arxiv:2606.06334v1",
+  "relevance": "core",
+  "reason": "MIA used as a privacy metric for counterfactuals \u2014 MIA-as-measurement"
+ },
+ {
+  "paper_id": "arxiv:2605.21835v1",
+  "relevance": "off_topic",
+  "reason": "PET/CT tumor segmentation foundation model \u2014 different modality, no privacy"
+ },
+ {
+  "paper_id": "arxiv:2604.01014v1",
+  "relevance": "core",
+  "reason": "AutoMIA \u2014 improved MIA baselines, the attack-strength yardstick"
+ },
+ {
+  "paper_id": "arxiv:2606.22657v1",
+  "relevance": "off_topic",
+  "reason": "epilepsy foundation model \u2014 different modality, no privacy"
+ },
+ {
+  "paper_id": "arxiv:2604.19936v1",
+  "relevance": "core",
+  "reason": "generalization vs MIA \u2014 the confound any MIL audit must control"
+ },
+ {
+  "paper_id": "arxiv:2605.25878v2",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4410290121",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4405021351",
+  "relevance": "adjacent",
+  "reason": "same field (WSI MIL architecture / pathology foundation model / general privacy background) \u2014 citeable baseline or backbone, not an instance of the leakage-audit mechanism"
+ },
+ {
+  "paper_id": "openalex:W4404509535",
+  "relevance": "off_topic",
+  "reason": "medical VLM review"
+ },
+ {
+  "paper_id": "openalex:W4405701133",
+  "relevance": "off_topic",
+  "reason": "federated learning smart-healthcare review"
+ },
+ {
+  "paper_id": "openalex:W4403456736",
+  "relevance": "off_topic",
+  "reason": "medical image segmentation review"
+ },
+ {
+  "paper_id": "openalex:W4406697365",
+  "relevance": "off_topic",
+  "reason": "federated learning IoT survey"
+ },
+ {
+  "paper_id": "openalex:W4409356896",
+  "relevance": "off_topic",
+  "reason": "distributed cloud privacy survey"
+ },
+ {
+  "paper_id": "openalex:W4411184968",
+  "relevance": "off_topic",
+  "reason": "LLMs in healthcare review"
+ }
+]

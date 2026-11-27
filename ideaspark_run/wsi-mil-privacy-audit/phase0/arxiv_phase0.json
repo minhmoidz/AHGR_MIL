@@ -1,0 +1,1157 @@
+[
+ {
+  "title": "Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks",
+  "title_norm": "auditing data leakage in whole slide image multimodal benchmarks",
+  "abstract": "Recent vision-language models (VLMs) for computational pathology report striking zero-shot performance on whole-slide image (WSI) visual question answering (VQA) benchmarks. We audit these claims and find them fundamentally compromised by data leakage at two hierarchical levels: patient-level leakage, where slides from the same case appear in both training and test folds, and institutional-level leakage, where different cases nonetheless share staining-batch and scanner signatures through a common Tissue Source Site (TSS). By tracing canonical slide, case, and TSS identifiers across major public resources, we document case level train test overlaps of 92.3~100% on TCGA-derived benchmarks, together with near-complete TSS overlap. We further demonstrate that both leakage levels are linearly decodable from foundation-model feature space, that they induce a measurable accuracy gap between leaked and audit-clean cases on a published checkpoint, and that across multiple published WSI VLMs, peak reported accuracies concentrate on the most heavily contaminated benchmarks. Therefore, the current WSI VQA evaluation cannot distinguish genuine multimodal reasoning from nearest-neighbor retrieval over memorized institutional and patient-specific artifacts. Finally, we outline concrete recommendations for contamination-free evaluation. By addressing benchmark construction, provenance disclosure, and automated overlap auditing, we aim to guide future research toward verifiable claims of progress.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wenhao Zhang",
+   "Zhongliang Zhou",
+   "John Kang",
+   "Sheng Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.12278v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.12278v1",
+  "published_iso": "2026-07-14T02:28:29Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Membership Inference Attacks for Retrieval Based In-Context Learning for Document Question Answering",
+  "title_norm": "membership inference attacks for retrieval based in context learning for documen",
+  "abstract": "We show that remotely hosted applications employing in-context learning when augmented with a retrieval function to select in-context examples can be vulnerable to membership-inference attacks even when the service provider and users are separate parties. We propose two black-box membership inference attacks that exploit query text prefixes to distinguish member from non-member inputs. The first attack uses a reference model to estimate an otherwise unavailable loss metric. The second attack improves upon it by eliminating the reference model and instead computing a membership statistic through a simple but novel weighted-averaging scheme. Our comprehensive empirical evaluations consider a stricter case in which the adversary has a paraphrased version of the text in the queries and show that our attacks can exhibit stronger resilience to paraphrasing and outperform three prior attacks in many cases with small number of prefixes. We also adapt an existing ensemble prompting defense to our setting, demonstrating that it substantially mitigates the privacy leakage caused by our second attack.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tejas Kulkarni",
+   "Antti Koskela",
+   "Laith Zumot"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.04116v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.04116v1",
+  "published_iso": "2026-05-05T08:19:17Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "MOOZY: A Patient-First Foundation Model for Computational Pathology",
+  "title_norm": "moozy a patient first foundation model for computational pathology",
+  "abstract": "Computational pathology needs whole-slide image (WSI) foundation models that transfer across diverse clinical tasks, yet current approaches remain largely slide-centric, often depend on private data and expensive paired-report supervision, and do not explicitly model relationships among multiple slides from the same patient. We present MOOZY, a patient-first pathology foundation model in which the patient case, not the individual slide, is the core unit of representation. MOOZY explicitly models dependencies across all slides from the same patient via a case transformer during pretraining, combining multi-stage self-supervision with scaled low-cost task supervision. In Stage 1, we pretrain a vision-only slide encoder on 77,134 public slide feature grids using masked self-distillation. In Stage 2, we align these representations with clinical semantics using a case transformer and multi-task supervision over 333 tasks from 56 public datasets, including 205 classification and 128 survival tasks across four endpoints. Across sixteen held-out tasks, MOOZY improves macro weighted F1, balanced accuracy, and macro weighted ROC-AUC relative to PRISM by +4.19\\%, +7.93\\%, and +6.95\\%, respectively. MOOZY is also parameter efficient with 85.77M parameters, 14$\\times$ smaller than GigaPath. These results suggest that patient-level pretraining yields transferable embeddings, providing a path toward scalable patient-first histopathology foundation models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yousef Kotp",
+   "Vincent Quoc-Huy Trinh",
+   "Christopher Pal",
+   "Mahdi S. Hosseini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.27048v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.27048v3",
+  "published_iso": "2026-03-27T23:33:33Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Equivariant Quantum Clustering with Differential Privacy: Parameter-Efficient Privacy-Preserving Analysis Across Heterogeneous Sensitive Datasets",
+  "title_norm": "equivariant quantum clustering with differential privacy parameter efficient pri",
+  "abstract": "Privacy-preserving clustering is critical for analyzing sensitive data in healthcare, cybersecurity, and enterprise applications, where maintaining data confidentiality must be balanced with analytical performance. This paper presents Equivariant Quantum Clustering (EQC), a parameter-efficient framework that integrates symmetry-aware quantum circuits with differential privacy to improve the privacy-utility tradeoff. EQC employs p4m equivariant parameter sharing to reduce circuit complexity while preserving informative feature representations. The framework is evaluated on three privacy-sensitive datasets: NSL-KDD, CERT Insider Threat v6.2, and a synthetic MIMIC-III clinical dataset. On the NSL-KDD benchmark, EQC achieves 79.3% clustering accuracy while reducing membership inference attack success to 38.3% under a privacy budget of ε = 1.0 and δ = 10^-5, outperforming representative classical and quantum baselines. Ablation studies indicate that the performance gains primarily arise from parameter-efficient circuit design combined with differential privacy. The results demonstrate that EQC provides a practical quantum-ready framework for secure and privacy-preserving clustering across heterogeneous sensitive datasets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "B. M. Taslimul Haq",
+   "Md Arifur Rahman",
+   "Tawfiq Al Islam Foysal",
+   "Abdullah Al Noman",
+   "Abir Ahmed"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.08092v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.08092v1",
+  "published_iso": "2026-07-09T04:01:25Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Private and Stable Test-Time Adaptation with Differential Privacy",
+  "title_norm": "private and stable test time adaptation with differential privacy",
+  "abstract": "Test-time adaptation (TTA) can reduce error on new and different data by updating the model on these inputs during inference. However, these updates raise the issue of privacy w.r.t. the testing data, because the model parameters now depend on all past inputs. To control this privacy risk, we cast multiple popular TTA methods (Tent, EATA, SAR, DeYO, and COME) into differential privacy (DP) forms that apply per-sample gradient clipping and Gaussian noise for all updates. On ImageNet-C, our DP-TTA methods provide adequate privacy at small cost to accuracy, and in the low-privacy regime the clipping mechanism of DP can even improve the accuracy and stability of adaptation in the continual setting. These improvements to privacy and accuracy come at only modest computational overhead. These first results on private TTA raise awareness of the issue, inform the development of more private test-time updates, and identify per-sample clipping as an effective technique for improving the accuracy and stability of adaptation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zefeng Li",
+   "Qiaoyue Tang",
+   "Mathias Lecuyer",
+   "Evan Shelhamer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.01908v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.01908v2",
+  "published_iso": "2026-06-01T08:45:59Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Underdetermined Blind Source Separation via Weighted Simplex Shrinkage Regularization and Quantum Deep Image Prior",
+  "title_norm": "underdetermined blind source separation via weighted simplex shrinkage regulariz",
+  "abstract": "As most optical satellites remotely acquire multispectral images (MSIs) with limited spatial resolution, multispectral unmixing (MU) becomes a critical signal processing technology for analyzing the pure material spectra for high-precision classification and identification. Unlike the widely investigated hyperspectral unmixing (HU) problem, MU is much more challenging as it corresponds to the underdetermined blind source separation (BSS) problem, where the number of sources is larger than the number of available multispectral bands. In this article, we transform MU into its overdetermined counterpart (i.e., HU) by inventing a radically new quantum deep image prior (QDIP), which relies on the virtual band-splitting task conducted on the observed MSI for generating the virtual hyperspectral image (HSI). Then, we perform HU on the virtual HSI to obtain the virtual hyperspectral sources. Though HU is overdetermined, it still suffers from the ill-posed issue, for which we employ the convex geometry structure of the HSI pixels to customize a weighted simplex shrinkage (WSS) regularizer to mitigate the ill-posedness. Finally, the virtual hyperspectral sources are spectrally downsampled to obtain the desired multispectral sources. The proposed geometry/quantum-empowered MU (GQ-$μ$) algorithm can also effectively obtain the spatial abundance distribution map for each source, where the geometric WSS regularization is adaptively and automatically controlled based on the sparsity pattern of the abundance tensor. Simulation and real-world data experiments demonstrate the practicality of our unsupervised GQ-$μ$ algorithm for the challenging MU task. Ablation study demonstrates the strength of QDIP, not achieved by classical DIP, and validates the mechanics-inspired WSS geometry regularizer.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chia-Hsiang Lin",
+   "Si-Sheng Young"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.25384v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.25384v1",
+  "published_iso": "2026-03-26T12:34:35Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+  "title_norm": "lrmil efficient low resolution multiple instance learning via high resolution kn",
+  "abstract": "Multiple instance learning (MIL) has become a standard paradigm for whole slide image (WSI) analysis in digital pathology, as it enables slide-level prediction without dense annotations. Existing MIL methods typically rely on exhaustive extraction and encoding of high-resolution patches. However, this practice suffers from two critical limitations in real-world clinical settings: it struggles to capture global visual cues at lower magnifications, and incurs substantial computational overhead due to the massive number of high-resolution patches per slide. To address these limitations, we propose an efficient low-resolution multiple instance learning (LRMIL) framework that transfers high-resolution knowledge to low-resolution representations. LRMIL adopts a two-stage distillation strategy. First, patch-level cross-resolution distillation aligns low-resolution patch embeddings with high-resolution representations. Second, slide-level knowledge distillation trains a low-resolution student MIL model under both slide-level supervision and teacher guidance. At inference time, LRMIL operates exclusively on low-resolution patches, substantially reducing data preprocessing and computational cost. Extensive experiments on multiple WSI benchmarks demonstrate that LRMIL consistently outperforms state-of-the-art MIL methods while achieving more efficient inference. These results highlight LRMIL as a practical and scalable solution for WSI analysis in clinical pathology.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yonghan Shin",
+   "Won-Ki Jeong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06864v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06864v1",
+  "published_iso": "2026-06-05T03:21:24Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "EHR-RAGp: Retrieval-Augmented Prototype-Guided Foundation Model for Electronic Health Records",
+  "title_norm": "ehr ragp retrieval augmented prototype guided foundation model for electronic he",
+  "abstract": "Electronic Health Records (EHR) contain rich longitudinal patient information and are widely used in predictive modeling applications. However, effectively leveraging historical data remains challenging due to long trajectories, heterogeneous events, temporal irregularity, and the varying relevance of past clinical context. Existing approaches often rely on fixed windows or uniform aggregation, which can obscure clinically important signals. In this work, we introduce EHR-RAGp, a retrieval-augmented foundation model that dynamically integrates the most relevant patient history across diverse clinical event types. We propose a prototype-guided retrieval module that acts as an alignment mechanism and estimates the relevance of retrieved historical chunks with respect to a given prediction task, guiding the model towards the most informative context. Across multiple clinical prediction tasks, EHR-RAGp consistently outperforms state-of-the-art EHR foundation models and transformer-based baselines. Furthermore, integrating EHR-RAGp with existing clinical foundation models yields substantial performance gains. Overall, EHR-RAGp provides a scalable and efficient framework for leveraging long-range clinical context to improve downstream performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Saeed Shurrab",
+   "Mariam Al-Omari",
+   "Dana El Samad",
+   "Farah E. Shamout"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12335v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12335v1",
+  "published_iso": "2026-05-12T16:17:03Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Misanthrope: A Privacy-Preserving Keypoint Detector",
+  "title_norm": "misanthrope a privacy preserving keypoint detector",
+  "abstract": "Image matching is a core component of applications such as Simultaneous Localization and Mapping (SLAM), Visual Localization, and Structure from Motion (SfM). However, the local image features central to this task are vulnerable to inversion attacks, which enable adversaries to reconstruct privacy-sensitive scene content from local features. These attacks pose a particular threat in distributed computing scenarios where the pre-computed features leave edge devices to be processed by remote servers. In this work, we introduce Misanthrope, a novel privacy-preserving keypoint detector trained through self-distillation to avoid detecting keypoints on people---a predominant source of privacy-sensitive content in most localization scenarios---thus mitigating inversion attacks at the source rather than through post-hoc obfuscation. We demonstrate how inverted images from traditional feature detection pipelines can be used to detect and re-identify people in the scene, while Misanthrope is able to mitigate these attacks. Furthermore, Misanthrope maintains image matching performance on par with the state of the art and even surpasses it in challenging settings where people act as distractors, such as phototourism and in-the-wild odometry. On the Image Matching Challenge 2021 Phototourism test set, Misanthrope is the top-performing sparse feature extractor in 7 out of 9 scenes. We make our model and its evaluation script available here: https://github.com/fratopa/misanthrope",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Francesco Vultaggio",
+   "Predrag Djindjic",
+   "Markus Gerke",
+   "Sebastian Tschiatschek",
+   "Phillipp Fanta-Jende"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.23012v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.23012v1",
+  "published_iso": "2026-08-24T09:14:11Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Differentially Private Multimodal In-Context Learning",
+  "title_norm": "differentially private multimodal in context learning",
+  "abstract": "Vision-language models are increasingly applied to sensitive domains such as medical imaging and personal photographs, yet existing differentially private methods for in-context learning are limited to few-shot, text-only settings because privacy cost scales with the number of tokens processed. We present Differentially Private Multimodal Task Vectors (DP-MTV), the first framework enabling many-shot multimodal in-context learning with formal $(\\varepsilon, δ)$-differential privacy by aggregating hundreds of demonstrations into compact task vectors in activation space. DP-MTV partitions private data into disjoint chunks, applies per-layer clipping to bound sensitivity, and adds calibrated noise to the aggregate, requiring only a single noise addition that enables unlimited inference queries. We evaluate on eight benchmarks across three VLM architectures, supporting deployment with or without auxiliary data. At $\\varepsilon=1.0$, DP-MTV achieves 50% on VizWiz compared to 55% non-private and 35% zero-shot, preserving most of the gain from in-context learning under meaningful privacy constraints.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ivoline C. Ngong",
+   "Zarreen Reza",
+   "Joseph P. Near"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.04894v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.04894v1",
+  "published_iso": "2026-03-05T07:36:02Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Learnable Token Sparsification for Efficient Gigapixel Whole Slide Image Reasoning",
+  "title_norm": "learnable token sparsification for efficient gigapixel whole slide image reasoni",
+  "abstract": "The processing of gigapixel whole slide images within vision language models faces a major difficulty due to an excessive number of visual tokens. Existing solutions typically rely on spatial downsampling or heuristic pruning strategies that operate without training, and these methods often discard subtle but clinically meaningful patterns because pathological evidence is scattered irregularly across the tissue. To overcome this limitation, we reformulate token reduction in whole slide images as a trainable sparsification problem, allowing the model to learn an optimal selection strategy instead of following fixed heuristics. We propose a decoupled routing architecture. To enable gradient propagation through the nondifferentiable pruning operation during training, we introduce a component called SparseLearn. This component uses a variance-preserving noise gate that regulates the information flow of each patch via a differentiable Soft Top-K operator, together with a diagonal attention denoiser that recovers perturbed representations without leaking spatial information. At inference time, the SparseLearn module is entirely discarded, and the trained scorer applies a deterministic Hard Top-K operator to keep only the highest scoring 32 tokens, incurring no extra computation. By compressing the visual sequence down to a sparse set of just 32 tokens, which represents as little as 0.78% of the original length, our framework achieves 73.32% overall accuracy on SlideBench (TCGA), consistently surpassing sampling-based baselines and general-purpose vision language models. It also demonstrates strong zero shot generalization on SlideBench (BCNB) and WSI VQA*. By resolving the visual context bottleneck and preventing the dilution of sparse diagnostic evidence, this work provides a highly efficient paradigm for end to end gigapixel whole slide image reasoning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jingzhi Chen",
+   "Landi He",
+   "Zhuo Chen",
+   "Shawn Young",
+   "Lijian Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08641v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08641v1",
+  "published_iso": "2026-06-07T14:07:28Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Membership Inference Attacks on Vision-Language-Action Models",
+  "title_norm": "membership inference attacks on vision language action models",
+  "abstract": "Membership inference attacks (MIAs) have been extensively studied in large language models (LLMs) and vision-language models (VLMs), yet their implications for vision-language-action (VLA) models remain largely unexplored. VLA models differ from standard LLMs and VLMs in several important ways: they are often fine-tuned for many epochs on relatively small embodied datasets, operate over constrained and structured action spaces, and expose action outputs that can be observed as executable behaviors and temporally correlated trajectories. These characteristics suggest a distinct and potentially more informative attack surface for membership inference. In this work, we present the first systematic study of MIAs against VLA systems. We formalize two membership inference settings for VLA models: sample-level inference over individual transition samples and trajectory-level inference over complete embodied demonstrations. We further develop a suite of attack methods under multiple access regimes, including strict black-box access. Our attacks exploit both classic MIA signals, such as token likelihood, and VLA-specific signals, such as observable action errors and temporal motion patterns. Across multiple VLA benchmarks and representative VLA models, these attacks achieve strong inference performance, showing that VLA models are highly vulnerable to membership inference. Notably, black-box attacks based only on generated actions achieve strong performance, highlighting a practical privacy risk for deployed embodied AI systems. Our findings reveal a previously underexplored privacy risk in robotic and embodied AI, and underscore the need for dedicated privacy evaluation and defenses for VLA models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuefeng Peng",
+   "Mingzhe Li",
+   "Kejing Xia",
+   "Renhao Zhang",
+   "Amir Houmansadr"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.07088v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.07088v1",
+  "published_iso": "2026-05-08T01:16:00Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "What Carries the Signal in Pathology Foundation-Model Atlases? A Patient-Level Controlled Benchmark in Breast Cancer",
+  "title_norm": "what carries the signal in pathology foundation model atlases a patient level co",
+  "abstract": "Pathology foundation models are reported to encode molecular programmes in tissue morphology, but the evidence is usually a cohort-wide ranked gene list rather than a prediction for a held-out patient. We rebuild such an analysis with the patient as the unit of evidence and ask which pipeline component carries signal.\n  Across 11 frozen backbones, four pre-specified gene programmes and 285 TCGA-BRCA patients with paired slides and RNA-seq (44 cells; GroupKFold by patient, all preprocessing fitted inside the fold), ridge regression on mean-pooled embeddings predicts held-out programme scores at Spearman rho = 0.25-0.56, UNI2 strongest on all four (immune 0.556). A matched permutation null gives raw p ~ 1e-4 at 10,000 permutations for every cell; Holm-adjusted p = 0.0044.\n  The signal is real but not uniformly morphological. Against competing models on the same patients and folds, embeddings beat tissue composition for ER/luminal, proliferation and immune (+0.280, +0.284, +0.479; p <= 0.003) but not basal, where compartment fractions alone reach 0.469 against the embedding's 0.493 (p = 0.77). Fifty-four interpretable cell-count features come within 0.043-0.085 on every programme.\n  The geometric machinery contributes nothing measurable, and we identify why: the geodesic graph selects neighbours by Euclidean nearest-neighbour search and only reweights edges already chosen, so the topology is Euclidean by construction (Riemannian minus Euclidean = +0.0010, 95% CI [-0.0007, +0.0029]). Applied consistently the geometry is worse (-0.0117). Ridge regression beats the graph-and-metric decoder by +0.097 (CI [+0.069, +0.127]). The driver-count metric common in this literature is near-uninformative here: 91.8% of random six-gene panels recover >=5/6 drivers.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chimdi Walter Ndubuisi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.00105v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.00105v1",
+  "published_iso": "2026-07-31T04:58:29Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Mechanism Design for Privacy-Preserving Information Sharing in Oligopoly Competition",
+  "title_norm": "mechanism design for privacy preserving information sharing in oligopoly competi",
+  "abstract": "Information sharing among competing suppliers can improve decisions under demand uncertainty, but it may also intensify strategic interaction by aligning firms' beliefs. We study a Cournot oligopoly in which a platform designs an information-sharing mechanism using participation-contingent access, external platform information, and privacy-preserving noise. The central privacy-design challenge is that noise has two opposing effects: it limits how much a firm's report improves rivals' information, but it also reduces the value of the posterior signal released by the platform. In symmetric duopoly, privacy protection alone cannot implement sharing without an external platform signal. More generally, privacy can induce firms that would otherwise not share to participate only when combined with external platform information, which preserves an informational benefit independent of competitors' reports. The $n$-firm case adds a distinct force: under reciprocal access, non-participants lose access to the pooled signal generated by others, so a baseline sharing region may exist even without privacy protection or platform signals. We characterize this sharing-feasible region and show how external information and privacy noise expand it beyond the reciprocal-access baseline. We further provide conditions under which full sharing, rather than partial participation, is the unique participation equilibrium. Finally, we show that privacy noise is valuable as an implementation tool but costly for welfare, so the platform chooses the least distortionary privacy level that implements full sharing, and privacy-induced sharing improves total surplus only when participation gains outweigh informational losses.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuxin Liu",
+   "M. Amin Rahimian"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.02348v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.02348v2",
+  "published_iso": "2026-06-01T14:58:38Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Differentially Private Clustered Federated Learning with Privacy-Preserving Initialization and Normality-Driven Aggregation",
+  "title_norm": "differentially private clustered federated learning with privacy preserving init",
+  "abstract": "Federated learning (FL) enables training of a global model while keeping raw data on end-devices. Despite this, FL has shown to leak private user information and thus in practice, it is often coupled with methods such as differential privacy (DP) and secure vector sum to provide formal privacy guarantees to its participants. In realistic cross-device deployments, the data are highly heterogeneous, so vanilla federated learning converges slowly and generalizes poorly. Clustered federated learning (CFL) mitigates this by segregating users into clusters, leading to lower intra-cluster data heterogeneity. Nevertheless, coupling CFL with DP remains challenging: the injected DP noise makes individual client updates excessively noisy, and the server is unable to initialize cluster centroids with the less noisy aggregated updates. To address this challenge, we propose PINA, a two-stage framework that first lets each client fine-tune a lightweight low-rank adaptation (LoRA) adapter and privately share a compressed sketch of the update. The server leverages these sketches to construct robust cluster centroids. In the second stage, PINA introduces a normality-driven aggregation mechanism that improves convergence and robustness. Our method retains the benefits of clustered FL while providing formal privacy guarantees against an untrusted server. Extensive evaluations show that our proposed method outperforms state-of-the-art DP-FL algorithms by an average of 2.9% in accuracy for privacy budgets (epsilon in {2, 8}).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jie Xu",
+   "Haaris Mehmood",
+   "Rogier Van Dalen",
+   "Karthikeyan Saravanan",
+   "Mete Ozay"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.20596v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.20596v1",
+  "published_iso": "2026-04-22T14:12:18Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+  "title_norm": "test time instance selection for improved whole slide image analysis",
+  "abstract": "Whole Slide Image (WSI) analysis has been widely studied for cancer diagnosis. Conventionally, a gigapixel WSI is divided into small patches and processed by Multiple Instance Learning (MIL) models. However, existing MIL models typically process all patches, many of which contain redundant or non-informative tissue patterns. Although recent approaches have focused on instance selection to identify discriminative patches and reduce redundancy, these selection modules still require additional training. In this work, we propose Test-Time Instance Selection (TTIS), a training-free, plug-and-play framework that selects compact yet representative patches during inference. TTIS further incorporates a multi-view ensemble strategy to integrate distinct facets of tissue morphology, enhancing robustness. Importantly, TTIS can be seamlessly integrated into existing MIL models without retraining or architectural changes, enabling flexible deployment. Extensive evaluations across multiple benchmarks demonstrate that our approach improves or matches baseline MIL performance across a range of classification and subtyping tasks. Our implementation code is available at https://github.com/QuIIL/TTIS",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Quoc Anh Nguyen",
+   "Sunhong Park",
+   "Jin Tae Kwak"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.14759v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.14759v1",
+  "published_iso": "2026-08-14T09:05:50Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "MRMMIA: Membership Inference Attacks on Memory in Chat Agents",
+  "title_norm": "mrmmia membership inference attacks on memory in chat agents",
+  "abstract": "Membership inference attacks (MIAs) test whether a target data record belongs to a system's private data, and have become a standard tool to measure privacy leakage in machine learning systems. Prior work has primarily focused on training corpora or retrieval databases. However, MIAs against agent memory have received less attention, even though such memory can contain sensitive user-agent interactions, retrieved facts, and user preferences. Therefore, in this work, we focus on chat agent memory MIAs, where an adversary infers whether a candidate memory unit belongs to the chat agent's memory store. We propose Multi-Recall Memory MIA (MRMMIA), a unified attack that utilizes multiple recall probes to the agent to extract the membership signal across black-box, gray-box, and white-box settings. Our experiments demonstrate that MRMMIA consistently outperforms baselines. Our results expose the privacy risk in agents and provide an initial evaluation framework for membership leakage in chat-agent memory systems.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kai Chen",
+   "Yan Pang",
+   "Tianhao Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.27825v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.27825v1",
+  "published_iso": "2026-05-27T01:31:40Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "DistillPath: An Efficient 22M Distilled Pathology Encoder Approaching Large Foundation Model Performance",
+  "title_norm": "distillpath an efficient 22m distilled pathology encoder approaching large found",
+  "abstract": "Many high-performing pathology tile encoders are now foundation models with hundreds of millions to over a billion parameters. Encoding and storing the thousands of tiles in each whole-slide image with such models is costly on commodity hardware, so compact encoders that retain useful downstream performance are a valuable alternative. We present DistillPath-KS16, which starts from the existing 22M kaiko ViT-S/16 encoder and improves it by distilling from released pathology encoders used as frozen teachers. The recipe reads only the teachers' final class and patch tokens and trains on 6,000 public slides, needing neither their DINO nor iBOT pretraining heads nor a billion-tile corpus, so it applies to any released encoder that exposes backbone tokens. We distill four teachers spanning 86M to 1.1B parameters into the same student. Every variant improves the kaiko baseline on all three benchmarks we use, EVA, HEST, and PLISM, and the strongest teacher is task-dependent. On the seven-task EVA mean, DistillPath-KS16-Virchow2 reaches $0.795$, within $0.015$ points of Virchow2, the top-scoring model in our evaluation, at about $29\\times$ fewer parameters; it also scores above H0-mini and GPFM on this aggregate metric, though that advantage is task-concentrated rather than uniform. Because it remains a 22M ViT-S/16 with 384-dimensional features, DistillPath-KS16 runs more than $25\\times$ faster than Virchow2. Code is available at https://github.com/RamonKaspar/DistillPath, and released model weights are available at https://huggingface.co/collections/RamonK/distillpath.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ramon Kaspar",
+   "Andrey Ignatov",
+   "Valentina Boeva"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.17872v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.17872v1",
+  "published_iso": "2026-08-18T15:06:35Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Efficient Privacy-Preserving Range Filtered Approximate Nearest Neighbor Search",
+  "title_norm": "efficient privacy preserving range filtered approximate nearest neighbor search",
+  "abstract": "Range-filtered approximate nearest neighbor search (RFANNS) is an important primitive for vector databases; it retrieves vectors that are similar to a query and satisfy a numerical range predicate, but existing RFANNS indexes expose vectors, attributes, and queries in plaintext. This assumption is unsuitable for outsourced vector databases, where sensitive data and queries must be protected from an honest-but-curious cloud server. To the best of our knowledge, this is the first study that systematically formulates and evaluates privacy-preserving RFANNS over outsourced encrypted vector databases. Our approach separates range localization from encrypted vector search: an authorized user maps the query range to a compact set of nodes in a local N-ary attribute tree, and the server searches only the corresponding proximity graph sub-indices over encrypted vectors. To reduce expensive encrypted comparisons, we use a filter-and-refine pipeline that first retrieves coarse candidates with approximate distance-comparison-preserving encryption and then reranks a small candidate set with exact distance-comparison encryption. We then analyze the computation, storage, communication, and leakage of the protocol. Experiments on four widely used vector datasets show that our method improves the QPS-Recall trade-off over representative secure adaptations of existing RFANNS approaches, scaling effectively to large datasets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haoyu Wang",
+   "Yandi Zhang",
+   "Jiadong Xie",
+   "Yingfan Liu",
+   "Hui Li",
+   "Jeffrey Xu Yu",
+   "Jiangtao Cui"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16488v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16488v1",
+  "published_iso": "2026-08-17T12:28:25Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "The Privacy Price of Tail-Risk Learning: Effective Tail Sample Size in Differentially Private CVaR Optimization",
+  "title_norm": "the privacy price of tail risk learning effective tail sample size in differenti",
+  "abstract": "Differential privacy changes the effective sample size governing CVaR learning. For tail mass $τ$, the privacy-relevant sample size is not $n$, but $nτ$; equivalently, the effective private tail sample size is $εnτ$. Private CVaR excess risk decomposes into ordinary tail-risk statistical error and a privacy price. This decomposition is complete for scalar estimation and finite classes: scalar estimation has rate $Θ(B \\min\\{1,(nτ)^{-1/2}+(εnτ)^{-1}\\})$, and finite classes of size $M$ have rate $Θ(B \\min\\{1,\\sqrt{\\log(2M)/(nτ)}+\\log(2M)/(εnτ)\\})$. These complete rates hold under pure DP, and their lower bounds extend to approximate DP in the stated small-$δ$ regimes. For convex Lipschitz learning, modular upper and lower reductions show that the CVaR-specific privacy term necessarily scales as $1/(εnτ)$, with dimension dependence inherited from private stochastic convex optimization. Together, these results identify ordinary private learning on $Θ(nτ)$ informative tail records as the canonical hard subproblem inside private CVaR learning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "El Mustapha Mansouri"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.16219v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.16219v1",
+  "published_iso": "2026-05-15T17:30:42Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Interactive Whole Slide Images for RL-based Tumour Segmentation",
+  "title_norm": "interactive whole slide images for rl based tumour segmentation",
+  "abstract": "Whole-slide image (WSI) analysis remains computationally challenging due to the extremely large spatial resolution of slides and the sparse distribution of tumour regions. We propose an end-to-end reinforcement learning framework for sequential tumour segmentation directly on WSIs. Instead of treating the slide as a predefined collection of candidate patches, we formulate the WSI itself as a hierarchical multi-resolution environment through which an agent navigates using movement, zooming, and tumour selection actions. The agent jointly processes local observations and a global thumbnail representation within an actor-critic architecture trained using proximal policy optimization (PPO). Experiments on pulmonary adenocarcinoma WSIs demonstrate the feasibility of direct sequential tumour segmentation on full slides, achieving comparable coarse segmentation quality relative to patch-based approaches operating at similar magnification levels, while reducing inference time to a few seconds per slide. We further analyse the impact of environment design and action-space granularity. Our results suggest that modelling WSIs as interactive environments provides a promising direction for RL-based computational pathology",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohamad Mohamad",
+   "Francesco Ponzio",
+   "Maxime Gassier",
+   "Nicolas Pote",
+   "Xavier Descombes"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.16607v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.16607v1",
+  "published_iso": "2026-08-17T14:10:30Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+  "title_norm": "admil attention distilled multiple instance learning for selective foundation mo",
+  "abstract": "Attention-based multiple instance learning (ABMIL) using pathology foundation model embeddings is effective for slide-level tasks, but exhaustive inference requires applying a large image encoder to every foreground tile despite the subsequent attention distribution often concentrating over a small subset of informative regions. We introduce ADMIL (Attention-Distilled Multiple Instance Learning), a selective-compute framework that distills an ABMIL teacher's attention into a lightweight tile-selection model, PriorNet. Using an EfficientNet architecture, PriorNet learns the teacher attention distribution from raw tile pixels with KL divergence; at inference, it scores the foreground pool, selects the top-K tiles, and invokes the expensive foundation model only on that subset before a selected-bag ABMIL student predicts the slide label. Across BRACS, PANDA, and CAMELYON16, ADMIL matches full-teacher headline performance at K=4, 8, and 128 tiles, respectively, avoiding >98% of foundation model (Virchow2) tile embeddings and model inference FLOPs. Random and teacher-attention oracle controls show that this result depends on task-relevant selection rather than tile-count reduction alone. Quantitative and qualitative analyses suggest that PriorNet recovers the teacher's tile ordering with high fidelity while focusing on task-relevant morphological regions. ADMIL shows that nearly all expensive tile encodings can be removed without sacrificing slide-level performance, providing a potential path for more efficient deployment in clinical settings where latency and compute costs are key considerations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Duncan Stothers",
+   "Ren-Chin Wu",
+   "William Lotter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.22066v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.22066v1",
+  "published_iso": "2026-08-22T18:15:04Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Protecting patient privacy in clinical foundation models: Technical and legal perspectives",
+  "title_norm": "protecting patient privacy in clinical foundation models technical and legal per",
+  "abstract": "Clinical foundation models trained on large-scale patient data are increasingly used for decision support, screening, and public health. As deployment expands, privacy risk increasingly arises from model-mediated leakage, yet its prevalence and severity remain poorly quantified. Models can disclose sensitive training artifacts, enabling patient re-identification in ways not captured by data-handling controls alone. Existing frameworks, including HIPAA and GDPR, offer limited guidance for such indirect threats. We propose a practical framework for assessing privacy risk in clinical foundation models and illustrate realistic leakage scenarios across deployment settings, map them to legal regimes, and outline complementary technical and legal mitigations. Our analysis provides a context-aware risk assessment grounded in realistic usage to preserve the value of medical foundation models while rigorously safeguarding patient privacy.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sana Tonekaboni",
+   "Lena Stempfle",
+   "Sasha Ronaghi",
+   "Corinna Coupette",
+   "I. Glenn Cohen",
+   "Emily Alsentzer",
+   "Marzyeh Ghassemi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.07705v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.07705v1",
+  "published_iso": "2026-08-07T18:48:41Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Federated Deep Learning for Privacy-Preserving Cardiovascular Disease Risk Prediction",
+  "title_norm": "federated deep learning for privacy preserving cardiovascular disease risk predi",
+  "abstract": "Cardiovascular disease risk prediction models often rely on data from a single institution or centrally pooled datasets. Extending these models across institutions could be limited by privacy regulations and constraints on sharing patient-level data. Federated learning enables collaborative model development without transferring sensitive patient data, but its application in healthcare remains challenging because datasets often differ in size, population characteristics, and outcome definitions. In this study, we present a federated deep learning approach for privacy-preserving cardiovascular disease risk prediction that integrates two population-based cohorts with different characteristics: Lifelines, including 148,230 participants meeting the study inclusion criteria with self-reported outcomes, and the Rotterdam Study, including a smaller cohort of 10,155 participants with digitally linked clinical outcomes. Model performance was primarily evaluated on the Rotterdam Study because of its complete follow-up. Deep survival models trained using federated learning achieved higher predictive performance than models trained locally without federation. For the Rotterdam Study, the C-statistic increased from 0.728 (95% CI: 0.717-0.739) to 0.739 (95% CI: 0.728-0.749). For Lifelines, the C-statistic increased from 0.783 (95% CI: 0.775-0.791) to 0.787 (95% CI: 0.780-0.792). These findings suggest that federated deep learning across heterogeneous cohorts can improve cardiovascular disease risk prediction while preserving the privacy of individual-level patient data.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hyunho Mo",
+   "Djura Smits",
+   "Mahlet A. Birhanu",
+   "Maarten J. G. Leening",
+   "Daniel Bos",
+   "Pim van der Harst",
+   "Esther E. Bron"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.08595v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.08595v1",
+  "published_iso": "2026-07-09T15:29:04Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "QG-MIL: A Gated Transformer Aggregator for Domain-Agnostic Multiple Instance Learning in Medical Imaging",
+  "title_norm": "qg mil a gated transformer aggregator for domain agnostic multiple instance lear",
+  "abstract": "Attention-based Multiple Instance Learning aggregators in medical imaging are prone to attention concentration, producing overconfident and unstable predictions. We introduce QG-MIL, a gated transformer aggregator that addresses this through four synergistic architectural components: RMSNorm-based pre-normalization, per-head QK normalization, fine-grained attention output gating, and SwiGLU-style feed-forward modules. Together, these design choices stabilize training and distribute attention more uniformly across instances without auxiliary losses, masking, or multi-stage regularization. We evaluate QG-MIL across six benchmarks spanning whole-slide pathology and cell-level hematology, covering two fundamentally different MIL scales. The best-performing QG-MIL variants outperform leading baselines on all six benchmarks, with an average improvement of +6.1 mean macro F1 points. Attention overlays and attention mass analysis confirm more distributed instance weighting. Ablation studies show that while individual components can match the full model on specific datasets, the QG-MIL design provides the most consistent cross-domain performance and tightest variance when compared to selected baselines. We release a configurable implementation to support reproducibility at: https://github.com/unica-visual-intelligence-lab/QG-MIL",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Luca Zedda",
+   "Davide Antonio Mura",
+   "Cecilia Di Ruberto",
+   "Maurizio Atzori",
+   "Muhammed Furkan Dasdelen",
+   "Carsten Marr",
+   "Andrea Loddo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20027v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20027v1",
+  "published_iso": "2026-06-18T09:58:50Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "KHiM-Mamba: Injecting Pathology Knowledge into Mamba via Hidden-State Modulation for Whole Slide Image Analysis",
+  "title_norm": "khim mamba injecting pathology knowledge into mamba via hidden state modulation ",
+  "abstract": "Whole slide image analysis is commonly formulated as multiple instance learning (MIL), where instance features are contextually updated and aggregated into a slide representation, a process we term slide encoding dynamics. Recently, selective state-space models (SSM) have emerged as promising MIL architectures due to their long-sequence modeling capability and linear complexity. However, existing SSM-based MIL methods rely solely on visual features during MIL. Meanwhile, in large-scale WSIs, where sparse diagnostically decisive regions are surrounded by abundant irrelevant information, such purely vision-driven selective dynamics can misallocate state updates and readouts, causing the evolving SSM state to accumulate task-irrelevant evidence and dilute critical diagnostic cues over long scan trajectories. In this work, we propose the Knowledge-Aware Hidden-State Modulation architecture (KHiM-Mamba), which innovatively regulates Mamba's core selective state-space mechanism with explicit knowledge priors, steering slide encoding dynamics toward diagnostically meaningful evidence accumulation. Specifically, we redesign the original SSM layer to perform knowledge modulation operations during the evolution of hidden states, thereby guiding what visual evidence is accumulated and retrieved from the hidden state at each encoding step. Furthermore, we additionally introduce a local-adaptive vocabulary retrieval module that uses large language models to assign each patch fine-grained, tissue-specific semantic descriptions, enabling precise modulation across diverse tasks. Experiments on 11 public benchmarks across 4 tasks show that KHiM-Mamba consistently achieves state-of-the-art performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qixiang Zhang",
+   "Yi Li",
+   "Tianqi Xiang",
+   "Haonan Wang",
+   "Mengjiao Wei",
+   "Bo Xu",
+   "Xiaomeng Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.14757v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.14757v1",
+  "published_iso": "2026-08-14T07:45:09Z",
+  "from_query": [
+   "whole slide image privacy leakage"
+  ]
+ },
+ {
+  "title": "Revisiting the LiRA Membership Inference Attack Under Realistic Assumptions",
+  "title_norm": "revisiting the lira membership inference attack under realistic assumptions",
+  "abstract": "Membership inference attacks (MIAs) have become the standard tool for evaluating privacy leakage in machine learning (ML). Among them, the Likelihood-Ratio Attack (LiRA) is widely regarded as the state of the art when sufficient shadow models are available. However, prior evaluations have often overstated the effectiveness of LiRA by attacking models overconfident on their training samples, calibrating thresholds on target data, assuming balanced membership priors, and/or overlooking attack reproducibility. We re-evaluate LiRA under a realistic protocol that (i) trains models using anti-overfitting (AOF) and transfer learning (TL), when applicable, to reduce overconfidence as in production models; (ii) calibrates decision thresholds using shadow models and data rather than target data; (iii) measures positive predictive value (PPV, or precision) under shadow-based thresholds and skewed membership priors (pi <= 10%); and (iv) quantifies per-sample membership reproducibility across different seeds and training variations. We find that AOF significantly weakens LiRA, while TL further reduces attack effectiveness while improving model accuracy. Under shadow-based thresholds and skewed priors, LiRA's PPV often drops substantially, especially under AOF or AOF+TL. We also find that thresholded vulnerable sets at extremely low FPR show poor reproducibility across runs, while likelihood-ratio rankings are more stable. These results suggest that LiRA, and likely weaker MIAs, are less effective than previously suggested under realistic conditions, and that reliable privacy auditing requires evaluation protocols that reflect practical training practices, feasible attacker assumptions, and reproducibility considerations. Code is available at https://github.com/najeebjebreel/lira_analysis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Najeeb Jebreel",
+   "Mona Khalil",
+   "David Sánchez",
+   "Josep Domingo-Ferrer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.07567v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.07567v1",
+  "published_iso": "2026-03-08T10:03:29Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "A Multimodal Foundation Model for Longitudinal Patient Representation and Scalable Insight Generation in Oncology",
+  "title_norm": "a multimodal foundation model for longitudinal patient representation and scalab",
+  "abstract": "Precision oncology necessitates a longitudinal model of patient state that captures cancer evolution and treatment over time, integrating multimodal observations. We introduce the oFM, a foundation model developed on a real-world oncology cohort of 1.67 million cancer patients that integrates clinical trajectories with DNA, RNA, and H&E pathology. Patient-level partitions were reserved for training, validation, and testing, with over one million patients used for training. The oFM encodes daily clinical and molecular episodes and, along with pathology images, integrates them over time to produce a patient state embedding. We evaluate frozen oFM embeddings against expert-curated clinical and molecular baseline features. In prognostic benchmarks, the oFM improved AUC for treatment response, progression-free survival, and overall survival (0.774 vs. 0.563 for overall survival). Across 11 comparative-treatment cohorts, the oFM embeddings achieved a three-fold higher pooled and scale-normalized treatment-benefit AUTOC than baseline features with improved benefit ranking in 9 of 11 cohorts, and provided stronger prognostic discrimination within both treatment arms. We also evaluated a mechanism discovery framework that interprets downstream models built on oFM embeddings by linking their predicted outcomes to clinically and biologically grounded mechanisms through an evidence-grounded temporal graph, enabling evaluation in clinical and drug-development applications.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Eugene Vorontsov",
+   "Yi Kan Wang",
+   "Alican Bozkurt",
+   "Adam Casson",
+   "Ludmila Tydlitatova",
+   "Michal Zelechowski",
+   "Ezra E. W. Cohen",
+   "Jyoti D. Patel",
+   "Max Banaszak",
+   "Caitlin McWilliams",
+   "Shane Colley",
+   "Kate Sasser",
+   "Ryan Fukushima",
+   "Eric Lefkofsky",
+   "Razik Yousfi",
+   "Siqi Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.24688v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.24688v1",
+  "published_iso": "2026-08-25T15:17:12Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Sharing The Secret: Distributed Privacy-Preserving Monitoring",
+  "title_norm": "sharing the secret distributed privacy preserving monitoring",
+  "abstract": "In traditional runtime verification, a system is typically observed by a monolithic monitor. Enforcing privacy in such settings is computationally expensive, as it necessitates heavy cryptographic primitives. Therefore, privacy-preserving monitoring remains impractical for real-time applications. In this work, we address this scalability challenge by distributing the monitor across multiple parties -- at least one of which is honest. This architecture enables the use of efficient secret-sharing schemes instead of computationally intensive cryptography, dramatically reducing over-head while maintaining strong privacy guarantees. While existing secret-sharing approaches are typically limited to one-shot executions which do not maintain an internal state, we introduce a protocol tailored for continuous monitoring that supports repeated evaluations over an evolving internal state (kept secret from the system and the monitoring entities). We implement our approach using the MP-SPDZ framework. Our experiments demonstrate that, under these architectural assumptions, our protocol is significantly more scalable than existing alternatives.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mahyar Karimi",
+   "K. S. Thejaswini",
+   "Roderick Bloem",
+   "Thomas A. Henzinger"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.20107v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.20107v1",
+  "published_iso": "2026-03-20T16:30:57Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Escaping Iterative Parameter-Space Noise: Differentially Private Learning with a Hypernetwork",
+  "title_norm": "escaping iterative parameter space noise differentially private learning with a ",
+  "abstract": "Differentially private (DP) training of neural networks is often hindered by the large amount of noise required by gradient-based methods such as DP-SGD, which repeatedly inject high-dimensional noise in parameter space throughout training. In this paper, we propose a new framework for DP learning that avoids iterative optimization in parameter space. Instead of updating the target model using privatized gradients, we employ a hypernetwork trained on public datasets to map a private dataset to the parameters of the target model. Specifically, each example is embedded into a low-dimensional representation, the embeddings are aggregated and perturbed to obtain a DP dataset embedding, and the hypernetwork generates the target model parameters from this noisy embedding. Because privacy noise is injected only once into a low-dimensional dataset representation, our approach can significantly reduce the adverse effect of noise. We theoretically show in a synthetic setting that, under a fixed privacy budget, models produced by our approach achieve higher utility than those trained with DP-SGD. Moreover, we apply our approach to LoRA fine-tuning of diffusion models and show that it achieves lower FID than LoRA models trained with DP-SGD and other public-data-guided methods.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Naoki Nishikawa",
+   "Shokichi Takakura",
+   "Satoshi Hasegawa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.26772v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.26772v1",
+  "published_iso": "2026-06-25T08:57:16Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+  "title_norm": "leveraging whole slide difficulty in multiple instance learning to improve prost",
+  "abstract": "Multiple Instance Learning (MIL) has been widely applied in histopathology to classify Whole Slide Images (WSIs) with slide-level diagnoses. While the ground truth is established by expert pathologists, the slides can be difficult to diagnose for non-experts and lead to disagreements between the annotators. In this paper, we introduce the notion of Whole Slide Difficulty (WSD), based on the disagreement between an expert and a non-expert pathologist. We propose two different methods to leverage WSD, a multi-task approach and a weighted classification loss approach, and we apply them to Gleason grading of prostate cancer slides. Results show that integrating WSD during training consistently improves the classification performance across different feature encoders and MIL methods, particularly for higher Gleason grades (i.e. worse diagnosis).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marie Arrivat",
+   "Rémy Peyret",
+   "Elsa Angelini",
+   "Pietro Gori"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09953v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09953v1",
+  "published_iso": "2026-03-10T17:49:29Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "LEMON: a foundation model for nuclear morphology in Computational Pathology",
+  "title_norm": "lemon a foundation model for nuclear morphology in computational pathology",
+  "abstract": "Computational pathology relies on effective representation learning to support cancer research and precision medicine. Although self-supervised learning has driven major progress at the patch and whole-slide image levels, representation learning at the single-cell level remains comparatively underexplored, despite its importance for characterizing cell types and cellular phenotypes. We introduce LEMON (Learning Embeddings from Morphology Of Nuclei), a self-supervised foundation model for scalable single-cell image representation learning. Trained on millions of cell images from diverse tissues and cancer types, LEMON learns robust and versatile morphological representations that support large-scale single-cell analyses in pathology. We evaluate LEMON on five benchmark datasets across a range of prediction tasks and show that it provides strong performance, highlighting its potential as a new paradigm for cell-level computational pathology. Model weights are available at https://huggingface.co/aliceblondel/LEMON.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Loïc Chadoutaud",
+   "Alice Blondel",
+   "Hana Feki",
+   "Jacqueline Fontugne",
+   "Emmanuel Barillot",
+   "Thomas Walter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.25802v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.25802v1",
+  "published_iso": "2026-03-26T18:09:09Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Local Privacy Laws in a Globalized World",
+  "title_norm": "local privacy laws in a globalized world",
+  "abstract": "Personal data has emerged as a highly valuable yet sensitive asset that drives business decisions, enables targeted advertising, and generates substantial revenue for companies, while simultaneously facilitating invasive monitoring of users. In recent years, research on digital privacy violations, including undue access, collection, and sharing of user data, has grown significantly. Much of this research adopts the European General Data Protection Regulation (GDPR) as the primary reference framework. This is reasonable, as GDPR was a pioneering legislation, and many of its stipulations are clear and unambiguous. However, we argue that focusing solely on GDPR (and a small set of other Western regulatory frameworks) ignores privacy-related concerns, attitudes, and problems faced by users from other locales, creating a significant research blind spot. This work systematically normalizes the heterogeneous legal requirements of multiple data protection laws into a unified abstraction aligned with the data lifecycle, which forms the foundation for the implementation of such regulations. We further investigate the implications of these laws on different stakeholders, including users, organizations, and governments. Overall, this work aims to broaden the digital privacy research community's perspective and to serve as a set of guiding principles for developing technological privacy solutions spanning multiple countries.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shantanu Sharma",
+   "Ethan Myers",
+   "Lorenzo De Carli",
+   "Ritwik Banerjee",
+   "Indrakshi Ray"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.27801v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.27801v1",
+  "published_iso": "2026-05-27T00:41:31Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "TabPATE: Differentially Private Tabular In-Context Learning Without Public Data",
+  "title_norm": "tabpate differentially private tabular in context learning without public data",
+  "abstract": "Tabular foundation models enable accurate in-context learning (ICL) from small labeled datasets, but the private records placed in context can leak through model predictions. We first show that even basic membership inference attacks succeed against tabular ICL, motivating formal privacy protection. We then introduce TabPATE, a differentially private PATE-style defense for tabular ICL that does not require public in-distribution data. TabPATE partitions the private context across teacher models, privately aggregates their labels on synthetic tabular queries, and releases the resulting labeled queries as a student context. Because tabular features are bounded and relatively low-dimensional, useful queries can be generated from feature ranges alone or from lightly privatized marginals. Across tabular benchmarks, TabPATE preserves competitive utility while reducing membership inference to near-random success, providing a practical path to private tabular ICL without public data.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dariush Wahdany",
+   "Matthew Jagielski",
+   "Jesse C. Cresswell",
+   "Adam Dziedzic",
+   "Franziska Boenisch"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31474v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31474v1",
+  "published_iso": "2026-06-30T10:50:04Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "Learning with Embedded Linear Equality Constraints via Variational Bayesian Inference",
+  "title_norm": "learning with embedded linear equality constraints via variational bayesian infe",
+  "abstract": "Machine Learning is becoming more prevalent in science and engineering, but many approaches do not provide meaningful uncertainty estimates and predictions may also violate known physical knowledge. We propose a Bayesian framework to embed linear relationships across inputs and outputs into the learning process, whilst characterizing full predictive uncertainty over both the model parameters and the domain knowledge. We evaluated our method on learning the single particle battery model subject to voltage and energy balances, showing its ability to provide reduced credible intervals and constraint violations compared to standard Bayesian neural networks based on variational inference.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Matthew Marsh",
+   "Benoît Chachuat",
+   "Antonio del Rio Chanona"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.24911v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.24911v1",
+  "published_iso": "2026-04-27T18:47:13Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "CaresAI at CT-DEB26: Detecting Dosing Errors In Clinical Trials Using Domain-Specific Transformer Embeddings and Classification Models",
+  "title_norm": "caresai at ct deb26 detecting dosing errors in clinical trials using domain spec",
+  "abstract": "Medication errors, particularly dosing errors in clinical trials (CT), can lead to patient harm, adverse drug events and worse patient outcomes. Dosing errors are preventable, and early identification can improve trial integrity and mitigate subsequent clinical and financial burden. This study aims to detect dosing errors within CT protocols by evaluating text representations of trial information using transformer-based language models trained on biomedical corpora. CT textual data was encoded using several models, including ClinicalBERT, PubMedBERT, BioBERT, and MedCPT, and integrated with categorical features. These text embeddings were used as input to classical machine learning models and neural network architectures within an experimental framework. Performance was primarily assessed using ROC-AUC with respect to predicting dosage error. Under a logistic regression baseline, BioBERT consistently outperformed alternative encoders, achieving an ROC-AUC of 0.794, a 3.95% improvement over the ClinicalBERT baseline. Combining multiple embeddings did not yield improvements, indicating that domain alignment outweighs representational stacking. Gradient boosting models, support vector classifiers, logistic regression, and residual neural networks achieved the strongest performance for predicting dosage error, achieving ROC-AUCs: 0.821 to 0.853. Overall, the integration of domain-specific transformer embeddings with structured metadata enables discrimination of trials meeting a predefined elevated dosing error risk criterion, advancing safety monitoring and supporting informed regulatory decision-making.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Leon Hamnett",
+   "Favour Igwezeke",
+   "Joseph Itopa Abubakar",
+   "Mary Adetutu Adewunmi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.30236v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.30236v1",
+  "published_iso": "2026-06-29T12:46:49Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Inference-Aware & Privacy-Preserving Deletion in Databases",
+  "title_norm": "inference aware privacy preserving deletion in databases",
+  "abstract": "Deletion is a fundamental database operation, yet modern systems often fail to provide the privacy guarantee that users expect from it. A deleted value may disappear from query results and even from physical storage, yet remain inferable from dependencies, derived data, or traces exposed by the deletion event itself. Meaningful deletion, therefore, requires more than logical removal or physical erasure; it requires a privacy guarantee that limits what remains inferable after deletion. In this paper, we take an inference-centric view of deletion, focusing on two leakage channels: leakage from the post-deletion state and leakage from the deletion pattern itself. We use this lens to distinguish logical, physical, and semantic deletion, organize the design space of deletion operations, and highlight open research challenges for building deletion mechanisms with meaningful privacy guarantees in database systems.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Vishal Chakraborty",
+   "Youri Kaminsky",
+   "Arnav Abhijit Dhariya",
+   "Sharad Mehrotra",
+   "Felix Naumann",
+   "Sarvesh Pandey"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.00326v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.00326v1",
+  "published_iso": "2026-03-31T23:58:32Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Gaussian Differentially Private $e$-values: Construction, Threshold Calibration, and Multiple Testing",
+  "title_norm": "gaussian differentially private e values construction threshold calibration and ",
+  "abstract": "This paper develops a framework for differentially private $e$-values under Gaussian differential privacy ($μ$-GDP). We characterize the canonical noise mechanism, establishing that optimal multiplicative perturbation follows a Gaussian distribution. Using this distribution, we derive a globally sharp rejection threshold that strictly improves upon the standard Markov bound. Asymptotic analysis shows that in low-sensitivity regimes, the calibrated private test achieves a net power gain over the non-private baseline. For multiple testing, we introduce a recursive peeling algorithm that adaptively concentrates the privacy budget on the most promising hypotheses. This construction guarantees rigorous $μ$-GDP and yields valid private $e$-values compatible with standard multiple testing procedures. Simulations and a genome-wide association study confirm that the method controls the false discovery rate while improving upon naive all-noisy privatization and recovering power close to non-private benchmarks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qi Kuang",
+   "Bowen Gang",
+   "Yin Xia"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.29388v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.29388v2",
+  "published_iso": "2026-05-28T05:41:52Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "A Data-Free Membership Inference Attack on Federated Learning in Hardware Assurance",
+  "title_norm": "a data free membership inference attack on federated learning in hardware assura",
+  "abstract": "Federated Learning (FL) is an emerging solution to the data scarcity problem for training deep learning models in hardware assurance. While FL is designed to enhance privacy by not sharing raw data, it remains vulnerable to Membership Inference Attacks (MIAs) that can leak sensitive intellectual property (IP). Traditional MIAs are often impractical in this domain because they require access to auxiliary datasets that can match the unique statistical properties of private data. This paper introduces a novel, data-free MIA targeting image segmentation models in FL for hardware assurance. Our methodology leverages Standard Cell Library Layouts (SCLLs) as priors to guide a gradient inversion attack, allowing an adversary to reconstruct images from a client's intercepted model update without needing any private data. We demonstrate that, by analyzing the reconstruction fidelity, an adversary can infer sensitive hardware characteristics, successfully distinguishing between circuit layers (e.g., metal vs. diffusion) and technology nodes (e.g., 32nm vs. 90nm). Our findings reveal that a novel loss term can conditionally amplify the attack's effectiveness by overcoming evaluation bottlenecks for structurally complex data. This work underscores a significant IP risk, challenging the assumption that FL provides inherent privacy guarantees and proving that severe information leakage can occur even without access to domain-specific datasets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Gijung Lee",
+   "Wavid Bowman",
+   "Olivia P. Dizon-Paradis",
+   "Reiner N. Dizon-Paradis",
+   "Ronald Wilson",
+   "Damon L. Woodard",
+   "Domenic Forte"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.19891v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.19891v1",
+  "published_iso": "2026-04-21T18:13:12Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Mach-Mind-4-Flash Technical Report",
+  "title_norm": "mach mind 4 flash technical report",
+  "abstract": "We present Mach-Mind-4-Flash, a 35B-parameter Mixture-of-Experts (MoE) agentic model with 3B activated parameters. Through post-training optimization alone without scaling pre-training compute, the model achieves performance on par with or surpassing that of 100B-parameter-class models. By introducing scalable agentic interaction environments for large-scale reinforcement learning, the model attains significant performance gains on real-world application tasks. Our pipeline comprises three stages: (1) a unified RL/OPD training infrastructure with dynamic multi-teacher scheduling and operator-level acceleration, delivering 17\\% end-to-end training speedup; (2) multiple domain-specific RL experts trained in parallel across Reasoning, General, and Agent tracks, then fused into a single generalist via Multi-Teacher On-Policy Distillation (MOPD) -- a routed reverse-KL objective that eliminates the see-saw degradation of mixed-reward RL; (3) Hybrid Median-length Policy Optimization (HMPO), a single-stage token-efficiency method that compresses reasoning chains by 19--46\\% with $\\le$0.7 percentage-point accuracy loss. Mach-Mind-4-Flash scores 92.70 on AIME'26, 82.82 on IFBench, 80.74 on Behavioral-SafetyBench, 75.80 on BFCL-v4, 72.31 on BrowseComp-zh, and 84.20 on ClawBench -- leading or matching models with 10--30$\\times$ its activated size at a fraction of the inference cost.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   " Foundation Model Team"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.09375v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.09375v1",
+  "published_iso": "2026-07-10T12:57:08Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "zkSBOM: Privacy-Preserving SBOM Sharing with Zero-Knowledge Sets",
+  "title_norm": "zksbom privacy preserving sbom sharing with zero knowledge sets",
+  "abstract": "Software Bills of Materials (SBOMs) are increasingly mandated by regulators, yet existing sharing mechanisms impose a binary choice between full disclosure and full opacity. This exposes software suppliers to attacks that can be deduced from the SBOM only, such as the presence of a vulnerable dependency. Conversely, software consumers can be fooled by software suppliers who modify or misrepresent published SBOMs. We present zkSBOM, a privacy-preserving SBOM sharing mechanism designed to address these threats. zkSBOM uses zero-knowledge sets to cryptographically commit to the components within an SBOM. Software consumers can query for known vulnerabilities and receive a cryptographic proof confirming whether the artifact described by the SBOM is affected, without revealing any additional SBOM content. We conduct a security analysis of zkSBOM by quantifying expected leakage from inclusion and exclusion proofs. We demonstrate real-world feasibility by applying it to realistic scenarios and evaluating its operation requirements. Our evaluation demonstrates that zkSBOM is a strong, secure, and privacy-preserving mechanism for SBOM sharing, protecting software suppliers and software consumers from one another.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tom Sorger",
+   "Eric Cornelissen",
+   "Aman Sharma",
+   "Javier Ron",
+   "Musard Balliu",
+   "Martin Monperrus"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.00076v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.00076v1",
+  "published_iso": "2026-04-30T13:54:38Z",
+  "from_query": [
+   "privacy preserving patch embedding sharing histopathology"
+  ]
+ },
+ {
+  "title": "Towards Differentially Private Reinforcement Learning with General Function Approximation",
+  "title_norm": "towards differentially private reinforcement learning with general function appr",
+  "abstract": "We present the first theoretical guarantees for differentially private online reinforcement learning (RL) with general function approximation, extending beyond prior work restricted to tabular and linear settings. Our approach combines a batched policy update scheme with the exponential mechanism, together with a novel regret analysis. We show that, even under general function approximation, the regret in the model-free setting under differential privacy matches the state of the art for the linear case, scaling as $\\widetilde{O}(K^{3/5})$, where $K$ denotes the number of episodes. As an important by-product, we also establish the first regret bound for online RL with batch update that depends on the standard complexity measure of coverability, complementing existing results based on a newly introduced Eluder-Condition class. In addition, we uncover fundamental gaps in recent results for private RL with linear function approximation, thereby clarifying its landscape.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yi He",
+   "Xingyu Zhou"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.07049v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.07049v1",
+  "published_iso": "2026-05-07T23:58:28Z",
+  "from_query": [
+   "differentially private multiple instance learning aggregator"
+  ]
+ },
+ {
+  "title": "VLALeaks: Membership Inference Attacks against Vision-Language-Action Models",
+  "title_norm": "vlaleaks membership inference attacks against vision language action models",
+  "abstract": "Vision-Language-Action (VLA) models enable end-to-end robot control and have garnered widespread attention. However, the memorization of training data inherent to VLA, coupled with the high cost of robotic data acquisition, raises serious concerns regarding data privacy leakage and intellectual property infringement. Membership inference attacks (MIAs) aim to determine whether a given sample belongs to the training set. While representing a significant privacy threat, this attack remains underexplored in the context of VLA models. To bridge this gap, we propose VLALeaks, which is based on attention discrepancies in VLA models. We reveal, for the first time, the privacy vulnerabilities of VLA models. Specifically, it comprises a two-stage process: (1) membership feature extraction, and (2) attack model construction. Experimental results across multiple VLA benchmarks demonstrate that VLALeaks readily reveals membership information and achieves optimal attack AUC and TPR@1\\%FPR, highlighting the privacy vulnerabilities in current VLA model deployments. Our work is the first systematic study of MIAs on VLA models, aiming to provide insights for secure and trustworthy VLA models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xukun Luan",
+   "Jinyan Liu",
+   "Xuesong Li",
+   "Yuanguo Bi",
+   "Renjun Wu",
+   "Zhongxiang Lei",
+   "Di Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.15165v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.15165v1",
+  "published_iso": "2026-06-13T07:29:33Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Beyond ViT Tokens: Masked-Diffusion Pretrained Convolutional Pathology Foundation Model for Cell-Level Dense Prediction",
+  "title_norm": "beyond vit tokens masked diffusion pretrained convolutional pathology foundation",
+  "abstract": "Cell-level dense prediction is central to computational pathology, but remains challenging due to fine-grained histological structures, strong domain shifts, and costly dense annotations. Existing ViT-based pathology foundation models rely on patch tokenization, which can disrupt spatial continuity and weaken local morphological details needed for cell-level prediction. To address this, we propose Masked-Diffusion Convolutional Foundation Models, termed ConvNeXt Masked-Diffusion (CMD), a self-supervised convolutional generative pretraining framework for dense pathology representation learning. CMD uses a fully convolutional ConvNeXt-UNet backbone, performs masked-diffusion pretraining in pixel space, and incorporates frozen pathology foundation model features through adaptive normalization. Experimental results demonstrate that CMD consistently outperforms existing ViT-based pathology foundation models and even surpasses state-of-the-art end-to-end segmentation methods while fine-tuning only a small number of task-specific parameters across multiple pathology dense prediction tasks. The advantage is particularly pronounced under limited annotation settings, where CMD exhibits stronger robustness and generalization ability. Our findings suggest that purely convolutional architectures can also serve as competitive pathology foundation models for cell-level dense prediction, achieving leading performance within the current ViT-dominated paradigm and providing a scalable, high-performance solution that better preserves histological structural priors for fine-grained pathology understanding.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Weiming Chen",
+   "Xitong Ling",
+   "Zhenyang Cai",
+   "Xidong Wang",
+   "Jiawen Li",
+   "Tian Guan",
+   "Benyou Wang",
+   "Yonghong He"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.08276v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.08276v1",
+  "published_iso": "2026-05-08T04:34:56Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Quantifying the Privacy of Counterfactuals by Leveraging Membership Inference Attacks Against Synthetic Data",
+  "title_norm": "quantifying the privacy of counterfactuals by leveraging membership inference at",
+  "abstract": "Counterfactuals are typically used in high-stakes decision areas to explain a machine learning model by showing how changes to the user profiles result in the desired outcome. However, explaining the model's decisions through counterfactuals can also be exploited by an adversary to conduct privacy attacks against the model or its training data. Drawing on the analogy that counterfactuals provide realistic substitutes for real training data, similar to synthetic data, we demonstrate in this paper how it is possible to successfully perform privacy attacks on counterfactuals by drawing on the attacks developed against synthetic data. More precisely, we investigate the effectiveness of the membership inference attacks designed for synthetic data on various types of counterfactuals. Additionally, while existing membership inference attacks against counterfactuals usually require to be able to query the model, we show how it is possible to perform successful membership inference attacks using only a set of counterfactuals, with no access to the model from which they are generated. Our results demonstrate that model developers should be more cautious when releasing counterfactuals to various users, as it can lead to a privacy breach.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Maryam Babaei",
+   "Yingke Wang",
+   "Hadrien Lautraite",
+   "Heber H. Arcolezi",
+   "Ulrich Aivodji",
+   "Sebastien Gambs"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06334v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06334v1",
+  "published_iso": "2026-06-04T16:08:26Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "An Open Multi-Center Whole-Body FDG PET/CT Foundation Model for Tumor Segmentation",
+  "title_norm": "an open multi center whole body fdg pet ct foundation model for tumor segmentati",
+  "abstract": "The synergistic interpretation of anatomical information from computed tomography (CT) and metabolic information from positron emission tomography (PET) is important to oncologic imaging. However, existing deep learning methods for PET/CT remain largely task-specific, are often trained on single-center cohorts, or adopt dual-branch fusion schemes that delay cross-modal interaction and underutilize early spatial correspondence between PET and CT. To address these limitations, we present an open-source, multi-center, whole-body FDG PET/CT foundation model utilizing 4,997 harmonized scans from four public datasets. Our framework employs hierarchical UNet-shaped backbones with early channel-wise concatenation, enabling anatomical and metabolic features to interact from the first embedding layer onward. We further introduce a masked autoencoding objective based on zero-mean imputation, combined with a weighted global reconstruction loss. This design avoids non-physical intensity discontinuities at masked-region boundaries that arise from learnable mask tokens. On downstream AutoPET lesion segmentation, the proposed models demonstrate strong label efficiency: with only 10\\% of the labeled training data, they achieve performance comparable to models trained from scratch on the full dataset. Under extreme 5-shot linear probing, joint PET/CT pretraining also achieves higher Dice scores than separated-modality pretraining. This multi-center foundation model demonstrates label efficiency and cross-modality representation learning for PET/CT tumor segmentation. It provides a robust, open-source basis for advancing automated oncologic imaging, significantly reducing the need for large-scale manual annotations in clinical practice.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaofeng Liu",
+   "Qianru Zhang",
+   "Thibault Marin",
+   "Menghua Xia",
+   "Chi Liu",
+   "Georges El Fakhri",
+   "Jinsong Ouyang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21835v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21835v1",
+  "published_iso": "2026-05-20T23:59:50Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "AutoMIA: Improved Baselines for Membership Inference Attack via Agentic Self-Exploration",
+  "title_norm": "automia improved baselines for membership inference attack via agentic self expl",
+  "abstract": "Membership Inference Attacks (MIAs) serve as a fundamental auditing tool for evaluating training data leakage in machine learning models. However, existing methodologies predominantly rely on static, handcrafted heuristics that lack adaptability, often leading to suboptimal performance when transferred across different large models. In this work, we propose AutoMIA, an agentic framework that reformulates membership inference as an automated process of self-exploration and strategy evolution. Given high-level scenario specifications, AutoMIA self-explores the attack space by generating executable logits-level strategies and progressively refining them through closed-loop evaluation feedback. By decoupling abstract strategy reasoning from low-level execution, our framework enables a systematic, model-agnostic traversal of the attack search space. Extensive experiments demonstrate that AutoMIA consistently matches or outperforms state-of-the-art baselines while eliminating the need for manual feature engineering.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruhao Liu",
+   "Weiqi Huang",
+   "Qi Li",
+   "Xinchao Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.01014v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.01014v1",
+  "published_iso": "2026-04-01T15:17:45Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "Foundation Models for Epileptogenic Zone Identification in Drug-Resistant Epilepsy",
+  "title_norm": "foundation models for epileptogenic zone identification in drug resistant epilep",
+  "abstract": "Accurate identification of the epileptogenic zone (EZ) is essential for seizure freedom after resective surgery in drug-resistant epilepsy, yet seizure freedom rates remain below 50%. We developed EpiiSLM, a dual foundation model system for EZ identification with stereo-electroencephalography (sEEG), by training a signal foundation model on 104,990 minutes of sEEG recordings from the Montreal Neurological Institute & Hospital, while leveraging all recordings regardless of surgical outcome and anchoring EZ biomarker extraction on non-epileptic signals. A language foundation model then integrates sEEG-derived outputs with multimodal clinical information to produce interpretable predictions. Under leave-one-patient-out evaluation, EpiiSLM achieved 0.978 contact-level positive predictive value (PPV), outperforming the seizure onset zone(SOZ)-as-EZ baseline by 15.1% (p < 0.05), and 100% region-level accuracy; on an external dataset, EpiiSLM achieved 0.857 contact-level PPV. EpiiSLM requires only one night of interictal sleep data, suggesting potential to reduce invasive sEEG monitoring duration and improve surgical outcomes.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Thi Kieu Khanh Ho",
+   "Thomas Lai",
+   "Petr Klimes",
+   "Jan Cimbalnik",
+   "Martin Pail",
+   "Milan Brazdil",
+   "Birgit Frauscher",
+   "Narges Armanfard"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.22657v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.22657v1",
+  "published_iso": "2026-06-21T20:20:06Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ },
+ {
+  "title": "Generalization and Membership Inference Attack a Practical Perspective",
+  "title_norm": "generalization and membership inference attack a practical perspective",
+  "abstract": "With the emergence of new evaluation metrics and attack methodologies for Membership Inference Attacks (MIA), it becomes essential to reevaluate previously accepted assumptions. In this paper, we revisit the longstanding debate regarding the correlation between MIA success rates and model generalization using an empirical approach. We focused on employing augmentation techniques and early stopping to enhance model generalization and examined their impact on MIA success rates. We found that utilizing advanced generalization techniques can significantly decrease attack performance, potentially by up to 100 times. Moreover, combining these methods not only improves model generalization but also reduces attack effectiveness by introducing randomness during training. Additionally, our study confirmed the direct impact of generalization on MIA performance through an analysis of over 1K models in a controlled environment.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fateme Rahmani",
+   "Mahdi Jafari Siavoshani",
+   "Mohammad Hossein Rohban"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.19936v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.19936v1",
+  "published_iso": "2026-04-21T19:26:47Z",
+  "from_query": [
+   "membership inference attack slide-level multiple instance learning"
+  ]
+ },
+ {
+  "title": "A Clinically Validated Foundation Model for Comprehensive Lung Pathology Interpretation",
+  "title_norm": "a clinically validated foundation model for comprehensive lung pathology interpr",
+  "abstract": "Pathological assessment guides lung cancer diagnosis, treatment selection, and prognostic evaluation, yet current CPath approaches rely on task-specific models for isolated objectives. Although pan-cancer foundation models offer versatility, they lack subspecialty-level depth and have not been evaluated across clinical workflows or prospectively validated in real-world settings. We introduce PulmoFoundation, a multi-center, prospectively validated, randomized controlled trial (RCT)-evaluated foundation model for comprehensive lung pathology assessment across pre-operative, intra-operative, and post-operative care. Built upon Virchow2 via subspecialty-specific pretraining using ~40,000 diagnostic H&E-stained whole-slide images (WSIs), PulmoFoundation was systematically evaluated on ~26,000 WSIs across 32 clinically relevant tasks. In addition to accurately predicting molecular markers and patient survival, our model achieves clinical-grade performance in core diagnostic tasks across biopsy, frozen section, and surgical resection slides. In a registered prospective study of 1,357 patients across 11 diagnostic tasks, our model achieved an average AUC of 92.3%. Using pre-specified triage thresholds, PulmoFoundation could reduce additional second-review burden for 68.8% of biopsies and 83.0% of frozen sections, and defer 44.5% of IHC stain orders, with PPVs of 1.000, 0.991, and 0.966. Beyond prospective validation, we conducted a crossover RCT with eight pathologists, in which AI assistance improved diagnostic accuracy across 5,264 case-reader pairs (91.7% w/ AI vs. 83.2% w/o AI). AI assistance also reduced median diagnostic time by 18.3%, increased diagnostic confidence by 9.0%, and improved inter-rater agreement from moderate (kappa = 0.55) to substantial (kappa = 0.76). Together, these evaluations support PulmoFoundation as a clinically validated decision-support system for lung pathology.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhengrui Guo",
+   "Zhengyu Zhang",
+   "Jiabo Ma",
+   "Yihui Wang",
+   "Fengtao Zhou",
+   "Yingxue Xu",
+   "Ling Liang",
+   "Chenglong Zhao",
+   "Qi Xie",
+   "Jinbang Li",
+   "Shujing Guo",
+   "Fangyi Han",
+   "Zhijian Cen",
+   "Ziyi Liu",
+   "Cheng Jin",
+   "Junlin Hou",
+   "Zhixuan Chen",
+   "Yu Cai",
+   "Lijuan Qu",
+   "Shifu Chen",
+   "Yueping Liu",
+   "Zhe Wang",
+   "Xiuming Zhang",
+   "Muyan Cai",
+   "Li Liang",
+   "Hao Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.25878v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.25878v2",
+  "published_iso": "2026-05-25T14:04:56Z",
+  "from_query": [
+   "patient re-identification pathology foundation model embeddings"
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+============================================================
+HIER-MIL P0 Smoke Tests
+============================================================
+
+── Test 1: MultiClassEntropyHead ──
+  C=2: shape=True range=True noNaN=True sum1=True 2D=True → ✅ PASS
+  C=3: shape=True range=True noNaN=True sum1=True 2D=True → ✅ PASS
+  C=4: shape=True range=True noNaN=True sum1=True 2D=True → ✅ PASS
+
+── Test 2: EntropyRouting ──
+  mode=linear: shape=True W_sum1=True scale_clamp=True noNaN=True grad=True → ✅ PASS
+  mode=parabola: shape=True W_sum1=True scale_clamp=True noNaN=True grad=True → ✅ PASS
+
+── Test 3: IERPatch ──
+  C=2: shape=True aux=True range=True Wsum1=True noNaN=True grad=True passthru=True 2D=True → ✅ PASS
+  C=3: shape=True aux=True range=True Wsum1=True noNaN=True grad=True passthru=True 2D=True → ✅ PASS
+  C=4: shape=True aux=True range=True Wsum1=True noNaN=True grad=True passthru=True 2D=True → ✅ PASS
+
+── Test 4: AHGRModule ──
+  C=2: shape=True aux=True w_clamp=True ent_range=True noNaN=True compat=True pool=True loss_grad=True passthru=True → ✅ PASS
+  C=3: shape=True aux=True w_clamp=True ent_range=True noNaN=True compat=True pool=True loss_grad=True passthru=True → ✅ PASS
+  C=4: shape=True aux=True w_clamp=True ent_range=True noNaN=True compat=True pool=True loss_grad=True passthru=True → ✅ PASS
+
+── Test 5: Integration (mock group loop) ──
+  backward=True shapes=True noNaN=True G_len=True → ✅ PASS
+
+============================================================
+SUMMARY
+============================================================
+  1_MultiClassEntropyHead                  ✅ PASS
+  2_EntropyRouting                         ✅ PASS
+  3_IERPatch                               ✅ PASS
+  4_AHGRModule                             ✅ PASS
+  5_Integration                            ✅ PASS
+
+All tests PASSED ✅

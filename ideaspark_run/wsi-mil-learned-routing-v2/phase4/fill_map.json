@@ -1,0 +1,190 @@
+{
+  "method_name": "Jointly-Optimized Differentiable Group Selection (JODGS)",
+  "abstract_draft": "A slide-level multiple instance learning (MIL) classifier must decide which evidence groups to route to its aggregation; in hierarchical group-based MIL this is a set-selection problem, because a group's marginal contribution is a function of the joint configuration of the surviving groups. Routers that score groups from isolated content statistics inherit a structural information bottleneck: GCE-MIL (arXiv 2026-05) couples selection to a fixed submodular coverage prior, and Learnable Token Sparsification (arXiv 2026-06) scores tokens independently, so the joint dependence that the CSS aggregator's re-normalization over survivors encodes never reaches the selector. We propose jointly-optimized differentiable group selection: the selection score is the leave-soft-out marginal of the survivor-conditioned CSS aggregation, computed in one pass by a closed-form identity, and an exact-budget differentiable top-k (Fast LapSum) lets the task gradient flow through the selection into the aggregation, co-optimizing selection and classifier with no separate predictor. If the mechanism works, the within-slide Spearman rho between the learned score and the oracle leave-one-out marginal flips from the measured anti-aligned rho=-0.257 (entropy) and near-zero rho~0.079 (surrogate) to strongly positive, and slide-level AUROC at k=3 rises above the random-k level (0.9266) toward the oracle upper bound (0.9432). The expected outcome is a joint router that recovers the measured +0.025 AUROC headroom and generalizes the jointness to any re-normalizing aggregation.",
+  "motivation.problem_framing": "In hierarchical group-based MIL, aggregation is not a sum over independent units: the CSS cross-group aggregator re-normalizes its per-group weights over the current survivor set, so removing one group re-distributes its mass among the survivors and shifts the slide representation. A group's marginal contribution is therefore a property of the joint configuration of the remaining groups, `delta_g = f(S \\ {g})`, not a label attached to the group's own content. This structural property defines a problem class — learned selection and routing inside re-normalizing aggregators — of which the user's hierarchical Mamba MIL on WSI is the primary instance. Phase 1 states the bottleneck: routers scoring from isolated content statistics inherit an information bottleneck, because the joint signal lives in the survivor-conditioned re-normalization that per-group statistics never see. The empirical stakes in the anchor setting are already measured: the user's entropy router is anti-aligned with oracle group importance (within-slide Spearman rho=-0.257, negative on 69.6% of slides), a separately-trained surrogate on frozen per-group stats is near-uninformative (rho~0.079), yet an oracle that removes groups jointly lifts slide-level AUROC by +0.025 (0.9432 vs random-k 0.9266). The closest adjacent works stop at the same wall from different sides: GCE-MIL (semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a) makes selection trainable but pins it to a fixed submodular noisy-OR coverage prior over frozen semantic anchors; Learnable Token Sparsification (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74) makes top-k differentiable but scores each token independently. Neither reads the interaction from the learned aggregation's own re-normalization. The constructive framing we adopt is to treat group selection as continuous optimization of a survivor-conditioned set function, where the set function is not hand-designed but is the aggregation's own leave-soft-out marginal under re-normalization. Because that marginal admits a closed-form identity in one forward pass, selection can be made end-to-end differentiable and jointly optimized with the classifier — turning the oracle's joint dependence into a learnable, gradient-reachable quantity rather than a frozen prior or an offline counterfactual.",
+  "motivation.why_now": "The gap is solvable now for three converging reasons. First, the operator machinery matured: Fast LapSum (arxiv:2608.06912v1, arXiv 2026-08) provides an exact-budget differentiable top-k at million scale, removing the temperature-fragility and gradient-conflict costs of earlier relaxations, and the closed-form leave-soft-out identity removes the G-separate-forwards cost that previously made joint marginals unaffordable at group scale. Second, the closest recent neighbors independently converged on the survivor-conditioning intuition but stopped short: Stepwise Token Selection conditions each decision on the previously selected set, but autoregressively and at token level; HFS argues that set-level selection is inherently interaction-dependent, yet encodes the jointness as a separately-parameterized query-conditioned set objective; DeCo-MIL (arxiv:2608.14719v1, 2026-08) computes group-level counterfactual marginals but with a frozen judge. None derives the marginal from the learned re-normalizing aggregation in one pass, which is exactly what the structural identity provides. Third, the user's own leave-one-out oracle audit supplies a direct, per-slide diagnostic (within-slide Spearman rho) that converts surrogate fidelity from an unverifiable claim into a falsifiable alignment measurement, so the jointness claim can be tested immediately on the existing 5-fold setup.",
+  "motivation.why_prior_stopped[0].what_they_did": "GCE-MIL couples a trainable continuous selector to a fixed submodular noisy-OR coverage utility over frozen semantic anchors, recovering faithful evidence through marginal-guided repair.",
+  "motivation.why_prior_stopped[0].what_they_did_not_do": "It never reads the selection signal from the true learned aggregation conditioned on the surviving set, so the interaction defining evidence value remains a frozen prior rather than the classifier's own re-normalization.",
+  "motivation.why_prior_stopped[0].structural_reason_they_stopped": "Missing mechanism: no readout connects the selection score to the learned aggregation's survivor-conditioned marginal, so joint dependence of the classifier never enters the selection.",
+  "motivation.why_prior_stopped[1].what_they_did": "Learnable Token Sparsification makes Soft Top-K differentiable via a VP noise gate and denoiser to sparsify gigapixel whole-slide tokens for efficient reasoning.",
+  "motivation.why_prior_stopped[1].what_they_did_not_do": "Its Scorer scores each token independently, so no cross-unit interaction enters the score and the joint signal is discarded before the operator can act on it.",
+  "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Missing assumption-relaxation: the per-unit scoring premise is inherited unexamined, and once units are scored in isolation no downstream differentiable operator can recover the joint signal.",
+  "motivation.why_prior_stopped[2].what_they_did": "DeCo-MIL computes group-level counterfactual marginal contributions by replacing a morphology anchor with a matched normal prototype under a frozen judge, targeting nested long-tail bias in WSI analysis.",
+  "motivation.why_prior_stopped[2].what_they_did_not_do": "Its counterfactual signal is offline and frozen, so the selection does not co-adapt with the classifier through gradient flow inside the forward graph.",
+  "motivation.why_prior_stopped[2].structural_reason_they_stopped": "Missing mechanism: no differentiable marginal is computed under the current soft survivor set, so the counterfactual judge is detached from the task loss and from the aggregation's re-normalization.",
+  "motivation.what_changes_when_gap_closes": "When the gap closes, joint dependence stops being a reason routers fail and becomes a closed-form readout available to any re-normalizing aggregator: hierarchical Mamba MIL routers can co-adapt with the classifier so that the surviving set and the aggregation are solutions of the same optimization. Concretely, GCE-MIL's faithful-evidence objective becomes reachable without a frozen coverage prior, since the selection signal is the learned aggregation's own marginal; and BagShift's deployment concern — that group selection alters the evidence a fixed MIL sees — becomes trainable rather than a post-hoc measurement, because selection is now part of the forward graph.",
+  "core_claim": "A group's selection score should be the leave-soft-out marginal of the survivor-conditioned CSS aggregation itself — a joint function of which groups survive — and optimizing an exact-budget differentiable top-k jointly with the classifier recovers the oracle headroom that per-content-statistics routers structurally miss.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "The leave-soft-out marginal `s_g(pi)` of the survivor-conditioned CSS aggregation is a faithful differentiable surrogate of the oracle leave-one-out marginal under the current survivor set, with fidelity measurable as the within-slide Spearman rho between the score and oracle marginals.",
+      "supports_which_aspect": "Closes the joint-dependence gap directly: it provides the score that per-content-statistics routers cannot, i.e. the quantity `delta_g = f(S \\ {g})` that the Phase-1 bottleneck identifies as structurally invisible to isolated per-group stats."
+    },
+    {
+      "id": "c2",
+      "statement": "Because the score is read from the aggregation's own re-normalization, the task gradient flows from the loss through the differentiable top-k into the aggregation, so selection and classifier are jointly optimized with no separate predictor.",
+      "supports_which_aspect": "Instantiates the relax-discrete-search-to-continuous move (C22) as gradient flow through the selection itself, unlike a frozen prior or an offline counterfactual judge."
+    },
+    {
+      "id": "c3",
+      "statement": "The self-referential refinement (fixed point over the survivor set, starting from all groups active) makes the score reflect the actual survivors, so the mechanism is a structural encoding of the CSS re-normalize-over-survivors property rather than a separately-parameterized set objective.",
+      "supports_which_aspect": "Carries the structural-prior companion: the joint dependence is hard-wired into the aggregation's re-normalization, distinguishing the mechanism from HFS-style generic set-level objectives and from autoregressive survivor conditioning."
+    },
+    {
+      "id": "c4",
+      "statement": "At group scale (tens to hundreds of groups), the exact-budget differentiable top-k and the one-pass closed-form marginal are computationally negligible, making joint selection affordable on a single RTX 4090.",
+      "supports_which_aspect": "Makes the joint mechanism implementable: the closed-form identity removes the G-separate-forwards cost that would otherwise make survivor-conditioned scoring intractable."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "E1",
+      "linked_step_id": "S2",
+      "latex": "\\mu(\\pi) \\;=\\; \\frac{\\sum_{g}\\,\\pi_g\\, w_g(\\pi)\\, h_g}{\\sum_{g}\\,\\pi_g\\, w_g(\\pi)}",
+      "description": "Survivor-conditioned CSS aggregation mean: the cross-group mean of group representations re-normalized over the soft survivor set pi, where `w_g(pi)` is the aggregation's per-group weight re-normalized over current survivors.",
+      "description_zh": "存活者条件下的 CSS 聚合均值：将各组表示按当前软存活集 pi 重新归一化后的跨组加权平均，其中 `w_g(pi)` 为在 当前存活者上重新归一化的逐组权重。"
+    },
+    {
+      "id": "E2",
+      "linked_step_id": "S3",
+      "latex": "s_g(\\pi) \\;=\\; \\frac{\\pi_g\\, w_g(\\pi)\\,\\left\\|\\,h_g - \\mu(\\pi)\\,\\right\\|_2}{S(\\pi) - \\pi_g\\, w_g(\\pi)}\\,,\\qquad S(\\pi) = \\sum_{g'}\\,\\pi_{g'}\\, w_{g'}(\\pi)",
+      "description": "Leave-soft-out marginal score: the closed-form identity expressing the marginal contribution of group g as its distance to the survivor-conditioned mean, rescaled by its soft weight share, so `s_g` depends on which other groups survive (through the survivor-conditioned mean and total soft weight) while computed in one pass.",
+      "description_zh": "留出软边际得分：用封闭恒等式把组 g 的边际贡献表示为其到存活者条件均值的距离、再按软权重份额缩放，因而 `s_g` 依赖哪些其他组存活（通过存活者条件均值与总软权重体现），但只需一次前向即可算出。"
+    },
+    {
+      "id": "E3",
+      "linked_step_id": "S4",
+      "latex": "\\pi' \\;=\\; \\mathrm{TopK}_{\\tau}\\!\\left(\\,s(\\pi)\\,;\\; k \\right)",
+      "description": "Differentiable exact-budget top-k (Fast LapSum) over the marginal score vector, returning a soft mask in [0,1]^G that preserves the exact budget k under temperature tau; used as the continuous relaxation of the discrete survivor-subset search.",
+      "description_zh": "精确预算的可微 top-k 运算（Fast LapSum）：对边际得分向量作用，返回 [0,1]^G 的软掩码并在温度 tau 下保持精确 预算 k，作为离散存活子集搜索的连续松弛。"
+    },
+    {
+      "id": "E4",
+      "linked_step_id": "S5",
+      "latex": "\\pi_{t+1} \\;=\\; \\mathrm{TopK}_{\\tau}\\!\\left(\\,s(\\pi_t)\\,;\\; k \\right),\\qquad \\pi_0 = \\mathbf{1}",
+      "description": "Survivor-set refinement fixed point: starting from all groups active, re-select and re-score so the marginal reflects the actual survivors; the map is a monotone contraction because a dropped group has score zero and cannot re-enter.",
+      "description_zh": "存活者集合的迭代不动点：从全部组活跃出发，反复选择并重新打分，使边际真正反映当前存活者；由于被丢弃组的 得分为零且无法重新进入，该映射是单调收缩。"
+    },
+    {
+      "id": "E5",
+      "linked_step_id": "S6",
+      "latex": "\\mathcal{L} \\;=\\; \\mathrm{CE}\\!\\left(\\,C\\big(A(\\pi_T)\\big),\\, y \\right)\\;+\\; \\lambda_b\\, \\max\\!\\Big(0,\\; \\textstyle\\sum_g \\pi_{T,g} - k\\Big)^2",
+      "description": "Joint training loss: cross-entropy on the survivor-aggregated slide representation plus a budget term that is identically zero under exact-budget top-k and acts as a safety net for non-exact-budget fallbacks; the gradient flows from the loss through the top-k, through the score, into the aggregation weights.",
+      "description_zh": "联合训练损失：对存活者聚合后的滑片表示做交叉熵，加上一个预算项（在精确预算 top-k 下恒为零，仅作非精确预算 回退时的安全网）；梯度从损失流经 top-k、得分，进入聚合权重。"
+    },
+    {
+      "id": "E6",
+      "linked_step_id": "S8",
+      "latex": "\\rho \\;=\\; \\mathrm{corr}\\!\\left(\\,\\{s_g(\\pi_T)\\}_{g}\\,,\\; \\{\\delta_g\\}_{g}\\right),\\qquad \\delta_g = \\phi\\big(A(S)\\big) - \\phi\\big(A(S\\setminus\\{g\\})\\big)",
+      "description": "Alignment metric: the within-slide Spearman rho between the learned leave-soft-out score and the oracle leave-one-out logit marginal delta_g on the aggregated slide prediction phi; the load-bearing falsification measurement.",
+      "description_zh": "对齐指标：学习得到的留出软边际得分与 oracle 留一外 logit 边际 delta_g 之间的滑片内 Spearman 秩相关；这是承载可证伪性判定的核心测量。"
+    }
+  ],
+  "method_flow.high_level_pipeline": "Input is a slide's patches, passed through the frozen instance encoder and frozen group-Mamba to produce the group representations H, which are cached and reused everywhere. Starting from all groups active, the pipeline repeatedly: (i) builds the differentiable survivor-conditioned CSS aggregation `A(pi)` with re-normalization over the soft survivors, (ii) computes the leave-soft-out marginal score `s(pi)` in one pass via the closed-form identity, and (iii) applies an exact-budget differentiable top-k (Fast LapSum) to produce the next soft survivor mask, iterating r=2 times to a fixed point. The survivors are aggregated into the slide representation, a classifier consumes it, and the task gradient flows from the loss through the top-k and the score into the aggregation weights — jointly optimizing selection and classifier. At inference the same refinement runs with hard top-k, yielding the 5-fold slide-level AUROC, and the oracle audit plus falsification interventions measure the score-to-oracle alignment.",
+  "method_flow.steps": [
+    {
+      "step_id": "S1",
+      "title": "Freeze the encoder and cache group representations",
+      "what_changes": "Freeze the instance encoder and group-Mamba; per slide extract the cached group representations `H = {h_g in R^512}` and initialize the trainable CSS per-group weight layer `w(pi)`.",
+      "why_this_step": "Grounds the selection operator on a fixed, reusable representation space so the differentiable selection operator is the only moving part, isolating the mechanism from representation drift.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "Slide patches (frozen encoder)",
+      "output": "Cached per-slide group representations H and trainable weights w(pi)"
+    },
+    {
+      "step_id": "S2",
+      "title": "Build the survivor-conditioned CSS aggregation",
+      "what_changes": "Implement the differentiable aggregation `mu(pi) = sum_g pi_g w_g(pi) h_g / sum_g pi_g w_g(pi)`, re-normalizing weights over the soft survivors; this is the structural encoding of the CSS re-normalize-over-survivors property.",
+      "why_this_step": "Makes the aggregation a function of the joint survivor configuration, which is the exact property the Phase-1 bottleneck identifies as invisible to per-unit scoring.",
+      "linked_component": "theory",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "H, soft survivor mask pi",
+      "output": "Survivor-conditioned mean `mu(pi) in R^d` and re-normalized weights `w(pi) in R^G`"
+    },
+    {
+      "step_id": "S3",
+      "title": "Derive the leave-soft-out marginal score in one pass",
+      "what_changes": "Compute `s_g = ||mu(pi) - mu(pi_{-g})||_2` through the closed-form identity `s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g)` with `S = sum_g pi_g w_g`, avoiding G separate forward passes.",
+      "why_this_step": "Produces the load-bearing variable of the whole claim — the joint-dependence score — at a cost that makes survivor-conditioned scoring affordable, removing the missing-measurement reason prior work stopped.",
+      "linked_component": "theory",
+      "linked_falsification": "metric_specification",
+      "input": "`w(pi)`, `mu(pi)`, H",
+      "output": "Marginal score vector `s in R^G`"
+    },
+    {
+      "step_id": "S4",
+      "title": "Select via an exact-budget differentiable top-k",
+      "what_changes": "Apply `pi' = TopK_tau(s(pi))` with Fast LapSum (fallback DFTopK or Gumbel-Softmax), budget k and temperature tau, relaxing the discrete survivor-subset search into a differentiable mask.",
+      "why_this_step": "Instantiates the relax-discrete-search-to-continuous move (C22): gradient flow through an exact-budget operator replaces the greedy or prior-fixed choice that characterized the closest neighbors.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "Score vector s, budget k, temperature tau",
+      "output": "Soft survivor mask `pi' in [0,1]^G`"
+    },
+    {
+      "step_id": "S5",
+      "title": "Refine the survivor set to a fixed point",
+      "what_changes": "Iterate steps S2-S4 for r=2 refinements starting from `pi_0 = 1` (all groups active) so the score reflects the actual survivors; dropped groups have zero score and cannot re-enter (monotone contraction).",
+      "why_this_step": "Makes the score self-referential — a function of the selection it produces — which is the structural distinction of survivor-conditioning versus fixed priors or independently scored units.",
+      "linked_component": "theory",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "Soft mask pi_t from the previous iteration",
+      "output": "Refined soft survivor mask pi_T"
+    },
+    {
+      "step_id": "S6",
+      "title": "Jointly optimize through the selection",
+      "what_changes": "Aggregate the survivors `a = A(pi_T)`, classify via C(a), and minimize `L = CE(C(A(pi_T)), y) + lambda_budget * max(0, sum_g pi_T,g - k)^2`; backpropagate through the top-k, through s, into the aggregation and classifier weights.",
+      "why_this_step": "Closes the loop that prior work left open: the task gradient flows through the selection itself, so the chosen groups, the aggregated representation, and the predicted logit are solutions of one optimization with no separate predictor.",
+      "linked_component": "both",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "H, slide label y",
+      "output": "Updated aggregation and classifier parameters"
+    },
+    {
+      "step_id": "S7",
+      "title": "Infer with hard top-k over survivors",
+      "what_changes": "Run the same r=2 refinement with hard top-k (tau to 0), deterministically picking the k largest scores (ties by group index), then aggregate and classify; no extra forward passes.",
+      "why_this_step": "Keeps training and inference consistent (the fixed point is shared), so the training-time jointness is what is measured at evaluation.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "H (per slide)",
+      "output": "Slide-level prediction; 5-fold AUROC for the joint router"
+    },
+    {
+      "step_id": "S8",
+      "title": "Audit with oracle leave-one-out marginals",
+      "what_changes": "Compute per-slide oracle leave-one-group-out logit marginals `delta_g = phi(A(S)) - phi(A(S \\ {g}))` on the trained classifier, plus the within-slide Spearman rho between `s_g` and the oracle marginals.",
+      "why_this_step": "Supplies the direct alignment measurement that converts the surrogate-fidelity premise (P2) from an unverifiable claim into a falsifiable per-slide quantity.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "Trained model, H per slide",
+      "output": "Per-slide oracle marginals and within-slide Spearman rho"
+    },
+    {
+      "step_id": "S9",
+      "title": "Run falsification interventions on the score",
+      "what_changes": "On the frozen trained model, intervene on the score source: randomize `s_g` within each slide (negative control), replace `s_g` with the true oracle marginals (positive control), and route by a per-unit content-statistic top-k (isolation baseline), reporting AUROC for each.",
+      "why_this_step": "Turns the jointness claim into a mechanism distinguisher: if the learned score's alignment is load-bearing, randomizing it collapses AUROC toward the random-k/per-unit region while the oracle-replace control bounds the recoverable headroom near the measured upper bound.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "Frozen trained model, each score source",
+      "output": "Control AUROC values and rho under intervention"
+    }
+  ],
+  "method_flow.design_reasoning_echo": "The design rests on a short premise ledger rather than a mechanism stack. The central structural choice is that the score is self-referential: the leave-soft-out marginal `s_g(pi)` depends on the survivor set it produces, because the CSS aggregation re-normalizes over the current soft survivors — which is precisely why per-unit scoring (the failed surrogate, rho~0.079) and fixed-prior selection (GCE-MIL) both miss the joint signal, and why a separately-trained LOO-marginal predictor is structurally disallowed (it re-opens the per-group information bottleneck). The pipeline keeps the aggregation as the single central object: a one-pass closed-form identity makes the marginal affordable, an exact-budget differentiable top-k makes the relaxation stable at group scale, and r=2 refinement guarantees a monotone fixed point that training and inference share. The honest caveat, preserved in the falsification design, is that `s_g` is an unsigned feature-space marginal targeting the magnitude of the signed logit marginal, so surrogate fidelity is an empirical bet (premise P2), not a constructed guarantee — the within-slide Spearman rho makes that bet measurable.",
+  "feasibility_validation.data.verdict": "feasible",
+  "feasibility_validation.data.rationale": "The required data is the user's WSI benchmark on the existing GMMamba 5-fold slide-level setup (already in hand); a public substitute such as CAMELYON16 is available if an external reproducibility release is needed.",
+  "feasibility_validation.theoretical.verdict": "feasible",
+  "feasibility_validation.theoretical.rationale": "The only theoretical ingredient is the one-pass closed-form leave-soft-out identity, an elementary derivation; the load-bearing premise P2 (marginal fidelity) is an empirical falsification target, so no unproven theorem is a prerequisite.",
+  "feasibility_validation.engineering.verdict": "feasible",
+  "feasibility_validation.engineering.rationale": "The differentiable top-k exists (Fast LapSum exact-budget; DFTopK/Gumbel fallback) and the closed-form marginal is a few tensor operations on the existing CSS aggregation, so the binding cost is wiring the operator into the user's GMMamba pipeline on a single RTX 4090.",
+  "feasibility_validation.falsification.verdict": "feasible",
+  "feasibility_validation.falsification.rationale": "The negative control (randomize `s_g` per slide), positive control (oracle-replace `s_g`), and per-unit isolation baseline all run on the frozen trained model with the existing oracle machinery, and the within-slide rho is directly computable per slide.",
+  "feasibility_validation.overall": "feasible",
+  "reviewer_concerns_and_responses[0].response": "The defense anchors in the candidate's `differentiation_from_lit` delta against HFS: the contribution is not the generic claim that jointness matters, but the specific score construction — the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share), which is a structural property of the aggregation's re-normalization rather than a separately-parameterized set-level objective as in HFS. The Phase 3.2 `verdict_rationale` already re-anchored the contribution on exactly this closed-form marginal, so HFS subsumes the generic jointness-and-joint-optimization hook but not the derived identity nor its group-level deployment in hierarchical Mamba MIL.",
+  "reviewer_concerns_and_responses[1].response": "A scoop-check on the named families (amortized instance-wise differentiable feature selection, and differentiable leave-one-out / marginal-contribution scoring as a learned subset selector) must establish that none computes the selection score as the closed-form leave-soft-out marginal of the learned re-normalizing aggregation itself — self-referential, with the task gradient flowing through the top-k into the aggregation at group level in hierarchical Mamba MIL; this specific delta, not generic per-instance gating, is what the candidate's novelty rests on, and the check has not yet been run.",
+  "reviewer_concerns_and_responses[2].response": "The multi-fold, per-slide i.i.d. oracle audit in the candidate's `falsification_prediction` provides the at-scale validation price of entry (all five folds on the user's benchmark, not a toy-scale single run), and `differentiation_from_lit` positions against the closest amortization (per-unit scoring), transfer (query-conditioned), and compression (top-k sparsification) neighbors. The response to the borderline reject-check is that the mechanism's load-bearing quantity, the leave-soft-out marginal `s_g`, is measured directly via oracle alignment rather than inferred from downstream gains alone.",
+  "domain_landscape.position_note": "The candidate instantiates the domain's most-used pattern (relax_discrete_search_to_continuous, 12/41 papers, 0.29 share, mid-frequency band), grounding it in the CSS re-normalization's structural identity at group level, whereas the same-band relaxations it sits beside relax per-token or per-frame selection without a survivor-conditioned marginal."
+}

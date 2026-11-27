@@ -1,0 +1,104 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No leaf makes group-selection a function of the JOINT surviving-set configuration — leaves score per-unit in isolation (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74, arxiv:2605.06676v1, semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47) or via fixed submodular/OT prior (semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a, arxiv:2604.07298v1). — stakes: user's surrogate failure (rho~0.079, retrain 0.871 vs 0.917) is a direct instance; per-statistics routers discard the jointly-important groups the LOO oracle shows carry +0.025 AUROC headroom, wasting the only verified route to a stronger classifier.",
+        "main_pattern": "relax_discrete_search_to_continuous",
+        "sub_pattern": "C22 (Relax Discrete Search to Continuous)",
+        "tactical_failure_mode_quoted": "Reject papers here typically execute the reification move correctly — they do turn a hand-designed artifact into a searchable space — but reach for an off-the-shelf search apparatus (DAG traversal, MDP plus dynamic programming, RL over a combinatorial action set, or supervised regression from instance to configuration), so the work reads as a known technique pointed at a new target rather than a representational insight. Compounding this, validation is thin: single-run results, toy-scale benchmarks, efficiency reported on one weak proxy, and — most damaging — no positioning against the closely adjacent amortization, transfer, or compression literature.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "If deleting your custom representation leaves a textbook search loop (DAG traversal, MDP plus dynamic programming, RL over an action set), reviewers will score the contribution as a known technique applied to a new target.",
+            "candidate_match": "no",
+            "reasoning": "Deleting the survivor-conditioned leave-soft-out marginal leaves only a plain per-unit differentiable top-k (exactly the naive baseline `core_mechanism_reasoning` already audits out), so the custom representation — the closed-form joint score — is what does the work, not a textbook search loop."
+          },
+          {
+            "lesson_quoted": "Automating or searching a design artifact is not by itself a contribution; absent a representational or hierarchy-collapsing insight, the work reads as brute-force even when it works.",
+            "candidate_match": "no",
+            "reasoning": "The closed-form identity `s_g = pi_g w_g ||h_g - mu(pi)||_2 / (S - pi_g w_g)` (core_mechanism) is a representational insight that makes each group's marginal a function of the joint surviving set in one pass, which is the hierarchy-collapse the lesson demands."
+          },
+          {
+            "lesson_quoted": "Single-run results on toy-scale benchmarks let reviewers dismiss genuine gains as unverified — multi-seed, at-scale validation is the price of entry at a top venue.",
+            "candidate_match": "borderline",
+            "reasoning": "The falsification is at real WSI scale on 5-fold GMMamba (not toy-scale), but it states no seed count, so the multi-seed price of entry is uncommitted."
+          },
+          {
+            "lesson_quoted": "Failing to position against the closest amortization, transfer, and compression neighbors leaves the practical advantage unproven, which is fatal even when the core idea is novel.",
+            "candidate_match": "borderline",
+            "reasoning": "differentiation_from_lit engages the MIL leaves (GCE-MIL, Learnable Token Sparsification, DeCo-MIL) but not the set-level differentiable-selection neighbors surfaced by the collision pool (HFS, Stepwise Token Selection, GroupFS) nor the amortized instance-wise feature-selection family the alias_terms name but never argue against."
+          },
+          {
+            "lesson_quoted": "Claiming efficiency on a single proxy invites rejection when that proxy is known to be poor for the target structure; report the metric that actually binds, such as FLOPs, latency, or peak memory.",
+            "candidate_match": "no",
+            "reasoning": "The efficiency claim is 'no extra forward passes' plus linear-time exact-budget Fast LapSum — the compute metric that actually binds for selection routing — not a weak proxy like parameter count."
+          },
+          {
+            "lesson_quoted": "Incremental modifications over a prior search method fail the novelty bar when they amount to hyperparameter changes describable in a few lines, regardless of competitive numbers.",
+            "candidate_match": "no",
+            "reasoning": "The score definition, joint optimization via gradient flow through the top-k, and survivor-conditioning are structural changes, not hyperparameter tweaks."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "No Reject lesson is triggered: lessons 1, 2, 5, 6 are clear because the closed-form survivor-conditioned marginal is a non-deletable representational insight on the compute metric that binds. The aggregate is borderline on lessons 3 (no stated multi-seed) and 4 (set-level differentiable-selection and amortized neighbors, surfaced by collision hits, are not argued against in differentiation_from_lit)."
+  },
+
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No leaf makes group-selection a function of the JOINT surviving-set configuration — leaves score per-unit in isolation (semanticscholar:b5b72d246c868c112fc99081339e2d76a7760d74, arxiv:2605.06676v1, semanticscholar:9f01bc4c428ccc30a9127354494d62c296bc7f47) or via fixed submodular/OT prior (semanticscholar:3a95513c8d518324e230ad68d87ad23c5c62959a, arxiv:2604.07298v1). — stakes: user's surrogate failure (rho~0.079, retrain 0.871 vs 0.917) is a direct instance; per-statistics routers discard the jointly-important groups the LOO oracle shows carry +0.025 AUROC headroom, wasting the only verified route to a stronger classifier.",
+        "sub_pattern": "C22 (Relax Discrete Search to Continuous)",
+        "tactical_pattern_quoted": "The verbs are 'encode-into-one-parameterization, share-weights-across-candidates, jointly-optimize-topology-with-task-loss, condition-config-on-instance' — not merely 'relax and optimize.' The differentiator from the parent's generic signature is the target (a thing humans used to design by hand) plus the unification artifact that subsumes the discrete variants.",
+        "instantiation_in_core_mechanism": "All four C22 verbs are instantiated. encode-into-one-parameterization: the discrete survivor-subset choice is reified as a continuous soft mask `pi` over groups (`pi' = TopK_tau(s(pi))`, core_mechanism Step 4). jointly-optimize-topology-with-task-loss: Step 6's `L = CE(C(A(pi_T)), y) + lambda_budget * max(0, sum_g pi_T,g - k)^2` backprops through the top-k, through `s`, and into the trainable aggregation weights `w`, so selection and classifier co-optimize in one pass. condition-config-on-instance: the score is computed per slide from that slide's own survivor-conditioned CSS mean `mu(pi)` (Steps 2-3), so the selected subset varies per slide at deployment. share-weights-across-candidates: the score function and top-k operator are shared across all group candidates in the mask.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The entry drives the aggregate: core_mechanism performs C22's distinctive move — reifying the hand-designed group-selection/routing artifact as a differentiable per-instance mask jointly optimized with the task loss — rather than merely enacting the parent pattern's generic 'relax and optimize.'"
+  },
+
+  "anti_pattern_check": {
+    "composition_set": ["relax_discrete_search_to_continuous", "structural_prior_encoding"],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition `relax_discrete_search_to_continuous` + `structural_prior_encoding` matches none of the three reject-favored pairings in anti-patterns.md — all three documented compositions require `heterogeneous_decomposition` as one leg, which is absent here — so no mitigation is required and the composition is not a reject-favored risk."
+  },
+
+  "paper_pointed_threat": {
+    "threat_paper_id": "semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d",
+    "threat_source": "collision_hits",
+    "threat_channel": "signature",
+    "subsumption_argument": "HFS: Holistic Query-Aware Frame Selection explicitly argues that 'key frame selection is essentially a set-level optimization problem: the quality of the selected subset depends on the interactions among frames, rather than the score of any single frame' and then ships an end-to-end trainable, task-adaptive framework with an explicit differentiable set-quality objective — i.e., it already demonstrates, in the video domain, exactly the candidate's two headline claims: per-unit scoring is insufficient, and the selection must be a differentiable function of the joint configuration jointly optimized with the downstream task. The candidate's jointness + joint-optimization claim is therefore subsumed at the generic level; what remains standing is only the specific score construction — the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation (a per-unit distance-to-survivor-mean rescaled by survivor-conditional weight share) — and its deployment at group level in hierarchical Mamba MIL. Same-family reinforcement comes from Stepwise Token Selection (semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75, which conditions each selection decision on previously selected units — a survivor-conditioning analogue), GroupFS (semanticscholar:747098e079efd3a40426ea170968c0b52ed66837, group-level joint discovery + selection), and the alias channel (Neural Estimation of Submodular Functions with Applications to Differentiable Subset Selection, arxiv:2210.11033v1, 2022; PrunePert perturbed top-k pruning), confirming that 'differentiable subset selection' is a mature lineage — a reviewer who knows HFS will not find the jointness hook surprising and will ask what the survivor-conditioned CSS score adds beyond a set-level differentiable objective.",
+    "addressable_via": "Add a differentiation_from_lit entry (and adjust signature/alias positioning) for the set-level differentiable-selection family — HFS, Stepwise Token Selection, GroupFS — framing the delta as the closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation: the selection signal read from the aggregation's own re-normalization at group level in hierarchical Mamba MIL (one pass, no separate forwards), not a generic set-level differentiable objective. Not exact-mechanism overlap: HFS's score is an SLM-conditioned query-vector objective in the video domain, not a survivor-conditioned CSS marginal, so no hard floor.",
+    "parametric_family_concern": "The retrieved pool covered the differentiable-subset-selection lineage (neural submodular, perturbed top-k, greedy submodular family) but did not surface the older amortized per-instance feature-selection family, nor differentiable marginal-contribution (leave-one-out / Shapley-value-style) attribution used as a selector. Before investing, run a scoop-check on: 'amortized instance-wise differentiable feature/variable selection jointly optimized with a classifier (L2X/INVASE lineage, per-instance gating)' and 'differentiable leave-one-out / marginal-contribution scoring as a learned subset selector' — two vocabulary families the candidate's leave-soft-out score could be described as."
+  },
+
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the leave-soft-out marginal score `s_g(pi)`",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "asserted",
+    "verdict": "borderline",
+    "reasoning": "The structure is otherwise sound: a concrete minimal experiment (differentiable joint selection vs per-unit differentiable top-k vs AHGR entropy router, same 5 folds), the downstream metric plus direction (slide-level AUROC rises above random-k 0.9266 toward oracle 0.9432), ONE named load-bearing variable (`s_g(pi)`), and a non-tautological negative control — randomizing `s_g` predicts downstream AUROC returns to baseline, explicitly guarding against 'intervene on X -> X becomes 0'. The only deficiency-adjacent element is `numeric_bar_provenance = 'asserted'`: the outcome bars (0.9266, 0.9432, 0.871) are attributed to 'user-measured' values but carry no cited paper_id and no checkable derivation in this document, so a reader cannot recompute or verify them — the schema routes this to borderline and surfaces it as a Phase-4 concern, not a rewrite."
+  },
+
+  "blocking_findings_disposition": [],
+
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "No hard floor fires (gap_closure_reject_check has no triggered lesson, anti_pattern_check matches no reject-favored composition, and the HFS threat is family-level overlap, not exact-mechanism). Verdict is revise under the guidance 'choose revise when paper_pointed_threat exists AND addressable_via names a specific candidate field': HFS's set-level interaction-dependent differentiable selection subsumes the candidate's jointness + joint-optimization hook at the generic level (subsumption_argument above), so the contribution must be re-anchored on the closed-form survivor-conditioned CSS marginal via a differentiation_from_lit edit. recipe_application_check is applied (C22's encode/share/jointly-optimize/instance-condition verbs are all instantiated in core_mechanism Steps 3-6), so no mechanism rework is needed; the borderline gap_closure entries — reject lesson 3 (no stated multi-seed) and reject lesson 4 (amortized/compression neighbors, incl. the HFS family, not argued against) — and the falsification bars' 'asserted' provenance should be folded into Phase 4 reviewer_concerns_and_responses."
+  ,
+
+  "revision_targets": [
+    {
+      "scope": "tactical",
+      "field": "differentiation_from_lit",
+      "issue": "paper_pointed_threat (HFS, semanticscholar:b67c5b51eec9ec5d8dbb6004a9531f517c1eb36d, set-level interaction-dependent differentiable selection with an explicit set-quality objective subsumes the candidate's generic jointness + joint-optimization claim) and gap_closure_reject_check lesson 4 (no positioning against the closest amortization/set-level-selection neighbors).",
+      "fix_direction": "Add a differentiation_from_lit entry for the set-level differentiable-selection family — HFS, plus Stepwise Token Selection (semanticscholar:e237f075693caca814f4638fc5ff2d0219f30e75) and GroupFS (semanticscholar:747098e079efd3a40426ea170968c0b52ed66837) — framing the delta as the one-pass closed-form leave-soft-out marginal of the survivor-conditioned CSS aggregation: the selection signal is read from the aggregation's own re-normalization over the current survivors at group level in hierarchical Mamba MIL, not a generic set-level differentiable set-quality objective."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+=== W8Yi Suite Paper 4: Morphology Atlas Stats ===
+Prototypes per slide (K): 50
+Total slides loaded: 1967
+Total prototype vectors: 98350
+PCA explained variance ratio (50 components): 0.5871
+
+Breakdown by Cohort:
+cohort
+TCGA-LUAD    26550
+TCGA-KIRC    25950
+TCGA-LUSC    25600
+TCGA-KIRP    14800
+TCGA-KICH     5450

@@ -1,0 +1,1235 @@
+[
+ {
+  "title": "Leveraging whole slide difficulty in Multiple Instance Learning to improve prostate cancer grading",
+  "title_norm": "leveraging whole slide difficulty in multiple instance learning to improve prost",
+  "abstract": "Multiple Instance Learning (MIL) has been widely applied in histopathology to classify Whole Slide Images (WSIs) with slide-level diagnoses. While the ground truth is established by expert pathologists, the slides can be difficult to diagnose for non-experts and lead to disagreements between the annotators. In this paper, we introduce the notion of Whole Slide Difficulty (WSD), based on the disagreement between an expert and a non-expert pathologist. We propose two different methods to leverage WSD, a multi-task approach and a weighted classification loss approach, and we apply them to Gleason grading of prostate cancer slides. Results show that integrating WSD during training consistently improves the classification performance across different feature encoders and MIL methods, particularly for higher Gleason grades (i.e. worse diagnosis).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marie Arrivat",
+   "Rémy Peyret",
+   "Elsa Angelini",
+   "Pietro Gori"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09953v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09953v1",
+  "published_iso": "2026-03-10T17:49:29Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "DeepMine-Mamba: Mitigating Information Dilution in Mamba-Based State Space Models for Document Image Binarization",
+  "title_norm": "deepmine mamba mitigating information dilution in mamba based state space models",
+  "abstract": "Document image binarization aims to separate foreground text from degraded backgrounds while preserving thin, broken, and low-contrast strokes. Although deep learning methods have improved binarization performance, most existing approaches rely on convolutional, transformer-based, or generative architectures, while Mamba-based state space models remain largely unexplored for this task. In this work, we investigate Mamba-based feature propagation and observe that direct state-space propagation may dilute weak foreground cues during long-range modeling, especially faint ink traces, fragmented characters, and boundary-sensitive stroke details. To address this problem, we propose DeepMine-Mamba, a Mamba-based binarization framework equipped with a novel Anti-Dilution Gate that estimates propagation-induced feature changes and selectively restores stroke-sensitive local responses while suppressing unnecessary background enhancement. Experiments on DIBCO/H-DIBCO benchmarks under a strict leave-one-year-out protocol show that DeepMine-Mamba achieves competitive overall performance, with strong average FM and Fps across benchmark years. Ablation results further show that the Anti-Dilution Gate is the key component for mitigating propagation-induced foreground dilution and improving stroke preservation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sheng-Wei Chan",
+   "Yung-Che Wang",
+   "Hsin-Jui Pan",
+   "Chia-Min Lin",
+   "Jen-Shiun Chiang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08781v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08781v2",
+  "published_iso": "2026-06-07T18:56:01Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Bridging the Modality Bottleneck in Pathology MIL through Virtual Molecular Staining",
+  "title_norm": "bridging the modality bottleneck in pathology mil through virtual molecular stai",
+  "abstract": "Multiple instance learning (MIL) is the dominant framework for whole-slide image analysis in computational pathology, typically combining a frozen patch encoder, a projection layer, and a slide-level aggregator. While encoders and aggregators have been extensively studied, the projection layer remains a largely morphology-only bottleneck. This limits endpoints such as biomarker status and survival, which are governed by a molecular state that is not fully captured by H&E morphology. We introduce Molecularly Informed Staining Transform (MIST), a plug-in replacement for the MIL projection layer that uses paired spatial transcriptomics only during training to construct virtual molecular stains. MIST clusters gene expression profiles into cross-modal prototypes, anchors them in the frozen foundation model feature space, and uses them to reorganize H&E patch features along molecularly guided axes. It requires no transcriptomics at inference and can be inserted before standard MIL aggregators. We evaluate MIST across 23 downstream tasks and 8 MIL aggregators. MIST improves 240 of 256 configurations over the standard projection layer, with an average gain of +3.5%, observed consistently across endpoint types: +5.2% on survival prediction, +3.3% on tissue subtyping, and +2.6% on biomarker prediction. Ablations confirm that gene-derived prototypes are the primary source of the gains, while spatial, biological, and pathological analyses show that cross-modal prototype affinities capture spatially coherent molecular programs from H&E alone.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yucheng Xing",
+   "Pei Liu",
+   "Jingying Ma",
+   "Ruping Hong",
+   "Jiangdong Qiu",
+   "Tianyu Liu",
+   "Kai He",
+   "Ling Huang",
+   "Mengling Feng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.16392v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.16392v1",
+  "published_iso": "2026-05-12T06:49:35Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Topology-Aware Query Selection for Surgical Instrument Instance Segmentation",
+  "title_norm": "topology aware query selection for surgical instrument instance segmentation",
+  "abstract": "Accurate foreground masks can still form an incorrect surgical-instrument instance set: duplicate, fragmented, merged, missed, or empty-frame predictions may preserve favorable pixel overlap while violating object identity and count. Final query selection is therefore a relational, variable-cardinality problem rather than a collection of independent candidate decisions. We evaluate topology-aware query selection, which represents the nonempty candidates of a fixed Mask2Former as a complete graph, learns relational candidate and pair representations, predicts set cardinality, and solves an exact structured subset problem. The formal comparison is the complete relational path versus a node-feature-matched path; it evaluates the combined effect of pairwise geometry, message passing, and the additional relational-path capacity, not an isolated component. On the sealed 22-case source test, all three discovery seeds supported instance-set performance improvement with segmentation fidelity and predefined technical-safety preservation: instance F1 increased by 0.0504--0.0612 and positive-frame set-failure rate decreased by 0.0848--0.1060. Direct ROBUST-MIPS transfer reproduced the complete result in all three seeds. Endoscapes supported only one of three seeds and therefore did not establish stable direct transfer. Taken together, the results support a bounded conclusion: the evaluated complete path improved coherent instance-set construction from fixed Mask2Former candidates in specified native-instance contracts, while stable cross-domain transfer and component-specific effects remain unestablished.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ze Zhang",
+   "Yang Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.11607v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.11607v1",
+  "published_iso": "2026-08-12T03:29:47Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "LRMIL: Efficient Low-Resolution Multiple Instance Learning via High-Resolution Knowledge Distillation for Whole Slide Image Classification",
+  "title_norm": "lrmil efficient low resolution multiple instance learning via high resolution kn",
+  "abstract": "Multiple instance learning (MIL) has become a standard paradigm for whole slide image (WSI) analysis in digital pathology, as it enables slide-level prediction without dense annotations. Existing MIL methods typically rely on exhaustive extraction and encoding of high-resolution patches. However, this practice suffers from two critical limitations in real-world clinical settings: it struggles to capture global visual cues at lower magnifications, and incurs substantial computational overhead due to the massive number of high-resolution patches per slide. To address these limitations, we propose an efficient low-resolution multiple instance learning (LRMIL) framework that transfers high-resolution knowledge to low-resolution representations. LRMIL adopts a two-stage distillation strategy. First, patch-level cross-resolution distillation aligns low-resolution patch embeddings with high-resolution representations. Second, slide-level knowledge distillation trains a low-resolution student MIL model under both slide-level supervision and teacher guidance. At inference time, LRMIL operates exclusively on low-resolution patches, substantially reducing data preprocessing and computational cost. Extensive experiments on multiple WSI benchmarks demonstrate that LRMIL consistently outperforms state-of-the-art MIL methods while achieving more efficient inference. These results highlight LRMIL as a practical and scalable solution for WSI analysis in clinical pathology.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yonghan Shin",
+   "Won-Ki Jeong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06864v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06864v1",
+  "published_iso": "2026-06-05T03:21:24Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Advancing Heliophysics and Space Weather Modeling through Open Science",
+  "title_norm": "advancing heliophysics and space weather modeling through open science",
+  "abstract": "We present a community-wide effort to develop a strategy and action plan to advance heliophysics and space weather modeling through open science. While open science has the potential to enhance the quality and pace of scientific discovery, its application to scientific modeling requires more careful consideration regarding open data and open software guidelines, as scientific models differ significantly from data analysis software. We gathered feedback from modeling teams worldwide through a living survey and discussion sessions at the 2024 Open Science Workshop in College Park, USA, and at the 2025 COSPAR ISWAT Working Meeting in Cape Canaveral, USA. We complement these findings with lessons learned from almost 25 years of experience at the Community Coordinated Modeling Center in enabling open use of models. We identify key roadblocks in current open science practices and guidelines and offer recommendations for future progress across four overlapping themes: open use of models and simulation results, open validation, open development, and open collaboration. An essential outcome of the discussion is the need for model developers and model users to speak with a united voice and promote the role of models in future open science efforts. We introduce a new cross-domain community initiative called the Heliophysics Open Modeling Environment (HOME), which will be integrated as an overarching activity within COSPAR ISWAT. HOME will serve as a platform for modelers and model users to work together, facilitate community modeling, improve the scientific return on modeling investment, and advance understanding, modeling, and forecasting in heliophysics and space weather.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "C. Corti",
+   "M. M. Kuznetsova",
+   "M. A. Reiss",
+   "J. Yue",
+   "J. Karpen",
+   "C. N. Arge",
+   "F. Bacchini",
+   "C. Bard",
+   "S. Bruinsma",
+   "R. M. Caplan",
+   "L. K. S. Daldorff",
+   "P. J. Deka",
+   "C. R. DeVore",
+   "S. Elvidge",
+   "N. Ganushkina",
+   "J. D. Huba",
+   "B. V. Jackson",
+   "V. Jordanova",
+   "J. A. Linker",
+   "H. Liu",
+   "J. G. Luhmann",
+   "S. Markidis",
+   "P. Mayank",
+   "V. Merkin",
+   "N. Moens",
+   "D. Odstrcil",
+   "Y. A. Omelchenko",
+   "M. Palmroth",
+   "S. Poedts",
+   "A. J. Ridley",
+   "Y. Shou",
+   "V. Tenishev",
+   "D. R. Themens",
+   "G. Toth",
+   "W. Wang",
+   "R. -P. Wilhelm",
+   "M. A. Young",
+   "B. Cecconi",
+   "M. -Y. Chou",
+   "D. De Zeeuw",
+   "G. L. Delzanno",
+   "C. Didigu",
+   "M. El Alaoui",
+   "S. Fung",
+   "J. Green",
+   "Z. Huang",
+   "L. K. Jian",
+   "L. J. Landwer",
+   "M. Lesko",
+   "P. MacNeice",
+   "A. Masson",
+   "M. L. Mays",
+   "P. M. Mehta",
+   "M. S. Miesch",
+   "E. Palmerio",
+   "M. Petrenko",
+   "E. Provornikova",
+   "L. Rastätter",
+   "L. Rusaitis",
+   "N. Sachdeva",
+   "E. Samara",
+   "D. Sur",
+   "A. Taktakishvili",
+   "J. Topper",
+   "T. Tsui",
+   "C. Verbeke",
+   "J. Wang",
+   "C. Wiegand",
+   "M. Wiltberger",
+   "Y. Zheng",
+   "M. M. Bisi",
+   "M. K. Georgoulis",
+   "T. Kodikara",
+   "T. Pulkkinen",
+   "A. Chartier",
+   "D. da Silva",
+   "A. Faturahman",
+   "K. Garcia-Sage",
+   "D. Kondrashov",
+   "V. E. Ledvina",
+   "W. Liu",
+   "C. Pandey",
+   "E. Resnick",
+   "C. Shi",
+   "R. S. Weigel",
+   "K. Whitman",
+   "I. Zakharenkova",
+   "K. Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.30626v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.30626v1",
+  "published_iso": "2026-05-28T22:24:02Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "BagShift: Measuring How Patch Selection Changes the Evidence Seen by Whole-Slide MIL",
+  "title_norm": "bagshift measuring how patch selection changes the evidence seen by whole slide ",
+  "abstract": "Whole-slide multiple-instance learning (MIL) observes only the patches admitted by its selector. Deployment can alter this selector through compute limits, tissue masking, or regional workflows, even when the patch count is unchanged. We introduce BagShift, a paired protocol that changes the selector for the same case while holding its features and predictor fixed, thereby isolating selector response from case mix. With equal 128-patch budgets, sampling across the tissue or concentrating around one coordinate exposes markedly different evidence: on PANDA, the two views reduce quadratic weighted kappa by 1.57 and 17.96 points, respectively (QWK reported on the $\\times100$ scale). On CAMELYON16, lesion annotations withheld from model development show that localized views retain tumor in only 10.0\\% of micrometastatic observations, and matched exposure does not consistently recover the loss. The same fixed-count stressor produces a much smaller response on external lung subtyping, although differences in relative coverage make cross-task severity descriptive. When repeated localized observations are available, unioning their patches before one nonlinear MIL pass improves PANDA QWK by 7.87 points over averaging regional predictions. Patch count specifies computation, not observed evidence; deployment evaluations should report both what a selector preserves and how repeated observations are aggregated.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruicheng Yuan",
+   "Zhenxuan Zhang",
+   "Liwei Hu",
+   "Anbang Wang",
+   "Haijie Xu",
+   "Jiawei Luo",
+   "Guang Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.15970v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.15970v1",
+  "published_iso": "2026-08-16T23:53:11Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Efficient Long-Horizon Learning for Learned Optimization",
+  "title_norm": "efficient long horizon learning for learned optimization",
+  "abstract": "Learned optimization aims to improve upon hand-designed optimizers (e.g., Adam and Muon) by meta-learning small neural network optimizers over a distribution of tasks. While recent work has greatly advanced the architectural design and inductive biases of learned optimizers (LOs), their meta-training remains biased toward short-unroll learning on particular tasks, resulting in redundant computation and leaving LOs often unable to compete with hand-designed optimizers. We introduce Efficient Long-hOrizon (ELO) learning, an efficient meta-training algorithm that (1) reallocates wasted meta-training compute to longer failure regimes, achieving efficient long-horizon learning, and (2) enforces decoupled progressive expert supervision, providing stable meta-learning signals that additionally improve the generalization of LOs. Our empirical study evaluates ELO for meta-training both element-wise and matrix-based LOs. Across downstream language modeling (GPT-2-124M/350M on FineWeb) and image classification (ViT-B/16, ResNet-50 on ImageNet-1K) tasks, ELO substantially improves the long-unroll performance and out-of-distribution generalization of the base LOs. In particular, ELO-Celo2 consistently outperforms well-tuned AdamW across all evaluated tasks, while remaining competitive with Muon on language modeling. \\textit{Notably, all ELO baselines require less than 7 H100 GPU-hours for meta-training.}",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaolong Huang",
+   "Benjamin Thérien",
+   "James Harrison",
+   "Eugene Belilovsky"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.06772v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.06772v4",
+  "published_iso": "2026-07-07T20:05:22Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Test-Time Instance Selection for Improved Whole Slide Image Analysis",
+  "title_norm": "test time instance selection for improved whole slide image analysis",
+  "abstract": "Whole Slide Image (WSI) analysis has been widely studied for cancer diagnosis. Conventionally, a gigapixel WSI is divided into small patches and processed by Multiple Instance Learning (MIL) models. However, existing MIL models typically process all patches, many of which contain redundant or non-informative tissue patterns. Although recent approaches have focused on instance selection to identify discriminative patches and reduce redundancy, these selection modules still require additional training. In this work, we propose Test-Time Instance Selection (TTIS), a training-free, plug-and-play framework that selects compact yet representative patches during inference. TTIS further incorporates a multi-view ensemble strategy to integrate distinct facets of tissue morphology, enhancing robustness. Importantly, TTIS can be seamlessly integrated into existing MIL models without retraining or architectural changes, enabling flexible deployment. Extensive evaluations across multiple benchmarks demonstrate that our approach improves or matches baseline MIL performance across a range of classification and subtyping tasks. Our implementation code is available at https://github.com/QuIIL/TTIS",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Quoc Anh Nguyen",
+   "Sunhong Park",
+   "Jin Tae Kwak"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.14759v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.14759v1",
+  "published_iso": "2026-08-14T09:05:50Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Ternary Mamba: Grouped Quantization-Aware Training of W1.58A16 State Space Models",
+  "title_norm": "ternary mamba grouped quantization aware training of w1 58a16 state space models",
+  "abstract": "State Space Models (SSMs) such as Mamba-2 offer linear-time inference but their memory footprint limits edge deployment. Prior ternary SSM work (Slender-Mamba) trains from scratch on 150B tokens; we show a pretrained checkpoint suffices, reducing the marginal token budget by 1,000x. Using grouped quantization-aware training (QAT) with knowledge distillation from a frozen FP16 teacher, we compress Mamba-2 1.3B to 3.61x (2,687 to 744 MB) and achieve 48.1% zero-shot accuracy (7-task average) in just 102M tokens (4 GPU-hours, single H100) -- approaching Bi-Mamba's 48.4% (within +/-0.9pp CI). This QAT-from-pretrained setting reveals zero-ratio collapse, a novel instability caused by learnable quantization scales that does not arise in from-scratch training. We further show that post-hoc correction strategies effective for Transformers fail for SSMs due to error accumulation through the recurrence. These results demonstrate that ternary SSMs do not require expensive from-scratch training: QAT from pretrained checkpoints with KD is a data-efficient alternative.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ramprasath Ganesaraja",
+   "Sahil Dilip Panse",
+   "Swathika N"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.18114v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.18114v1",
+  "published_iso": "2026-06-16T16:18:21Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "DINOv3-MIL: Per-Kidney Multi-Label Tumour and Cyst Detection from Foundation-Model Patch Tokens on KiTS23",
+  "title_norm": "dinov3 mil per kidney multi label tumour and cyst detection from foundation mode",
+  "abstract": "Foundation vision models trained on natural images transfer to medical tasks without domain pre-training, but volumetric classification requires aggregating tens of thousands of patch tokens per study, and the aggregator constrains how the resulting model can be interpreted. We compare three aggregators on identical frozen DINOv3 ViT-H/16+ features for renal tumour/cyst detection on KiTS23 (966 kidneys; n=97 test): a CLS-token linear probe, gated attention multiple instance learning (MIL) over 55,296 patch tokens, and a prototype head following ProtoViT. Attention MIL achieves the highest AUROC for tumour (0.74, 95% CI 0.64-0.83) and cyst (0.80, 0.70-0.88), with attention enriched 7.5-9.8x over chance within annotated lesions. The prototype head does not transfer to cyst detection (AUROC 0.51), exposing an interpretability-performance trade-off at this token scale.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Vishalakshi M",
+   "Sahil Sharma",
+   "Pramod Kumar P"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.22687v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.22687v2",
+  "published_iso": "2026-07-16T14:50:22Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Parameter-Efficient Fine-Tuning of Large Pretrained Models for Instance Segmentation Tasks",
+  "title_norm": "parameter efficient fine tuning of large pretrained models for instance segmenta",
+  "abstract": "Research and applications in artificial intelligence have recently shifted with the rise of large pretrained models, which deliver state-of-the-art results across numerous tasks. However, the substantial increase in parameters introduces a need for parameter-efficient training strategies. Despite significant advancements, limited research has explored parameter-efficient fine-tuning (PEFT) methods in the context of transformer-based models for instance segmentation. Addressing this gap, this study investigates the effectiveness of PEFT methods, specifically adapters and Low-Rank Adaptation (LoRA), applied to two models across four benchmark datasets. Integrating sequentially arranged adapter modules and applying LoRA to deformable attention--explored here for the first time--achieves competitive performance while fine-tuning only about 1-6% of model parameters, a marked improvement over the 40-55% required in traditional fine-tuning. Key findings indicate that using 2-3 adapters per transformer block offers an optimal balance of performance and efficiency. Furthermore, LoRA, exhibits strong parameter efficiency when applied to deformable attention, and in certain cases surpasses adapter configurations. These results show that the impact of PEFT techniques varies based on dataset complexity and model architecture, underscoring the importance of context-specific tuning. Overall, this work demonstrates the potential of PEFT to enable scalable, customizable, and computationally efficient transfer learning for instance segmentation tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nermeen Abou Baker",
+   "David Rohrschneider",
+   "Uwe Handmann"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.01947v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.01947v1",
+  "published_iso": "2026-06-01T09:09:32Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning",
+  "title_norm": "detecting breast carcinoma metastasis on whole slide images by partially subsamp",
+  "abstract": "Breast cancer is the most prevalent cancer in women worldwide. Histopathology image analysis serves as the gold standard for cancer diagnosis. In this regard, whole-slide imaging (WSI), a revolutionary technology in digital pathology, allows for ultrahigh-resolution tissue analysis. Despite its promise, WSI analysis faces significant computational challenges due to its massive data size and tissue heterogeneity. To address this issue, we present a Gaussian mixture based multiple instance learning (MIL) framework for WSI analysis with partially subsampled instances. Our approach models a WSI as a bag of instances (i.e., randomly cropped sub-images), leveraging a bag-based maximum likelihood estimator (BMLE) to predict metastases. Furthermore, we introduce a subsampling-based maximum likelihood estimator (SMLE) to refine predictions by selectively labeling a subset of instances. Extensive evaluations of the breast carcinoma metastasis prediction demonstrate that BMLE surpasses state-of-the-art methods, while the SMLE further improves the prediction accuracy at both bag and instance levels. We find that our method is fairly robust against various plausible model mis-specifications. Theoretical analyses and simulation studies validate the performance and robustness of our methods.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Baichen Yu",
+   "Xuetong Li",
+   "Jing Zhou",
+   "Hansheng Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.17254v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.17254v1",
+  "published_iso": "2026-04-19T04:40:20Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Progressive Split Mamba: Effective State Space Modelling for Image Restoration",
+  "title_norm": "progressive split mamba effective state space modelling for image restoration",
+  "abstract": "Image restoration requires simultaneously preserving fine-grained local structures and maintaining long-range spatial coherence. While convolutional networks struggle with limited receptive fields, and Transformers incur quadratic complexity for global attention, recent State Space Models (SSMs), such as Mamba, provide an appealing linear-time alternative for long-range dependency modelling. However, naively extending Mamba to 2D images exposes two intrinsic shortcomings. First, flattening 2D feature maps into 1D sequences disrupts spatial topology, leading to locality distortion that hampers precise structural recovery. Second, the stability-driven recurrent dynamics of SSMs induce long-range decay, progressively attenuating information across distant spatial positions and weakening global consistency. Together, these effects limit the effectiveness of state-space modelling in high-fidelity restoration. We propose Progressive Split-Mamba (PS-Mamba), a topology-aware hierarchical state-space framework designed to reconcile locality preservation with efficient global propagation. Instead of sequentially flattening entire feature maps, PS-Mamba performs geometry-consistent partitioning, maintaining neighbourhood integrity prior to state-space processing. A progressive split hierarchy (halves, quadrants, octants) enables structured multi-scale modelling while retaining linear complexity. To counteract long-range decay, we introduce symmetric cross-scale shortcut pathways that directly transmit low-frequency global context across hierarchical levels, stabilising information flow over large spatial extents. Extensive experiments on super-resolution, denoising, and JPEG artifact reduction show consistent improvements over recent Mamba-based and attention-based models with a clear margin.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohammed Hassanin",
+   "Nour Moustafa",
+   "Weijian Deng",
+   "Ibrahim Radwan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09171v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09171v1",
+  "published_iso": "2026-03-10T04:19:52Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Are Compact Rationales Free? Measuring Tile Selection Headroom in Frozen WSI-MIL",
+  "title_norm": "are compact rationales free measuring tile selection headroom in frozen wsi mil",
+  "abstract": "Whole-slide image (WSI) multiple instance learning (MIL) classifiers can achieve strong slide-level AUC while leaving the full-bag prediction opaque. Attention scores are widely reused as post-hoc explanations, but high attention can reflect aggregation preference rather than a compact, model-sufficient rationale. We study post-hoc rationale highlighting for frozen WSI-MIL: given a trained classifier, can its slide-level prediction be recovered from a compact, output-consistent tile subset without retraining the backbone? We instantiate this with Finding Optimal Contextual Instances (FOCI), a lightweight rationale-readout layer over a frozen MIL backbone. FOCI is trained with model-output sufficiency and exclusion objectives over keep/drop tile subsets, evaluated with an insertion-style Sequential Reveal Protocol (SRP) adapted to WSI-MIL, and summarized by the Selection Headroom Index (SHI). Across three WSI benchmarks and seven MIL backbones, FOCI reveals that compact rationales are selection-headroom dependent: transformer and multi-branch attention aggregators can admit compact rationales, near-minimal attention-pooling baselines enter a selection-saturation regime, and hard-selection backbones can conflict with an external readout. For TransMIL, relative to its documented CLS-proxy ranking, FOCI reduces the Minimum Sufficient K (MSK) tile count by 32-56% across benchmarks, while ACMIL+FOCI attains the highest mean SHI (+0.465). Deletion-based perturbation and selected-only downstream evaluation provide complementary checks. These results position FOCI as a model-level interpretability and audit layer: selected tiles are not claims of clinical or pathologist-level diagnostic sufficiency, but candidate rationales that offer a compact, reviewable view of when a frozen MIL prediction can be localized to a small output-consistent subset.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hyun Do Jung",
+   "Jungwon Choi",
+   "Soojung Choi",
+   "Yujin Oh",
+   "Hwiyoung Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12575v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12575v1",
+  "published_iso": "2026-05-12T12:15:41Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "QG-MIL: A Gated Transformer Aggregator for Domain-Agnostic Multiple Instance Learning in Medical Imaging",
+  "title_norm": "qg mil a gated transformer aggregator for domain agnostic multiple instance lear",
+  "abstract": "Attention-based Multiple Instance Learning aggregators in medical imaging are prone to attention concentration, producing overconfident and unstable predictions. We introduce QG-MIL, a gated transformer aggregator that addresses this through four synergistic architectural components: RMSNorm-based pre-normalization, per-head QK normalization, fine-grained attention output gating, and SwiGLU-style feed-forward modules. Together, these design choices stabilize training and distribute attention more uniformly across instances without auxiliary losses, masking, or multi-stage regularization. We evaluate QG-MIL across six benchmarks spanning whole-slide pathology and cell-level hematology, covering two fundamentally different MIL scales. The best-performing QG-MIL variants outperform leading baselines on all six benchmarks, with an average improvement of +6.1 mean macro F1 points. Attention overlays and attention mass analysis confirm more distributed instance weighting. Ablation studies show that while individual components can match the full model on specific datasets, the QG-MIL design provides the most consistent cross-domain performance and tightest variance when compared to selected baselines. We release a configurable implementation to support reproducibility at: https://github.com/unica-visual-intelligence-lab/QG-MIL",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Luca Zedda",
+   "Davide Antonio Mura",
+   "Cecilia Di Ruberto",
+   "Maurizio Atzori",
+   "Muhammed Furkan Dasdelen",
+   "Carsten Marr",
+   "Andrea Loddo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20027v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20027v1",
+  "published_iso": "2026-06-18T09:58:50Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning",
+   "patch importance attention selection MIL pathology",
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Decomposing Whole Slide Image Report Generation with Graph-Constrained Multiple Instance Learning Workflows",
+  "title_norm": "decomposing whole slide image report generation with graph constrained multiple ",
+  "abstract": "Whole-slide image (WSI) report generation requires recognizing spatially distributed pathological features and organizing them into a coherent diagnostic narrative. Although direct vision-to-text models can yield fluent reports, they obscure the contributions and failure modes of visual recognition, structured reasoning, and language generation. We propose a decomposed framework in which frozen Virchow2 tile embeddings are aggregated by multiple-instance learning (MIL) classification heads that answer organ-specific diagnostic questions. An organ-conditioned graph constrains the assembly of these answers into a structured reasoning chain, which a language model realizes as a pathology report. On the REG2026 held-out set of 2,028 slides, the proposed workflow achieved a chain-Jaccard score of 0.702. Performance fell to 0.420 without graph-based chain construction, 0.398 when the organ-specific graphs were replaced by a single organ-agnostic graph, and 0.371 when the language model constructed the chain freely from MIL predictions. Using the same report generator, graph-structured chains improved the report score from 0.330 to 0.495. On 350 external TCGA WSIs spanning the seven REG organs without fine-tuning, the expected organ graph was selected in 64.0% of cases and ranked among the top three in 86.6%. Providing the correct organ graph increased agreement with coarse TCGA primary-diagnosis labels from 61.8% to 92.6%, identifying organ routing as a main bottleneck under domain shift. Overall, organ-conditioned, graph-constrained chain assembly improves structured reasoning and report generation while enabling stage-specific error localization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Antony Gitau",
+   "Martyna Borak",
+   "Bjørn-Jostein Singstad",
+   "Martin Paulson",
+   "Karl Thomas Hjelmervik",
+   "Ola Marius Lysaker",
+   "Veralia Gabriela Sanchez"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.15353v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.15353v1",
+  "published_iso": "2026-08-15T18:16:38Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "SF-Mamba: Rethinking State Space Model for Vision",
+  "title_norm": "sf mamba rethinking state space model for vision",
+  "abstract": "The realm of Mamba for vision has been advanced in recent years to strike for the alternatives of Vision Transformers (ViTs) that suffer from the quadratic complexity. While the recurrent scanning mechanism of Mamba offers computational efficiency, it inherently limits non-causal interactions between image patches. Prior works have attempted to address this limitation through various multi-scan strategies; however, these approaches suffer from inefficiencies due to suboptimal scan designs and frequent data rearrangement. Moreover, Mamba exhibits relatively slow computational speed under short token lengths, commonly used in visual tasks. In pursuit of a truly efficient vision encoder, we rethink the scan operation for vision and the computational efficiency of Mamba. To this end, we propose SF-Mamba, a novel visual Mamba with two key proposals: auxiliary patch swapping for encoding bidirectional information flow under an unidirectional scan and batch folding with periodic state reset for advanced GPU parallelism. Extensive experiments on image classification, object detection, and instance and semantic segmentation consistently demonstrate that our proposed SF-Mamba significantly outperforms state-of-the-art baselines while improving throughput across different model sizes. We will release the source code after publication.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Masakazu Yoshimura",
+   "Teruaki Hayashi",
+   "Yuki Hoshino",
+   "Wei-Yao Wang",
+   "Takeshi Ohashi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.16423v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.16423v1",
+  "published_iso": "2026-03-17T11:59:11Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Rényi Attention Entropy for Patch Pruning",
+  "title_norm": "rényi attention entropy for patch pruning",
+  "abstract": "Transformers are strong baselines in both vision and language because self-attention captures long-range dependencies across tokens. However, the cost of self-attention grows quadratically with the number of tokens. Patch pruning mitigates this cost by estimating per-patch importance and removing redundant patches. To identify informative patches for pruning, we introduce a criterion based on the Shannon entropy of the attention distribution. Low-entropy patches, which receive selective and concentrated attention, are kept as important, while high-entropy patches with attention spread across many locations are treated as redundant. We also extend the criterion from Shannon to Rényi entropy, which emphasizes sharp attention peaks and supports pruning strategies that adapt to task needs and computational limits. In experiments on fine-grained image recognition, where patch selection is critical, our method reduced computation while preserving accuracy. Moreover, adjusting the pruning policy through the Rényi entropy measure yields further gains and improves the trade-off between accuracy and computation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Hiroaki Aizawa",
+   "Yuki Igaue"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.03803v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.03803v1",
+  "published_iso": "2026-04-04T17:10:17Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "ADMIL: Attention-Distilled Multiple Instance Learning for Selective Foundation Model Inference in Pathology",
+  "title_norm": "admil attention distilled multiple instance learning for selective foundation mo",
+  "abstract": "Attention-based multiple instance learning (ABMIL) using pathology foundation model embeddings is effective for slide-level tasks, but exhaustive inference requires applying a large image encoder to every foreground tile despite the subsequent attention distribution often concentrating over a small subset of informative regions. We introduce ADMIL (Attention-Distilled Multiple Instance Learning), a selective-compute framework that distills an ABMIL teacher's attention into a lightweight tile-selection model, PriorNet. Using an EfficientNet architecture, PriorNet learns the teacher attention distribution from raw tile pixels with KL divergence; at inference, it scores the foreground pool, selects the top-K tiles, and invokes the expensive foundation model only on that subset before a selected-bag ABMIL student predicts the slide label. Across BRACS, PANDA, and CAMELYON16, ADMIL matches full-teacher headline performance at K=4, 8, and 128 tiles, respectively, avoiding >98% of foundation model (Virchow2) tile embeddings and model inference FLOPs. Random and teacher-attention oracle controls show that this result depends on task-relevant selection rather than tile-count reduction alone. Quantitative and qualitative analyses suggest that PriorNet recovers the teacher's tile ordering with high fidelity while focusing on task-relevant morphological regions. ADMIL shows that nearly all expensive tile encodings can be removed without sacrificing slide-level performance, providing a potential path for more efficient deployment in clinical settings where latency and compute costs are key considerations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Duncan Stothers",
+   "Ren-Chin Wu",
+   "William Lotter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.22066v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.22066v1",
+  "published_iso": "2026-08-22T18:15:04Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning",
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "GCE-MIL: Faithful and Recoverable Evidence for Multiple Instance Learning in Whole-Slide Imaging",
+  "title_norm": "gce mil faithful and recoverable evidence for multiple instance learning in whol",
+  "abstract": "Multiple instance learning (MIL) is the standard approach for whole-slide image (WSI) classification and survival prediction, where attention-based models ag gregate patch features into slide-level predictions. These models treat attention weights as evidence for their predictions, but attention is optimized for classi fication, not for identifying which patches actually support the diagnosis. This conflation leads to three failures: selected patches are insufficient (keeping them alone drops Macro-F1 by 0.078), unnecessary (removing them barely changes the prediction), and unrecoverable (continuous attention scores disagree with discrete patch subsets used at inference). The central premise is that evidence quality should be optimized directly through explicit criteria- Sufficiency, Necessity, and Recov erability (S/N/R)- rather than inherited as a byproduct of classification. GCE-MIL is a backbone-agnostic wrapper implemented through three injection modes and three evidence components: a grounding mechanism that aligns selection with domain-specific concepts, noisy-OR coverage that acts as a differentiable proxy for interventional evidence search, and threshold-plus-repair recovery that converts continuous selectors into discrete subsets through marginal-guided repair. Across 9 backbones and 9 datasets (81 configurations), GCE-MIL improves average Macro-F1 by 0.024 and C-index by 0.014, reduces the continuous-discrete gap by 4-7, and increases complement degradation by 2-4. With optional tile prefiltering after discrete recovery, inference runs up to 5 faster while retaining 0.989 full-bag utility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiangyu Li",
+   "Ran Su"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.17456v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.17456v1",
+  "published_iso": "2026-05-17T13:56:30Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "DGSSM: Diffusion guided state-space models for multimodal salient object detection",
+  "title_norm": "dgssm diffusion guided state space models for multimodal salient object detectio",
+  "abstract": "Salient object detection (SOD) requires modeling both long-range contextual dependencies and fine-grained structural details, which remains challenging for convolutional, transformer-based, and Mamba-based state space models. While recent Mamba-based state space approaches enable efficient global reasoning, they often struggle to recover precise object boundaries. In contrast, diffusion models capture strong structural priors through iterative denoising, but their use in discriminative dense prediction is still limited due to computational cost and integration challenges. In this work, we propose DGSSM, a diffusion-guided state space (Mamba) framework that formulates multimodal salient object detection as a progressive denoising process. The framework integrates diffusion structural priors with multi-scale state space encoding, adaptive saliency prompting, and an iterative Mamba diffusion refinement mechanism to improve boundary accuracy. A boundary-aware refinement head and self-distillation strategy further enhance spatial coherence and feature consistency. Extensive experiments on 13 public benchmarks across RGB, RGB-D, and RGB-T settings demonstrate that DGSSM consistently outperforms state-of-the-art methods across multiple evaluation metrics while maintaining a compact model size. These results suggest that diffusion-guided state space modeling is an effective and generalizable paradigm for multimodal dense prediction tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Suklav Ghosh",
+   "Arijit Sur",
+   "Pinaki Mitra"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.17585v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.17585v1",
+  "published_iso": "2026-04-19T19:19:33Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Brain-Adapter: A Dual-Stream Vision-Language MIL Framework for Comprehensive 3D CT Diagnosis of Acute Intracranial Pathologies",
+  "title_norm": "brain adapter a dual stream vision language mil framework for comprehensive 3d c",
+  "abstract": "Automated diagnosis of 3D brain CT scans is essential for critical care, yet it remains challenging due to the heavy reliance on manual annotations and the limited semantic understanding of conventional models. While 2D foundation vision-language models (VLMs) have shown remarkable generalization, effectively transferring their representational power to 3D volumes remains an open problem. In this paper, we propose Brain-Adapter, a novel dual-stream multiple instance learning (MIL) framework that leverages pre-trained 2D biomedical VLMs and raw diagnostic reports for robust scan-level multi-label classification. Specifically, we introduce a Text-Conditioned Attention (TCA) mechanism, utilizing raw diagnostic sentences as semantic queries to dynamically align visual cues with specific disease concepts. Concurrently, a parallel visual MIL stream captures global scan characteristics, supervised by structured labels extracted via a Large Language Model (LLM). To ensure representation coherence, a consistency constraint enforces synergy between the two streams. During inference, an Uncertainty-Aware Refinement (UAR) module dynamically calibrates and fuses these dual-stream predictions to resolve ambiguous cases. Extensive experiments demonstrate that our method significantly outperforms state-of-the-art 3D models and standard MIL approaches. By eliminating the reliance on dense annotations, Brain-Adapter provides a highly scalable and clinically viable solution for 3D acute intracranial pathology analysis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhenyu Yi",
+   "Zhiyun Song",
+   "Yusong Sun",
+   "Zelin Liu",
+   "Manman Fei",
+   "Zhenhao Li",
+   "Jiaxuan Zhao",
+   "Xu Han",
+   "Lichi Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.23494v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.23494v1",
+  "published_iso": "2026-06-22T15:41:16Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "In-Context Multiple Instance Learning",
+  "title_norm": "in context multiple instance learning",
+  "abstract": "Multiple Instance Learning (MIL) addresses problems where supervision is available at the level of bags of instances and has been successfully applied in fields ranging from computational pathology to satellite imagery. Nevertheless, existing algorithms struggle in the low-label regime that characterizes many real-world applications. Flexible models overfit and rigid ones fail to adapt to the task at hand. We show that pretraining an in-context learner with a Perceiver-style architecture on synthetic data yields a model that can solve new tasks from a handful of labeled bags. At inference time, classification happens in a single forward pass and requires no gradient updates. We propose and investigate different synthetic data generators for bag-structured data and find that they capture complementary inductive biases. A model pretrained on a mixture of these generators inherits their per-task strengths and achieves the best average performance across twelve MIL benchmarks, outperforming supervised baselines that require task-specific training.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Alexander Möllers",
+   "Marvin Sextro",
+   "Julius Hense",
+   "Gabriel Dernbach",
+   "Klaus-Robert Müller"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06458v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06458v1",
+  "published_iso": "2026-06-04T17:50:32Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Jigsaw Regularization in Whole-Slide Image Classification",
+  "title_norm": "jigsaw regularization in whole slide image classification",
+  "abstract": "Computational pathology involves the digitization of stained tissues into whole-slide images (WSIs) that contain billions of pixels arranged as contiguous patches. Statistical analysis of WSIs largely focuses on classification via multiple instance learning (MIL), in which slide-level labels are inferred from unlabeled patches. Most MIL methods treat patches as exchangeable, overlooking the rich spatial and topological structure that underlies tissue images. This work builds on recent graph-based methods that aim to incorporate spatial awareness into MIL. Our approach is new in two regards: (1) we deploy vision \\emph{foundation-model embeddings} to incorporate local spatial structure within each patch, and (2) achieve across-patch spatial awareness using graph neural networks together with a novel {\\em jigsaw regularization}. We find that a combination of these two features markedly improves classification over state-of-the-art attention-based MIL approaches on benchmark datasets in breast, head-and-neck, and colon cancer.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "So Won Jeong",
+   "Veronika Ročková"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.20386v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.20386v1",
+  "published_iso": "2026-03-20T18:04:25Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Patch-MoE Mamba: A Patch-Ordered Mixture-of-Experts State Space Architecture for Medical Image Segmentation",
+  "title_norm": "patch moe mamba a patch ordered mixture of experts state space architecture for ",
+  "abstract": "CNN- and Transformer-based architectures have achieved strong performance in medical image segmentation, but CNNs are limited in modeling long-range dependencies, while Transformers often suffer from quadratic computational and memory complexity. State space models, especially Mamba-based networks, offer an efficient alternative with linear sequence complexity. However, existing Mamba segmentation models still face two limitations: pixel-wise directional scanning can disrupt local 2D spatial structure, and simple summation-based fusion of scan directions cannot adapt well to diverse object sizes, shapes, and boundaries. To address these issues, we propose \\textit{Patch-MoE Mamba}, a patch-ordered mixture-of-experts state space architecture for medical image segmentation. It introduces a hierarchical patch-ordered scanning mechanism that preserves local spatial neighborhoods while capturing multi-scale context, and an MoE-based directional fusion module that adaptively combines multiple Mamba scanner outputs using four directional experts, a learnable concatenation expert, and residual directional aggregation. Experiments on five public polyp segmentation benchmarks and the ISIC 2017/2018 skin lesion segmentation datasets demonstrate the effectiveness and generality of Patch-MoE Mamba.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Diego Adame",
+   "Fabian Vazquez",
+   "Jose A. Nunez",
+   "Huimin Li",
+   "Jinghao Yang",
+   "Erik Enriquez",
+   "DongChul Kim",
+   "Haoteng Tang",
+   "Bin Fu",
+   "Pengfei Gu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.17719v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.17719v1",
+  "published_iso": "2026-05-18T00:42:04Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Gated Spatial Redundancy Projection for Pathology Transformer Attentions",
+  "title_norm": "gated spatial redundancy projection for pathology transformer attentions",
+  "abstract": "Transformer models are increasingly used for whole-slide image analysis in computational pathology. Yet, WSIs differ fundamentally from natural images: neighbouring patches often contain highly similar tissue type, stain, texture, and cellular composition. We identify this local spatial redundancy as a pathology-specific failure mode of self-attention, where dominant neighbourhood features can be repeatedly mixed into patch-tokens and weaken subtle diagnostic or prognostic deviations. We propose Gated Spatial Redundancy Projection (Gated SRP), a lightweight drop-in correction module for self-attention layers. For each patch token and attention head, Gated SRP estimates a local redundancy axis from neighbouring value vectors, projects the attention output onto this axis, and applies a learned signed gate to correct the redundancy-aligned component geometrically. Across five TCGA survival cohorts, Gated SRP obtains the highest mean C-index among the compared attention variants in all cohorts, with an average improvement over the base attention, while adding only +0.02% parameters. Across five slide-level classification datasets, it improves the base attention on 12 of 16 reported metrics and achieves the best AUC on three datasets. Code is publicly available at https://github.com/AtlasAnalyticsLab/GatedSRP.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhiyuan Yang",
+   "Jiahao Cheng",
+   "Vincent Quoc-Huy Trinh",
+   "Mahdi S. Hosseini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.08374v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.08374v2",
+  "published_iso": "2026-08-08T23:59:10Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "SetFlow: Generating Structured Sets of Representations for Multiple Instance Learning",
+  "title_norm": "setflow generating structured sets of representations for multiple instance lear",
+  "abstract": "Data scarcity and weak supervision continue to limit the performance of machine learning models in many real-world applications, such as mammography, where Multiple Instance Learning (MIL) often offers the best formulation. While recent foundation models provide strong semantic representations out of the box, effective augmentation of such representations of MIL data remains limited, as existing methods operate at the instance level and fail to capture intra-bag dependencies. In this work, we introduce SetFlow, a generative architecture that models entire MIL bags (i.e., sets) directly in the representation space. Our approach leverages the flow matching paradigm combined with a Set Transformer-inspired design, enabling it to handle permutation-invariant inputs while capturing interactions between instances within each bag. The model is conditioned on both class labels and input scale, allowing it to generate coherent and semantically consistent sets of representations. We evaluate SetFlow on a large-scale mammography benchmark using a state-of-the-art MIL-PF classification pipeline. The generated samples are shown to closely match the original data distribution and even improve downstream performance when used for augmentation. Furthermore, training on synthetic data alone shows competitive results, demonstrating the effectiveness of representation-space generative modeling for data-scarce and privacy-sensitive tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nikola Jovišić",
+   "Milica Škipina",
+   "Vanja Švenda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.16362v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.16362v1",
+  "published_iso": "2026-03-20T13:29:26Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification",
+  "title_norm": "region graph optimal transport routing for mixture of experts whole slide image ",
+  "abstract": "Multiple Instance Learning (MIL) is the dominant framework for gigapixel whole-slide image (WSI) classification in computational pathology. However, current MIL aggregators route all instances through a shared pathway, constraining their capacity to specialise across the pathological heterogeneity inherent in each slide. Mixture-of-Experts (MoE) methods offer a natural remedy by partitioning instances across specialised expert subnetworks; yet unconstrained softmax routing may yield highly imbalanced utilisation, where one or a few experts absorb most routing mass, collapsing the mixture back to a near-single-pathway solution. To address these limitations, we propose ROAM (Region-graph OptimAl-transport Mixture-of-experts), a spatially aware MoE-MIL aggregator that routes region tokens to expert poolers via capacity-constrained entropic optimal transport, promoting balanced expert utilisation by construction. ROAM operates on spatial region tokens, obtained by compressing dense patch bags into spatially binned units that align routing with local tissue neighbourhoods and introduces two key mechanisms: (i) region-to-expert assignment formulated as entropic optimal transport (Sinkhorn) with explicit per slide capacity marginals, enforcing balanced expert utilisation without auxiliary load-balancing losses; and (ii) graph-regularised Sinkhorn iterations that diffuse routing assignments over the spatial region graph, encouraging neighbouring regions to coherently route to the same experts. Evaluated on four WSI benchmarks with frozen foundation-model patch embeddings, ROAM achieves performance competitive against strong MIL and MoE baselines, and on NSCLC generalisation (TCGA-CPTAC) reaches external AUC 0.845 +- 0.019.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xin Tian",
+   "Jiuliu Lu",
+   "Ephraim Tsalik",
+   "Bart Wanders",
+   "Colleen Knoth",
+   "Julian Knight"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.07298v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.07298v1",
+  "published_iso": "2026-04-08T17:04:45Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "KHiM-Mamba: Injecting Pathology Knowledge into Mamba via Hidden-State Modulation for Whole Slide Image Analysis",
+  "title_norm": "khim mamba injecting pathology knowledge into mamba via hidden state modulation ",
+  "abstract": "Whole slide image analysis is commonly formulated as multiple instance learning (MIL), where instance features are contextually updated and aggregated into a slide representation, a process we term slide encoding dynamics. Recently, selective state-space models (SSM) have emerged as promising MIL architectures due to their long-sequence modeling capability and linear complexity. However, existing SSM-based MIL methods rely solely on visual features during MIL. Meanwhile, in large-scale WSIs, where sparse diagnostically decisive regions are surrounded by abundant irrelevant information, such purely vision-driven selective dynamics can misallocate state updates and readouts, causing the evolving SSM state to accumulate task-irrelevant evidence and dilute critical diagnostic cues over long scan trajectories. In this work, we propose the Knowledge-Aware Hidden-State Modulation architecture (KHiM-Mamba), which innovatively regulates Mamba's core selective state-space mechanism with explicit knowledge priors, steering slide encoding dynamics toward diagnostically meaningful evidence accumulation. Specifically, we redesign the original SSM layer to perform knowledge modulation operations during the evolution of hidden states, thereby guiding what visual evidence is accumulated and retrieved from the hidden state at each encoding step. Furthermore, we additionally introduce a local-adaptive vocabulary retrieval module that uses large language models to assign each patch fine-grained, tissue-specific semantic descriptions, enabling precise modulation across diverse tasks. Experiments on 11 public benchmarks across 4 tasks show that KHiM-Mamba consistently achieves state-of-the-art performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qixiang Zhang",
+   "Yi Li",
+   "Tianqi Xiang",
+   "Haonan Wang",
+   "Mengjiao Wei",
+   "Bo Xu",
+   "Xiaomeng Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.14757v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.14757v1",
+  "published_iso": "2026-08-14T07:45:09Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "AGE-MIL: Anchor-Guided Evidence Learning for Patient-Level Prediction",
+  "title_norm": "age mil anchor guided evidence learning for patient level prediction",
+  "abstract": "Existing computational pathology methods predominantly operate within whole-slide image (WSI)-level multiple instance learning (MIL) paradigms, while patient-level modeling remains underexplored. In routine pathological practice, however, pathologists derive diagnostic and prognostic conclusions by integrating evidence across multiple WSIs rather than relying on any single slide. This discrepancy creates a fundamental misalignment when patient-level supervision is directly imposed on conventional MIL frameworks, often leading to unstable optimization and degraded predictive reliability. To address this issue, we propose Anchor-Guided Evidence MIL (AGE-MIL), a weakly supervised framework for patient-level prediction. AGE-MIL constructs a patient-level anchor from slide representations to capture global pathological context and guide the retrieval and integration of diagnostically relevant local patches, enabling robust patient-level modeling. Patient-level risk is further modeled as an evidence accumulation process, promoting stable optimization under weak supervision. AGE-MIL is evaluated on six clinically relevant patient-level prediction tasks from two independent cohorts. Experimental results show that the proposed framework consistently outperforms eight state-of-the-art MIL methods. Code is available at https://github.com/wodeniua/AGE-MIL.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiawei Niu",
+   "Jian Chen",
+   "Di Zhang",
+   "Junbo Lu",
+   "Zhangcheng Liao",
+   "Xuhao Liu",
+   "Honglin Zhong",
+   "Mireia Crispin-Ortuzar",
+   "Chen Li",
+   "Zeyu Gao",
+   "Yi Cai"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.12126v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.12126v1",
+  "published_iso": "2026-06-10T14:19:37Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "MIHT: A Hoeffding Tree for Time Series Classification using Multiple Instance Learning",
+  "title_norm": "miht a hoeffding tree for time series classification using multiple instance lea",
+  "abstract": "Due to the prevalence of temporal data and its inherent dependencies in many real-world problems, time series classification is of paramount importance in various domains. However, existing models often struggle with series of variable length or high dimensionality. This paper introduces the MIHT (Multi-instance Hoeffding Tree) algorithm, an efficient model that uses multi-instance learning to classify multivariate and variable-length time series while providing interpretable results. The algorithm uses a novel representation of time series as \"bags of subseries,\" together with an optimization process based on incremental decision trees that distinguish relevant parts of the series from noise. This methodology extracts the underlying concept of series with multiple variables and variable lengths. The generated decision tree is a compact, white-box representation of the series' concept, providing interpretability insights into the most relevant variables and segments of the series. Experimental results demonstrate MIHT's superiority, as it outperforms 11 state-of-the-art time series classification models on 28 public datasets, including high-dimensional ones. MIHT offers enhanced accuracy and interpretability, making it a promising solution for handling complex, dynamic time series data.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aurora Esteban",
+   "Amelia Zafra",
+   "Sebastián Ventura"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.22074v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.22074v1",
+  "published_iso": "2026-03-23T15:06:43Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "TaxoMIL: Taxonomy-Constrained Learning for Hierarchical Whole Slide Image Analysis",
+  "title_norm": "taxomil taxonomy constrained learning for hierarchical whole slide image analysi",
+  "abstract": "Whole slide image (WSI) analysis is central to computational pathology, with multiple instance learning (MIL) emerging as the standard pipeline for slide-level diagnosis. However, conventional approaches formulate WSI diagnosis as a flat classification task over discrete labels, contradicting the inherently hierarchical, coarse-to-fine nature of clinical reasoning. Although recent hierarchical classifiers and vision-language models (VLMs) have sought to address this structural gap, they either fail to capture semantic continuity between related diagnoses or suffer from unconstrained text generation that produces taxonomic hallucinations and parent-child label violations. To address these limitations, we propose TaxoMIL, a taxonomy-constrained framework that reformulates WSI diagnosis as a multi-granularity text generation task. TaxoMIL utilizes a dual-head Transformer decoder to generate coarse- and fine-level diagnostic text, and introduces taxonomy-guided objectives that explicitly structure the label embedding space and strictly ground slide-level visual representations within the clinical taxonomy. Extensive experiments across three diverse WSI datasets demonstrate that TaxoMIL consistently outperforms state-of-the-art MIL classifiers and VLM-based generative methods, yielding accurate and hierarchy-aware diagnostic predictions. The code is released at https://github.com/QuIIL/TaxoMIL",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chaeyeon Lee",
+   "Khang Nguyen Quoc",
+   "Jinsol Song",
+   "Yosep Chong",
+   "Kwangil Yim",
+   "Jin Tae Kwak"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31100v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31100v1",
+  "published_iso": "2026-06-30T03:48:57Z",
+  "from_query": [
+   "multiple instance learning whole slide image classification"
+  ]
+ },
+ {
+  "title": "Swimba: Switch Mamba Model Scales State Space Models",
+  "title_norm": "swimba switch mamba model scales state space models",
+  "abstract": "Mixture-of-experts (MoE) is a common approach for increasing parameter capacity, but applying MoE to state space model (SSM) token mixers can multiply the cost of the recurrent state update. We study how to introduce expert specialization into selective SSMs while preserving computational efficiency. We show that MoE--SSM can refer to two designs: (1) MoE over separated SSMs, which maintains multiple state trajectories and thus scales compute with the number of experts; and (2) MoE-parameterized SSM, which mixes experts in parameter space, maintains a single state trajectory, and evaluates the recurrence once. Our method, Switch Mamba (Swimba), follows the second design by routing over expert-produced SSM streams. Theoretically, we establish well-definedness and stability for MoE-parameterized SSMs and characterize the relationship between the two designs. Empirically, we evaluate Swimba on standard benchmark tasks and measure real-time throughput and latency. Under matched FLOPs, Swimba achieves slightly better average performance than the baseline, with a small slowdown in real-time latency and throughput. Overall, these results suggest that parameter-space MoE can increase SSM capacity while keeping the dominant recurrence cost fixed.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhixu Du",
+   "Krishna Teja Chitty-Venkata",
+   "Murali Emani",
+   "Venkatram Vishwanath",
+   "Hai Helen Li",
+   "Yiran Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.06938v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.06938v1",
+  "published_iso": "2026-03-06T23:15:04Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Stuttering Classification and Segmentation with Attention-Based Multiple Instance Learning",
+  "title_norm": "stuttering classification and segmentation with attention based multiple instanc",
+  "abstract": "Stuttering detection and classification using deep learning methods has the potential to improve the process of stuttering severity assessment. Most stuttering classification datasets provide clip-level labels, making them unsuitable for fine-grained frame-level classification needed to determine the duration of individual stuttering dysfluencies. To overcome this challenge, we present a multiple instance neural network architecture based on fine-tuned wav2vec 2.0, WavLM and Whisper encoders. We apply instance- and embedding-based multiple instance learning approaches to train models on a clip-level dataset for both clip-level and frame-level stuttering classification tasks. Our results show a 23% improvement in frame-level F1 score and between 2% and 9% in clip-level F1 score, demonstrating the ability of our models to utilize clip-level data for frame-level segmentation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Petar Sušac",
+   "Sebastian P. Bayerl",
+   "Hrvoje Džapo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20338v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20338v1",
+  "published_iso": "2026-06-18T15:08:55Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Equilibrium singular dividend control under ambiguity aggregation of heterogeneous discount rates",
+  "title_norm": "equilibrium singular dividend control under ambiguity aggregation of heterogeneo",
+  "abstract": "This paper studies a singular dividend control problem for a firm with heterogeneous shareholders whose discount rates follow a given distribution. The central planner aggregates expected discounted payoffs using an ambiguity aggregation function $phi$, which captures shareholder heterogeneity and ambiguity attitudes but also leads to time inconsistency. To address this issue, we seek a time-homogeneous equilibrium dividend law characterized by a partition of the state space into waiting and dividend-paying regions. We provide a rigorous mathematical characterization by proving a verification theorem and deriving necessary conditions for the equilibrium law. We then analyze barrier-type equilibria, showing non-existence for a class of aggregation functions that includes power-type and logarithmic aggregation functions, and establishing existence and uniqueness under linear and exponential aggregation. In the linear case, the bounded-rate equilibrium is shown to converge to the singular barrier-type equilibrium as the dividend rate bound tends to infinity. Numerical examples illustrate the effects of discount-rate heterogeneity and ambiguity aversion on the equilibrium barrier.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yue Cao",
+   "Guohui Guan",
+   "Zongxia Liang",
+   "Xiaodong Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.25461v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.25461v1",
+  "published_iso": "2026-06-24T06:43:40Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "InfoDPP-PAC: Principled Patch Selection for Whole Slide Image Analysis",
+  "title_norm": "infodpp pac principled patch selection for whole slide image analysis",
+  "abstract": "Each WSI slide contains thousands of candidate tissue patches, while supervision is usually available only at slide level. Existing bag-construction strategies like Uniform extraction and handcrafted heuristics do not control redundancy while attention-based multiple-instance models couple patch importance to a particular downstream classifier, and coreset methods optimise embedding-space coverage without modelling task-relevant patch quality. We introduce InfoDPP-PAC, a principled patch-selection framework that combines teacher-seeded Gaussian process relevance modelling, determinantal log-determinant diversity,submodular greedy optimisation, and a concentration-based adaptive stopping rule. The main theoretical result shows that the log-determinant diversity term used in DPP-style selection is the Gaussian process mutual information between a selected subset and the latent relevance function. We further derive a PAC-style certificate for residual information gain, allowing the number of retained patches to vary by slide rather than being fixed a priori. The empirical study evaluates whether the selected subset is diverse, spatially and morphologically covering, non-redundant, and enriched for the teacher-derived relevance signal. It does not claim end-to-end diagnostic improvement after retraining a downstream MIL model. On 202 HISTAI gastrointestinal whole-slide images, the adaptive rule uses 83.7% fewer patches on average than a fixed full budget while retaining 97.9% of full-budget composite selection quality. At a matched budget, InfoDPP-PAC achieves the highest mean teacher-derived relevance score among fourteen baselines, with diversity and composite scores close to the strongest coreset methods. The results support InfoDPP-PAC as a controlled quality-diversity-cardinality selection framework, rather than as a downstream clinical predictor.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Prateek Mittal",
+   "Ayush Srivastava",
+   "Joohi Chauhan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.23574v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.23574v1",
+  "published_iso": "2026-07-07T08:23:38Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Re-mixing Embeddings for Patient Augmentation in Data Scarce Multiple Instance Learning",
+  "title_norm": "re mixing embeddings for patient augmentation in data scarce multiple instance l",
+  "abstract": "Data scarcity is a major bottleneck in medical Multiple Instance Learning (MIL), especially for rare diseases or expensive modalities. We introduce a statistically grounded patient augmentation approach that generates realistic patients directly in embedding space. Using Gaussian Mixture Models as a probabilistic clustering approach on pooled instance embeddings from all patients, our method learns disease-specific \"recipes\"-statistical distributions of instances across unsupervised clusters. New patients are then generated by sampling embeddings from clusters based on learned recipes. Unlike existing methods that require examples from all categories, our method can generate patients offline by re-mixing pooled embeddings. Generated patients are further selected based on uncertainty quantification to improve MIL performance. We evaluate our method across three clinically relevant scarcity scenarios: (i) cross-dataset transfer, where an entirely missing \"healthy\" class is generated using statistics from an external cohort; (ii) low-data regimes, where class sizes are extremely limited; and (iii) small-cohort non-image tasks, including single-cell RNA-seq and flow cytometry. Across all experiments, our method improves performance over baseline, often outperforming other bag-mixing strategies. Notably, in the missing-class scenario, a performance comparable to full-dataset training is achieved, demonstrating its potential for rare disease diagnostic and privacy-preserving patient augmentation. The code is available at https://github.com/marrlab/RECIPE",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Muhammed Furkan Dasdelen",
+   "Fatih Ozlugedik",
+   "Anastasia Litinetskaya",
+   "Nassir Navab",
+   "Carsten Marr",
+   "Ario Sadafi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.25770v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.25770v1",
+  "published_iso": "2026-06-24T12:45:44Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "Mamba-3: Improved Sequence Modeling using State Space Principles",
+  "title_norm": "mamba 3 improved sequence modeling using state space principles",
+  "abstract": "Scaling inference-time compute has emerged as an important driver of LLM performance, making inference efficiency a central focus of model design alongside model quality. While the current Transformer-based models deliver strong model quality, their quadratic compute and linear memory make inference expensive. This has spurred the development of sub-quadratic models with reduced linear compute and constant memory requirements. However, many recent linear models trade off model quality and capability for algorithmic efficiency, failing on tasks such as state tracking. Moreover, their theoretically linear inference remains hardware-inefficient in practice. Guided by an inference-first perspective, we introduce three core methodological improvements inspired by the state space model (SSM) viewpoint of linear models. We combine: (1) a more expressive recurrence derived from SSM discretization, (2) a complex-valued state update rule that enables richer state tracking, and (3) a multi-input, multi-output (MIMO) formulation for better model performance without increasing decode latency. Together with architectural refinements, our Mamba-3 model achieves significant gains across retrieval, state-tracking, and downstream language modeling tasks. At the 1.5B scale, Mamba-3 improves average downstream accuracy by 0.6 percentage points compared to the next best model (Gated DeltaNet), with Mamba-3's MIMO variant further improving accuracy by another 1.2 points for a total 1.8 point gain. Across state-size experiments, Mamba-3 achieves comparable perplexity to Mamba-2 despite using half of its predecessor's state size. Our evaluations demonstrate Mamba-3's ability to advance the performance-efficiency Pareto frontier.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aakash Lahoti",
+   "Kevin Y. Li",
+   "Berlin Chen",
+   "Caitlin Wang",
+   "Aviv Bick",
+   "J. Zico Kolter",
+   "Tri Dao",
+   "Albert Gu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.15569v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.15569v1",
+  "published_iso": "2026-03-16T17:30:08Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "SlideCheck: Guiding Self-Supervised Pretraining of Pathology Foundation Models via Dataset Distributions",
+  "title_norm": "slidecheck guiding self supervised pretraining of pathology foundation models vi",
+  "abstract": "Pathology foundation models are pretrained on large streams of WSI-derived patches, while supervision during data construction is often slide-level, sparse, or heterogeneous. This mismatch makes it difficult to understand and control which biological patterns enter the pretraining data. We propose SlideCheck, a lightweight pretraining data guidance tool built on frozen pathology foundation model patch features. Rather than serving as a standalone patch diagnostic model, SlideCheck provides explicit abnormality and malignancy scores for organizing, filtering, and auditing pathology pretraining data. SlideCheck uses a dual-head MLP to separately model broad abnormal morphology and malignant evidence. A regularized feature-space scorer provides a supervised anchor for patch-level evidence estimation, while score-attention agreement combines patch scores with WSI-level MIL attention to mine high-confidence pseudo labels. The same scores are then used to construct broad-positive ViT pretraining subsets, where a patch is selected if either abnormality or malignancy evidence exceeds a threshold. Experiments show that SlideCheck-defined data distributions influence the downstream behavior of self-supervised ViT pretraining, indicating that biological composition is an important controllable factor in pathology foundation model development. Curated subsets can approach full-data performance, suggesting that explicitly scored patch pools may support more efficient and auditable pretraining data construction. These findings position SlideCheck as a data guidance and auditing layer for transforming large, undifferentiated patch pools into controllable and reusable pretraining datasets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mingyi He",
+   "Xinyi Guo",
+   "Xitong Ling",
+   "Weiming Chen",
+   "Jiawen Li",
+   "Lianghui Zhu",
+   "Minxi Ouyang",
+   "Mingxi Fu",
+   "Yizhi Wang",
+   "Tian Guan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.07590v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.07590v1",
+  "published_iso": "2026-05-28T13:05:45Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Rethinking EEG-Based Disease Diagnosis: Decoupling Instance Representation Learning from Subject-Level Supervision",
+  "title_norm": "rethinking eeg based disease diagnosis decoupling instance representation learni",
+  "abstract": "EEG-based disease diagnosis requires one prediction per subject, yet common pipelines segment recordings into short instances, inherit the subject label for every instance, and train instance-level classifiers. This assumes that all instances provide equally reliable diagnostic evidence. Multiple instance learning (MIL) avoids inherited labels by treating each subject as a bag. However, EEG datasets contain far fewer subjects than instances, which can limit the quality of the representations learned by end-to-end MIL. We propose BridgeMIL, a two-stage framework that decouples instance representation learning from subject-level supervision. Stage 1 pretrains the encoder without inherited instance labels by aligning temporally nearby windows and independently sampled within-subject sub-bags. Variance and covariance regularization prevent collapse and reduce redundancy without negative pairs. Stage 2 transfers the encoder to an attention-based MIL aggregator, applies supervision only to subject predictions, and limits representation drift through feature retention. Across three EEG disease datasets and five representative backbones, BridgeMIL attains the highest mean accuracy in 14 of 15 dataset-backbone settings and an overall mean accuracy of 76.57%, 4.28 percentage points higher than the strongest baseline. Further analyses reveal substantial variation in inherited-label reliability across instances, greater performance sensitivity to subject scarcity than to instance scarcity, and a more structured representation space with distinct subject-wise clusters and improved separation between diagnostic classes. Together, these findings underscore the importance of aligning supervision with the subject-level prediction objective while learning from abundant EEG instances without assigning disease labels to individual instances.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhiyuan Ma",
+   "Zeyuan Li",
+   "Zhiyi Lu",
+   "Jiacheng Hao",
+   "Youlang Du",
+   "Zhen Jiang",
+   "Xinche Zhang",
+   "Yuhao Sun",
+   "Xinke Shen",
+   "Sen Song"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.27274v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.27274v2",
+  "published_iso": "2026-07-29T12:34:47Z",
+  "from_query": [
+   "learned instance gating selection multiple instance learning"
+  ]
+ },
+ {
+  "title": "SO-Mamba: State-Ownership Mamba for Unrolled MRI Reconstruction",
+  "title_norm": "so mamba state ownership mamba for unrolled mri reconstruction",
+  "abstract": "Accelerated MRI reconstruction requires recovering missing details while preserving anatomically coherent structures across large spatial regions. State-space models such as Mamba provide efficient long-range modeling, making them attractive learned regularizers for unrolled reconstruction. However, in a data-consistency-coupled unrolled solver, different stages operate on different reconstruction iterates, where the resident carrier should preserve coherent reconstruction content across stages while stage-dependent non-resident evidence is tied to the current update. Treating these roles uniformly can place persistent resident-carrier evidence and update-dependent non-resident evidence into the same recurrent content route. We therefore propose SO-Mamba, a state-ownership Mamba regularizer that assigns reconstruction evidence within each Mamba stage to recurrent residency, state-interface access, and non-state output correction. SO-Mamba implements this ownership rule with a State-Ownership Router (SOR), which constructs a resident carrier for recurrent content and routes non-resident evidence to affine modulation of the B/C state interfaces and an output correction outlet. The resident carrier supplies the Mamba content route, while the non-resident evidence stream adapts the state interfaces and contributes through the output outlet without entering the recurrent content route. We further introduce a two-level outer-band leakage diagnostic that separates hidden-state storage from readout expression by measuring outer-band energy in the selective-scan state trajectory and the post-scan Mamba readout. Experiments on five public MRI reconstruction benchmarks spanning diverse anatomies, sampling patterns, and coil configurations show that SO-Mamba consistently improves over CNN-, Transformer-, and Mamba-based baselines with competitive computational efficiency.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Pengcheng Fang",
+   "Hongli Chen",
+   "Fangfang Tang",
+   "Feng Liu",
+   "Xiaohao Cai",
+   "Shanshan Shan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.22031v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.22031v1",
+  "published_iso": "2026-05-21T06:00:35Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "PC-MIL: Decoupling Feature Resolution from Supervision Scale in Whole-Slide Learning",
+  "title_norm": "pc mil decoupling feature resolution from supervision scale in whole slide learn",
+  "abstract": "Whole-slide image (WSI) classification in computational pathology is commonly formulated as slide-level Multiple Instance Learning (MIL) with a single global bag representation. However, slide-level MIL is fundamentally underconstrained: optimizing only global labels encourages models to aggregate features without learning anatomically meaningful localization. This creates a mismatch between the scale of supervision and the scale of clinical reasoning. Clinicians assess tumor burden, focal lesions, and architectural patterns within millimeter-scale regions, whereas standard MIL is trained only to predict whether \"somewhere in the slide there is cancer.\" As a result, the model's inductive bias effectively erases anatomical structure. We propose Progressive-Context MIL (PC-MIL), a framework that treats the spatial extent of supervision as a first-class design dimension. Rather than altering magnification, patch size, or introducing pixel-level segmentation, we decouple feature resolution from supervision scale. Using fixed 20x features, we vary MIL bag extent in millimeter units and anchor supervision at a clinically motivated 2mm scale to preserve comparable tumor burden and avoid confounding scale with lesion density. PC-MIL progressively mixes slide- and region-level supervision in controlled proportions, enabling explicit train-context x test-context analysis. On 1,476 prostate WSIs from five public datasets for binary cancer detection, we show that anatomical context is an independent axis of generalization in MIL, orthogonal to feature resolution: modest regional supervision improves cross-context performance, and balanced multi-context training stabilizes accuracy across slide and regional evaluation without sacrificing global performance. These results demonstrate that supervision extent shapes MIL inductive bias and support anatomically grounded WSI generalization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Syed Fahim Ahmed",
+   "Gnanesh Rasineni",
+   "Florian Koehler",
+   "Abu Zahid Bin Aziz",
+   "Mei Wang",
+   "Attila Gyulassy",
+   "Brian Summa",
+   "J. Quincy Brown",
+   "Valerio Pascucci",
+   "Shireen Y. Elhabian"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.12100v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.12100v1",
+  "published_iso": "2026-04-13T22:19:28Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Motif-Mamba: network motif improved mamba for long-range sequence modeling",
+  "title_norm": "motif mamba network motif improved mamba for long range sequence modeling",
+  "abstract": "Efficient long-sequence modeling remains a central challenge for large language models, as self-attention scales quadratically with sequence length. Mamba offers a linear-time alternative through selective state space recurrence, but its predominantly diagonal state transitions restrict explicit interactions among state dimensions. We propose Motif-Mamba, a structured state space model that augments Mamba with a motif-constrained low-rank recurrent pathway. Inspired by the dynamics of three-node network motifs, the proposed pathway projects hidden states into a compact dynamical subspace, imposes motif-guided interactions, and maps the resulting dynamics back to the original state space. This design enhances cross-dimensional communication while preserving the linear-time recurrent structure of Mamba. Experiments on long-sequence extrapolation, language modeling benchmarks, and brain--computer interface decoding show consistent improvements over Mamba backbones, suggesting that motif-guided low-rank dynamics provide an effective structural prior for long-range sequence modeling.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chonghe Hao",
+   "Yue Sun",
+   "Jian Zhang",
+   "Yansong Wang",
+   "Wangzi Yao",
+   "Yunjie Yao",
+   "Tielin Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.00027v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.00027v1",
+  "published_iso": "2026-07-14T02:24:37Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "Energy-Gated Attention and Wavelet Positional Encoding: Complementary Inductive Biases for Transformer Attention",
+  "title_norm": "energy gated attention and wavelet positional encoding complementary inductive b",
+  "abstract": "Standard transformer attention computes pairwise token similarity but treats all tokens as equally salient and all positions as equally local, regardless of the informational structure of the input. We identify two complementary inductive biases that standard attention lacks: energy salience (which tokens concentrate informational energy, learned end-to-end without explicit frequency decomposition) and scale-selective locality (how far positional influence extends at each frequency, implemented via Morlet wavelet encoding). We address both with two simple components. Energy-Gated Attention (EGA) gates value aggregation by a learned energy estimate of key token embeddings, computed via a single linear projection; it selects what to attend to. Morlet Positional Encoding (MoPE) replaces fixed sinusoidal encodings with learned Gaussian-windowed wavelets that adapt the joint position-frequency localization to the corpus; it specifies where attention operates at each scale. On TinyShakespeare, EGA alone achieves +0.092 validation loss improvement over standard attention (+0.103 over Phase 1-3 baseline); MoPE alone is -0.032 (below baseline as a standalone encoding); but their combination achieves +0.119 -- more than the sum of parts. This superadditivity, observed across two independent training runs, is the central empirical finding: salience and locality are complementary inductive biases, each addressing a gap the other cannot fill alone. Ablations confirm that structured spectral priors (Morlet wavelet gates, scale-initialized heads, fixed sinusoidal PE) consistently underperform their unconstrained learned counterparts, while complementary learned components interact superadditively. All experiments are at small scale (<=6M parameters, character-level benchmarks, single seed); larger-scale multi-seed validation is the most important direction for future work.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Athanasios Zeris"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.26355v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.26355v1",
+  "published_iso": "2026-05-25T22:04:31Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "MFil-Mamba: Multi-Filter Scanning for Spatial Redundancy-Aware Visual State Space Models",
+  "title_norm": "mfil mamba multi filter scanning for spatial redundancy aware visual state space",
+  "abstract": "State Space Models (SSMs), especially recent Mamba architecture, have achieved remarkable success in sequence modeling tasks. However, extending SSMs to computer vision remains challenging due to the non-sequential structure of visual data and its complex 2D spatial dependencies. Although several early studies have explored adapting selective SSMs for vision applications, most approaches primarily depend on employing various traversal strategies over the same input. This introduces redundancy and distorts the intricate spatial relationships within images. To address these challenges, we propose MFil-Mamba, a novel visual state space architecture built on a multi-filter scanning backbone. Unlike fixed multi-directional traversal methods, our design enables each scan to capture unique and contextually relevant spatial information while minimizing redundancy. Furthermore, we incorporate an adaptive weighting mechanism to effectively fuse outputs from multiple scans in addition to architectural enhancements. MFil-Mamba achieves superior performance over existing state-of-the-art models across various benchmarks that include image classification, object detection, instance segmentation, and semantic segmentation. For example, our tiny variant attains 83.2% top-1 accuracy on ImageNet-1K, 47.3% box AP and 42.7% mask AP on MS COCO, and 48.5% mIoU on the ADE20K dataset. Code and models are available at https://github.com/puskal-khadka/MFil-Mamba.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Puskal Khadka",
+   "KC Santosh"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.20074v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.20074v1",
+  "published_iso": "2026-03-20T15:56:21Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "SAGE: Semantic Explainability of Attention-Based Survival Models in Computational Pathology",
+  "title_norm": "sage semantic explainability of attention based survival models in computational",
+  "abstract": "Attention-based multiple instance learning (ABMIL) is the predominant approach for slide-level prediction in computational pathology, yet its attention maps provide only local explanations: they indicate where a model focuses but not which histological features drive its predictions or how the model behaves across a patient cohort. We present Semantic Attention Global Explanations (SAGE), a post-hoc framework that extracts global, language-grounded explanations from a frozen ABMIL model. Using a pathology vision-language model, SAGE scores image patches against a dictionary of 25 histological concepts, aggregates these scores according to the model's learned attention, and quantifies how each concept relates to prediction risk across a cohort. Applied to survival prediction using seven TCGA cancer cohorts and three foundation models, SAGE recovered established prognostic features, such as the adverse association of necrosis, while revealing cancer-specific biology, including a favorable angiogenic signature in renal cell carcinoma consistent with known molecular subtypes. Ablation studies demonstrated that these associations depend on the model's learned attention rather than concept prevalence alone, and that the concept dictionary captures much of the prognostic information encoded by the foundation model features. Through semantically-grounded explanations, SAGE provides a scalable, model-agnostic framework for understanding what ABMIL survival models learn, enabling pathologists to interpret model behavior at the cohort level and offering the potential for biomarker identification.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Abdallah Lamane",
+   "Abdul Rahman Diab",
+   "Ren-Chin Wu",
+   "William Lotter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.02803v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.02803v1",
+  "published_iso": "2026-08-03T18:58:39Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "BVI-Mamba: Video Enhancement Using a Visual State-Space Model for Low-Light and Underwater Environments",
+  "title_norm": "bvi mamba video enhancement using a visual state space model for low light and u",
+  "abstract": "Videos captured in low-light and underwater conditions often suffer from distortions such as noise, low contrast, color imbalance, and blur. These issues not only limit visibility but also degrade automatic tasks like detection. Post-processing is typically required but can be time-consuming. AI-based tools for video enhancement also demand significantly more computational resources compared to image-based methods. This paper introduces a novel framework, Visual Mamba, designed to reduce memory usage and computational time by leveraging the Visual State Space (VSS) model. The framework consists of two modules: (i) a feature alignment module, where spatio-temporal displacement between input frames is registered in the feature space, and (ii) an enhancement module, where noise removal and brightness adjustment are performed using a UNet-like architecture, with all convolutional layers replaced by VSS blocks. Experimental results show that the Visual Mamba technique outperforms Transformer and convolution-based models in both low-light and underwater video enhancement tasks. Code is available on line at https://github.com/russellllaputa/BVI-Mamba.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Guoxi Huang",
+   "Ruirui Lin",
+   "Yini Li",
+   "David R. Bull",
+   "Nantheera Anantrasirichai"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.23655v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.23655v1",
+  "published_iso": "2026-04-26T11:03:26Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ },
+ {
+  "title": "GD-MIL: Grade-Disentangled Multiple Instance Learning for Multimodal Biochemical Recurrence Prediction in Prostate Cancer",
+  "title_norm": "gd mil grade disentangled multiple instance learning for multimodal biochemical ",
+  "abstract": "Biochemical recurrence (BCR) after radical prostatectomy is a critical endpoint in prostate cancer, yet risk stratification relies almost entirely on variables dominated by Gleason grade. Whether H&E whole slide images (WSIs) carry prognostic signal beyond grade, and whether multiple instance learning (MIL) can recover it, remains unsettled. A key obstacle is that many pipelines select model checkpoints on the evaluation fold, artificially inflating concordance. We construct a rigorous benchmark on TCGA-PRAD (487 patients, 101 BCR events) using strict out-of-fold scoring over five-fold cross-validation repeated across five seeds. The choice of MIL aggregator (ABMIL, CLAM, TransMIL, PatchGCN) has little effect (C-index 0.61-0.64 with UNI2-h), while the feature extractor is the dominant factor (ResNet50 0.566 versus pathology foundation models up to 0.639). A clinical Cox model on grade, stage, and age reaches 0.687; no imaging-only model significantly outperforms it (p > 0.10). We introduce Grade-Disentangled MIL (GD-MIL), a gated-attention MIL encoder trained with a gradient-reversal grade adversary that encourages the slide representation to be invariant to Gleason grade before late fusion with clinical variables. GD-MIL achieves C-index 0.704, significantly outperforming both the clinical baseline (delta-c = +0.029, p = 0.0005) and the best imaging-only model (delta-c = +0.062, p = 0.039), suggesting H&E morphology contains prognostic information complementary to grade. A median risk split yields log-rank p < 0.0001 separation in BCR-free survival (~20% vs ~70% at five years).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dasari Naga Raju"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.09453v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.09453v1",
+  "published_iso": "2026-06-08T12:59:40Z",
+  "from_query": [
+   "patch importance attention selection MIL pathology"
+  ]
+ },
+ {
+  "title": "Energy-Mamba: A Physics-Constrained State-Space Model for Medical Image Classification",
+  "title_norm": "energy mamba a physics constrained state space model for medical image classific",
+  "abstract": "State-Space Models (SSMs), particularly Mamba, offer linear-time complexity for long-range dependencies, making them attractive for medical imaging with limited annotated data. However, adapting these sequential models to 2D images through unconstrained state evolution causes representational drift, the dynamic hidden state progressively loses fidelity to local image features. We introduce Energy-Mamba, integrating SSM dynamics with physics-informed constraints via a learnable potential energy function that quantifies compatibility between evolving states and static local features. Our Energy-Mamba Block introduces a gradient-based forcing term, computed dynamically via automatic differentiation, that pulls states toward low-energy configurations maintaining local visual fidelity. This formulation mirrors Hamiltonian dynamics: kinetic energy (SSM scan) plus potential energy (our constraint function) govern state trajectories. This architectural prior enables learning implicit constraints for robust, faithful representations, crucial in medical imaging where fine-grained local detail drives accurate diagnosis. Evaluated on four datasets (retinal OCT, chest X-ray, microscopy, abdominal CT), Energy-Mamba achieves state-of-the-art classification performance with significantly fewer parameters, demonstrating that physics-informed grounding can enhance both efficiency and representational quality in medical vision tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohamed Mabrok",
+   "Yalda Zafari",
+   "Essam A. Rashed"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19813v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19813v1",
+  "published_iso": "2026-08-20T09:08:42Z",
+  "from_query": [
+   "Mamba state space model grouped MIL aggregation"
+  ]
+ }
+]

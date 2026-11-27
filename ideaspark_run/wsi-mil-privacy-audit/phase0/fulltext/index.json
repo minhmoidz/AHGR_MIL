@@ -1,0 +1,236 @@
+{
+  "semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488": {
+    "file": "fulltext/semanticscholar_986f804ec6a625c0d5af62c38cecdfbcf4b83488.md",
+    "title": "Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3361,
+    "method_chars": 7475,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2606-28697": {
+    "file": "fulltext/dblp_journals_corr_abs-2606-28697.md",
+    "title": "Mitigating Batch Effects in Histopathology via Language-Mediated Robust Embedding Generation",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 5409,
+    "method_chars": 1847,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2411-05489": {
+    "file": "fulltext/dblp_journals_corr_abs-2411-05489.md",
+    "title": "Do Histopathological Foundation Models Eliminate Batch Effects? A Comparative Study",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4489,
+    "method_chars": 4623,
+    "warning": null
+  },
+  "semanticscholar:bdf8548527ad4318f3e1375eff6cf2d7a29d145e": {
+    "file": "fulltext/semanticscholar_bdf8548527ad4318f3e1375eff6cf2d7a29d145e.md",
+    "title": "Federated Distillation for Whole Slide Image via Gaussian-Mixture Feature Alignment and Curriculum Integration",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4975,
+    "method_chars": 9388,
+    "warning": null
+  },
+  "arxiv:2608.23012v1": {
+    "file": "fulltext/arxiv_2608.23012v1.md",
+    "title": "Misanthrope: A Privacy-Preserving Keypoint Detector",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4717,
+    "method_chars": 5161,
+    "warning": null
+  },
+  "semanticscholar:dd36e7e0da7ac682f52939f9744666ecff8392f1": {
+    "file": "fulltext/semanticscholar_dd36e7e0da7ac682f52939f9744666ecff8392f1.md",
+    "title": "LeakBoost: Perceptual-Loss-Based Membership Inference Attack",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4699,
+    "method_chars": 1685,
+    "warning": null
+  },
+  "openalex:W4402621536": {
+    "file": "fulltext/openalex_W4402621536.md",
+    "title": "Re-identification from histopathology images",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5091,
+    "method_chars": 9744,
+    "warning": null
+  },
+  "arxiv:2603.04894v1": {
+    "file": "fulltext/arxiv_2603.04894v1.md",
+    "title": "Differentially Private Multimodal In-Context Learning",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4846,
+    "method_chars": 11671,
+    "warning": null
+  },
+  "arxiv:2608.00105v1": {
+    "file": "fulltext/arxiv_2608.00105v1.md",
+    "title": "What Carries the Signal in Pathology Foundation-Model Atlases? A Patient-Level Controlled Benchmark in Breast Cancer",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5806,
+    "method_chars": 20230,
+    "warning": null
+  },
+  "arxiv:2608.07705v1": {
+    "file": "fulltext/arxiv_2608.07705v1.md",
+    "title": "Protecting patient privacy in clinical foundation models: Technical and legal perspectives",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5734,
+    "method_chars": 4660,
+    "warning": null
+  },
+  "arxiv:2605.27825v1": {
+    "file": "fulltext/arxiv_2605.27825v1.md",
+    "title": "MRMMIA: Membership Inference Attacks on Memory in Chat Agents",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4597,
+    "method_chars": 4134,
+    "warning": null
+  },
+  "arxiv:2605.04116v1": {
+    "file": "fulltext/arxiv_2605.04116v1.md",
+    "title": "Membership Inference Attacks for Retrieval Based In-Context Learning for Document Question Answering",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 8010,
+    "method_chars": 4635,
+    "warning": null
+  },
+  "arxiv:2604.19891v1": {
+    "file": "fulltext/arxiv_2604.19891v1.md",
+    "title": "A Data-Free Membership Inference Attack on Federated Learning in Hardware Assurance",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5546,
+    "method_chars": 10595,
+    "warning": null
+  },
+  "arxiv:2606.31474v1": {
+    "file": "fulltext/arxiv_2606.31474v1.md",
+    "title": "TabPATE: Differentially Private Tabular In-Context Learning Without Public Data",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3703,
+    "method_chars": 2577,
+    "warning": null
+  },
+  "arxiv:2606.06334v1": {
+    "file": "fulltext/arxiv_2606.06334v1.md",
+    "title": "Quantifying the Privacy of Counterfactuals by Leveraging Membership Inference Attacks Against Synthetic Data",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4132,
+    "method_chars": 6561,
+    "warning": null
+  },
+  "arxiv:2606.26772v1": {
+    "file": "fulltext/arxiv_2606.26772v1.md",
+    "title": "Escaping Iterative Parameter-Space Noise: Differentially Private Learning with a Hypernetwork",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 8001,
+    "method_chars": 9392,
+    "warning": null
+  },
+  "semanticscholar:92944721e76fedbf685ac3cafd8f934d8158150b": {
+    "file": "fulltext/semanticscholar_92944721e76fedbf685ac3cafd8f934d8158150b.md",
+    "title": "Reconstruct Private Embeddings: An Interaction-Level Membership Inference Attack Against Federated Social Matching",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1607,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:0b4ebbfec4da1fe4d5cc76f5b0383d28a0d509e7": {
+    "file": "fulltext/semanticscholar_0b4ebbfec4da1fe4d5cc76f5b0383d28a0d509e7.md",
+    "title": "HistoFS: Non-IID Histopathologic Whole Slide Image Classification via Federated Style Transfer with RoI-Preserving",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1206,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:9e7fbff87b021ffe8f1fc06633dd8d06cb554d69": {
+    "file": "fulltext/semanticscholar_9e7fbff87b021ffe8f1fc06633dd8d06cb554d69.md",
+    "title": "privateST: a feasible framework for privacy-preserving spatial transcriptomics prediction from histopathology images",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1310,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:aea55f825909ddfb855df962d2d8e97fdb5fcfa6": {
+    "file": "fulltext/semanticscholar_aea55f825909ddfb855df962d2d8e97fdb5fcfa6.md",
+    "title": "ProstAI-Net: A Federated Privacy-Preserving Deep Learning Framework for Sustainable Prostate Cancer Image Classification in Digital Pathology",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 2322,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "doi:10.1038/s41591-024-02857-3": {
+    "file": "fulltext/doi_10.1038_s41591-024-02857-3.md",
+    "title": "Towards a General-Purpose Foundation Model for Computational Pathology",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 1879,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "dblp:journals/npjdm/NebbiaKMBCCMSK25": {
+    "file": "fulltext/dblp_journals_npjdm_NebbiaKMBCCMSK25.md",
+    "title": "Re-identification of patients from imaging features extracted by foundation models",
+    "tier": "H",
+    "source_used": "failed",
+    "intro_chars": 1068,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "semanticscholar:a37b15380f9ecc3ea59f27ceb0ebcde02f96e323": {
+    "file": "fulltext/semanticscholar_a37b15380f9ecc3ea59f27ceb0ebcde02f96e323.md",
+    "title": "FedWSIDD: Federated Whole Slide Image Classification via Dataset Distillation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3938,
+    "method_chars": 5598,
+    "warning": null
+  },
+  "arxiv:2604.01014v1": {
+    "file": "fulltext/arxiv_2604.01014v1.md",
+    "title": "AutoMIA: Improved Baselines for Membership Inference Attack via Agentic Self-Exploration",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3575,
+    "method_chars": 4983,
+    "warning": null
+  },
+  "arxiv:2604.19936v1": {
+    "file": "fulltext/arxiv_2604.19936v1.md",
+    "title": "Generalization and Membership Inference Attack a Practical Perspective",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3639,
+    "method_chars": 8943,
+    "warning": null
+  },
+  "arxiv:2605.07088v1": {
+    "file": "fulltext/arxiv_2605.07088v1.md",
+    "title": "Membership Inference Attacks on Vision-Language-Action Models",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4791,
+    "method_chars": 9301,
+    "warning": null
+  }
+}

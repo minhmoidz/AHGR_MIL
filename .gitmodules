@@ -1,8 +1,0 @@
-[submodule "Meta_Ours"]
-	path = Meta_Ours
-	url = https://github.com/minhmoidz/Meta_Ours.git
-	branch = repair/r0-source-freeze-20260815
-[submodule "dsmil-wsi"]
-	path = dsmil-wsi
-	url = https://github.com/minhmoidz/dsmil-wsi.git
-	branch = repair/r0-source-freeze-20260815

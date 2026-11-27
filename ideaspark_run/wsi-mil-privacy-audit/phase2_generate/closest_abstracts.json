@@ -1,0 +1,155 @@
+[
+  {
+    "title": "Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks",
+    "title_norm": "auditing data leakage in whole slide image multimodal benchmarks",
+    "abstract": "Recent vision-language models (VLMs) for computational pathology report striking zero-shot performance on whole-slide image (WSI) visual question answering (VQA) benchmarks. We audit these claims and find them fundamentally compromised by data leakage at two hierarchical levels: patient-level leakage, where slides from the same case appear in both training and test folds, and institutional-level leakage, where different cases nonetheless share staining-batch and scanner signatures through a common Tissue Source Site (TSS). By tracing canonical slide, case, and TSS identifiers across major public resources, we document case level train test overlaps of 92.3~100% on TCGA-derived benchmarks, together with near-complete TSS overlap. We further demonstrate that both leakage levels are linearly decodable from foundation-model feature space, that they induce a measurable accuracy gap between leaked and audit-clean cases on a published checkpoint, and that across multiple published WSI VLMs, peak reported accuracies concentrate on the most heavily contaminated benchmarks. Therefore, the current WSI VQA evaluation cannot distinguish genuine multimodal reasoning from nearest-neighbor retrieval over memorized institutional and patient-specific artifacts. Finally, we outline concrete recommendations for contamination-free evaluation. By addressing benchmark construction, provenance disclosure, and automated overlap auditing, we aim to guide future research toward verifiable claims of progress.",
+    "tldr": "This work finds that the current WSI VQA evaluation cannot distinguish genuine multimodal reasoning from nearest-neighbor retrieval over memorized institutional and patient-specific artifacts, and outlines concrete recommendations for contamination-free evaluation.",
+    "year": 2026,
+    "venue": "",
+    "publication_types": [],
+    "authors": [
+      "Wenhao Zhang",
+      "Zhongliang Zhou",
+      "John Kang",
+      "Sheng Li"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+    "paper_id": "semanticscholar:986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+    "doi": "",
+    "arxiv_id": "2607.12278",
+    "dblp_key": "",
+    "paper_url": "https://www.semanticscholar.org/paper/986f804ec6a625c0d5af62c38cecdfbcf4b83488",
+    "published_iso": "2026-07-14",
+    "from_query": [
+      "whole slide image privacy leakage"
+    ],
+    "year_month": "2026-07",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Evaluating multi-level membership inference risk in federated EEG learning",
+    "title_norm": "evaluating multi level membership inference risk in federated eeg learning",
+    "abstract": "Electroencephalography (EEG) records electrical brain activity from the scalp and is widely used in brain–computer interface (BCI) systems for communication, and assistive technologies. EEG is widely used in motor-imagery (MI) based BCIs, where neural recordings contain highly individual and potentially sensitive information. In this regard, federated learning (FL) is a prominent privacy-enhancing approach which enables collaborative model training without centralising raw signals. However, recent work has shown that FL models still leak private information through membership inference attacks (MIAs). Most existing studies examine only single attack type, so it remains unclear how multiple MIAs together expose different layers of privacy risk in FL-based EEG systems. To address this gap, this study develops a federated MI-EEG classification framework and evaluates privacy leakage across four complementary MIAs: record-level, feature-level, gradient-level, and client-identity inference. Two neural networks were trained using per-subject FL, and differential privacy (DP) with epsilon (ε) ∈ {1, 5, 10} was applied to client updates. Results showed that standard FL alone provides limited intrinsic protection, while adding DP substantially reduces attack success particularly for gradient and identity-level attacks. Strong privacy settings (ε = 1) offered the greatest leakage reduction but degraded classification accuracy, whereas a moderate privacy budget (ε = 5) achieved the most favourable privacy–utility balance. Overall, the findings demonstrate that FL alone is insufficient as a privacy safeguard for EEG-BCI systems. Explicit privacy mechanisms such as DP are required to mitigate multi-level leakage, supporting the design of trustworthy and secure neural-learning technologies.",
+    "tldr": "A federated MI-EEG classification framework is developed and privacy leakage is evaluated across four complementary MIAs: record-level, feature-level, gradient-level, and client-identity inference, demonstrating that FL alone is insufficient as a privacy safeguard for EEG-BCI systems.",
+    "year": 2026,
+    "venue": "Brain Informatics",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Taslima Khanam",
+      "S. Siuly",
+      "Kate Wang",
+      "F. Whittaker",
+      "Hua Wang"
+    ],
+    "citations": 0,
+    "source": "semanticscholar",
+    "source_id": "f60d09403164173da7afacede5012687f57ea698",
+    "paper_id": "semanticscholar:f60d09403164173da7afacede5012687f57ea698",
+    "doi": "10.1186/s40708-026-00313-1",
+    "arxiv_id": "",
+    "dblp_key": "journals/braininf/KhanamSWWW26",
+    "paper_url": "https://doi.org/10.1186/s40708-026-00313-1",
+    "published_iso": "2026-06-21",
+    "from_query": [
+      "membership inference attack slide-level multiple instance learning"
+    ],
+    "year_month": "2026-06",
+    "retrieved_via": "semanticscholar",
+    "relevance": "core"
+  },
+  {
+    "title": "Re-identification from histopathology images",
+    "title_norm": "re identification from histopathology images",
+    "abstract": "scores of up to 80.1% and 77.19% on the LSCC and LUAD datasets, respectively, and with 77.09% on our meningioma dataset. Based on our findings, we formulated a risk assessment scheme to estimate the risk to the patient's privacy prior to publication.",
+    "year": 2024,
+    "venue": "Medical Image Analysis",
+    "authors": [
+      "Jonathan Ganz",
+      "Jonas Ammeling",
+      "Samir Jabari",
+      "Katharina Breininger",
+      "Marc Aubreville"
+    ],
+    "citations": 6,
+    "source": "openalex",
+    "source_id": "W4402621536",
+    "doi": "10.1016/j.media.2024.103335",
+    "arxiv_id": null,
+    "paper_url": "https://openalex.org/W4402621536",
+    "published_iso": "2024-09-19",
+    "oa_field": "Computer Science",
+    "semantic_recall": true,
+    "from_query": [
+      "patient re-identification pathology foundation model embeddings"
+    ],
+    "paper_id": "openalex:W4402621536",
+    "year_month": "2024-09",
+    "retrieved_via": "openalex",
+    "relevance": "core"
+  },
+  {
+    "title": "Protecting patient privacy in clinical foundation models: Technical and legal perspectives",
+    "title_norm": "protecting patient privacy in clinical foundation models technical and legal per",
+    "abstract": "Clinical foundation models trained on large-scale patient data are increasingly used for decision support, screening, and public health. As deployment expands, privacy risk increasingly arises from model-mediated leakage, yet its prevalence and severity remain poorly quantified. Models can disclose sensitive training artifacts, enabling patient re-identification in ways not captured by data-handling controls alone. Existing frameworks, including HIPAA and GDPR, offer limited guidance for such indirect threats. We propose a practical framework for assessing privacy risk in clinical foundation models and illustrate realistic leakage scenarios across deployment settings, map them to legal regimes, and outline complementary technical and legal mitigations. Our analysis provides a context-aware risk assessment grounded in realistic usage to preserve the value of medical foundation models while rigorously safeguarding patient privacy.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Sana Tonekaboni",
+      "Lena Stempfle",
+      "Sasha Ronaghi",
+      "Corinna Coupette",
+      "I. Glenn Cohen",
+      "Emily Alsentzer",
+      "Marzyeh Ghassemi"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2608.07705v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.07705v1",
+    "published_iso": "2026-08-07T18:48:41Z",
+    "from_query": [
+      "patient re-identification pathology foundation model embeddings"
+    ],
+    "paper_id": "arxiv:2608.07705v1",
+    "year_month": "2026-08",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "Membership Inference Attacks From First Principles",
+    "title_norm": "membership inference attacks from first principles",
+    "abstract": "A membership inference attack allows an adversary to query a trained machine learning model to predict whether or not a particular example was contained in the model’s training dataset. These attacks are currently evaluated using average-case “accuracy” metrics that fail to characterize whether the attack can confidently identify any members of the training set. We argue that attacks should instead be evaluated by computing their true-positive rate at low (e.g., ≤ 0.1%) false-positive rates, and find most prior attacks perform poorly when evaluated in this way. To address this we develop a Likelihood Ratio Attack (LiRA) that carefully combines multiple ideas from the literature. Our attack is $10\\times$ more powerful at low false-positive rates, and also strictly dominates prior attacks on existing metrics.",
+    "tldr": "A Likelihood Ratio Attack is developed that is $10\\times more powerful at low false-positive rates, and also strictly dominates prior attacks on existing metrics.",
+    "year": 2021,
+    "venue": "IEEE Symposium on Security and Privacy",
+    "publication_types": [
+      "JournalArticle"
+    ],
+    "authors": [
+      "Nicholas Carlini",
+      "Steve Chien",
+      "Milad Nasr",
+      "Shuang Song",
+      "A. Terzis",
+      "Florian Tramèr"
+    ],
+    "citations": 1209,
+    "source": "semanticscholar",
+    "source_id": "54d7ae7cfee56b0e19fd42c45d365f760a41794d",
+    "paper_id": "dblp:conf/sp/CarliniCN0TT22",
+    "doi": "10.1109/sp46214.2022.9833649",
+    "arxiv_id": "2112.03570",
+    "dblp_key": "conf/sp/CarliniCN0TT22",
+    "paper_url": "https://arxiv.org/pdf/2112.03570",
+    "published_iso": "2021-12-07",
+    "retrieved_via": "host_recall",
+    "host_why": "older but load-bearing: LiRA is the attack any audit protocol is measured against, and the pool retrieved only the 2026 paper that revisits its assumptions",
+    "relevance": "adjacent"
+  }
+]

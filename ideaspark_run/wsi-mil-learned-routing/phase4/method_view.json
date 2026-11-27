@@ -1,0 +1,235 @@
+{
+  "title": "Group Selection from Leave-One-Out Bag Contributions for Hierarchical Mamba WSI-MIL",
+  "method_name": "Contribution-Gated Group Router (CGGR)",
+  "abstract_draft": "Hard group selection in hierarchical Mamba-based multiple-instance learning (MIL) for whole-slide image (WSI) classification is driven by a within-group statistic — attention entropy, gating sharpness, or sparsity — computed from the same model state it regulates, so the model's uncertainty about a group becomes grounds for discarding it even when that group carries decisive evidence. This family's founding premise is falsified at the group level: the entropy-guided hard group reweighting (AHGR) in the user's GMMamba baseline is anti-aligned with true group importance, measuring Spearman ρ≈-0.255 against leave-one-out (LOO) bag-logit margins on 69.6% of slides — matching the uncorroborated entropy-performance premise of AEM (dblp:conf/miccai/ZhangLSSLZY25) and the routing-collapse failure of MoEMambaMIL (dblp:journals/corr/abs-2603-06378). We replace the entropy statistic with a learned router φ: a lightweight MLP regressed on LOO marginal contributions δ_g = |l(x) − l(x_{−g})|, whose input features (mean/max/std of frozen instance embeddings per group) are causally separated from the model's uncertainty, hard-selecting the top-k groups before the Mamba scan. Falsification: under a label-permutation control on δ_g, downstream 5-fold slide AUROC must return to the entropy-AHGR baseline, and an entropy-input variant of φ must fail to escape that baseline. Expected outcome: φ-top-k approaches the oracle router's ≈+0.02 AUROC gain over entropy-AHGR on TCGA-NSCLC, replicating on TCGA-RCC and CAMELYON16.",
+  "core_claim": "Replacing the entropy statistic with an MLP router φ regressed on leave-one-out bag-contribution margins δ_g, under a causally-separated input space, is what converts group selection in hierarchical Mamba WSI-MIL from anti-aligned (ρ≈-0.255) to contribution-aligned and recovers the oracle's downstream AUROC gain.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "The entropy statistic E_g is anti-aligned with LOO marginal contribution δ_g at the group level (ρ≈-0.255; 69.6% of slides negative), falsifying the shared assumption of the attention/entropy selection family.",
+      "supports_which_aspect": "Establishes the diagnostic that motivates the replacement, closing the user's measured anti-alignment in the AHGR baseline."
+    },
+    {
+      "id": "c2",
+      "statement": "A router regressed on δ_g under a causally-separated input z_g (mean/max/std of frozen instance embeddings) transfers to held-out groups, so content statistics carry the signal needed to rank groups by contribution without touching the model's uncertainty.",
+      "supports_which_aspect": "Provides the measurement-grounded, uncertainty-free input that closes the class-level gap of selecting from within-model state."
+    },
+    {
+      "id": "c3",
+      "statement": "Hard top-k selection by φ recovers a downstream AUROC gain toward the oracle ceiling (≈+0.02 AUROC) beyond the entropy-AHGR baseline, and this gain is causally attributed to the score's grounding because it is annihilated by δ_g label permutation.",
+      "supports_which_aspect": "Establishes the causal effect of the contribution-grounded router on the bag decision (downstream AUROC), the falsification target."
+    },
+    {
+      "id": "c4",
+      "statement": "The entropy-input variant of φ (identical architecture and label set, E_g as input) fails to escape the entropy-AHGR baseline, isolating causal separation of the input as the operative mechanism.",
+      "supports_which_aspect": "Pins the mechanism on the input-space separation rather than on the training machinery, defending against the training-machinery confound."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "eq1",
+      "linked_step_id": "S2",
+      "latex": "\\delta_g = |l(x) - l(x_{-g})|",
+      "description": "Leave-one-out marginal contribution of group g: absolute change in the positive-class pre-softmax bag logit l(·) when group g's instances are removed from bag x.",
+      "description_zh": "组 g 的留一边际贡献：移除组 g 的实例后，正类 softmax 前袋级 logit l(·) 变化的绝对值。"
+    },
+    {
+      "id": "eq2",
+      "linked_step_id": "S3",
+      "latex": "z_g = [\\mathrm{mean}_{i \\in g}(h_i),\\; \\max_{i \\in g}(h_i),\\; \\mathrm{std}_{i \\in g}(h_i)]",
+      "description": "Group-content feature vector: mean, max, and std of the frozen instance embeddings h_i within group g, deliberately excluding entropy, gating, and attention statistics.",
+      "description_zh": "组内容特征向量：组 g 内冻结实例嵌入 h_i 的均值、最大值与标准差，刻意排除熵、门控与注意力统计量。"
+    },
+    {
+      "id": "eq3",
+      "linked_step_id": "S4",
+      "latex": "\\hat{\\delta}_g = \\phi(z_g)",
+      "description": "MLP predictor φ (2 hidden layers, width 256, ReLU, dropout 0.1) regressed on (z_g, δ_g) under L2 loss with per-fold max normalization.",
+      "description_zh": "MLP 预测器 φ（2 个隐藏层、宽 256、ReLU、dropout 0.1），以 L2 损失在 (z_g, δ_g) 上回归，并按折内最大值归一化。"
+    },
+    {
+      "id": "eq4",
+      "linked_step_id": "S5",
+      "latex": "\\rho(s_g, \\delta_g) = \\mathrm{Spearman}(s_g,\\; \\delta_g)",
+      "description": "Alignment estimand: Spearman rank correlation between the predicted score s_g = φ(z_g) and the LOO marginals over held-out (slide, group) pairs; diagnostic only, since it is non-negative by construction for any trained φ.",
+      "description_zh": "对齐估计量：在留出 (切片, 组) 对上计算预测得分 s_g = φ(z_g) 与 LOO 边际之间的 Spearman 秩相关；仅作诊断用，因为对任意训练后的 φ 该值按构造非负。"
+    },
+    {
+      "id": "eq5",
+      "linked_step_id": "S6",
+      "latex": "l'(x) = l\\Big(x \\,\\Big|\\, \\bigcup_{g \\in \\mathrm{top}\\text{-}k} g\\Big)",
+      "description": "Router-integrated logit: the bag logit is computed over the Mamba scan of only the instances in the top-k groups selected by s_g, hard-discarding the rest.",
+      "description_zh": "路由集成后的 logit：袋级 logit 仅在按 s_g 选出的 top-k 组实例的 Mamba 扫描上计算，其余组被硬性丢弃。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "Given a trained GMMamba aggregator with frozen instance embeddings and its per-slide group partition, the method first manufactures a supervised target: re-running the bag forward pass once per group removal to obtain leave-one-out marginal contributions δ_g = |l(x) − l(x_{−g})| for every (slide, group) pair. It then builds a group-content feature z_g (mean/max/std of the group's frozen embeddings) that excludes all uncertainty statistics, and trains a lightweight MLP φ to regress z_g → δ_g. At inference, φ replaces the anti-aligned entropy statistic: the router hard-selects the top-k groups by score s_g = φ(z_g), and the Mamba scan — and hence the slide logit — runs only over the kept groups' instances. The aggregator head is re-trained with the φ-router in the loop, φ is re-calibrated against the re-trained model's fresh LOO margins, and the whole system is evaluated on 5-fold slide AUROC under a label-permutation negative control, an entropy-input control, an oracle positive control, and a random-k floor.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Train the base aggregator and fix the oracle reference",
+        "what_changes": "Train the base GMMamba aggregator with AHGR per fold on frozen pre-extracted instance embeddings h_i; this fixes the reference model l(·), the per-slide group partition G, and the gold LOO oracle against which all routing is measured.",
+        "why_this_step": "Every subsequent label, feature, and estimate is defined relative to this model; the oracle ceiling (top-3 by LOO margins ≈ +0.02 AUROC) is the target the router must approach, so the reference must be stable before labels are manufactured.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "pre-extracted embeddings + slide labels; existing codebase",
+        "output": "per-fold trained aggregator with logit l(·) and per-slide group partition G"
+      },
+      {
+        "step_id": "S2",
+        "title": "Manufacture leave-one-out marginal contribution labels",
+        "what_changes": "For each slide x, recompute δ_g = |l(x) − l(x_{−g})| by re-running the bag forward pass once per group removal (m+1 passes per slide; uniform random sampling capped at m_cap = 32 groups when m > 32); also manufacture δ_g on held-out and test folds for the alignment estimand.",
+        "why_this_step": "This is the missing measurement primitive that all prior routers lacked — the supervised target that converts group selection into a regression problem (the reframe_as_solvable_object move); without a contribution ground truth, no router can be contribution-grounded.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "base model + per-slide bags and partitions",
+        "output": "per-(slide, group) LOO label δ_g on train/validation/test folds"
+      },
+      {
+        "step_id": "S3",
+        "title": "Build causally-separated group-content features",
+        "what_changes": "Construct z_g = [mean(h_i), max(h_i), std(h_i)] over each group's frozen instance embeddings, excluding attention entropy, gating sharpness, and every other uncertainty statistic from the input space.",
+        "why_this_step": "The causal-separation constraint is the mechanism claim: the router must be prevented from inheriting the anti-alignment that entropy-based input would impose, so the input features are restricted to content statistics the model's uncertainty does not contaminate.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "frozen embeddings + group memberships",
+        "output": "group-content feature matrix Z (3-dim per group)"
+      },
+      {
+        "step_id": "S4",
+        "title": "Train the contribution predictor φ",
+        "what_changes": "Train a 2-hidden-layer MLP φ (width 256, ReLU, dropout 0.1) with L2 loss on (z_g, δ_g), δ_g standardized per fold by its max (all-zero labels if the fold max is 0); the trained φ is the router.",
+        "why_this_step": "This closes the gap by regressing selection on the causally-grounded target rather than a within-model statistic, replacing the anti-aligned entropy score with a learned, contribution-aligned score.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "feature matrix Z + δ_g labels",
+        "output": "trained predictor φ mapping z_g → δ̂_g"
+      },
+      {
+        "step_id": "S5",
+        "title": "Validate alignment on held-out group labels",
+        "what_changes": "Compute the Spearman alignment estimand ρ(s_g, δ_g) on held-out/test group labels with a bootstrap 95% lower confidence bound gate on ρ > 0; proceed to S6–S8 regardless so downstream AUROC is reported even under negative alignment.",
+        "why_this_step": "This is the metric_specification diagnostic: it reports whether φ ranks groups consistently with true contribution; it carries no falsification weight by itself (non-negative by construction) but anchors the empirical claim and keeps the downstream result as the decisive signal.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "held-out groups + their δ_g labels",
+        "output": "alignment diagnostic ρ(s_g, δ_g) with bootstrap CI"
+      },
+      {
+        "step_id": "S6",
+        "title": "Replace the entropy router with φ-top-k hard selection",
+        "what_changes": "Substitute the AHGR entropy score E_g with s_g = φ(z_g) in the router; keep the top-k groups (default k = 3, clamped to k ≤ m, swept over 1..m) and hard-discard the rest so the Mamba scan and the slide logit l'(x) run only over the contribution-selected subset.",
+        "why_this_step": "This is the intervention under test — it changes what the aggregator sees at inference and is the exact point where entropy-based selection was measured to be worse than random while the oracle recovered +0.02 AUROC.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "base model + φ-router + group budget k",
+        "output": "contribution-selected bag whose logit is computed over the kept groups only"
+      },
+      {
+        "step_id": "S7",
+        "title": "Re-train the aggregator head and re-calibrate φ",
+        "what_changes": "Re-train the aggregator head (classifier + Mamba layers, φ frozen) with the φ-router in the loop per fold, then regenerate LOO labels δ'_g under the re-trained head on training folds (m+1 passes per slide), re-train φ on (z_g, δ'_g) with embeddings frozen, and freeze φ for final evaluation.",
+        "why_this_step": "The oracle is non-stationary: once the router changes bag composition at inference, the pre-router margins shift, so φ must be re-calibrated against the deployed model's fresh oracle to keep the alignment and AUROC estimates faithful to the actual system.",
+        "linked_component": "both",
+        "linked_falsification": "metric_specification",
+        "input": "base model + φ-router + k",
+        "output": "router-integrated, re-calibrated model per fold"
+      },
+      {
+        "step_id": "S8",
+        "title": "Run the causal controls and report",
+        "what_changes": "Run (a) the label-permutation negative control — φ trained on permuted δ_g, predicting downstream AUROC returns to the entropy-AHGR baseline; (b) the entropy-input control — φ trained on E_g with identical labels, predicting AUROC fails to escape baseline; (c) the oracle positive control — true δ_g at inference, the ≈+0.02 AUROC ceiling; (d) the random-k floor — uniform random groups.",
+        "why_this_step": "The sole falsification signal is downstream AUROC under these controls: the label-permutation arm tests the score's grounding rather than the architecture, and the entropy-input arm isolates causal separation of the input as the mechanism, jointly defending against the training-machinery and evidence-redistribution confounds.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "re-calibrated model + four control configurations",
+        "output": "5-fold mean ± std AUROC, alignment ρ, and k-sweep per dataset"
+      }
+    ],
+    "design_reasoning_echo": "The design rests on an explicit premises ledger that keeps the falsification signal clean. The measured anti-alignment (ρ≈-0.255, 69.6% of slides negative) is treated as a stable diagnostic of the entropy-selection family, not as a headline surprise, because the genuine non-obvious content is the sign of the entropy statistic — which inverts AEM's positive-entropy-correlation premise — and whether downstream AUROC recovers under the label-permutation control. Group importance is defined as the LOO marginal contribution δ_g, chosen because it is the causal effect of the group on the bag decision and because the user's oracle audit shows it carries signal; it is explicitly tagged as a falsification target, since a zero-margin group could still matter in combination with others. The router input z_g is restricted to content statistics precisely because the family's failure is structural: any input derived from the same model state it regulates inherits the anti-alignment, so causal separation of the input is the load-bearing design choice, not an implementation detail. Against the obvious alternatives, hard top-k selection is preferred over differentiable soft reweighting because the measured failure is specific to the hard-discard regime the AHGR baseline operates in, and the lightweight MLP φ is preferred over reusing the MoE gating head because a dedicated regressor trained on oracle labels, with the entropy-input arm as control, is what makes the mechanism claim testable rather than asserted."
+  },
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Train the base GMMamba aggregator with AHGR (entropy-guided hard group reweighting) per fold on frozen pre-extracted instance embeddings h_i. This fixes the reference model l(·), the per-slide group partition G, and the gold leave-one-out oracle (top-3 by LOO margins ≈ +0.02 AUROC) against which every router is measured.",
+      "why_this_makes_sense": "Every later label, feature, and estimate is defined relative to this model, and the oracle ceiling is the target the router must approach; the reference must be stable before labels are manufactured."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "For each slide x, compute the leave-one-out marginal contribution δ_g = |l(x) − l(x_{−g})| by re-running the bag forward pass once per group removal (m+1 passes per slide; if a slide has more than 32 groups, sample them uniformly at random and cap at `m_cap = 32`). Also compute δ_g on held-out and test folds, to be used for the alignment diagnostic.",
+      "why_this_makes_sense": "This is the missing measurement primitive that prior routers lacked: a supervised target that turns group selection into a regression problem. Without a contribution ground truth, no router can be contribution-grounded."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "For each group g, build the group-content feature z_g = [mean, max, std] of the frozen instance embeddings h_i inside the group. Deliberately exclude attention entropy, gating sharpness, and every other uncertainty statistic from the input space.",
+      "why_this_makes_sense": "This causal separation is the mechanism claim: an entropy-based input would impose the anti-alignment the method is fixing, so the input is restricted to content statistics that the model's uncertainty does not contaminate."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Train a small MLP (multi-layer perceptron) φ — 2 hidden layers, width 256, ReLU activations, dropout 0.1 — with L2 loss on the pairs (z_g, δ_g). Standardize δ_g per fold by its maximum (labels are all zero if the fold maximum is 0). The trained φ is the router.",
+      "why_this_makes_sense": "This closes the gap by regressing selection on the causally-grounded target rather than on a within-model statistic, replacing the anti-aligned entropy score with a learned, contribution-aligned score."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Compute the Spearman rank correlation ρ(s_g, δ_g) between the predicted scores s_g = φ(z_g) and the true LOO margins on held-out/test group labels, with a bootstrap 95% lower confidence bound gate on ρ > 0. Continue to S6–S8 regardless, so downstream AUROC is reported even under negative alignment.",
+      "why_this_makes_sense": "This diagnostic reports whether φ ranks groups consistently with true contribution. It carries no falsification weight by itself (the correlation is non-negative by construction for any trained φ), but it anchors the empirical claim and keeps downstream AUROC as the decisive signal."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Replace the AHGR entropy score E_g with s_g = φ(z_g) in the router. Keep the top-k groups (default k = 3, clamped to k ≤ m, swept over 1..m) and hard-discard the rest, so the Mamba scan — and hence the slide logit l'(x) — runs only over the contribution-selected instances.",
+      "why_this_makes_sense": "This is the intervention under test: it changes what the aggregator sees at inference, exactly the point where entropy-based selection was measured to be worse than random while the oracle recovered +0.02 AUROC."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Re-train the aggregator head (classifier + Mamba layers) with the φ-router in the loop per fold, keeping φ frozen. Then regenerate fresh LOO labels δ'_g under the re-trained head on training folds (m+1 passes per slide), re-train φ on (z_g, δ'_g) with embeddings frozen, and freeze φ for final evaluation.",
+      "why_this_makes_sense": "The oracle is non-stationary: once the router changes bag composition at inference, the pre-router margins shift, so φ must be re-calibrated against the deployed model's fresh oracle to keep the alignment and AUROC estimates faithful to the actual system."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Run four controls: (a) the label-permutation negative control — φ trained on permuted δ_g, downstream AUROC must return to the entropy-AHGR baseline; (b) the entropy-input control — φ trained on E_g with identical labels, AUROC must fail to escape baseline; (c) the oracle positive control — true δ_g at inference, the ≈+0.02 AUROC ceiling; (d) the random-k floor — uniform random groups. Report 5-fold mean ± std AUROC, alignment ρ, and the k-sweep per dataset.",
+      "why_this_makes_sense": "The sole falsification signal is downstream AUROC under these controls: the label-permutation arm tests the score's grounding rather than the architecture, and the entropy-input arm isolates causal separation of the input as the mechanism."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "用冻结的预提取实例嵌入 h_i，按折训练基础 GMMamba 聚合器（含 AHGR，即熵引导硬组加权）。由此固定参照模型 l(·)、每张切片的组划分 G，以及作为一切路由衡量基准的留一法上界（按 LOO 边际取 top-3 约 +0.02 AUROC）。",
+      "why_this_makes_sense": "后续所有标签、特征与估计都相对该模型定义，且上界是路由器要逼近的目标；制造标签之前必须先稳定参照模型。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "对每张切片 x，通过\"每移除一组就跑一次袋前向传播\"计算留一边际贡献 δ_g = |l(x) − l(x_{−g})|（每张切片 m+1 次前向；若切片组数超过 32，均匀随机抽样并封顶到 `m_cap = 32`）。同时为留出折与测试折也计算 δ_g，供对齐诊断使用。",
+      "why_this_makes_sense": "这正是此前路由器缺失的测量原语——一个把组选择变成回归问题的监督目标；没有贡献真值，任何路由器都不可能做到\"基于贡献\"。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "对每个组 g，构造组内容特征 z_g = [组内冻结实例嵌入 h_i 的均值、最大值、标准差]，并刻意把注意力熵、门控锐度等一切不确定性统计量排除在输入之外。",
+      "why_this_makes_sense": "这一因果分离就是机制主张：基于熵的输入会带来方法想要修复的反对齐，因此输入被限制为模型不确定性污染不到的内容统计量。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "训练一个轻量 MLP（多层感知机）φ——2 个隐藏层、宽度 256、ReLU 激活、dropout 0.1——在 (z_g, δ_g) 上用 L2 损失回归。δ_g 按折用最大值归一化（若该折最大值为 0，则标签全为 0）。训练好的 φ 就是路由器。",
+      "why_this_makes_sense": "这一步用因果上有依据的目标代替模型内部统计量来回归选择，把反对齐的熵分数替换为学习得到的、与贡献对齐的分数，从而弥合缺口。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "在留出/测试折的组标签上，计算预测得分 s_g = φ(z_g) 与真实 LOO 边际之间的 Spearman 秩相关 ρ(s_g, δ_g)，并用 bootstrap 给出 ρ > 0 的 95% 下置信界作为门槛。无论结果如何都继续执行 S6–S8，以保证即使在负对齐下也报告下游 AUROC。",
+      "why_this_makes_sense": "该诊断报告 φ 是否与真实贡献一致地为组排序。它本身不承载证伪权重（对任何训练过的 φ，该相关按构造非负），但为经验主张提供锚点，并让下游 AUROC 成为决定性信号。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "用 s_g = φ(z_g) 替换路由中的 AHGR 熵分数 E_g；保留 top-k 组（默认 k = 3，夹取到 k ≤ m，并在 1..m 上扫描），硬性丢弃其余组，使 Mamba 扫描——即切片 logit l'(x)——只在贡献选出的实例上运行。",
+      "why_this_makes_sense": "这是被检验的干预本身：它改变聚合器在推理时看到的内容，正是在这里熵选择被实测为不如随机、而上界能恢复 +0.02 AUROC。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "按折在路由回路内重训聚合器头部（分类器 + Mamba 层），φ 保持冻结；随后在训练折上用重训后的头部重新生成 LOO 标签 δ'_g（每张切片 m+1 次前向），在嵌入冻结下用 (z_g, δ'_g) 重训 φ，最后冻结 φ 用于最终评估。",
+      "why_this_makes_sense": "上界是非平稳的：一旦路由器改变了推理时的包组成，路由前的边际就会偏移，因此必须用部署后模型的新鲜上界重新校准 φ，才能让对齐与 AUROC 的估计忠于实际系统。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "运行四个对照：(a) 标签置换负对照——用打乱的 δ_g 训练 φ，下游 AUROC 必须回到熵-AHGR 基线；(b) 熵输入对照——用相同的标签但以 E_g 作为输入训练 φ，AUROC 必须无法逃离基线；(c) 上界正对照——推理时使用真实 δ_g，即约 +0.02 AUROC 上限；(d) 随机 k 底线——均匀随机选组。报告每个数据集的 5 折均值 ± 标准差 AUROC、对齐 ρ 与 k 扫描。",
+      "why_this_makes_sense": "唯一的证伪信号是这些对照下的下游 AUROC：标签置换臂检验分数是否真正基于贡献（而非架构），熵输入臂把\"输入的因果分离\"隔离为机制来源。"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "method_name": "Contribution-Gated Group Router (CGGR)",
+  "abstract_draft": "Hard group selection in hierarchical Mamba-based multiple-instance learning (MIL) for whole-slide image (WSI) classification is driven by a within-group statistic — attention entropy, gating sharpness, or sparsity — computed from the same model state it regulates, so the model's uncertainty about a group becomes grounds for discarding it even when that group carries decisive evidence. This family's founding premise is falsified at the group level: the entropy-guided hard group reweighting (AHGR) in the user's GMMamba baseline is anti-aligned with true group importance, measuring Spearman ρ≈-0.255 against leave-one-out (LOO) bag-logit margins on 69.6% of slides — matching the uncorroborated entropy-performance premise of AEM (dblp:conf/miccai/ZhangLSSLZY25) and the routing-collapse failure of MoEMambaMIL (dblp:journals/corr/abs-2603-06378). We replace the entropy statistic with a learned router φ: a lightweight MLP regressed on LOO marginal contributions δ_g = |l(x) − l(x_{−g})|, whose input features (mean/max/std of frozen instance embeddings per group) are causally separated from the model's uncertainty, hard-selecting the top-k groups before the Mamba scan. Falsification: under a label-permutation control on δ_g, downstream 5-fold slide AUROC must return to the entropy-AHGR baseline, and an entropy-input variant of φ must fail to escape that baseline. Expected outcome: φ-top-k approaches the oracle router's ≈+0.02 AUROC gain over entropy-AHGR on TCGA-NSCLC, replicating on TCGA-RCC and CAMELYON16.",
+  "motivation.problem_framing": "This candidate addresses a structural property shared by an entire class of WSI-MIL selectors: any hard group selector whose score is computed from the same model state it regulates is structurally incapable of distinguishing \u201ca group the model is uncertain about because it is uninformative\u201d from \u201ca group the model is uncertain about because it holds decisive but contested evidence.\u201d In hierarchical group-based Mamba MIL, the bag is partitioned into tissue groups and the aggregator's receptive field is a Mamba scan over instances; group selection is exactly the moment where this distinction matters, because discarding a group removes its instances from the scan entirely. The anchor instance, the user's GMMamba baseline, exhibits the failure sharply: its entropy-guided hard group reweighting (AHGR) is anti-aligned with leave-one-out group margins (Spearman ρ≈-0.255; 69.6% of slides negative), higher router sharpness lowers AUC, and entropy-based top-k selection is worse than random despite an oracle top-3 being worth ≈+0.02 AUROC. The class framing is load-bearing rather than decorative: every retrieved selector in the family — AEM's entropy objective (dblp:conf/miccai/ZhangLSSLZY25), MoEMambaMIL's utilization-balanced gating (dblp:journals/corr/abs-2603-06378), and Cluster-Level Sparse MIL's group lasso (dblp:journals/corr/abs-2509-11034) — derives its selection score from within-model statistics, so the anti-alignment mechanism is a property of the family's founding assumption (attention/gating/entropy weight = importance), not of any single implementation.\n\nThe concrete structural failure is a measurement gap: none of these selectors ever defines what \u201cgroup importance\u201d means causally. The LOO marginal contribution δ_g = |l(x) − l(x_{−g})| — the absolute change in the positive-class bag logit l(·) when group g's instances are removed from bag x — is the natural causal reading of a group's effect on the bag decision, and it is computable from the model's own forward passes with no supervision beyond the slide label. Reframing group selection as supervised regression of this quantity (reframe_as_solvable_object) turns an intractable \u201cwhich tissue matters?\u201d question into a measurable, labelable target, with the self-supervised companion (self_supervised_signal_engineering) manufacturing the labels from the frozen base model. The load-bearing design choice is causal separation of the router's input: the predictor sees only group-content statistics (mean/max/std of frozen instance embeddings), never attention entropy, gating sharpness, or any other uncertainty statistic, so selection cannot inherit the anti-alignment that entropy-based routing exhibits. The premise ledger is explicit: δ_g is faithful group importance (believed because it is the causal effect of the group on the bag decision and the user's oracle experiment shows it carries signal), and the content summary z_g carries enough signal to predict δ_g (believed because instance embeddings encode morphology); both are tagged as falsification targets and evaluated rather than assumed.",
+  "motivation.why_now": "Three developments within the past year make the gap concretely solvable now. First, the mechanism family matured into explicit learned routing: MoEMambaMIL (dblp:journals/corr/abs-2603-06378, arXiv 2026) and Region-Graph Optimal Transport Routing for MoE WSI (arxiv:2604.07298v1, 2026-04) both ship learned routers into hierarchical Mamba WSI-MIL and independently confirm the failure mode the candidate exploits — unconstrained learned routing collapses to near-single-pathway and utilization-balancing is orthogonal to importance — yet neither constructs a contribution-grounded training label, leaving a clean slot for LOO marginals. Second, the measurement tooling for exactly this primitive now exists in adjacent WSI work: Rényi Attention Entropy for patch pruning (semanticscholar:6e5d15491f05036d7c17dd72a75d2e0a9a2c6b54, 2026-04) and BagShift (arxiv:2608.15970v1, 2026-08) both establish that patch/group-selection statistics can be audited against their effect on the bag decision, which is precisely the LOO audit the router is trained on, and ADMIL (arxiv:2608.22066v1, 2026-08) demonstrates that selective inference over a concentrated attention subset is a recognized lever in the field. Third, the anchor setting is now measurable: the user's codebase provides frozen pre-extracted embeddings and a measured oracle ceiling (top-3 by LOO margins ≈ +0.02 AUROC), so the oracle-supervised regression target is available at negligible marginal compute and the entire campaign fits the available single-GPU budget.",
+  "motivation.why_prior_stopped[0].what_they_did": "MoEMambaMIL adds static resolution experts with dynamic token-level top-K MoE routing into Mamba MIL and trains the router with a uniform-utilization auxiliary loss so expert usage stays balanced.",
+  "motivation.why_prior_stopped[0].what_they_did_not_do": "It never defined nor computed a group-importance ground truth, so its router could not distinguish a rarely-needed expert from an expert holding decisive evidence, and it never validated routing against leave-one-out group contribution.",
+  "motivation.why_prior_stopped[0].structural_reason_they_stopped": "Missing measurement: without a leave-one-out marginal-contribution primitive it had no ground-truth signal to regress a contribution-grounded router on, and its load-balancing objective is structurally orthogonal to group importance.",
+  "motivation.why_prior_stopped[1].what_they_did": "AEM regularizes attention-based MIL to maximize attention entropy under the assumption that more dispersed attention correlates positively with classification performance.",
+  "motivation.why_prior_stopped[1].what_they_did_not_do": "It never tested whether entropy actually aligns with group/instance importance, leaving the positive entropy-performance correlation as an unvalidated empirical premise that the user's ρ≈-0.255 measurement falsifies at the group level.",
+  "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Missing assumption-relaxation: it never relaxed the attention/entropy-weight-equals-importance assumption inherited from ABMIL, so it could not detect that entropy is anti-correlated with group contribution.",
+  "motivation.why_prior_stopped[2].what_they_did": "Cluster-Level Sparse MIL replaces soft attention with a group-lasso regularizer that enforces hard, sparse cluster selection at a fixed a priori cluster count K.",
+  "motivation.why_prior_stopped[2].what_they_did_not_do": "It grounds selection in sparsity rather than contribution, so a diagnostically critical but heterogeneous group can be discarded purely because it does not fit the a priori cluster structure.",
+  "motivation.why_prior_stopped[2].structural_reason_they_stopped": "Missing mechanism: a sparsity prior with fixed K has no channel for causal group effect, so it cannot make selection contribution-aware regardless of how well the lasso is tuned.",
+  "motivation.what_changes_when_gap_closes": "Closing the gap makes a capability available rather than a number: a WSI-MIL group selector whose discard decision is grounded in the group's measured effect on the bag decision, independent of the model's uncertainty, gives the field a defensible answer to \u201cwhy was this tissue discarded\u201d that no attention-, gating-, entropy-, or sparsity-based selector can give. It also provides a reusable measurement primitive — leave-one-out bag-logit marginals as supervised routing labels — that contribution-routing work such as Boundary-Aligned Contribution Routing (semanticscholar:9dd2fe1bdfba35cdafb7f020e6684de159913022) can adopt inside the bag, and that evidence-auditing methods like CaMIL (semanticscholar:bd185f06cc119ed7b1d2dc8e9cc16f2cba067901) and GCE-MIL (arxiv:2605.17456v1) can reuse to verify that their selected evidence coincides with causally-diagnosed group effect.",
+  "core_claim": "Replacing the entropy statistic with an MLP router φ regressed on leave-one-out bag-contribution margins δ_g, under a causally-separated input space, is what converts group selection in hierarchical Mamba WSI-MIL from anti-aligned (ρ≈-0.255) to contribution-aligned and recovers the oracle's downstream AUROC gain.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "The entropy statistic E_g is anti-aligned with LOO marginal contribution δ_g at the group level (ρ≈-0.255; 69.6% of slides negative), falsifying the shared assumption of the attention/entropy selection family.",
+      "supports_which_aspect": "Establishes the diagnostic that motivates the replacement, closing the user's measured anti-alignment in the AHGR baseline."
+    },
+    {
+      "id": "c2",
+      "statement": "A router regressed on δ_g under a causally-separated input z_g (mean/max/std of frozen instance embeddings) transfers to held-out groups, so content statistics carry the signal needed to rank groups by contribution without touching the model's uncertainty.",
+      "supports_which_aspect": "Provides the measurement-grounded, uncertainty-free input that closes the class-level gap of selecting from within-model state."
+    },
+    {
+      "id": "c3",
+      "statement": "Hard top-k selection by φ recovers a downstream AUROC gain toward the oracle ceiling (≈+0.02 AUROC) beyond the entropy-AHGR baseline, and this gain is causally attributed to the score's grounding because it is annihilated by δ_g label permutation.",
+      "supports_which_aspect": "Establishes the causal effect of the contribution-grounded router on the bag decision (downstream AUROC), the falsification target."
+    },
+    {
+      "id": "c4",
+      "statement": "The entropy-input variant of φ (identical architecture and label set, E_g as input) fails to escape the entropy-AHGR baseline, isolating causal separation of the input as the operative mechanism.",
+      "supports_which_aspect": "Pins the mechanism on the input-space separation rather than on the training machinery, defending against the training-machinery confound."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "eq1",
+      "linked_step_id": "S2",
+      "latex": "\\delta_g = |l(x) - l(x_{-g})|",
+      "description": "Leave-one-out marginal contribution of group g: absolute change in the positive-class pre-softmax bag logit l(·) when group g's instances are removed from bag x.",
+      "description_zh": "组 g 的留一边际贡献：移除组 g 的实例后，正类 softmax 前袋级 logit l(·) 变化的绝对值。"
+    },
+    {
+      "id": "eq2",
+      "linked_step_id": "S3",
+      "latex": "z_g = [\\mathrm{mean}_{i \\in g}(h_i),\\; \\max_{i \\in g}(h_i),\\; \\mathrm{std}_{i \\in g}(h_i)]",
+      "description": "Group-content feature vector: mean, max, and std of the frozen instance embeddings h_i within group g, deliberately excluding entropy, gating, and attention statistics.",
+      "description_zh": "组内容特征向量：组 g 内冻结实例嵌入 h_i 的均值、最大值与标准差，刻意排除熵、门控与注意力统计量。"
+    },
+    {
+      "id": "eq3",
+      "linked_step_id": "S4",
+      "latex": "\\hat{\\delta}_g = \\phi(z_g)",
+      "description": "MLP predictor φ (2 hidden layers, width 256, ReLU, dropout 0.1) regressed on (z_g, δ_g) under L2 loss with per-fold max normalization.",
+      "description_zh": "MLP 预测器 φ（2 个隐藏层、宽 256、ReLU、dropout 0.1），以 L2 损失在 (z_g, δ_g) 上回归，并按折内最大值归一化。"
+    },
+    {
+      "id": "eq4",
+      "linked_step_id": "S5",
+      "latex": "\\rho(s_g, \\delta_g) = \\mathrm{Spearman}(s_g,\\; \\delta_g)",
+      "description": "Alignment estimand: Spearman rank correlation between the predicted score s_g = φ(z_g) and the LOO marginals over held-out (slide, group) pairs; diagnostic only, since it is non-negative by construction for any trained φ.",
+      "description_zh": "对齐估计量：在留出 (切片, 组) 对上计算预测得分 s_g = φ(z_g) 与 LOO 边际之间的 Spearman 秩相关；仅作诊断用，因为对任意训练后的 φ 该值按构造非负。"
+    },
+    {
+      "id": "eq5",
+      "linked_step_id": "S6",
+      "latex": "l'(x) = l\\Big(x \\,\\Big|\\, \\bigcup_{g \\in \\mathrm{top}\\text{-}k} g\\Big)",
+      "description": "Router-integrated logit: the bag logit is computed over the Mamba scan of only the instances in the top-k groups selected by s_g, hard-discarding the rest.",
+      "description_zh": "路由集成后的 logit：袋级 logit 仅在按 s_g 选出的 top-k 组实例的 Mamba 扫描上计算，其余组被硬性丢弃。"
+    }
+  ],
+  "method_flow.high_level_pipeline": "Given a trained GMMamba aggregator with frozen instance embeddings and its per-slide group partition, the method first manufactures a supervised target: re-running the bag forward pass once per group removal to obtain leave-one-out marginal contributions δ_g = |l(x) − l(x_{−g})| for every (slide, group) pair. It then builds a group-content feature z_g (mean/max/std of the group's frozen embeddings) that excludes all uncertainty statistics, and trains a lightweight MLP φ to regress z_g → δ_g. At inference, φ replaces the anti-aligned entropy statistic: the router hard-selects the top-k groups by score s_g = φ(z_g), and the Mamba scan — and hence the slide logit — runs only over the kept groups' instances. The aggregator head is re-trained with the φ-router in the loop, φ is re-calibrated against the re-trained model's fresh LOO margins, and the whole system is evaluated on 5-fold slide AUROC under a label-permutation negative control, an entropy-input control, an oracle positive control, and a random-k floor.",
+  "method_flow.steps": [
+    {
+      "step_id": "S1",
+      "title": "Train the base aggregator and fix the oracle reference",
+      "what_changes": "Train the base GMMamba aggregator with AHGR per fold on frozen pre-extracted instance embeddings h_i; this fixes the reference model l(·), the per-slide group partition G, and the gold LOO oracle against which all routing is measured.",
+      "why_this_step": "Every subsequent label, feature, and estimate is defined relative to this model; the oracle ceiling (top-3 by LOO margins ≈ +0.02 AUROC) is the target the router must approach, so the reference must be stable before labels are manufactured.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "pre-extracted embeddings + slide labels; existing codebase",
+      "output": "per-fold trained aggregator with logit l(·) and per-slide group partition G"
+    },
+    {
+      "step_id": "S2",
+      "title": "Manufacture leave-one-out marginal contribution labels",
+      "what_changes": "For each slide x, recompute δ_g = |l(x) − l(x_{−g})| by re-running the bag forward pass once per group removal (m+1 passes per slide; uniform random sampling capped at m_cap = 32 groups when m > 32); also manufacture δ_g on held-out and test folds for the alignment estimand.",
+      "why_this_step": "This is the missing measurement primitive that all prior routers lacked — the supervised target that converts group selection into a regression problem (the reframe_as_solvable_object move); without a contribution ground truth, no router can be contribution-grounded.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "base model + per-slide bags and partitions",
+      "output": "per-(slide, group) LOO label δ_g on train/validation/test folds"
+    },
+    {
+      "step_id": "S3",
+      "title": "Build causally-separated group-content features",
+      "what_changes": "Construct z_g = [mean(h_i), max(h_i), std(h_i)] over each group's frozen instance embeddings, excluding attention entropy, gating sharpness, and every other uncertainty statistic from the input space.",
+      "why_this_step": "The causal-separation constraint is the mechanism claim: the router must be prevented from inheriting the anti-alignment that entropy-based input would impose, so the input features are restricted to content statistics the model's uncertainty does not contaminate.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "frozen embeddings + group memberships",
+      "output": "group-content feature matrix Z (3-dim per group)"
+    },
+    {
+      "step_id": "S4",
+      "title": "Train the contribution predictor φ",
+      "what_changes": "Train a 2-hidden-layer MLP φ (width 256, ReLU, dropout 0.1) with L2 loss on (z_g, δ_g), δ_g standardized per fold by its max (all-zero labels if the fold max is 0); the trained φ is the router.",
+      "why_this_step": "This closes the gap by regressing selection on the causally-grounded target rather than a within-model statistic, replacing the anti-aligned entropy score with a learned, contribution-aligned score.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "feature matrix Z + δ_g labels",
+      "output": "trained predictor φ mapping z_g → δ̂_g"
+    },
+    {
+      "step_id": "S5",
+      "title": "Validate alignment on held-out group labels",
+      "what_changes": "Compute the Spearman alignment estimand ρ(s_g, δ_g) on held-out/test group labels with a bootstrap 95% lower confidence bound gate on ρ > 0; proceed to S6–S8 regardless so downstream AUROC is reported even under negative alignment.",
+      "why_this_step": "This is the metric_specification diagnostic: it reports whether φ ranks groups consistently with true contribution; it carries no falsification weight by itself (non-negative by construction) but anchors the empirical claim and keeps the downstream result as the decisive signal.",
+      "linked_component": "theory",
+      "linked_falsification": "metric_specification",
+      "input": "held-out groups + their δ_g labels",
+      "output": "alignment diagnostic ρ(s_g, δ_g) with bootstrap CI"
+    },
+    {
+      "step_id": "S6",
+      "title": "Replace the entropy router with φ-top-k hard selection",
+      "what_changes": "Substitute the AHGR entropy score E_g with s_g = φ(z_g) in the router; keep the top-k groups (default k = 3, clamped to k ≤ m, swept over 1..m) and hard-discard the rest so the Mamba scan and the slide logit l'(x) run only over the contribution-selected subset.",
+      "why_this_step": "This is the intervention under test — it changes what the aggregator sees at inference and is the exact point where entropy-based selection was measured to be worse than random while the oracle recovered +0.02 AUROC.",
+      "linked_component": "both",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "base model + φ-router + group budget k",
+      "output": "contribution-selected bag whose logit is computed over the kept groups only"
+    },
+    {
+      "step_id": "S7",
+      "title": "Re-train the aggregator head and re-calibrate φ",
+      "what_changes": "Re-train the aggregator head (classifier + Mamba layers, φ frozen) with the φ-router in the loop per fold, then regenerate LOO labels δ'_g under the re-trained head on training folds (m+1 passes per slide), re-train φ on (z_g, δ'_g) with embeddings frozen, and freeze φ for final evaluation.",
+      "why_this_step": "The oracle is non-stationary: once the router changes bag composition at inference, the pre-router margins shift, so φ must be re-calibrated against the deployed model's fresh oracle to keep the alignment and AUROC estimates faithful to the actual system.",
+      "linked_component": "both",
+      "linked_falsification": "metric_specification",
+      "input": "base model + φ-router + k",
+      "output": "router-integrated, re-calibrated model per fold"
+    },
+    {
+      "step_id": "S8",
+      "title": "Run the causal controls and report",
+      "what_changes": "Run (a) the label-permutation negative control — φ trained on permuted δ_g, predicting downstream AUROC returns to the entropy-AHGR baseline; (b) the entropy-input control — φ trained on E_g with identical labels, predicting AUROC fails to escape baseline; (c) the oracle positive control — true δ_g at inference, the ≈+0.02 AUROC ceiling; (d) the random-k floor — uniform random groups.",
+      "why_this_step": "The sole falsification signal is downstream AUROC under these controls: the label-permutation arm tests the score's grounding rather than the architecture, and the entropy-input arm isolates causal separation of the input as the mechanism, jointly defending against the training-machinery and evidence-redistribution confounds.",
+      "linked_component": "engineering",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "re-calibrated model + four control configurations",
+      "output": "5-fold mean ± std AUROC, alignment ρ, and k-sweep per dataset"
+    }
+  ],
+  "method_flow.design_reasoning_echo": "The design rests on an explicit premises ledger that keeps the falsification signal clean. The measured anti-alignment (ρ≈-0.255, 69.6% of slides negative) is treated as a stable diagnostic of the entropy-selection family, not as a headline surprise, because the genuine non-obvious content is the sign of the entropy statistic — which inverts AEM's positive-entropy-correlation premise — and whether downstream AUROC recovers under the label-permutation control. Group importance is defined as the LOO marginal contribution δ_g, chosen because it is the causal effect of the group on the bag decision and because the user's oracle audit shows it carries signal; it is explicitly tagged as a falsification target, since a zero-margin group could still matter in combination with others. The router input z_g is restricted to content statistics precisely because the family's failure is structural: any input derived from the same model state it regulates inherits the anti-alignment, so causal separation of the input is the load-bearing design choice, not an implementation detail. Against the obvious alternatives, hard top-k selection is preferred over differentiable soft reweighting because the measured failure is specific to the hard-discard regime the AHGR baseline operates in, and the lightweight MLP φ is preferred over reusing the MoE gating head because a dedicated regressor trained on oracle labels, with the entropy-input arm as control, is what makes the mechanism claim testable rather than asserted.",
+  "feasibility_validation.data.verdict": "feasible",
+  "feasibility_validation.data.rationale": "TCGA-NSCLC, TCGA-RCC, and CAMELYON16 are all public, and the user's codebase already hosts pre-extracted frozen features and 5-fold partitions, so no closed or private data is required.",
+  "feasibility_validation.theoretical.verdict": "n/a",
+  "feasibility_validation.theoretical.rationale": "The candidate's only analytic content is the diagnostic observation that ρ(s_g, δ_g) ≥ 0 holds by construction for any trained φ — an observation, not a proof obligation — so no theoretical prerequisite blocks the method.",
+  "feasibility_validation.engineering.verdict": "feasible",
+  "feasibility_validation.engineering.rationale": "The binding implementation cost is the LOO label pass (m+1 ≤ 33 forward scans per training slide, capped at m_cap = 32 groups) over frozen features, which fits comfortably on the user's single RTX 4090.",
+  "feasibility_validation.falsification.verdict": "feasible",
+  "feasibility_validation.falsification.rationale": "The label-permutation negative control, the entropy-input control, and the oracle/random-k controls are all implementable with the existing codebase, and the sole falsification signal (downstream AUROC) is directly measurable.",
+  "feasibility_validation.overall": "feasible",
+  "reviewer_concerns_and_responses[0].response": "The defense is anchored in `differentiation_from_lit` (the semanticscholar:9dd2fe1bdfba35cdafb7f020e6684de159913022 entry): the threat paper validates routing alignment only post hoc under task supervision, whereas the candidate regresses φ directly on leave-one-out bag-logit marginals as supervised labels, performs hard top-k group selection inside the hierarchical-Mamba bag, and enforces a causal-separation constraint on the router input; the Phase 3.2 verdict_rationale confirms this is an addressable-but-required differentiation, not exact-mechanism overlap. The BagShift evidence-shift confound is addressed in `falsification_prediction` via the label-permutation and random-k controls, which isolate the score's grounding from any redistribution of evidence at fixed group counts.",
+  "reviewer_concerns_and_responses[1].response": "A targeted scoop-check on the learned-surrogate-for-expensive-selection-oracle family must establish that no prior work — in WSI-MIL or in surrogate-assisted selection generally — regresses a group router on leave-one-out bag-logit marginals as supervised training labels under a causal-separation input constraint with hard top-k bag selection; this check is a prerequisite for the novelty claim, not a claim that it has already passed, and the Phase 3.2 audit explicitly flagged the novelty against this family as UNVERIFIED pending that check.",
+  "reviewer_concerns_and_responses[2].response": "The defense is anchored in `differentiation_from_lit` and `falsification_prediction`: the ρ≈-0.255 anti-alignment is framed as a diagnostic measured on the user's actual codebase rather than as a headline surprise, and the decisive outcome is judged on downstream AUROC under the label-permutation control, so the degenerate-zero-baseline or methodological-artifact reject-check cannot apply — the confound that would trigger it, a router whose gain is an artifact of the training machinery rather than of contribution grounding, is exactly the arm the controls are designed to catch.",
+  "domain_landscape.position_note": "The candidate sits in the mid-frequency reframe_as_solvable_object pattern (27/107 papers, 25%) with a self_supervised_signal_engineering companion (15/107, 14%) — a combination rarer than either pattern alone — so it occupies a sparsely-populated intersection of a common move (reframing selection as a solvable object) with a less-common mechanism (self-supervised manufacture of oracle labels)."
+}

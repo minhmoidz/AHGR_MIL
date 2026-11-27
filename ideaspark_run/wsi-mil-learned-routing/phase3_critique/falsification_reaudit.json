@@ -1,0 +1,12 @@
+{
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the predicted group score s_g = φ(z_g)",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "All four sub-checks pass: the experiment (5-fold GMMamba on TCGA-NSCLC, LOO labels, φ-router vs entropy-AHGR baseline) is concrete, the outcome metric (5-fold slide AUROC, direction: improves over baseline) is named, the load-bearing variable (s_g = φ(z_g)) is quoted, and the negative control (label-permuted δ_g, judged on downstream AUROC not ρ) targets the outcome metric explicitly as anti-tautological."
+  },
+  "verdict": "advance",
+  "verdict_rationale": "The rewritten falsification_prediction passes all four structure-check criteria (sound). The by-construction caveat on ρ(s_g, δ_g) ≥ 0 is correctly handled, and the sole falsification signal — downstream AUROC under the label-permutation control — is cleanly specified. Proceed to Phase 4."
+}

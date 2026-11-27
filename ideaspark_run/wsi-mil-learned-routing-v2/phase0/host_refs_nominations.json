@@ -1,0 +1,58 @@
+[
+  {
+    "title": "MambaMIL: Enhancing Long Sequence Modeling with Sequence Reordering in Computational Pathology",
+    "id_hint": "arXiv:2403.06800",
+    "why": "Foundational Mamba-in-MIL baseline the proposal's hierarchical Mamba backbone builds on; absent from pool despite being the load-bearing sequence-modeling baseline.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "CAMIL: Context-Aware Multiple Instance Learning for Cancer Detection and Subtyping in Whole Slide Images",
+    "id_hint": "arXiv:2305.05314",
+    "why": "Neighbor-constrained context-aware instance interaction in MIL, the spatial-grouping alternative to pure sequence/attention routing.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "MoE-Mamba: Efficient Selective State Space Models with Mixture of Experts",
+    "id_hint": "arXiv:2401.04081",
+    "why": "Shows learned MoE routing combined with Mamba; the mechanism family (routing with gradient through an SSM) the proposal's jointly-optimized router extends.",
+    "relevance": "adjacent",
+    "source": "websearch"
+  },
+  {
+    "title": "MambaMIL+: Modeling Long-Term Contextual Patterns for Gigapixel Whole Slide Image",
+    "id_hint": "arXiv:2512.17726",
+    "why": "Recent (Dec 2025) Mamba-MIL successor adding a contextual token selection mechanism; closest in-domain learnable-selection-in-Mamba prior.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "DynamicViT: Efficient Vision Transformers with Dynamic Token Sparsification",
+    "id_hint": "arXiv:2106.02034",
+    "why": "Canonical end-to-end differentiable token selection via learned gate + Gumbel masking; the archetype any jointly-optimized instance router must be differentiated from.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "Categorical Reparameterization with Gumbel-Softmax",
+    "id_hint": "arXiv:1611.01144",
+    "why": "Canonical discrete relaxation + straight-through estimator for differentiable subset selection; baseline mechanism for routing a group rather than scoring entropy.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "Learning with Differentiable Perturbed Optimizers",
+    "id_hint": "arXiv:2002.08776",
+    "why": "Perturbed top-k / implicit-differentiation family for exact discrete selection with gradients; the load-bearing alternative to soft relaxations when budget is hard.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "Differentiable Ranking and Sorting using Optimal Transport",
+    "id_hint": "arXiv:1905.12724",
+    "why": "Sinkhorn-based smooth top-k ancestor of the pool's Fast LapSum / DFTopK; needed as provenance so contribution-grounded routing is positioned against the relaxation lineage.",
+    "relevance": "core",
+    "source": "parametric"
+  }
+]

@@ -1,0 +1,2232 @@
+[
+ {
+  "title": "Topology-Aware Query Selection for Surgical Instrument Instance Segmentation",
+  "title_norm": "topology aware query selection for surgical instrument instance segmentation",
+  "abstract": "Accurate foreground masks can still form an incorrect surgical-instrument instance set: duplicate, fragmented, merged, missed, or empty-frame predictions may preserve favorable pixel overlap while violating object identity and count. Final query selection is therefore a relational, variable-cardinality problem rather than a collection of independent candidate decisions. We evaluate topology-aware query selection, which represents the nonempty candidates of a fixed Mask2Former as a complete graph, learns relational candidate and pair representations, predicts set cardinality, and solves an exact structured subset problem. The formal comparison is the complete relational path versus a node-feature-matched path; it evaluates the combined effect of pairwise geometry, message passing, and the additional relational-path capacity, not an isolated component. On the sealed 22-case source test, all three discovery seeds supported instance-set performance improvement with segmentation fidelity and predefined technical-safety preservation: instance F1 increased by 0.0504--0.0612 and positive-frame set-failure rate decreased by 0.0848--0.1060. Direct ROBUST-MIPS transfer reproduced the complete result in all three seeds. Endoscapes supported only one of three seeds and therefore did not establish stable direct transfer. Taken together, the results support a bounded conclusion: the evaluated complete path improved coherent instance-set construction from fixed Mask2Former candidates in specified native-instance contracts, while stable cross-domain transfer and component-specific effects remain unestablished.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ze Zhang",
+   "Yang Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.11607v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.11607v1",
+  "published_iso": "2026-08-12T03:29:47Z",
+  "from_query": [
+   "differentiable hard instance selection",
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Evaluating Feature Attribution Methods for Electrocardiogram",
+  "title_norm": "evaluating feature attribution methods for electrocardiogram",
+  "abstract": "The performance of cardiac arrhythmia detection with electrocardiograms(ECGs) has been considerably improved since the introduction of deep learning models. In practice, the high performance alone is not sufficient and a proper explanation is also required. Recently, researchers have started adopting feature attribution methods to address this requirement, but it has been unclear which of the methods are appropriate for ECG. In this work, we identify and customize three evaluation metrics for feature attribution methods based on the characteristics of ECG: localization score, pointing game, and degradation score. Using the three evaluation metrics, we evaluate and analyze eleven widely-used feature attribution methods. We find that some of the feature attribution methods are much more adequate for explaining ECG, where Grad-CAM outperforms the second-best method by a large margin.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Jangwon Suh",
+   "Jimyeong Kim",
+   "Euna Jung",
+   "Wonjong Rhee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2211.12702v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2211.12702v2",
+  "published_iso": "2022-11-23T04:48:49Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Is Oracle Pruning the True Oracle?",
+  "title_norm": "is oracle pruning the true oracle",
+  "abstract": "Oracle pruning, which selects unimportant weights by minimizing the pruned train loss, has served as the foundation for most neural network pruning methods for over thirty-five years, while few (if any) have thought about how much the foundation really holds. This paper, for the first time, attempts to systematically examine its validity on deep neural networks through empirical correlation analyses and provides meta-framework reflections on the field of neural network pruning. Specifically, this paper focuses on the pruning algorithms with three stages: training, pruning, and retraining. We analyze the correlation in model performance before and after the retraining stage. Extensive experiments (37K models are trained) across a wide spectrum of models (LeNet5, VGG, ResNets, ViT, MLLM) and datasets (MNIST, CIFAR10/CIFAR100, ImageNet-1K, MLLM data) are conducted. For large-scale experiments, we adopt approximate oracle pruning due to the prohibitive cost of exact oracle pruning. The results point to a counterintuitive conclusion: for deep learning models of nontrivial size (already at the scale of ResNet56 on CIFAR-10), pre-retraining performance is negligibly correlated with post-retraining performance. In other words, the weights identified by oracle pruning can scarcely guarantee strong performance following retraining. This further suggests that existing works that derive pruning criteria from oracle pruning may rest on a questionable foundational premise. Further studies suggest that rising task complexity is a primary factor behind the invalidity of oracle pruning nowadays. Finally, given the evidence, we argue that the retraining stage in a pruning algorithm should be accounted for when developing pruning criteria.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Sicheng Feng",
+   "Keda Tao",
+   "Huan Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2412.00143v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2412.00143v2",
+  "published_iso": "2024-11-28T19:00:28Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Differentiable Simulation of Hard Contacts with Soft Gradients for Learning and Control",
+  "title_norm": "differentiable simulation of hard contacts with soft gradients for learning and ",
+  "abstract": "Contact forces introduce discontinuities into robot dynamics that severely limit the use of simulators for gradient-based optimization. Penalty-based simulators such as MuJoCo, soften contact resolution to enable gradient computation. However, realistically simulating hard contacts requires stiff solver settings, which leads to incorrect simulator gradients when using automatic differentiation. Contrarily, using non-stiff settings strongly increases the sim-to-real gap. We analyze penalty-based simulators to pinpoint why gradients degrade under hard contacts. Building on these insights, we propose DiffMJX, which couples adaptive time integration with penalty-based simulation to substantially improve gradient accuracy. A second challenge is that contact gradients vanish when bodies separate. To address this, we introduce contacts from distance (CFD) which combines penalty-based simulation with straight-through estimation. By applying CFD exclusively in the backward pass, we obtain informative pre-contact gradients while retaining physical realism.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Anselm Paulus",
+   "A. René Geist",
+   "Pierre Schumacher",
+   "Vít Musil",
+   "Simon Rappenecker",
+   "Georg Martius"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2506.14186v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2506.14186v2",
+  "published_iso": "2025-06-17T04:58:08Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Deterministic Policy Gradient for Learning Equilibrium in Time-Inconsistent Control Problems",
+  "title_norm": "deterministic policy gradient for learning equilibrium in time inconsistent cont",
+  "abstract": "In this paper, we develop a continuous-time model-free reinforcement learning algorithm to learn deterministic equilibrium policies in general time-inconsistent control problems. Utilizing the extended Hamilton-Jacobi-Bellman system, we recast the original time-inconsistent problem into an equivalent two-stage problem. In the first stage, for given auxiliary functions, we employ the deterministic policy gradient approach to learn an optimal policy in an auxiliary time-consistent control problem. In the second stage, given the updated policy, we exploit the inner fixed point iterations and some martingale characterizations to learn the auxiliary functions. As a theoretical contribution, we provide some mild model assumptions and establish the convergence of inner fixed point iterations. By repeating this actor-critic style of iterations across two stages, our algorithm aims to learn the equilibrium under different sources of time-inconsistency in a unified manner. The superior effectiveness of the proposed algorithm are illustrated in two classical financial applications with time-inconsistency: mean-variance portfolio management and optimal tracking portfolio under non-exponential discounting.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xin Guo",
+   "Yijie Huang",
+   "Xiang Yu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.11798v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.11798v1",
+  "published_iso": "2026-06-10T08:31:54Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "AttriBoT: A Bag of Tricks for Efficiently Approximating Leave-One-Out Context Attribution",
+  "title_norm": "attribot a bag of tricks for efficiently approximating leave one out context att",
+  "abstract": "The influence of contextual input on the behavior of large language models (LLMs) has prompted the development of context attribution methods that aim to quantify each context span's effect on an LLM's generations. The leave-one-out (LOO) error, which measures the change in the likelihood of the LLM's response when a given span of the context is removed, provides a principled way to perform context attribution, but can be prohibitively expensive to compute for large models. In this work, we introduce AttriBoT, a series of novel techniques for efficiently computing an approximation of the LOO error for context attribution. Specifically, AttriBoT uses cached activations to avoid redundant operations, performs hierarchical attribution to reduce computation, and emulates the behavior of large target models with smaller proxy models. Taken together, AttriBoT can provide a >300x speedup while remaining more faithful to a target model's LOO error than prior context attribution methods. This stark increase in performance makes computing context attributions for a given response 30x faster than generating the response itself, empowering real-world applications that require computing attributions at scale. We release a user-friendly and efficient implementation of AttriBoT to enable efficient LLM interpretability as well as encourage future development of efficient context attribution methods.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Fengyuan Liu",
+   "Nikhil Kandpal",
+   "Colin Raffel"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2411.15102v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2411.15102v3",
+  "published_iso": "2024-11-22T18:06:14Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "CSST Cosmological Emulator II: Generalized Accurate Halo Mass Function Emulation",
+  "title_norm": "csst cosmological emulator ii generalized accurate halo mass function emulation",
+  "abstract": "Accurate theoretical prediction for halo mass function across a broad cosmological space is crucial for the forthcoming China Space Station Telescope (CSST) observations, which will capture cosmological information from multiple probes, e.g., cluster abundance, and weak lensing. In this work, we quantify the percent-level impact of different mass binning schemes when measuring the differential halo mass function from simulations, and demonstrate that the cumulative form of the halo mass function is independent of the binning scheme. Through the recently finished Kun simulation suite, we propose a generalized framework to construct multiple accurate halo mass function emulators for different halo mass definitions, including $M_{200m}$, $M_{vir}$, and $M_{200c}$. This extends our CSST Emulator to provide fast and accurate halo mass function predictions for halo mass $M\\geq 10^{12}\\,h^{-1}M_{\\odot}$ up to $z=3.0$. For redshifts $z\\leq 1.0$, the accuracy is within $2\\%$ for $M\\leq 10^{13}\\,h^{-1}M_{\\odot}$, $5\\%$ for $M\\leq 10^{14}\\,h^{-1}M_{\\odot}$, and $10\\%$ for $M\\leq 10^{15}\\,h^{-1}M_{\\odot}$, which is comparable with the statistical errors of training simulations. This tool is integrated in CSST Emulator and publicly available at https://github.com/czymh/csstemu, providing a fast and accurate theoretical tool to obtain unbiased cosmological constraints of the upcoming CSST survey.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Zhao Chen",
+   "Yu Yu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2506.09688v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2506.09688v2",
+  "published_iso": "2025-06-11T13:03:40Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Learning to Select, Not Relearn: Hard-Routed Mixtures of Reasoning LoRAs",
+  "title_norm": "learning to select not relearn hard routed mixtures of reasoning loras",
+  "abstract": "Composing independently trained LoRA adapters into a single large language model is useful for multi-domain adaptation, especially when the original training data cannot be shared. A common approach is to use MoE-style routing over LoRA experts, but for frozen pretrained adapters, soft weighted combinations can change the unit-scale additive update under which each LoRA module was originally trained. We propose \\textbf{Hard-Routed MoR-LoRA}, a two-stage framework for composing frozen reasoning LoRA experts through unit-scale hard selection. First, domain-specific LoRA adapters are trained independently using reinforcement learning from verifiable feedback to obtain reasoning experts. Then, all experts are frozen, reasoning traces are distilled from them, and only a lightweight shared router together with a small attention LoRA is trained for integration. The router selects exactly one expert per token using hard top-1 routing, while a straight-through estimator enables gradient-based training. Experiments across five benchmarks, multiple model scales, and additional model families show that Hard-Routed MoR-LoRA preserves expert behavior while requiring substantially fewer trainable parameters than soft-routing mixture baselines. Our analysis further shows that normalized soft mixtures often concentrate most routing mass on a single expert, suggesting that hard unit-scale routing provides a simple and efficient abstraction for frozen LoRA expert composition.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Seyed Alireza Molavi",
+   "Zhan Su",
+   "Yan Hu",
+   "Peyman Sheikholharam Mashhadi",
+   "Stefan Byttner",
+   "Prayag Tiwari"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31413v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31413v2",
+  "published_iso": "2026-06-30T09:40:38Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Catastrophic-risk-aware reinforcement learning with extreme-value-theory-based policy gradients",
+  "title_norm": "catastrophic risk aware reinforcement learning with extreme value theory based p",
+  "abstract": "This paper tackles the problem of mitigating catastrophic risk (which is risk with very low frequency but very high severity) in the context of a sequential decision making process. This problem is particularly challenging due to the scarcity of observations in the far tail of the distribution of cumulative costs (negative rewards). A policy gradient algorithm is developed, that we call POTPG. It is based on approximations of the tail risk derived from extreme value theory. Numerical experiments highlight the out-performance of our method over common benchmarks, relying on the empirical distribution. An application to financial risk management, more precisely to the dynamic hedging of a financial option, is presented.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Parisa Davar",
+   "Frédéric Godin",
+   "Jose Garrido"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.15612v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.15612v2",
+  "published_iso": "2024-06-21T19:27:46Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Decomposition-Enhanced Training for Post-Hoc Attributions In Language Models",
+  "title_norm": "decomposition enhanced training for post hoc attributions in language models",
+  "abstract": "Large language models (LLMs) are increasingly used for long-document question answering, where reliable attribution to sources is critical for trust. Existing post-hoc attribution methods work well for extractive QA but struggle in multi-hop, abstractive, and semi-extractive settings, where answers synthesize information across passages. To address these challenges, we argue that post-hoc attribution can be reframed as a reasoning problem, where answers are decomposed into constituent units, each tied to specific context. We first show that prompting models to generate such decompositions alongside attributions improves performance. Building on this, we introduce DecompTune, a post-training method that teaches models to produce answer decompositions as intermediate reasoning steps. We curate a diverse dataset of complex QA tasks, annotated with decompositions by a strong LLM, and post-train Qwen-2.5 (7B and 14B) using a two-stage SFT + GRPO pipeline with task-specific curated rewards. Across extensive experiments and ablations, DecompTune substantially improves attribution quality, outperforming prior methods and matching or exceeding state-of-the-art frontier models.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Sriram Balasubramanian",
+   "Samyadeep Basu",
+   "Koustava Goswami",
+   "Ryan Rossi",
+   "Varun Manjunatha",
+   "Roshan Santhosh",
+   "Ruiyi Zhang",
+   "Soheil Feizi",
+   "Nedim Lipka"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.25766v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.25766v3",
+  "published_iso": "2025-10-29T17:58:59Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Dark Quest II: A Wide-Coverage Neural Network Emulator of the Nonlinear Matter Power Spectrum Across Extended Cosmologies",
+  "title_norm": "dark quest ii a wide coverage neural network emulator of the nonlinear matter po",
+  "abstract": "\\textsc{DarkEmulator2} is a neural network emulator of the nonlinear matter power spectrum in a nine-dimensional $w_0 w_a νo \\mathrm{CDM}$ parameter space, developed as the emulator component of the \\textsc{Dark Quest II} (DQ2) program. It is trained on simulations generated with the \\textsc{Ginkaku} code, whose numerical implementation, accuracy tests, and post-processing pipeline are described in the companion paper. The design follows a unified strategy: in addition to the cosmological parameter vector, we supplement the neural network's inputs with three families of physically motivated auxiliary quantities -- the linear matter power spectrum, descriptors of the simulation resolution, and a low-dimensional summary of the initial Gaussian random field -- that are expected to improve generalization across the parameter space. Training a single network jointly across three simulation resolution tiers allows the emulator to exploit a small number of high-resolution simulations while retaining broad coverage from lower-resolution simulations. For a $L_{\\mathrm{box}}=1\\,\\hiGpc$ box with $N=3000^{3}$ particles, the emulator reproduces the simulated matter power spectrum to subpercent accuracy up to the particle Nyquist scale, $k_{\\mathrm{Ny}}\\simeq 10\\,\\hMpci$. The emulator remains accurate over the calibrated wavenumber range, while its highest-$k$ predictions depend on the simulation resolution and shot noise. We validate the emulator on independent test suites and, through a cross-comparison with several public emulators and widely used fitting formulas, characterize the inter-model consistency and the parameter-dependent trends in their residuals.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Satoshi Tanaka",
+   "Takahiro Nishimichi",
+   "Yosuke Kobayashi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.28596v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.28596v1",
+  "published_iso": "2026-05-27T15:15:26Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "milearn: A Python Package for Multi-Instance Machine Learning",
+  "title_norm": "milearn a python package for multi instance machine learning",
+  "abstract": "We introduce milearn, a Python package for multi-instance learning (MIL) that follows the familiar scikit-learn fit/predict interface while providing a unified framework for both classical and neural-network-based MIL algorithms for regression and classification. The package also includes built-in hyperparameter optimization designed specifically for small MIL datasets, enabling robust model selection in data-scarce scenarios. We demonstrate the versatility of milearn across a broad range of synthetic MIL benchmark datasets, including digit classification and regression, molecular property prediction, and protein-protein interaction (PPI) prediction. Special emphasis is placed on the key instance detection (KID) problem, for which the package provides dedicated support.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Dmitry Zankov",
+   "Pavlo Polishchuk",
+   "Michal Sobieraj",
+   "Mario Barbatti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.01287v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.01287v1",
+  "published_iso": "2025-12-01T05:15:28Z",
+  "from_query": [
+   "differentiable hard instance selection",
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "The Dynamics of Policy Gradient in Social Dilemmas with Partner Selection",
+  "title_norm": "the dynamics of policy gradient in social dilemmas with partner selection",
+  "abstract": "In social dilemmas self-interested learning agents face the choice between the societal benefit of cooperation and the immediate reward of defection. Significant evidence exists on the benefits of assortment mechanisms such as partner selection for the emergence of cooperation, but this is largely available through agent-based simulations. In this paper, we provide an analytical solution to the problem, studying the policy-gradient dynamics in a multi-agent environment with partner selection. We show how partner selection changes the opponent distribution and hence the reward landscape, and prove this promotes cooperation under simple rules known from the literature. In particular, we find that population variance is a necessary condition for cooperation to emerge. Using a two-dimensional Wiener process, we extend the dynamics to capture the stochastic effects of partner selection and the resulting opponent distribution. We derive a sufficient condition for the population to be cooperation-promoting and prove the existence of a stationary distribution. Simulations confirm that the stochastic model accurately captures the policy-gradient dynamics and clarifies how the learning rate affects the emergence of cooperation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Benedict Russell",
+   "Chin-wing Leung",
+   "Paolo Turrini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.18185v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.18185v2",
+  "published_iso": "2026-05-18T10:26:50Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Evaluation and Optimization of Leave-one-out Cross-validation for the Lasso",
+  "title_norm": "evaluation and optimization of leave one out cross validation for the lasso",
+  "abstract": "I develop an algorithm to produce the piecewise quadratic that computes leave-one-out cross-validation for the lasso as a function of its hyperparameter. The algorithm can be used to find exact hyperparameters that optimize leave-one-out cross-validation either globally or locally, and its practicality is demonstrated on real-world data sets. I also show how the algorithm can be modified to compute approximate leave-one-out cross-validation, making it suitable for larger data sets.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Ryan Burn"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2508.14368v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2508.14368v2",
+  "published_iso": "2025-08-20T02:53:54Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "High-performance state-vector emulator of a gate-based quantum processor implemented in the Rust programming language",
+  "title_norm": "high performance state vector emulator of a gate based quantum processor impleme",
+  "abstract": "We propose a high-performance state-vector emulator of a gate-based quantum processors developed in the Rust programming language. It supports OpenQASM 2.0 programming language for quantum circuits specification and has a user-friendly Python based API. We present a wide range of numerical benchmarks of the emulator. We expect that our emulator will be used for design and validation of new quantum algorithms.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Ilya A. Luchnikov",
+   "Oleg E. Tatarkin",
+   "Aleksey K. Fedorov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2209.11460v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2209.11460v1",
+  "published_iso": "2022-09-23T07:56:24Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Strong Instance Segmentation Pipeline for MMSports Challenge",
+  "title_norm": "strong instance segmentation pipeline for mmsports challenge",
+  "abstract": "The goal of ACM MMSports2022 DeepSportRadar Instance Segmentation Challenge is to tackle the segmentation of individual humans including players, coaches and referees on a basketball court. And the main characteristics of this challenge are there is a high level of occlusions between players and the amount of data is quite limited. In order to address these problems, we designed a strong instance segmentation pipeline. Firstly, we employed a proper data augmentation strategy for this task mainly including photometric distortion transform and copy-paste strategy, which can generate more image instances with a wider distribution. Secondly, we employed a strong segmentation model, Hybrid Task Cascade based detector on the Swin-Base based CBNetV2 backbone, and we add MaskIoU head to HTCMaskHead that can simply and effectively improve the performance of instance segmentation. Finally, the SWA training strategy was applied to improve the performance further. Experimental results demonstrate the proposed pipeline can achieve a competitive result on the DeepSportRadar challenge, with 0.768AP@0.50:0.95 on the challenge set. Source code is available at https://github.com/YJingyu/Instanc_Segmentation_Pro.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Bo Yan",
+   "Fengliang Qi",
+   "Zhuang Li",
+   "Yadong Li",
+   "Hongbin Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2209.13899v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2209.13899v1",
+  "published_iso": "2022-09-28T07:56:28Z",
+  "from_query": [
+   "differentiable hard instance selection",
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "A Simple and Efficient Baseline for Data Attribution on Images",
+  "title_norm": "a simple and efficient baseline for data attribution on images",
+  "abstract": "Data attribution methods play a crucial role in understanding machine learning models, providing insight into which training data points are most responsible for model outputs during deployment. However, current state-of-the-art approaches require a large ensemble of as many as 300,000 models to accurately attribute model predictions. These approaches therefore come at a high computational cost, are memory intensive, and are hard to scale to large models or datasets. In this work, we focus on a minimalist baseline, utilizing the feature space of a backbone pretrained via self-supervised learning to perform data attribution. Our method is model-agnostic and scales easily to large datasets. We show results on CIFAR-10 and ImageNet, achieving strong performance that rivals or outperforms state-of-the-art approaches at a fraction of the compute or memory cost. Contrary to prior work, our results reinforce the intuition that a model's prediction on one image is most impacted by visually similar training samples. Our approach serves as a simple and efficient baseline for data attribution on images.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Vasu Singla",
+   "Pedro Sandoval-Segura",
+   "Micah Goldblum",
+   "Jonas Geiping",
+   "Tom Goldstein"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2311.03386v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2311.03386v1",
+  "published_iso": "2023-11-03T17:29:46Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Surrogate Benchmarks for Model Merging Optimization",
+  "title_norm": "surrogate benchmarks for model merging optimization",
+  "abstract": "Model merging techniques aim to integrate the abilities of multiple models into a single model. Most model merging techniques have hyperparameters, and their setting affects the performance of the merged model. Because several existing works show that tuning hyperparameters in model merging can enhance the merging outcome, developing hyperparameter optimization algorithms for model merging is a promising direction. However, its optimization process is computationally expensive, particularly in merging LLMs. In this work, we develop surrogate benchmarks for optimization of the merging hyperparameters to realize algorithm development and performance comparison at low cost. We define two search spaces and collect data samples to construct surrogate models to predict the performance of a merged model from a hyperparameter. We demonstrate that our benchmarks can predict the performance of merged models well and simulate optimization algorithm behaviors.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Rio Akizuki",
+   "Yuya Kudo",
+   "Nozomu Yoshinari",
+   "Yoichi Hirose",
+   "Toshiyuki Nishimoto",
+   "Kento Uchida",
+   "Shinichi Shirakawa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2509.02555v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2509.02555v2",
+  "published_iso": "2025-09-02T17:51:03Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Differentially Private Selection using Smooth Sensitivity",
+  "title_norm": "differentially private selection using smooth sensitivity",
+  "abstract": "Differentially private selection mechanisms offer strong privacy guarantees for queries aiming to identify the top-scoring element r from a finite set R, based on a dataset-dependent utility function. While selection queries are fundamental in data science, few mechanisms effectively ensure their privacy. Furthermore, most approaches rely on global sensitivity to achieve differential privacy (DP), which can introduce excessive noise and impair downstream inferences. To address this limitation, we propose the Smooth Noisy Max (SNM) mechanism, which leverages smooth sensitivity to yield provably tighter (upper bounds on) expected errors compared to global sensitivity-based methods. Empirical results demonstrate that SNM is more accurate than state-of-the-art differentially private selection methods in three applications: percentile selection, greedy decision trees, and random forests.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Iago Chaves",
+   "Victor Farias",
+   "Amanda Perez",
+   "Diego Mesquita",
+   "Javam Machado"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.08086v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.08086v1",
+  "published_iso": "2025-04-10T19:31:34Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Fast Leave-One-Out Approximation from Fragment-Target Prevalence Vectors (molFTP) : From Dummy Masking to Key-LOO for Leakage-Free Feature Construction",
+  "title_norm": "fast leave one out approximation from fragment target prevalence vectors molftp ",
+  "abstract": "We introduce molFTP (molecular fragment-target prevalence), a compact representation that delivers strong predictive performance. To prevent feature leakage across cross-validation folds, we implement a dummy-masking procedure that removes information about fragments present in the held-out molecules. We further show that key leave-one-out (key-loo) closely approximates true molecule-level leave-one-out (LOO), with deviation below 8% on our datasets. This enables near full data training while preserving unbiased cross-validation estimates of model performance. Overall, molFTP provides a fast, leakage-resistant fragment-target prevalence vectorization with practical safeguards (dummy masking or key-LOO) that approximate LOO at a fraction of its cost.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Guillaume Godin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.06029v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.06029v1",
+  "published_iso": "2025-10-07T15:27:16Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Multi-Fidelity Residual Neural Processes for Scalable Surrogate Modeling",
+  "title_norm": "multi fidelity residual neural processes for scalable surrogate modeling",
+  "abstract": "Multi-fidelity surrogate modeling aims to learn an accurate surrogate at the highest fidelity level by combining data from multiple sources. Traditional methods relying on Gaussian processes can hardly scale to high-dimensional data. Deep learning approaches utilize neural network based encoders and decoders to improve scalability. These approaches share encoded representations across fidelities without including corresponding decoder parameters. This hinders inference performance, especially in out-of-distribution scenarios when the highest fidelity data has limited domain coverage. To address these limitations, we propose Multi-fidelity Residual Neural Processes (MFRNP), a novel multi-fidelity surrogate modeling framework. MFRNP explicitly models the residual between the aggregated output from lower fidelities and ground truth at the highest fidelity. The aggregation introduces decoders into the information sharing step and optimizes lower fidelity decoders to accurately capture both in-fidelity and cross-fidelity information. We show that MFRNP significantly outperforms state-of-the-art in learning partial differential equations and a real-world climate modeling task. Our code is published at: https://github.com/Rose-STL-Lab/MFRNP",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Ruijia Niu",
+   "Dongxia Wu",
+   "Kai Kim",
+   "Yi-An Ma",
+   "Duncan Watson-Parris",
+   "Rose Yu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2402.18846v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2402.18846v2",
+  "published_iso": "2024-02-29T04:40:25Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Learning Structural Hardness for Combinatorial Auctions: Instance-Dependent Algorithm Selection via Graph Neural Networks",
+  "title_norm": "learning structural hardness for combinatorial auctions instance dependent algor",
+  "abstract": "The Winner Determination Problem (WDP) in combinatorial auctions is NP-hard, and no existing method reliably predicts which instances will defeat fast greedy heuristics. The ML-for-combinatorial-optimization community has focused on learning to \\emph{replace} solvers, yet recent evidence shows that graph neural networks (GNNs) rarely outperform well-tuned classical methods on standard benchmarks. We pursue a different objective: learning to predict \\emph{when} a given instance is hard for greedy allocation, enabling instance-dependent algorithm selection. We design a 20-dimensional structural feature vector and train a lightweight MLP hardness classifier that predicts the greedy optimality gap with mean absolute error 0.033, Pearson correlation 0.937, and binary classification accuracy 94.7\\% across three random seeds. For instances identified as hard -- those exhibiting ``whale-fish'' trap structure where greedy provably fails -- we deploy a heterogeneous GNN specialist that achieves ${\\approx}0\\%$ optimality gap on all six adversarial configurations tested (vs.\\ 3.75--59.24\\% for greedy). A hybrid allocator combining the hardness classifier with GNN and greedy solvers achieves 0.51\\% overall gap on mixed distributions. Our honest evaluation on CATS benchmarks confirms that GNNs do not outperform Gurobi (0.45--0.71 vs.\\ 0.20 gap), motivating the algorithm selection framing. Learning \\emph{when} to deploy expensive solvers is more tractable than learning to replace them.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sungwoo Kang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.14772v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.14772v2",
+  "published_iso": "2026-02-16T14:26:25Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Equilibrium Selection in Multi-Agent Policy Gradients via Opponent-Aware Basin Entry",
+  "title_norm": "equilibrium selection in multi agent policy gradients via opponent aware basin e",
+  "abstract": "Multi-agent policy-gradient methods have been shown to converge locally near stable Nash equilibria. Local convergence, however, does not determine which equilibrium is reached. We study this question through basin-entry probability with respect to a target set of equilibria selected by an external criterion, such as payoff dominance. For finite-unroll Meta-MAPG, we show that the update decomposes into ordinary policy gradient plus own-learning and peer-learning corrections, with controlled sampling noise and finite-unroll bias. We identify the peer-learning correction as the main equilibrium-selection mechanism: under a local alignment condition, the probability of entering the certified attraction region of the target stable-Nash set increases, relative to ordinary policy gradient. Because persistent correction may shift zero-update points of the original game, annealing the correction after entering the basin recovers ordinary policy-gradient dynamics and inherits local stable-Nash convergence guarantees. Experiments in Stag Hunt, iterated Prisoner's Dilemma, and preliminary neural-policy coordination environments support this basin-entry view, showing increased entry into cooperative basins under peer-aware updates.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yevhen Shcherbinin",
+   "Arina Redina",
+   "Maxim Kalpin",
+   "Vlad Kochetov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.18078v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.18078v1",
+  "published_iso": "2026-05-18T08:57:15Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Leave-One-Out Stable Conformal Prediction",
+  "title_norm": "leave one out stable conformal prediction",
+  "abstract": "Conformal prediction (CP) is an important tool for distribution-free predictive uncertainty quantification. Yet, a major challenge is to balance computational efficiency and prediction accuracy, particularly for multiple predictions. We propose Leave-One-Out Stable Conformal Prediction (LOO-StabCP), a novel method to speed up full conformal using algorithmic stability without sample splitting. By leveraging leave-one-out stability, our method is much faster in handling a large number of prediction requests compared to existing method RO-StabCP based on replace-one stability. We derived stability bounds for several popular machine learning tools: regularized loss minimization (RLM) and stochastic gradient descent (SGD), as well as kernel method, neural networks and bagging. Our method is theoretically justified and demonstrates superior numerical performance on synthetic and real-world data. We applied our method to a screening problem, where its effective exploitation of training data led to improved test power compared to state-of-the-art method based on split conformal.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Kiljae Lee",
+   "Yuan Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.12189v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.12189v1",
+  "published_iso": "2025-04-16T15:44:24Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "CSST Cosmological Emulator I: Matter Power Spectrum Emulation with one percent accuracy to k = 10 h/Mpc",
+  "title_norm": "csst cosmological emulator i matter power spectrum emulation with one percent ac",
+  "abstract": "In the near future, the China Space Station Telescope (CSST) will obtain unprecedented imaging and spectroscopic data. The statistical errors in the cosmological parameter constraints will be reduced significantly. The corresponding theoretical tools must meet the percent-level accuracy required to extract as much cosmological information as possible from the observations. We present the CSST Emulator to provide nonlinear power spectrum predictions in the eight cosmological parameter space $Ω_\\mathrm{cb},Ω_\\mathrm{b},H_{0},n_{s},A_{s},w_{0}, w_{a}$, and $m_ν$. It is constructed based on the Kun simulation suite, consisting of 129 high-resolution simulations with box size $L=1\\,h^{-1} {\\rm Gpc}$ and evolving $3072^3$ particles. The determinations of parameter ranges, sampling method, and emulation strategy in the whole construction have been optimized exquisitely. This enables our prediction for $k\\leq 10\\,h {\\rm Mpc}^{-1}$ and $z\\leq 2.0$ to reach $1\\%$ accuracy validated through internal and external simulations. We also compare our results with recent BACCO, EuclidEmulator2, and Mira-Titan IV emulators, which demonstrate the CSST Emulator's excellent performance across a wide cosmological parameter range in the nonlinear regime. CSST Emulator is publicly released at https://github.com/czymh/csstemu, and provides a fundamental theoretical tool for accurate cosmological inference with future CSST observations.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Zhao Chen",
+   "Yu Yu",
+   "Jiaxin Han",
+   "Y. P. Jing"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2502.11160v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2502.11160v2",
+  "published_iso": "2025-02-16T15:22:37Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Hard-jet correlations in large and small systems",
+  "title_norm": "hard jet correlations in large and small systems",
+  "abstract": "Hard-jet correlations probe parton energy loss and the microscopic structure of the quark-gluon plasma formed in ultra-relativistic heavy-ion collisions. The correlation of high-$p_\\mathrm{T}$ jets with other jets, hadrons, or electroweak bosons, offers differential sensitivity to medium-induced effects such as momentum broadening, color decoherence, and medium response in different types of nuclear reactions. Such correlations can also be used to study cold nuclear matter effects arising in $p$+A collisions. This proceeding summarizes recent advances achieved by studying hard-jet correlations in large and small systems discussed at Hard Probes 2024, complementing the experimental jet overview.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Riccardo Longo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.00250v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.00250v1",
+  "published_iso": "2025-05-01T02:26:52Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "OnlineCache: Learning Dynamic Caching Policies with Error Correction for Efficient Diffusion Inference",
+  "title_norm": "onlinecache learning dynamic caching policies with error correction for efficien",
+  "abstract": "Diffusion models have revolutionized generative tasks but incur high latency due to iterative denoising. While cache-based strategies accelerate inference by reusing intermediate features, they largely rely on static, sample-agnostic schedules. We argue that this rigidity overlooks two facts empirically validated in this paper: (i) generation difficulty varies across prompts, requiring adaptive resource allocation--complex inputs demand more computation while simpler ones require less; (ii) error sensitivity fluctuates across timesteps, where static policies may cache high-error steps or waste computation on low-error ones. We therefore propose OnlineCache, a dynamic caching framework that jointly learns when to cache and how to correct approximation errors. We leverage policy gradient to train a lightweight network for adaptive speed-quality trade-offs, and incorporate a learnable corrector to mitigate caching-induced errors. Both modules are jointly optimized under a bilevel optimization framework, with the policy targeting global generation quality and the corrector minimizing local errors. Our method automatically allocates computational resources across both samples and timesteps, improving overall generation quality. Extensive experiments demonstrate clear superiority. On FLUX.1-dev model, OnlineCache achieves nearly 3 speedup while preserving generation fidelity. On DiT and CogVideoX, it similarly delivers competitive acceleration without compromising quality; across all scenarios, it consistently outperforms existing cache-based acceleration baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhikang Xie",
+   "Xichen Ye",
+   "Yifan Wu",
+   "Haoshen Yu",
+   "Li chenan",
+   "Peizhu Gong",
+   "Weizhong Zhang",
+   "Cheng Jin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.29398v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.29398v1",
+  "published_iso": "2026-07-31T13:17:05Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "A leave-one-out approach to approximate message passing",
+  "title_norm": "a leave one out approach to approximate message passing",
+  "abstract": "Approximate message passing (AMP) has emerged both as a popular class of iterative algorithms and as a powerful analytic tool in a wide range of statistical estimation problems and statistical physics models. A well established line of AMP theory proves Gaussian approximations for the empirical distributions of the AMP iterate in the high dimensional limit, under the GOE random matrix model and its variants.\n  This paper provides a non-asymptotic, leave-one-out representation for the AMP iterate that holds under a broad class of Gaussian random matrix models with general variance profiles. In contrast to the typical AMP theory that describes the empirical distributions of the AMP iterate via a low dimensional state evolution, our leave-one-out representation yields an intrinsically high dimensional state evolution formula which provides non-asymptotic characterizations for the possibly heterogeneous, entrywise behavior of the AMP iterate under the prescribed random matrix models.\n  To exemplify some distinct features of our AMP theory in applications, we analyze, in the context of regularized linear estimation, the precise stochastic behavior of the Ridge estimator for independent and non-identically distributed observations whose covariates exhibit general variance profiles. We find that its finite-sample distribution is characterized via a weighted Ridge estimator in a heterogeneous Gaussian sequence model. Notably, in contrast to the i.i.d. sampling scenario, the effective noise and regularization are now full dimensional vectors determined via a high dimensional system of equations.\n  Our leave-one-out method of proof differs significantly from the widely adopted conditioning approach for rotational invariant ensembles, and relies instead on an inductive method that utilizes almost solely integration-by-parts and concentration techniques.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Zhigang Bao",
+   "Qiyang Han",
+   "Xiaocong Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2312.05911v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2312.05911v3",
+  "published_iso": "2023-12-10T15:27:20Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "AI-Powered Surrogate Modelling for Multiscale Combustion: A Critical Review and Opportunities",
+  "title_norm": "ai powered surrogate modelling for multiscale combustion a critical review and o",
+  "abstract": "Recent advances in combustion science have led to the generation of large volumes of data from high-fidelity simulations, detailed chemical-kinetic calculations and engine-relevant measurements and create new opportunities for data-driven modelling across interacting physical and chemical scales. Among these approaches, artificial intelligence has emerged as a promising framework for constructing surrogate models that reduce computational costs, deliver substantial speed-up and support prediction in complex reacting systems. This review provides a state-of-the-art assessment of AI-powered surrogate modelling for multiscale combustion, spanning chemical kinetics, mechanism reduction, turbulent flames, combustors, engines, and emissions prediction. Supervised, unsupervised, and hybrid or physics-guided learning approaches are examined and compared in terms of predictive accuracy, physical consistency, computational efficiency, and generalizability across conditions and scales. The review further discusses key challenges, including limited transferability across fuels and operating regimes, extrapolation errors, inconsistency in datasets and benchmarks, and the difficulty of building robust and trustworthy models for practical combustion workflows. Future opportunities are identified in the development of more reliable, scalable, and physically grounded surrogate frameworks for next-generation combustion research.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Amirali Shateri",
+   "Zhiyin Yang",
+   "Yuying Yan",
+   "Manosh C. Paul",
+   "Jianfei Xie"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.25617v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.25617v1",
+  "published_iso": "2026-04-28T13:24:25Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "A Differentiable Approach to Multi-scale Brain Modeling",
+  "title_norm": "a differentiable approach to multi scale brain modeling",
+  "abstract": "We present a multi-scale differentiable brain modeling workflow utilizing BrainPy, a unique differentiable brain simulator that combines accurate brain simulation with powerful gradient-based optimization. We leverage this capability of BrainPy across different brain scales. At the single-neuron level, we implement differentiable neuron models and employ gradient methods to optimize their fit to electrophysiological data. On the network level, we incorporate connectomic data to construct biologically constrained network models. Finally, to replicate animal behavior, we train these models on cognitive tasks using gradient-based learning rules. Experiments demonstrate that our approach achieves superior performance and speed in fitting generalized leaky integrate-and-fire and Hodgkin-Huxley single neuron models. Additionally, training a biologically-informed network of excitatory and inhibitory spiking neurons on working memory tasks successfully replicates observed neural activity and synaptic weight distributions. Overall, our differentiable multi-scale simulation approach offers a promising tool to bridge neuroscience data across electrophysiological, anatomical, and behavioral scales.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Chaoming Wang",
+   "Muyang Lyu",
+   "Tianqiu Zhang",
+   "Sichao He",
+   "Si Wu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.19708v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.19708v3",
+  "published_iso": "2024-06-28T07:41:31Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Building Height Prediction with Instance Segmentation",
+  "title_norm": "building height prediction with instance segmentation",
+  "abstract": "Extracting building heights from satellite images is an active research area used in many fields such as telecommunications, city planning, etc. Many studies utilize DSM (Digital Surface Models) generated with lidars or stereo images for this purpose. Predicting the height of the buildings using only RGB images is challenging due to the insufficient amount of data, low data quality, variations of building types, different angles of light and shadow, etc. In this study, we present an instance segmentation-based building height extraction method to predict building masks with their respective heights from a single RGB satellite image. We used satellite images with building height annotations of certain cities along with an open-source satellite dataset with the transfer learning approach. We reached, the bounding box mAP 59, the mask mAP 52.6, and the average accuracy value of 70% for buildings belonging to each height class in our test set.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Furkan Burak Bagci",
+   "Ahmet Alp Kindriroglu",
+   "Metehan Yalcin",
+   "Ufuk Uyan",
+   "Mahiye Uluyagmur Ozturk"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2212.09277v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2212.09277v1",
+  "published_iso": "2022-12-19T07:12:49Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Leave-one-out Distinguishability in Machine Learning",
+  "title_norm": "leave one out distinguishability in machine learning",
+  "abstract": "We introduce an analytical framework to quantify the changes in a machine learning algorithm's output distribution following the inclusion of a few data points in its training set, a notion we define as leave-one-out distinguishability (LOOD). This is key to measuring data **memorization** and information **leakage** as well as the **influence** of training data points in machine learning. We illustrate how our method broadens and refines existing empirical measures of memorization and privacy risks associated with training data. We use Gaussian processes to model the randomness of machine learning algorithms, and validate LOOD with extensive empirical analysis of leakage using membership inference attacks. Our analytical framework enables us to investigate the causes of leakage and where the leakage is high. For example, we analyze the influence of activation functions, on data memorization. Additionally, our method allows us to identify queries that disclose the most information about the training data in the leave-one-out setting. We illustrate how optimal queries can be used for accurate **reconstruction** of training data.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Jiayuan Ye",
+   "Anastasia Borovykh",
+   "Soufiane Hayou",
+   "Reza Shokri"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2309.17310v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2309.17310v4",
+  "published_iso": "2023-09-29T15:08:28Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Stemming Hallucination in Language Models Using a Licensing Oracle",
+  "title_norm": "stemming hallucination in language models using a licensing oracle",
+  "abstract": "Language models exhibit remarkable natural language generation capabilities but remain prone to hallucinations, generating factually incorrect information despite producing syntactically coherent responses. This study introduces the Licensing Oracle, an architectural solution designed to stem hallucinations in LMs by enforcing truth constraints through formal validation against structured knowledge graphs. Unlike statistical approaches that rely on data scaling or fine-tuning, the Licensing Oracle embeds a deterministic validation step into the model's generative process, ensuring that only factually accurate claims are made. We evaluated the effectiveness of the Licensing Oracle through experiments comparing it with several state-of-the-art methods, including baseline language model generation, fine-tuning for factual recall, fine-tuning for abstention behavior, and retrieval-augmented generation (RAG). Our results demonstrate that although RAG and fine-tuning improve performance, they fail to eliminate hallucinations. In contrast, the Licensing Oracle achieved perfect abstention precision (AP = 1.0) and zero false answers (FAR-NE = 0.0), ensuring that only valid claims were generated with 89.1% accuracy in factual responses. This work shows that architectural innovations, such as the Licensing Oracle, offer a necessary and sufficient solution for hallucinations in domains with structured knowledge representations, offering guarantees that statistical methods cannot match. Although the Licensing Oracle is specifically designed to address hallucinations in fact-based domains, its framework lays the groundwork for truth-constrained generation in future AI systems, providing a new path toward reliable, epistemically grounded models.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Simeon Emanuilov",
+   "Richard Ackermann"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.06073v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.06073v1",
+  "published_iso": "2025-11-08T17:07:57Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Differentiable Shadow Mapping for Efficient Inverse Graphics",
+  "title_norm": "differentiable shadow mapping for efficient inverse graphics",
+  "abstract": "We show how shadows can be efficiently generated in differentiable rendering of triangle meshes. Our central observation is that pre-filtered shadow mapping, a technique for approximating shadows based on rendering from the perspective of a light, can be combined with existing differentiable rasterizers to yield differentiable visibility information. We demonstrate at several inverse graphics problems that differentiable shadow maps are orders of magnitude faster than differentiable light transport simulation with similar accuracy -- while differentiable rasterization without shadows often fails to converge.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Markus Worchel",
+   "Marc Alexa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2308.10896v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2308.10896v1",
+  "published_iso": "2023-08-21T17:58:43Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A Weighted K-Center Algorithm for Data Subset Selection",
+  "title_norm": "a weighted k center algorithm for data subset selection",
+  "abstract": "The success of deep learning hinges on enormous data and large models, which require labor-intensive annotations and heavy computation costs. Subset selection is a fundamental problem that can play a key role in identifying smaller portions of the training data, which can then be used to produce similar models as the ones trained with full data. Two prior methods are shown to achieve impressive results: (1) margin sampling that focuses on selecting points with high uncertainty, and (2) core-sets or clustering methods such as k-center for informative and diverse subsets. We are not aware of any work that combines these methods in a principled manner. To this end, we develop a novel and efficient factor 3-approximation algorithm to compute subsets based on the weighted sum of both k-center and uncertainty sampling objective functions. To handle large datasets, we show a parallel algorithm to run on multiple machines with approximation guarantees. The proposed algorithm achieves similar or better performance compared to other strong baselines on vision datasets such as CIFAR-10, CIFAR-100, and ImageNet.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Srikumar Ramalingam",
+   "Pranjal Awasthi",
+   "Sanjiv Kumar"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2312.10602v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2312.10602v1",
+  "published_iso": "2023-12-17T04:41:07Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A Modular Approach to Automatic Cyber Threat Attribution using Opinion Pools",
+  "title_norm": "a modular approach to automatic cyber threat attribution using opinion pools",
+  "abstract": "Cyber threat attribution can play an important role in increasing resilience against digital threats. Recent research focuses on automating the threat attribution process and on integrating it with other efforts, such as threat hunting. To support increasing automation of the cyber threat attribution process, this paper proposes a modular architecture as an alternative to current monolithic automated approaches. The modular architecture can utilize opinion pools to combine the output of concrete attributors. The proposed solution increases the tractability of the threat attribution problem and offers increased usability and interpretability, as opposed to monolithic alternatives. In addition, a Pairing Aggregator is proposed as an aggregation method that forms pairs of attributors based on distinct features to produce intermediary results before finally producing a single Probability Mass Function (PMF) as output. The Pairing Aggregator sequentially applies both the logarithmic opinion pool and the linear opinion pool. An experimental validation suggests that the modular approach does not result in decreased performance and can even enhance precision and recall compared to monolithic alternatives. The results also suggest that the Pairing Aggregator can improve precision over the linear and logarithmic opinion pools. Furthermore, the improved k-accuracy in the experiment suggests that forensic experts can leverage the resulting PMF during their manual attribution processes to enhance their efficiency.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Koen T. W. Teuwen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2401.14090v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2401.14090v1",
+  "published_iso": "2024-01-25T11:12:16Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Cosmic-Enu: An emulator for the non-linear neutrino power spectrum",
+  "title_norm": "cosmic enu an emulator for the non linear neutrino power spectrum",
+  "abstract": "Cosmology is poised to measure the neutrino mass sum $M_ν$ and has identified several smaller-scale observables sensitive to neutrinos, necessitating accurate predictions of neutrino clustering over a wide range of length scales. The FlowsForTheMasses non-linear perturbation theory for the massive neutrino power spectrum, $Δ^2_ν(k)$, agrees with its companion N-body simulation at the $10\\%-15\\%$ level for $k \\leq 1~h/$Mpc. Building upon the Mira-Titan IV emulator for the cold matter, we use FlowsForTheMasses to construct an emulator for $Δ^2_ν(k)$ covering a large range of cosmological parameters and neutrino fractions $Ω_{ν,0} h^2 \\leq 0.01$, which corresponds to $M_ν\\leq 0.93$~eV. Consistent with FlowsForTheMasses at the $3.5\\%$ level, it returns a power spectrum in milliseconds. Ranking the neutrinos by initial momenta, we also emulate the power spectra of momentum deciles, providing information about their perturbed distribution function. Comparing a $M_ν=0.15$~eV model to a wide range of N-body simulation methods, we find agreement to $3\\%$ for $k \\leq 3 k_\\mathrm{FS} = 0.17~h/$Mpc and to $19\\%$ for $k \\leq 0.4~h/$Mpc. We find that the enhancement factor, the ratio of $Δ^2_ν(k)$ to its linear-response equivalent, is most strongly correlated with $Ω_{ν,0} h^2$, and also with the clustering amplitude $σ_8$. Furthermore, non-linearities enhance the free-streaming-limit scaling $\\partial \\log(Δ^2_ν/ Δ^2_{\\rm m}) / \\partial \\log(M_ν)$ beyond its linear value of 4, increasing the $M_ν$-sensitivity of the small-scale neutrino density.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Amol Upadhye",
+   "Juliana Kwan",
+   "Ian G. McCarthy",
+   "Jaime Salcido",
+   "Kelly R. Moran",
+   "Earl Lawrence",
+   "Yvonne Y. Y. Wong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2311.11240v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2311.11240v1",
+  "published_iso": "2023-11-19T06:00:28Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Beyond Discrete Selection: Continuous Embedding Space Optimization for Generative Feature Selection",
+  "title_norm": "beyond discrete selection continuous embedding space optimization for generative",
+  "abstract": "The goal of Feature Selection - comprising filter, wrapper, and embedded approaches - is to find the optimal feature subset for designated downstream tasks. Nevertheless, current feature selection methods are limited by: 1) the selection criteria of these methods are varied for different domains, making them hard to generalize; 2) the selection performance of these approaches drops significantly when processing high-dimensional feature space coupled with small sample size. In light of these challenges, we pose the question: can selected feature subsets be more robust, accurate, and input dimensionality agnostic? In this paper, we reformulate the feature selection problem as a deep differentiable optimization task and propose a new research perspective: conceptualizing discrete feature subsetting as continuous embedding space optimization. We introduce a novel and principled framework that encompasses a sequential encoder, an accuracy evaluator, a sequential decoder, and a gradient ascent optimizer. This comprehensive framework includes four important steps: preparation of features-accuracy training data, deep feature subset embedding, gradient-optimized search, and feature subset reconstruction. Specifically, we utilize reinforcement feature selection learning to generate diverse and high-quality training data and enhance generalization. By optimizing reconstruction and accuracy losses, we embed feature selection knowledge into a continuous space using an encoder-evaluator-decoder model structure. We employ a gradient ascent search algorithm to find better embeddings in the learned embedding space. Furthermore, we reconstruct feature selection solutions using these embeddings and select the feature subset with the highest performance for downstream tasks as the optimal subset.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Meng Xiao",
+   "Dongjie Wang",
+   "Min Wu",
+   "Pengfei Wang",
+   "Yuanchun Zhou",
+   "Yanjie Fu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2302.13221v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2302.13221v4",
+  "published_iso": "2023-02-26T03:18:45Z",
+  "from_query": [
+   "differentiable hard instance selection",
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Meta-Instance Selection. Instance Selection as a Classification Problem with Meta-Features",
+  "title_norm": "meta instance selection instance selection as a classification problem with meta",
+  "abstract": "Data pruning, or instance selection, is an important problem in machine learning especially in terms of nearest neighbour classifier. However, in data pruning which speeds up the prediction phase, there is an issue related to the speed and efficiency of the process itself. In response, the study proposes an approach involving transforming the instance selection process into a classification task conducted in a unified meta-feature space where each instance can be classified and assigned to either the \"to keep\" or \"to remove\" class. This approach requires training an appropriate meta-classifier, which can be developed based on historical instance selection results from other datasets using reference instance selection methods as a labeling tool. This work proposes constructing the meta-feature space based on properties extracted from the nearest neighbor graph. Experiments conducted on 17 datasets of varying sizes and five reference instance selection methods (ENN, Drop3, ICF, HMN-EI, and CCIS) demonstrate that the proposed solution achieves results comparable to reference instance selection methods while significantly reducing computational complexity. In the proposed approach, the computational complexity of the system depends only on identifying the k-nearest neighbors for each data sample and running the meta-classifier. Additionally, the study discusses the choice of meta-classifier, recommending the use of Balanced Random Forest.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Marcin Blachnik",
+   "Piotr Ciepliński"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2501.11526v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2501.11526v1",
+  "published_iso": "2025-01-20T15:08:19Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Accelerating Conformal Prediction via Approximate Leave-One-Out",
+  "title_norm": "accelerating conformal prediction via approximate leave one out",
+  "abstract": "While conformal prediction provides a general framework for uncertainty quantification in predictive inference, its application is often limited by computational cost. Recent methods, including Jackknife+ and Jackknife-minmax, achieve faster computation by trading a slight loss of efficiency relative to full conformal prediction, but still requires computing leave-one-out refits for all observations. In this paper, we further accelerate conformal prediction by incorporating approximate leave-one-out (ALO) estimators, and establish asymptotic coverage and efficiency. While our proof draws on methods developed for analyzing the consistency of ALO cross-validation risk estimators in high-dimensional statistics, it requires adaptations to handle conformal prediction, where leave-$i$-out residuals are needed for predictions at $x_{n+1}$ rather than just at the training covariate $x_i$. Simulation results validate our theoretical findings, showing that the ALO-based methods achieve coverage and efficiency comparable to the exact methods, while significantly reducing the runtime.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiachen Cong",
+   "Jingbo Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31915v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31915v1",
+  "published_iso": "2026-06-30T16:21:48Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Deep Learning Surrogate for Fast CIR Prediction in Reactive Molecular Diffusion Advection Channels",
+  "title_norm": "deep learning surrogate for fast cir prediction in reactive molecular diffusion ",
+  "abstract": "Accurate channel impulse response (CIR) modeling in molecular communication (MC) often requires solving coupled reactive diffusion-advection equations, which is computationally expensive for large parameter sweeps or design loops. We develop a deep-learning surrogate for a three-dimensional duct MC channel with reactive diffusion-advection transport and reversible ligand-receptor binding on a finite ring receiver. Using a physics-based partial differential equation (PDE)-ordinary differential equation (ODE) model, we generate a large CIR dataset across broad transport, reaction, and geometric ranges and train a neural network that maps these parameters directly to the CIR. On an independent test set, the surrogate closely matches reference CIRs both qualitatively and quantitatively: the empirical cumulative distribution function (CDF) of the normalized root mean square error (NRMSE) shows that 90% of test channels are predicted with error below 0.15, with only weak dependence on individual parameters. The surrogate therefore offers an accurate and computationally efficient replacement for repeated PDE-based CIR evaluations in MC system analysis and design.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Meysam Ghanbari",
+   "Mohammad Taghi Dabiri",
+   "Mazen Hasna",
+   "Tanvir Alam",
+   "Khalid Qaraqe"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.18071v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.18071v1",
+  "published_iso": "2025-12-19T21:20:04Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "(Almost) Smooth Sailing: Towards Numerical Stability of Neural Networks Through Differentiable Regularization of the Condition Number",
+  "title_norm": "almost smooth sailing towards numerical stability of neural networks through dif",
+  "abstract": "Maintaining numerical stability in machine learning models is crucial for their reliability and performance. One approach to maintain stability of a network layer is to integrate the condition number of the weight matrix as a regularizing term into the optimization algorithm. However, due to its discontinuous nature and lack of differentiability the condition number is not suitable for a gradient descent approach. This paper introduces a novel regularizer that is provably differentiable almost everywhere and promotes matrices with low condition numbers. In particular, we derive a formula for the gradient of this regularizer which can be easily implemented and integrated into existing optimization algorithms. We show the advantages of this approach for noisy classification and denoising of MNIST images.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Rossen Nenov",
+   "Daniel Haider",
+   "Peter Balazs"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2410.00169v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2410.00169v1",
+  "published_iso": "2024-09-30T19:18:15Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "The state-of-the-art 3D anisotropic intracranial hemorrhage segmentation on non-contrast head CT: The INSTANCE challenge",
+  "title_norm": "the state of the art 3d anisotropic intracranial hemorrhage segmentation on non ",
+  "abstract": "Automatic intracranial hemorrhage segmentation in 3D non-contrast head CT (NCCT) scans is significant in clinical practice. Existing hemorrhage segmentation methods usually ignores the anisotropic nature of the NCCT, and are evaluated on different in-house datasets with distinct metrics, making it highly challenging to improve segmentation performance and perform objective comparisons among different methods. The INSTANCE 2022 was a grand challenge held in conjunction with the 2022 International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI). It is intended to resolve the above-mentioned problems and promote the development of both intracranial hemorrhage segmentation and anisotropic data processing. The INSTANCE released a training set of 100 cases with ground-truth and a validation set with 30 cases without ground-truth labels that were available to the participants. A held-out testing set with 70 cases is utilized for the final evaluation and ranking. The methods from different participants are ranked based on four metrics, including Dice Similarity Coefficient (DSC), Hausdorff Distance (HD), Relative Volume Difference (RVD) and Normalized Surface Dice (NSD). A total of 13 teams submitted distinct solutions to resolve the challenges, making several baseline models, pre-processing strategies and anisotropic data processing techniques available to future researchers. The winner method achieved an average DSC of 0.6925, demonstrating a significant growth over our proposed baseline method. To the best of our knowledge, the proposed INSTANCE challenge releases the first intracranial hemorrhage segmentation benchmark, and is also the first challenge that intended to resolve the anisotropic problem in 3D medical image segmentation, which provides new alternatives in these research fields.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Xiangyu Li",
+   "Gongning Luo",
+   "Kuanquan Wang",
+   "Hongyu Wang",
+   "Jun Liu",
+   "Xinjie Liang",
+   "Jie Jiang",
+   "Zhenghao Song",
+   "Chunyue Zheng",
+   "Haokai Chi",
+   "Mingwang Xu",
+   "Yingte He",
+   "Xinghua Ma",
+   "Jingwen Guo",
+   "Yifan Liu",
+   "Chuanpu Li",
+   "Zeli Chen",
+   "Md Mahfuzur Rahman Siddiquee",
+   "Andriy Myronenko",
+   "Antoine P. Sanner",
+   "Anirban Mukhopadhyay",
+   "Ahmed E. Othman",
+   "Xingyu Zhao",
+   "Weiping Liu",
+   "Jinhuang Zhang",
+   "Xiangyuan Ma",
+   "Qinghui Liu",
+   "Bradley J. MacIntosh",
+   "Wei Liang",
+   "Moona Mazher",
+   "Abdul Qayyum",
+   "Valeriia Abramova",
+   "Xavier Lladó",
+   "Shuo Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2301.03281v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2301.03281v2",
+  "published_iso": "2023-01-09T11:48:05Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation",
+  "title_norm": "uniform diffusion models revisited leave one out denoiser and absorbing state re",
+  "abstract": "Discrete diffusion models are often trained through clean-data prediction, but the prediction can be used in different ways to define the reverse dynamics. In Masked Diffusion Models (MDM) these choices largely coincide, whereas in Uniform Diffusion Models (UDM) they do not. We show that the standard plug-in bridge parameterization for UDM is not optimized by the denoising posterior, but by a leave-one-out posterior that predicts each clean token without using its own noisy observation. This identifies a mismatch between the plug-in ELBO and the usual cross-entropy denoising objective. We characterize the leave-one-out target and derive exact conversions between the denoiser, the leave-one-out posterior, and the score. These conversions allow us to disentangle parameterization and training objective. Our results also lead to inference improvements without any additional training through an informed predictor-corrector sampler and improved temperature sampling based on the leave-one-out predictor.\n  We further introduce an absorbing-state reformulation of uniform diffusion that preserves the UDM joint law while decomposing it into masked-diffusion-like sampling operations, with simpler denoising posteriors, carry-over unmasking, and a natural remasking mechanism. On language modeling, leave-one-out parameterizations consistently improve UDM generation, while the absorbing construction matches or surpasses masked diffusion. These results suggest that the empirical gap between masked and uniform diffusion is driven less by the choice of marginals themselves than by parameterization and sampling design. The code and models can be found at https://github.com/samsongourevitch/rev_udm.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Samson Gourevitch",
+   "Yazid Janati",
+   "Dario Shariatian",
+   "Umut Simsekli",
+   "Eric Moulines",
+   "Eric P. Xing",
+   "Alain Durmus"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.22765v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.22765v1",
+  "published_iso": "2026-05-21T17:27:19Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Classical vs Quantum Advice and Proofs under Classically-Accessible Oracle",
+  "title_norm": "classical vs quantum advice and proofs under classically accessible oracle",
+  "abstract": "It is a long-standing open question to construct a classical oracle relative to which BQP/qpoly $\\neq$ BQP/poly or QMA $\\neq$ QCMA. In this paper, we construct classically-accessible classical oracles relative to which BQP/qpoly $\\neq$ BQP/poly and QMA $\\neq$ QCMA. Here, classically-accessible classical oracles are oracles that can be accessed only classically even for quantum algorithms. Based on a similar technique, we also show an alternative proof for the separation of QMA and QCMA relative to a distributional quantumly-accessible classical oracle, which was recently shown by Natarajan and Nirkhe.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Xingjian Li",
+   "Qipeng Liu",
+   "Angelos Pelecanos",
+   "Takashi Yamakawa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2303.04298v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2303.04298v4",
+  "published_iso": "2023-03-08T00:30:07Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Differentiable Forward Projector for X-ray Computed Tomography",
+  "title_norm": "differentiable forward projector for x ray computed tomography",
+  "abstract": "Data-driven deep learning has been successfully applied to various computed tomographic reconstruction problems. The deep inference models may outperform existing analytical and iterative algorithms, especially in ill-posed CT reconstruction. However, those methods often predict images that do not agree with the measured projection data. This paper presents an accurate differentiable forward and back projection software library to ensure the consistency between the predicted images and the original measurements. The software library efficiently supports various projection geometry types while minimizing the GPU memory footprint requirement, which facilitates seamless integration with existing deep learning training and inference pipelines. The proposed software is available as open source: https://github.com/LLNL/LEAP.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Hyojin Kim",
+   "Kyle Champley"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.05801v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.05801v1",
+  "published_iso": "2023-07-11T20:52:46Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Task-Specific Data Augmentation and Inference Processing for VIPriors Instance Segmentation Challenge",
+  "title_norm": "task specific data augmentation and inference processing for vipriors instance s",
+  "abstract": "Instance segmentation is applied widely in image editing, image analysis and autonomous driving, etc. However, insufficient data is a common problem in practical applications. The Visual Inductive Priors(VIPriors) Instance Segmentation Challenge has focused on this problem. VIPriors for Data-Efficient Computer Vision Challenges ask competitors to train models from scratch in a data-deficient setting, but there are some visual inductive priors that can be used. In order to address the VIPriors instance segmentation problem, we designed a Task-Specific Data Augmentation(TS-DA) strategy and Inference Processing(TS-IP) strategy. The main purpose of task-specific data augmentation strategy is to tackle the data-deficient problem. And in order to make the most of visual inductive priors, we designed a task-specific inference processing strategy. We demonstrate the applicability of proposed method on VIPriors Instance Segmentation Challenge. The segmentation model applied is Hybrid Task Cascade based detector on the Swin-Base based CBNetV2 backbone. Experimental results demonstrate that proposed method can achieve a competitive result on the test set of 2022 VIPriors Instance Segmentation Challenge, with 0.531 AP@0.50:0.95.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Bo Yan",
+   "Xingran Zhao",
+   "Yadong Li",
+   "Hongbin Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2211.11282v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2211.11282v1",
+  "published_iso": "2022-11-21T09:15:30Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Simultaneous analysis of approximate leave-one-out cross-validation and mean-field inference",
+  "title_norm": "simultaneous analysis of approximate leave one out cross validation and mean fie",
+  "abstract": "Approximate Leave-One-Out Cross-Validation (ALO-CV) is a method that has been proposed to estimate the generalization error of a regularized estimator in the high-dimensional regime where dimension and sample size are of the same order, the so-called ``proportional regime''. A new analysis is developed to derive the consistency of ALO-CV for non-differentiable regularizers under Gaussian covariates and strong convexity. Using a conditioning argument, the difference between the ALO-CV weights and their counterparts in mean-field inference is shown to be small. Combined with upper bounds between the mean-field inference estimate and the leave-one-out quantity, this provides a proof that ALO-CV approximates the leave-one-out quantity up to negligible error terms. Linear models with square loss, robust linear regression and single-index models are explicitly treated.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Pierre C Bellec"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2501.02624v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2501.02624v2",
+  "published_iso": "2025-01-05T18:34:14Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Oracle Agent Memory as an Enterprise Memory Substrate for Long-Horizon AI Agents",
+  "title_norm": "oracle agent memory as an enterprise memory substrate for long horizon ai agents",
+  "abstract": "Agent memory is a systems problem for long-horizon agents. Practical deployments require retention of task state across extended conversations, recovery of user-specific facts and preferences across sessions, and accumulation of procedural knowledge from prior outcomes. These requirements extend beyond document retrieval: a memory layer must determine which interactions become durable state, how that state is scoped, how it is retrieved under latency constraints, and how it is revised or removed over time. This report studies Oracle Agent Memory as a database-native memory substrate built on Oracle Database. Three themes organize the discussion: memory as a lifecycle spanning ingestion, extraction, consolidation, retrieval, summarization, and revision or removal; a layered architecture that separates an active memory core from a passive memory-store interface with explicit scope control across users, agents, and threads; and evaluation methodology in which downstream task accuracy is complemented by memory-centric measures such as evidence retrieval, recall, latency, and estimated token use. The report summarizes LongMemEval results, reaching 93.8% accuracy, compares Oracle Agent Memory against flat-history baselines, using about 10.7x fewer tokens, and published or reported external baselines where available, and closes with implementation-oriented appendix material covering setup, thread lifecycle, and search semantics.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Richmond Alake",
+   "Cesare Bernardis",
+   "Paul Cayet",
+   "Luca Engel",
+   "Damien Hilloulin",
+   "Sungpack Hong",
+   "Allen Hosler",
+   "Nickolas Kavantzas",
+   "Ingo Kossyk",
+   "Son Le",
+   "Rhicheek Patra",
+   "Kartik Talamadupula",
+   "Valentin Venzin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.13157v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.13157v1",
+  "published_iso": "2026-07-14T18:06:53Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Handling the Selection Monad (Full Version)",
+  "title_norm": "handling the selection monad full version",
+  "abstract": "The selection monad on a set consists of selection functions. These select an element from the set, based on a loss (dually, reward) function giving the loss resulting from a choice of an element. Abadi and Plotkin used the monad to model a language with operations making choices of computations taking account of the loss that would arise from each choice. However, their choices were optimal, and they asked if they could instead be programmer provided.\n  In this work, we present a novel design enabling programmers to do so. We present a version of algebraic effect handlers enriched by computational ideas inspired by the selection monad. Specifically, as well as the usual delimited continuations, our new kind of handlers additionally have access to choice continuations, that give the possible future losses. In this way programmers can write operations implementing optimisation algorithms that are aware of the losses arising from their possible choices.\n  We give an operational semantics for a higher-order model language $λC$, and establish desirable properties including progress, type soundness, and termination for a subset with a mild hierarchical constraint on allowable operation types. We give this subset a selection monad denotational semantics, and prove soundness and adequacy results. We also present a Haskell implementation and give a variety of programming examples.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Gordon Plotkin",
+   "Ningning Xie"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.03890v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.03890v1",
+  "published_iso": "2025-04-04T19:30:14Z",
+  "from_query": [
+   "policy-gradient instance selection",
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Approximate Leave-one-out Cross Validation for Regression with $\\ell_1$ Regularizers (extended version)",
+  "title_norm": "approximate leave one out cross validation for regression with ell_1 regularizer",
+  "abstract": "The out-of-sample error (OO) is the main quantity of interest in risk estimation and model selection. Leave-one-out cross validation (LO) offers a (nearly) distribution-free yet computationally demanding approach to estimate OO. Recent theoretical work showed that approximate leave-one-out cross validation (ALO) is a computationally efficient and statistically reliable estimate of LO (and OO) for generalized linear models with differentiable regularizers. For problems involving non-differentiable regularizers, despite significant empirical evidence, the theoretical understanding of ALO's error remains unknown. In this paper, we present a novel theory for a wide class of problems in the generalized linear model family with non-differentiable regularizers. We bound the error |ALO - LO| in terms of intuitive metrics such as the size of leave-i-out perturbations in active sets, sample size n, number of features p and regularization parameters. As a consequence, for the $\\ell_1$-regularized problems, we show that |ALO - LO| goes to zero as p goes to infinity while n/p and SNR are fixed and bounded.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Arnab Auddy",
+   "Haolin Zou",
+   "Kamiar Rahnama Rad",
+   "Arian Maleki"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2310.17629v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2310.17629v1",
+  "published_iso": "2023-10-26T17:48:10Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "The e-MANTIS emulator: fast and accurate predictions of the halo mass function in $f(R)$CDM and $w$CDM cosmologies",
+  "title_norm": "the e mantis emulator fast and accurate predictions of the halo mass function in",
+  "abstract": "In this work, we present a novel emulator of the halo mass function, which we implement in the framework of the e-mantis emulator of $f(R)$ gravity models. We also extend e-mantis to cover a larger cosmological parameter space and to include models of dark energy with a constant equation of state $w$CDM. We use a Latin hypercube sampling of the $w$CDM and $f(R)$CDM cosmological parameter spaces, over a wide range, and realize a large suite of more than $10000$ $N$-body simulations of different volume, mass resolution and random phase of the initial conditions. For each simulation in the suite, we generate halo catalogues using the friends-of-friends halo finder, as well as the spherical overdensity algorithm for different overdensity thresholds. We decompose the corresponding halo mass functions on a B-spline basis, and use this decomposition to train an emulator based on Gaussian processes. The resulting emulator is able to predict the halo mass function for redshifts $\\leq 1.5$ and for halo masses $M_h\\geq10^{13}\\,h^{-1}M_\\odot$. The typical HMF errors for SO haloes with $Δ=200\\mathrm{c}$ at $z=0$ in $w$CDM (respectively $f(R)$CDM) are of order of $ε_0\\simeq1.5\\%$ ($ε_0\\simeq4\\%$) up to a transition mass $M_t\\simeq2\\cdot10^{14}\\,h^{-1}M_\\odot$ ($M_t\\simeq6\\cdot10^{13}\\,h^{-1}M_\\odot$). For larger masses, the errors are dominated by shot-noise and scale as $ε_0\\cdot\\left(M_h/M_t\\right)^α$ with $α\\simeq0.9$ ($α\\simeq0.4$) up to $M_h \\sim 10^{15}\\,h^{-1}M_\\odot$. Independently of this general trend, the emulator is able to provide an estimation of its own error as a function of the cosmological parameters, halo mass, and redshift. The e-mantis emulator, which is publicly available, can be used to obtain fast and accurate predictions of the halo mass function in the $f(R)$CDM and $w$CDM non-standard cosmological models.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "I. Sáez-Casares",
+   "Y. Rasera",
+   "T. R. G. Richardson",
+   "P. -S. Corasaniti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2410.05226v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2410.05226v1",
+  "published_iso": "2024-10-07T17:34:10Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Distributional bias compromises leave-one-out cross-validation",
+  "title_norm": "distributional bias compromises leave one out cross validation",
+  "abstract": "Cross-validation is a common method for estimating the predictive performance of machine learning models. In a data-scarce regime, where one typically wishes to maximize the number of instances used for training the model, an approach called \"leave-one-out cross-validation\" is often used. In this design, a separate model is built for predicting each data instance after training on all other instances. Since this results in a single test instance available per model trained, predictions are aggregated across the entire dataset to calculate common performance metrics such as the area under the receiver operating characteristic or R2 scores. In this work, we demonstrate that this approach creates a negative correlation between the average label of each training fold and the label of its corresponding test instance, a phenomenon that we term distributional bias. As machine learning models tend to regress to the mean of their training data, this distributional bias tends to negatively impact performance evaluation and hyperparameter optimization. We show that this effect generalizes to leave-P-out cross-validation and persists across a wide range of modeling and evaluation approaches, and that it can lead to a bias against stronger regularization. To address this, we propose a generalizable rebalanced cross-validation approach that corrects for distributional bias for both classification and regression. We demonstrate that our approach improves cross-validation performance evaluation in synthetic simulations, across machine learning benchmarks, and in several published leave-one-out analyses.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "George I. Austin",
+   "Itsik Pe'er",
+   "Tal Korem"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2406.01652v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2406.01652v2",
+  "published_iso": "2024-06-03T15:47:34Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Slow neutrinos: non-linearity and momentum-space emulation",
+  "title_norm": "slow neutrinos non linearity and momentum space emulation",
+  "abstract": "Recent cosmological bounds on the sum of neutrino masses, M_nu = sum m_nu, are in tension with laboratory oscillation experiments, making cosmological tests of neutrino free-streaming imperative. In order to study the scale-dependent clustering of massive neutrinos, we develop a fast linear response method, FAST-nu f, applicable to neutrinos and other non-relativistic hot dark matter. Using it as an accurate linear approximation to help us reduce the dynamic range of emulator training data, based upon a non-linear perturbation theory for massive neutrinos, we improve the emulator's accuracy at small M_nu and length scales by a factor of two. We significantly sharpen its momentum resolution for the slowest neutrinos, which, despite their small mass fraction, dominate small-scale clustering. Furthermore, we extend the emulator from the degenerate to the normal and inverted mass orderings. Applying this new emulator, Cosmic-Enu-II, to large halos in N-body simulations, we show that non-linear perturbation theory can reproduce the neutrino density profile in the halo outskirts, 2R_vir < r < 10R_vir , to better than 10%.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Amol Upadhye",
+   "Yin Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.09945v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.09945v2",
+  "published_iso": "2025-11-13T04:21:21Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Policy Gradient Algorithms Implicitly Optimize by Continuation",
+  "title_norm": "policy gradient algorithms implicitly optimize by continuation",
+  "abstract": "Direct policy optimization in reinforcement learning is usually solved with policy-gradient algorithms, which optimize policy parameters via stochastic gradient ascent. This paper provides a new theoretical interpretation and justification of these algorithms. First, we formulate direct policy optimization in the optimization by continuation framework. The latter is a framework for optimizing nonconvex functions where a sequence of surrogate objective functions, called continuations, are locally optimized. Second, we show that optimizing affine Gaussian policies and performing entropy regularization can be interpreted as implicitly optimizing deterministic policies by continuation. Based on these theoretical results, we argue that exploration in policy-gradient algorithms consists in computing a continuation of the return of the policy at hand, and that the variance of policies should be history-dependent functions adapted to avoid local extrema rather than to maximize the return of the policy.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Adrien Bolland",
+   "Gilles Louppe",
+   "Damien Ernst"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2305.06851v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2305.06851v3",
+  "published_iso": "2023-05-11T14:50:20Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Weighted Leave-One-Out Cross Validation",
+  "title_norm": "weighted leave one out cross validation",
+  "abstract": "We present a weighted version of Leave-One-Out (LOO) cross-validation for estimating the Integrated Squared Error (ISE) when approximating an unknown function by a predictor that depends linearly on evaluations of the function over a finite collection of sites. The method relies on the construction of the best linear estimator of the squared prediction error at an arbitrary unsampled site based on squared LOO residuals, assuming that the function is a realization of a Gaussian Process (GP). A theoretical analysis of performance of the ISE estimator is presented, and robustness with respect to the choice of the GP kernel is investigated first analytically, then through numerical examples. Overall, the estimation of ISE is significantly more precise than with classical, unweighted, LOO cross validation. Application to model selection is briefly considered through examples.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Luc Pronzato",
+   "Maria-João Rendas"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.19737v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.19737v1",
+  "published_iso": "2025-05-26T09:20:34Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Surrogate Ensemble in Expensive Multi-Objective Optimization via Deep Q-Learning",
+  "title_norm": "surrogate ensemble in expensive multi objective optimization via deep q learning",
+  "abstract": "Surrogate-assisted Evolutionary Algorithms~(SAEAs) have shown promising robustness in solving expensive optimization problems. A key aspect that impacts SAEAs' effectiveness is surrogate model selection, which in existing works is predominantly decided by human developer. Such human-made design choice introduces strong bias into SAEAs and may hurt their expected performance on out-of-scope tasks. In this paper, we propose a reinforcement learning-assisted ensemble framework, termed as SEEMOO, which is capable of scheduling different surrogate models within a single optimization process, hence boosting the overall optimization performance in a cooperative paradigm. Specifically, we focus on expensive multi-objective optimization problems, where multiple objective functions shape a compositional landscape and hence challenge surrogate selection. SEEMOO comprises following core designs: 1) A pre-collected model pool that maintains different surrogate models; 2) An attention-based state-extractor supports universal optimization state representation of problems with varied objective numbers; 3) a deep Q-network serves as dynamic surrogate selector: Given the optimization state, it selects desired surrogate model for current-step evaluation. SEEMOO is trained to maximize the overall optimization performance under a training problem distribution. Extensive benchmark results demonstrate SEEMOO's surrogate ensemble paradigm boosts the optimization performance of single-surrogate baselines. Further ablation studies underscore the importance of SEEMOO's design components.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuxin Wu",
+   "Hongshu Guo",
+   "Ting Huang",
+   "Yue-Jiao Gong",
+   "Zeyuan Ma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.00540v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.00540v1",
+  "published_iso": "2026-01-31T06:14:27Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "STAR Experimental Highlights at Hard Probes 2023",
+  "title_norm": "star experimental highlights at hard probes 2023",
+  "abstract": "We highlight the STAR experiment's hard probes results, including jets and heavy flavor production in heavy-ion collisions to study the properties of the quark-gluon plasma. Various jet-substructure observables in proton-proton collisions are presented to explore both perturbative and non-perturbative regimes of quantum chromodynamics. Finally, we discuss the STAR experiment's hard probes physics program for ongoing data taking.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Nihar Ranjan Sahoo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2308.04801v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2308.04801v1",
+  "published_iso": "2023-08-09T08:48:36Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "A Survey on Data Selection for Language Models",
+  "title_norm": "a survey on data selection for language models",
+  "abstract": "A major factor in the recent success of large language models is the use of enormous and ever-growing text datasets for unsupervised pre-training. However, naively training a model on all available data may not be optimal (or feasible), as the quality of available text data can vary. Filtering out data can also decrease the carbon footprint and financial costs of training models by reducing the amount of training required. Data selection methods aim to determine which candidate data points to include in the training dataset and how to appropriately sample from the selected data points. The promise of improved data selection methods has caused the volume of research in the area to rapidly expand. However, because deep learning is mostly driven by empirical evidence and experimentation on large-scale data is expensive, few organizations have the resources for extensive data selection research. Consequently, knowledge of effective data selection practices has become concentrated within a few organizations, many of which do not openly share their findings and methodologies. To narrow this gap in knowledge, we present a comprehensive review of existing literature on data selection methods and related research areas, providing a taxonomy of existing approaches. By describing the current landscape of research, this work aims to accelerate progress in data selection by establishing an entry point for new and established researchers. Additionally, throughout this review we draw attention to noticeable holes in the literature and conclude the paper by proposing promising avenues for future research.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Alon Albalak",
+   "Yanai Elazar",
+   "Sang Michael Xie",
+   "Shayne Longpre",
+   "Nathan Lambert",
+   "Xinyi Wang",
+   "Niklas Muennighoff",
+   "Bairu Hou",
+   "Liangming Pan",
+   "Haewon Jeong",
+   "Colin Raffel",
+   "Shiyu Chang",
+   "Tatsunori Hashimoto",
+   "William Yang Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2402.16827v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2402.16827v3",
+  "published_iso": "2024-02-26T18:54:35Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Concentration inequalities for leave-one-out cross validation",
+  "title_norm": "concentration inequalities for leave one out cross validation",
+  "abstract": "In this article we prove that estimator stability is enough to show that leave-one-out cross validation is a sound procedure, by providing concentration bounds in a general framework. In particular, we provide concentration bounds beyond Lipschitz continuity assumptions on the loss or on the estimator. We obtain our results by relying on random variables with distribution satisfying the logarithmic Sobolev inequality, providing us a relatively rich class of distributions. We illustrate our method by considering several interesting examples, including linear regression, kernel density estimation, and stabilized/truncated estimators such as stabilized kernel regression.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Benny Avelin",
+   "Lauri Viitasaari"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2211.02478v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2211.02478v3",
+  "published_iso": "2022-11-04T14:08:53Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "A neural network emulator of the Advanced LIGO and Advanced Virgo selection function",
+  "title_norm": "a neural network emulator of the advanced ligo and advanced virgo selection func",
+  "abstract": "Characterization of search selection effects comprises a core element of gravitational-wave data analysis. Knowledge of selection effects is needed to predict observational prospects for future surveys and is essential in the statistical inference of astrophysical source populations from observed catalogs of compact binary mergers. Although gravitational-wave selection functions can be directly measured via injection campaigns -- the insertion and attempted recovery of simulated signals added to real instrumental data -- such efforts are computationally expensive. Moreover, the inability to interpolate between discrete injections limits the ability to which we can study narrow or discontinuous features in the compact binary population. For this reason, there is a growing need for alternative representations of gravitational-wave selection functions that are computationally cheap to evaluate and can be computed across a continuous range of compact binary parameters. In this paper, we describe one such representation. Using pipeline injections performed during Advanced LIGO & Advanced Virgo's third observing run (O3), we train a neural network emulator for $P(\\mathrm{det}|θ)$, the probability that given a compact binary with parameters is successfully detected, averaged over the course of O3. The emulator captures the dependence of $P(\\mathrm{det}|θ)$ on binary masses, spins, distance, sky position, and orbital orientation, and it is valid for compact binaries with components masses between $1$--$100\\,M_\\odot$. We test the emulator's ability to produce accurate distributions of detectable events, and demonstrate its use in hierarchical inference of the binary black hole population.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Thomas A. Callister",
+   "Reed Essick",
+   "Daniel E. Holz"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2408.16828v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2408.16828v2",
+  "published_iso": "2024-08-29T18:00:04Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "DiffSim2Real: Deploying Quadrupedal Locomotion Policies Purely Trained in Differentiable Simulation",
+  "title_norm": "diffsim2real deploying quadrupedal locomotion policies purely trained in differe",
+  "abstract": "Differentiable simulators provide analytic gradients, enabling more sample-efficient learning algorithms and paving the way for data intensive learning tasks such as learning from images. In this work, we demonstrate that locomotion policies trained with analytic gradients from a differentiable simulator can be successfully transferred to the real world. Typically, simulators that offer informative gradients lack the physical accuracy needed for sim-to-real transfer, and vice-versa. A key factor in our success is a smooth contact model that combines informative gradients with physical accuracy, ensuring effective transfer of learned behaviors. To the best of our knowledge, this is the first time a real quadrupedal robot is able to locomote after training exclusively in a differentiable simulation.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Joshua Bagajo",
+   "Clemens Schwarke",
+   "Victor Klemm",
+   "Ignat Georgiev",
+   "Jean-Pierre Sleiman",
+   "Jesus Tordesillas",
+   "Animesh Garg",
+   "Marco Hutter"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2411.02189v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2411.02189v1",
+  "published_iso": "2024-11-04T15:43:57Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Vector Symbolic Policy Gradient",
+  "title_norm": "vector symbolic policy gradient",
+  "abstract": "We answer this question with Vector-Symbolic Policy Gradient (VSPG), a discrete-action actor that represents each action by a unit-norm hypervector and scores it by similarity to the encoded state. Under the standard softmax policy-gradient surrogate, we prove that its update is exactly advantage-weighted hypervector bundling followed by normalization, and therefore supports standard advantage estimators. We further show that each trained action hypervector is a fixed-size compressed kernel memory, storing an advantage-weighted kernel expansion over visited states and transferring evidence according to the encoder-induced similarity. This provides a concrete mechanism that can support sample-efficient learning without increasing inference-time memory. Finally, for bipolar action memories, we prove that greedy action selection is stable under random bit flips, with failure probability decaying exponentially in the hypervector dimension. VSPG thus connects VSA action memories, log-linear policy gradients, and kernel policy search while providing a quantitative robustness guarantee.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ryozo Masukawa",
+   "Sanggeon Yun",
+   "SungHeon Jeong",
+   "Hyunwoo Oh",
+   "Raheeb Hassan",
+   "Pietro Mercati",
+   "Nathaniel D. Bastian",
+   "Mahdi Imani",
+   "Mohsen Imani"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.18404v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.18404v1",
+  "published_iso": "2026-08-19T00:19:26Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Automatic cross-validation in structured models: Is it time to leave out leave-one-out?",
+  "title_norm": "automatic cross validation in structured models is it time to leave out leave on",
+  "abstract": "Standard techniques such as leave-one-out cross-validation (LOOCV) might not be suitable for evaluating the predictive performance of models incorporating structured random effects. In such cases, the correlation between the training and test sets could have a notable impact on the model's prediction error. To overcome this issue, an automatic group construction procedure for leave-group-out cross validation (LGOCV) has recently emerged as a valuable tool for enhancing predictive performance measurement in structured models. The purpose of this paper is (i) to compare LOOCV and LGOCV within structured models, emphasizing model selection and predictive performance, and (ii) to provide real data applications in spatial statistics using complex structured models fitted with INLA, showcasing the utility of the automatic LGOCV method. First, we briefly review the key aspects of the recently proposed LGOCV method for automatic group construction in latent Gaussian models. We also demonstrate the effectiveness of this method for selecting the model with the highest predictive performance by simulating extrapolation tasks in both temporal and spatial data analyses. Finally, we provide insights into the effectiveness of the LGOCV method in modelling complex structured data, encompassing spatio-temporal multivariate count data, spatial compositional data, and spatio-temporal geospatial data.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "A. Adin",
+   "E. Krainski",
+   "A. Lenzi",
+   "Z. Liu",
+   "J. Martínez-Minaya",
+   "H. Rue"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2311.17100v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2311.17100v2",
+  "published_iso": "2023-11-28T08:01:35Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "The e-MANTIS emulator: fast predictions of the non-linear matter power spectrum in $f(R)$CDM cosmology",
+  "title_norm": "the e mantis emulator fast predictions of the non linear matter power spectrum i",
+  "abstract": "In order to probe modifications of gravity at cosmological scales, one needs accurate theoretical predictions. N-body simulations are required to explore the non-linear regime of structure formation but are very time consuming. In this work, we release a new public emulator, dubbed e-MANTIS, that performs an accurate and fast interpolation between the predictions of $f(R)$ modified gravity cosmological simulations, run with ECOSMOG. We sample a wide 3D parameter space given by the current background scalar field value $10^{-7}<\\left|f_{R_0}\\right|<10^{-4}$, matter density $0.24<Ω_\\mathrm{m}<0.39$, and primordial power spectrum normalisation $0.6<σ_8<1.0$, with 110 points sampled from a Latin Hypercube. For each model we perform pairs of $f(R)$CDM and $Λ$CDM simulations covering an effective volume of $\\left(560 \\, h^{-1}\\mathrm{Mpc}\\right)^3$ with a mass resolution of $\\sim 2 \\times 10^{10} h^{-1} M_\\odot$. We build an emulator for the matter power spectrum boost $B(k)=P_{f(R)}(k)/P_{Λ\\mathrm{CDM}}(k)$ using a Gaussian Process Regression method. The boost is mostly independent of $h$, $n_{s}$, and $Ω_{b}$, which reduces the dimensionality of the relevant cosmological parameter space. Additionally, it is more robust against statistical and systematic errors than the raw power spectrum, thus strongly reducing our computational needs. According to our dedicated study of numerical systematics, the resulting emulator has an estimated maximum error of $3\\%$ across the whole cosmological parameter space, for scales $0.03 \\ h\\mathrm{Mpc}^{-1} < k < 7 \\ h\\mathrm{Mpc}^{-1}$, and redshifts $0 < z < 2$, while in most cases the accuracy is better than $1\\%$. Such an emulator could be used to constrain $f(R)$ gravity with weak lensing analyses",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Iñigo Sáez-Casares",
+   "Yann Rasera",
+   "Baojiu Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2303.08899v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2303.08899v2",
+  "published_iso": "2023-03-15T19:34:06Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "SoftTreeMax: Policy Gradient with Tree Search",
+  "title_norm": "softtreemax policy gradient with tree search",
+  "abstract": "Policy-gradient methods are widely used for learning control policies. They can be easily distributed to multiple workers and reach state-of-the-art results in many domains. Unfortunately, they exhibit large variance and subsequently suffer from high-sample complexity since they aggregate gradients over entire trajectories. At the other extreme, planning methods, like tree search, optimize the policy using single-step transitions that consider future lookahead. These approaches have been mainly considered for value-based algorithms. Planning-based algorithms require a forward model and are computationally intensive at each step, but are more sample efficient. In this work, we introduce SoftTreeMax, the first approach that integrates tree-search into policy gradient. Traditionally, gradients are computed for single state-action pairs. Instead, our tree-based policy structure leverages all gradients at the tree leaves in each environment step. This allows us to reduce the variance of gradients by three orders of magnitude and to benefit from better sample complexity compared with standard policy gradient. On Atari, SoftTreeMax demonstrates up to 5x better performance in faster run-time compared with distributed PPO.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Gal Dalal",
+   "Assaf Hallak",
+   "Shie Mannor",
+   "Gal Chechik"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2209.13966v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2209.13966v1",
+  "published_iso": "2022-09-28T09:55:47Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "When LRP Diverges from Leave-One-Out in Transformers",
+  "title_norm": "when lrp diverges from leave one out in transformers",
+  "abstract": "Leave-One-Out (LOO) provides an intuitive measure of feature importance but is computationally prohibitive. While Layer-Wise Relevance Propagation (LRP) offers a potentially efficient alternative, its axiomatic soundness in modern Transformers remains largely under-examined. In this work, we first show that the bilinear propagation rules used in recent advances of AttnLRP violate the implementation invariance axiom. We prove this analytically and confirm it empirically in linear attention layers. Second, we also revisit CP-LRP as a diagnostic baseline and find that bypassing relevance propagation through the softmax layer -- backpropagating relevance only through the value matrices -- significantly improves alignment with LOO, particularly in middle-to-late Transformer layers. Overall, our results suggest that (i) bilinear factorization sensitivity and (ii) softmax propagation error potentially jointly undermine LRP's ability to approximate LOO in Transformers.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Weiqiu You",
+   "Siqi Zeng",
+   "Yao-Hung Hubert Tsai",
+   "Makoto Yamada",
+   "Han Zhao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.18810v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.18810v1",
+  "published_iso": "2025-10-21T17:06:05Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "When Do Surrogate Updates Improve Decisions? A Local Theory of Trajectory-Wise Transfer",
+  "title_norm": "when do surrogate updates improve decisions a local theory of trajectory wise tr",
+  "abstract": "A broad range of models face the mismatch where they are updated through trajectory losses but are evaluated by downstream task reward. Here, a trajectory is a training instance that induces a surrogate loss whose reduction might not track the model's decision utility update. Theoretically, we ask when one step of trajectory training reduces both population surrogate loss and decision risk, and how transfer accumulates along repeated updates. To formalize this, we first fix a checkpoint and a restricted update space, and define the reductions in population surrogate risk and decision risk induced by a trajectory as its learnability and decision utility, respectively. On this basis, our theory yields four main results. First, a one-step transfer bound separates their discrepancy into first-order gradient misalignment after nonnegative calibration and second-order curvature; and a pathwise extension accumulates the same terms over repeated updates. Second, when the accessible surrogate gradient is nonzero, universal first-order transfer over every accessible direction holds exactly when the accessible surrogate and decision gradients are positively collinear. Third, the calibration gap bounds the decision regret of learnability-based trajectory selection, while a candidate-difference refinement tightens this guarantee by retaining only directions that affect pairwise rankings. Finally, we establish an approximation--calibration trade-off across nested update spaces. Controlled gridworld and LLM post-training experiments yield results consistent with our predictions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuyang Shen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.01130v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.01130v1",
+  "published_iso": "2026-08-02T10:12:42Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Towards fully differentiable neural ocean model with Veros",
+  "title_norm": "towards fully differentiable neural ocean model with veros",
+  "abstract": "We present a differentiable extension of the VEROS ocean model, enabling automatic differentiation through its dynamical core. We describe the key modifications required to make the model fully compatible with JAX autodifferentiation framework and evaluate the numerical consistency of the resulting implementation. Two illustrative applications are then demonstrated: (i) the correction of an initial ocean state through gradient-based optimization, and (ii) the calibration of unknown physical parameters directly from model observations. These examples highlight how differentiable programming can facilitate end-to-end learning and parameter tuning in ocean modeling. Our implementation is available online.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Etienne Meunier",
+   "Said Ouala",
+   "Hugo Frezat",
+   "Julien Le Sommer",
+   "Ronan Fablet"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.17427v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.17427v1",
+  "published_iso": "2025-11-21T17:24:00Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Unsupervised Instance and Subnetwork Selection for Network Data",
+  "title_norm": "unsupervised instance and subnetwork selection for network data",
+  "abstract": "Unlike tabular data, features in network data are interconnected within a domain-specific graph. Examples of this setting include gene expression overlaid on a protein interaction network (PPI) and user opinions in a social network. Network data is typically high-dimensional (large number of nodes) and often contains outlier snapshot instances and noise. In addition, it is often non-trivial and time-consuming to annotate instances with global labels (e.g., disease or normal). How can we jointly select discriminative subnetworks and representative instances for network data without supervision? We address these challenges within an unsupervised framework for joint subnetwork and instance selection in network data, called UISS, via a convex self-representation objective. Given an unlabeled network dataset, UISS identifies representative instances while ignoring outliers. It outperforms state-of-the-art baselines on both discriminative subnetwork selection and representative instance selection, achieving up to 10% accuracy improvement on all real-world data sets we use for evaluation. When employed for exploratory analysis in RNA-seq network samples from multiple studies it produces interpretable and informative summaries.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Lin Zhang",
+   "Nicholas Moskwa",
+   "Melinda Larsen",
+   "Petko Bogdanov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2212.12771v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2212.12771v1",
+  "published_iso": "2022-12-24T16:40:56Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "A Leave-One-Out Influence Statistic for Density-Based Outlier Detection",
+  "title_norm": "a leave one out influence statistic for density based outlier detection",
+  "abstract": "We propose a density-based leave-one-out influence score for unsupervised outlier detection. The motivation is that outliers are naturally associated with regions of very small probability density, but direct leave-one-out density refitting can be computationally prohibitive. We use the Linear-Blend Frequency Polygon (LBFP) estimator and define a score that compares the full-sample fitted density at an observation with the fitted density obtained after removing that observation, while keeping the grid and bandwidth fixed. The resulting statistic measures a relative density perturbation at the observation's own location. For the LBFP estimator, this score has an exact closed-form update, so the density estimator does not need to be refitted for each observation. This preserves a direct density interpretation while making the method computationally efficient for large samples. We study the score under contamination and show that regular positive-density observations and contamination-driven observations have distinct asymptotic orders. Simulations over a broad range of contamination models illustrate these theoretical regimes, show competitive performance relative to standard benchmarks, and document computing time. A credit-card fraud application with 29 variables illustrates that the method works well on a large real data set.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aurélien Nicosia",
+   "Thierry Duchesne",
+   "Michel Carbon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.14335v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.14335v1",
+  "published_iso": "2026-07-15T19:59:28Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "All Emulators are Wrong, Many are Useful, and Some are More Useful Than Others: A Reproducible Comparison of Computer Model Surrogates",
+  "title_norm": "all emulators are wrong many are useful and some are more useful than others a r",
+  "abstract": "Accurate and efficient surrogate modeling is essential for modern computational science, and there are a staggering number of emulation methods to choose from. With new methods being developed all the time, comparing the relative strengths and weaknesses of different methods remains a challenge due to inconsistent benchmarking practices and (sometimes) limited reproducibility and transparency. In this work, we present a large-scale, fully reproducible comparison of $29$ distinct emulators across $60$ canonical test functions and $40$ real emulation datasets. To facilitate rigorous, apples-to-apples comparisons, we introduce the R package \\texttt{duqling}, which streamlines reproducible simulation studies using a consistent, simple syntax, and automatic internal scaling of inputs. This framework allows researchers to compare emulators in a unified environment and makes it possible to replicate or extend previous studies with minimal effort, even across different publications. Our results provide detailed empirical insight into the strengths and weaknesses of state-of-the-art emulators and offer guidance for both method developers and practitioners selecting a surrogate for new data. We discuss best practices for emulator comparison and highlight how \\texttt{duqling} can accelerate research in emulator design and application.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Kellin N. Rumsey",
+   "Graham C. Gibson",
+   "Devin Francom",
+   "Reid Morris"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.09060v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.09060v2",
+  "published_iso": "2025-12-09T19:25:50Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Multiple Instance Learning Framework with Masked Hard Instance Mining for Gigapixel Histopathology Image Analysis",
+  "title_norm": "multiple instance learning framework with masked hard instance mining for gigapi",
+  "abstract": "Digitizing pathological images into gigapixel Whole Slide Images (WSIs) has opened new avenues for Computational Pathology (CPath). As positive tissue comprises only a small fraction of gigapixel WSIs, existing Multiple Instance Learning (MIL) methods typically focus on identifying salient instances via attention mechanisms. However, this leads to a bias towards easy-to-classify instances while neglecting challenging ones. Recent studies have shown that hard examples are crucial for accurately modeling discriminative boundaries. Applying such an idea at the instance level, we elaborate a novel MIL framework with masked hard instance mining (MHIM-MIL), which utilizes a Siamese structure with a consistency constraint to explore the hard instances. Using a class-aware instance probability, MHIM-MIL employs a momentum teacher to mask salient instances and implicitly mine hard instances for training the student model. To obtain diverse, non-redundant hard instances, we adopt large-scale random masking while utilizing a global recycle network to mitigate the risk of losing key features. Furthermore, the student updates the teacher using an exponential moving average, which identifies new hard instances for subsequent training iterations and stabilizes optimization. Experimental results on cancer diagnosis, subtyping, survival analysis tasks, and 12 benchmarks demonstrate that MHIM-MIL outperforms the latest methods in both performance and efficiency. The code is available at: https://github.com/DearCaat/MHIM-MIL.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Wenhao Tang",
+   "Sheng Huang",
+   "Heng Fang",
+   "Fengtao Zhou",
+   "Bo Liu",
+   "Qingshan Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2509.11526v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2509.11526v1",
+  "published_iso": "2025-09-15T02:31:33Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Score-Aware Policy-Gradient and Performance Guarantees using Local Lyapunov Stability",
+  "title_norm": "score aware policy gradient and performance guarantees using local lyapunov stab",
+  "abstract": "In this paper, we introduce a policy-gradient method for model-based reinforcement learning (RL) that exploits a type of stationary distributions commonly obtained from Markov decision processes (MDPs) in stochastic networks, queueing systems, and statistical mechanics. Specifically, when the stationary distribution of the MDP belongs to an exponential family that is parametrized by policy parameters, we can improve existing policy gradient methods for average-reward RL. Our key identification is a family of gradient estimators, called score-aware gradient estimators (SAGEs), that enable policy gradient estimation without relying on value-function estimation in the aforementioned setting. We show that SAGE-based policy-gradient locally converges, and we obtain its regret. This includes cases when the state space of the MDP is countable and unstable policies can exist. Under appropriate assumptions such as starting sufficiently close to a maximizer and the existence of a local Lyapunov function, the policy under SAGE-based stochastic gradient ascent has an overwhelming probability of converging to the associated optimal policy. Furthermore, we conduct a numerical comparison between a SAGE-based policy-gradient method and an actor-critic method on several examples inspired from stochastic networks, queueing systems, and models derived from statistical physics. Our results demonstrate that a SAGE-based method finds close-to-optimal policies faster than an actor-critic method.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Céline Comte",
+   "Matthieu Jonckheere",
+   "Jaron Sanders",
+   "Albert Senen-Cerda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2312.02804v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2312.02804v3",
+  "published_iso": "2023-12-05T14:44:58Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Black-Box Anomaly Attribution",
+  "title_norm": "black box anomaly attribution",
+  "abstract": "When the prediction of a black-box machine learning model deviates from the true observation, what can be said about the reason behind that deviation? This is a fundamental and ubiquitous question that the end user in a business or industrial AI application often asks. The deviation may be due to a sub-optimal black-box model, or it may be simply because the sample in question is an outlier. In either case, one would ideally wish to obtain some form of attribution score -- a value indicative of the extent to which an input variable is responsible for the anomaly.\n  In the present paper we address this task of ``anomaly attribution,'' particularly in the setting in which the model is black-box and the training data are not available. Specifically, we propose a novel likelihood-based attribution framework we call the ``likelihood compensation (LC),'' in which the responsibility score is equated with the correction on each input variable needed to attain the highest possible likelihood. We begin by showing formally why mainstream model-agnostic explanation methods, such as the local linear surrogate modeling and Shapley values, are not designed to explain anomalies. In particular, we show that they are ``deviation-agnostic,'' namely, that their explanations are blind to the fact that there is a deviation in the model prediction for the sample of interest. We do this by positioning these existing methods under the unified umbrella of a function family we call the ``integrated gradient family.'' We validate the effectiveness of the proposed LC approach using publicly available data sets. We also conduct a case study with a real-world building energy prediction task and confirm its usefulness in practice based on expert feedback.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Tsuyoshi Idé",
+   "Naoki Abe"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2305.18440v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2305.18440v2",
+  "published_iso": "2023-05-29T01:42:32Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Uncertainty-Aware Surrogate-based Amortized Bayesian Inference for Computationally Expensive Models",
+  "title_norm": "uncertainty aware surrogate based amortized bayesian inference for computational",
+  "abstract": "Bayesian inference typically relies on a large number of model evaluations to estimate posterior distributions. Established methods like Markov Chain Monte Carlo (MCMC) and Amortized Bayesian Inference (ABI) can become computationally challenging. While ABI enables fast inference after training, generating sufficient training data still requires thousands of model simulations, which is infeasible for expensive models. Surrogate models offer a solution by providing approximate simulations at a lower computational cost, allowing the generation of large data sets for training. However, the introduced approximation errors and uncertainties can lead to overconfident posterior estimates. To address this, we propose Uncertainty-Aware Surrogate-based Amortized Bayesian Inference (UA-SABI) -- a framework that combines surrogate modeling and ABI while explicitly quantifying and propagating surrogate uncertainties through the inference pipeline. Our experiments show that this approach enables reliable, fast, and repeated Bayesian inference for computationally expensive models, even under tight time constraints.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Stefania Scheurer",
+   "Philipp Reiser",
+   "Tim Brünnette",
+   "Wolfgang Nowak",
+   "Anneli Guthke",
+   "Paul-Christian Bürkner"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.08683v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.08683v3",
+  "published_iso": "2025-05-13T15:44:10Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Multiple Instance Learning Framework with Masked Hard Instance Mining for Whole Slide Image Classification",
+  "title_norm": "multiple instance learning framework with masked hard instance mining for whole ",
+  "abstract": "The whole slide image (WSI) classification is often formulated as a multiple instance learning (MIL) problem. Since the positive tissue is only a small fraction of the gigapixel WSI, existing MIL methods intuitively focus on identifying salient instances via attention mechanisms. However, this leads to a bias towards easy-to-classify instances while neglecting hard-to-classify instances. Some literature has revealed that hard examples are beneficial for modeling a discriminative boundary accurately. By applying such an idea at the instance level, we elaborate a novel MIL framework with masked hard instance mining (MHIM-MIL), which uses a Siamese structure (Teacher-Student) with a consistency constraint to explore the potential hard instances. With several instance masking strategies based on attention scores, MHIM-MIL employs a momentum teacher to implicitly mine hard instances for training the student model, which can be any attention-based MIL model. This counter-intuitive strategy essentially enables the student to learn a better discriminating boundary. Moreover, the student is used to update the teacher with an exponential moving average (EMA), which in turn identifies new hard instances for subsequent training iterations and stabilizes the optimization. Experimental results on the CAMELYON-16 and TCGA Lung Cancer datasets demonstrate that MHIM-MIL outperforms other latest methods in terms of performance and training cost. The code is available at: https://github.com/DearCaat/MHIM-MIL.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Wenhao Tang",
+   "Sheng Huang",
+   "Xiaoxian Zhang",
+   "Fengtao Zhou",
+   "Yi Zhang",
+   "Bo Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.15254v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.15254v3",
+  "published_iso": "2023-07-28T01:40:04Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Incisor: Ex Ante Cloud Instance Selection for HPC Jobs",
+  "title_norm": "incisor ex ante cloud instance selection for hpc jobs",
+  "abstract": "We present Incisor, a cloud HPC job submission system for the ex ante instance selection problem: choosing suitable hardware in the challenging but common setting where only the executable, inputs, and invocation commands are available at submission time. In practice, this task is manual and expertise-intensive, requiring users to combine incomplete knowledge of rapidly evolving cloud offerings with workload-specific intuition, static analysis, and systems reasoning to infer hardware constraints and select an instance type for each job. Incisor automates this process by pairing widely available program analysis tools with LLM-guided reasoning to infer hardware requirements and choose cloud instances. Using submission artifacts alone, Incisor atop frontier coding LLMs selects working AWS EC2 instances ex ante for 100% of first-time runs of source-compiled (C, C++, Fortran) and Python applications. Against a strong baseline combining expert-derived constraints with SkyPilot's instance selection, Incisor cuts job runtime by 54% and instance costs by 44%.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Michael A. Laurenzano",
+   "Shihan Cheng",
+   "David A. B. Hyde"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.24464v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.24464v1",
+  "published_iso": "2026-04-27T13:33:42Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Quickest Change Detection with Leave-one-out Density Estimation",
+  "title_norm": "quickest change detection with leave one out density estimation",
+  "abstract": "The problem of quickest change detection in a sequence of independent observations is considered. The pre-change distribution is assumed to be known, while the post-change distribution is completely unknown. A window-limited leave-one-out (LOO) CuSum test is developed, which does not assume any knowledge of the post-change distribution, and does not require any post-change training samples. It is shown that, with certain convergence conditions on the density estimator, the LOO-CuSum test is first-order asymptotically optimal, as the false alarm rate goes to zero. The analysis is validated through numerical results, where the LOO-CuSum test is compared with baseline tests that have distributional knowledge.",
+  "year": 2022,
+  "venue": "arXiv",
+  "authors": [
+   "Yuchen Liang",
+   "Venugopal V. Veeravalli"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2211.00223v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2211.00223v2",
+  "published_iso": "2022-11-01T02:22:47Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Temporal True and Surrogate Fitness Landscape Analysis for Expensive Bi-Objective Optimisation",
+  "title_norm": "temporal true and surrogate fitness landscape analysis for expensive bi objectiv",
+  "abstract": "Many real-world problems have expensive-to-compute fitness functions and are multi-objective in nature. Surrogate-assisted evolutionary algorithms are often used to tackle such problems. Despite this, literature about analysing the fitness landscapes induced by surrogate models is limited, and even non-existent for multi-objective problems. This study addresses this critical gap by comparing landscapes of the true fitness function with those of surrogate models for multi-objective functions. Moreover, it does so temporally by examining landscape features at different points in time during optimisation, in the vicinity of the population at that point in time. We consider the BBOB bi-objective benchmark functions in our experiments. The results of the fitness landscape analysis reveals significant differences between true and surrogate features at different time points during optimisation. Despite these differences, the true and surrogate landscape features still show high correlations between each other. Furthermore, this study identifies which landscape features are related to search and demonstrates that both surrogate and true landscape features are capable of predicting algorithm performance. These findings indicate that temporal analysis of the landscape features may help to facilitate the design of surrogate switching approaches to improve performance in multi-objective optimisation.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "C. J. Rodriguez",
+   "S. L. Thomson",
+   "T. Alderliesten",
+   "P. A. N. Bosman"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2404.06557v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2404.06557v1",
+  "published_iso": "2024-04-09T18:20:16Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Some challenges of calibrating differentiable agent-based models",
+  "title_norm": "some challenges of calibrating differentiable agent based models",
+  "abstract": "Agent-based models (ABMs) are a promising approach to modelling and reasoning about complex systems, yet their application in practice is impeded by their complexity, discrete nature, and the difficulty of performing parameter inference and optimisation tasks. This in turn has sparked interest in the construction of differentiable ABMs as a strategy for combatting these difficulties, yet a number of challenges remain. In this paper, we discuss and present experiments that highlight some of these challenges, along with potential solutions.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Arnau Quera-Bofarull",
+   "Joel Dyer",
+   "Anisoara Calinescu",
+   "Michael Wooldridge"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.01085v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.01085v1",
+  "published_iso": "2023-07-03T15:07:10Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "On Advantage Estimates for Max@K Policy Gradients",
+  "title_norm": "on advantage estimates for max k policy gradients",
+  "abstract": "Reinforcement learning with verifiable rewards is widely used for post-training reasoning models, but sparse outcome rewards make exploration difficult. A complementary approach is to optimize inference-time objectives such as pass@K and max@K directly, yet existing policy-gradient estimators for these objectives use different signals, baselines, and normalizations, making their relationships unclear. We study this issue through baseline design and advantage centering. Starting from the advantage estimator of a leading method in the field, we show that it is policy-gradient unbiased but yields a non-centered advantage. We then introduce a Leave-Two-Out baseline that preserves policy-gradient unbiasedness while making realized batch advantages exactly centered. The resulting method, MaxPO, has an efficient quadratic-time implementation and integrates naturally into group-based RL for LLM post-training. We further derive the canonical finite-batch advantage for max@K, providing a unified view of existing advantage estimators. Empirically, we verify that the L2O baseline reduces gradient variance and outperforms non-centered alternatives.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shota Takashiro",
+   "Soichiro Nishimori",
+   "Paavo Parmas",
+   "Yongmin Kim",
+   "Kohsei Matsutani",
+   "Gouki Minegishi",
+   "Yusuke Iwasawa",
+   "Takeshi Kojima",
+   "Yutaka Matsuo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.06080v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.06080v1",
+  "published_iso": "2026-06-04T12:16:39Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Cross-validating causal discovery via Leave-One-Variable-Out",
+  "title_norm": "cross validating causal discovery via leave one variable out",
+  "abstract": "We propose a new approach to falsify causal discovery algorithms without ground truth, which is based on testing the causal model on a variable pair excluded during learning the causal model. Specifically, given data on $X, Y, \\boldsymbol{Z}=X, Y, Z_1,\\dots,Z_k$, we apply the causal discovery algorithm separately to the 'leave-one-out' data sets $X, \\boldsymbol{Z}$ and $Y, \\boldsymbol{Z}$. We demonstrate that the two resulting causal models, in the form DAGs, ADMGs, CPDAGs or PAGs, often entail conclusions on the dependencies between $X$ and $Y$ and allow to estimate $\\mathbb{E}(Y\\mid X=x)$ without any joint observations of $X$ and $Y$, given only the leave-one-out datasets. This estimation is called \"Leave-One-Variable-Out (LOVO)\" prediction. Its error can be estimated since the joint distribution $P(X, Y)$ is available, and $X$ and $Y$ have only been omitted for the purpose of falsification.\n  We present two variants of LOVO prediction: One graphical method, which is applicable to general causal discovery algorithms, and one version tailored towards algorithms relying on specific a priori assumptions, such as linear additive noise models. Simulations indicate that the LOVO prediction error is indeed correlated with the accuracy of the causal outputs, affirming the method's effectiveness.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Daniela Schkoda",
+   "Philipp Faller",
+   "Patrick Blöbaum",
+   "Dominik Janzing"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2411.05625v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2411.05625v2",
+  "published_iso": "2024-11-08T15:15:34Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Surrogate-Assisted Search with Competitive Knowledge Transfer for Expensive Optimization",
+  "title_norm": "surrogate assisted search with competitive knowledge transfer for expensive opti",
+  "abstract": "Expensive optimization problems (EOPs) have attracted increasing research attention over the decades due to their ubiquity in a variety of practical applications. Despite many sophisticated surrogate-assisted evolutionary algorithms (SAEAs) that have been developed for solving such problems, most of them lack the ability to transfer knowledge from previously-solved tasks and always start their search from scratch, making them troubled by the notorious cold-start issue. A few preliminary studies that integrate transfer learning into SAEAs still face some issues, such as defective similarity quantification that is prone to underestimate promising knowledge, surrogate-dependency that makes the transfer methods not coherent with the state-of-the-art in SAEAs, etc. In light of the above, a plug and play competitive knowledge transfer method is proposed to boost various SAEAs in this paper. Specifically, both the optimized solutions from the source tasks and the promising solutions acquired by the target surrogate are treated as task-solving knowledge, enabling them to compete with each other to elect the winner for expensive evaluation, thus boosting the search speed on the target task. Moreover, the lower bound of the convergence gain brought by the knowledge competition is mathematically analyzed, which is expected to strengthen the theoretical foundation of sequential transfer optimization. Experimental studies conducted on a series of benchmark problems and a practical application from the petroleum industry verify the efficacy of the proposed method. The source code of the competitive knowledge transfer is available at https://github.com/XmingHsueh/SAS-CKT.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaoming Xue",
+   "Yao Hu",
+   "Liang Feng",
+   "Kai Zhang",
+   "Linqi Song",
+   "Kay Chen Tan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2408.07176v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2408.07176v2",
+  "published_iso": "2024-08-13T19:38:22Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Jets: Hard-soft correlation -- Theory overview",
+  "title_norm": "jets hard soft correlation theory overview",
+  "abstract": "Overview of recent theoretical advances presented at Hard Probes 2024 in the study of hard-soft correlation in heavy ion collisions and small systems.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Ismail Soudi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.20499v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.20499v1",
+  "published_iso": "2025-04-29T07:38:39Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Policy Gradient for Continuous-Time Mean-Field Control",
+  "title_norm": "policy gradient for continuous time mean field control",
+  "abstract": "This paper develops a policy gradient method for entropy-regularized mean-field control in the discounted infinite-horizon setting. We consider randomized feedback policies and a coupled representative-particle/population system, in which the representative state evolves jointly with a population law governed by a McKean--Vlasov equation. The resulting value function is therefore defined on the product space $\\mathbb R^d \\times \\mathcal P_2(\\mathbb R^d)$.\n  A key distinction from existing policy gradient methods for mean-field control is that, after computing the value function under a fixed policy, our approach does not require solving an additional equation to obtain the policy gradient. Instead, we derive an explicit policy gradient formula directly in terms of the value function. The formulation is based on an instantaneous advantage function, which quantifies the gain of taking a given action relative to the current randomized policy. We establish a Gâteaux policy-gradient formula, which gives the first-order variation of the objective along arbitrary policy perturbations, and then derive the corresponding ascent direction under finite-dimensional policy parametrization.\n  The resulting formula leads to a model-based actor--critic scheme. The critic is obtained by solving the associated linear stationary Hamilton--Jacobi--Bellman equation for the value function, using cylindrical functions to represent dependence on the population law. The actor is then updated according to the derived policy-gradient formula. We further analyze the well-posedness of the PDE in a polynomial-growth function class. Finally, we illustrate the proposed method through numerical experiments on an LQR model and a crowd-motion problem.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Erhan Bayraktar",
+   "Martin Hernandez",
+   "Qinxin Yan",
+   "Yuhua Zhu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.20718v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.20718v1",
+  "published_iso": "2026-05-20T05:19:53Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "Leave-One-Out Learning with Log-Loss",
+  "title_norm": "leave one out learning with log loss",
+  "abstract": "We study batch learning with log-loss in the individual setting, where the outcome sequence is deterministic. Because empirical statistics are not directly applicable in this regime, obtaining regret guarantees for batch learning has long posed a fundamental challenge. We propose a natural criterion based on leave-one-out regret and analyze its minimax value for several hypothesis classes. For the multinomial simplex over $m$ symbols, we show that the minimax regret is $\\frac{m-1}{N} + o\\!\\left(\\frac{1}{N}\\right)$, and compare it to the stochastic realizable case where it is $\\frac{m-1}{2N} + o\\!\\left(\\frac{1}{N}\\right)$. More generally, we prove that every hypothesis class of VC dimension $d$ is learnable in the individual batch-learning problem, with regret at most $\\frac{d\\log(N)}{N} + o\\!\\left(\\frac{\\log(N)}{N}\\right)$, and we establish matching lower bounds for certain classes. We further derive additional upper bounds that depend on structural properties of the hypothesis class. These results establish, for the first time, that universal batch learning with log-loss is possible in the individual setting.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yaniv Fogel",
+   "Meir Feder"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.12718v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.12718v1",
+  "published_iso": "2025-11-16T18:02:33Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Local transfer learning Gaussian process modeling, with applications to surrogate modeling of expensive computer simulators",
+  "title_norm": "local transfer learning gaussian process modeling with applications to surrogate",
+  "abstract": "A critical bottleneck for scientific progress is the costly nature of computer simulations for complex systems. Surrogate models provide an appealing solution: such models are trained on simulator evaluations, then used to emulate and quantify uncertainty on the expensive simulator at unexplored inputs. In many applications, one often has available data on related systems. For example, in designing a new jet turbine, there may be existing studies on turbines with similar configurations. A key question is how information from such ``source'' systems can be transferred for effective surrogate training on the ``target'' system of interest. We thus propose a new LOcal transfer Learning Gaussian Process (LOL-GP) model, which leverages a carefully-designed Gaussian process to transfer such information for surrogate modeling. The key novelty of the LOL-GP is a latent regularization model, which identifies regions where transfer should be performed and regions where it should be avoided. Such a ``local transfer'' property is present in many scientific systems: at certain parameters, systems may behave similarly and thus transfer is beneficial; at other parameters, they may behave differently and thus transfer is detrimental. By accounting for local transfer, the LOL-GP can temper the risk of ``negative transfer'', i.e., the risk of worsening predictive performance from information transfer. We derive a Gibbs sampling algorithm for efficient posterior predictive sampling on the LOL-GP, for both the multi-source and multi-fidelity transfer settings. We then show, via a suite of numerical experiments and an application for jet turbine design, the improved surrogate performance of the LOL-GP over existing methods.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Xinming Wang",
+   "Simon Mak",
+   "John Miller",
+   "Jianguo Wu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2410.12690v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2410.12690v3",
+  "published_iso": "2024-10-16T15:50:57Z",
+  "from_query": [
+   "surrogate emulator of expensive oracle"
+  ]
+ },
+ {
+  "title": "Self-Distilled Policy Gradient",
+  "title_norm": "self distilled policy gradient",
+  "abstract": "On-policy self-distillation, where a language model conditions on privileged context to supervise its own generations, is a promising source of dense supervision for sparse-reward reinforcement learning. Actually, it can be instantiated as an auxiliary full-vocabulary student-to-teacher reverse Kullback-Leibler divergence loss. We therefore propose SDPG, a self-distilled policy-gradient framework that combines group-relative verifier advantages with normalized standard deviation, exact full-vocabulary on-policy self-distillation, as well as reference-policy KL regularization. Empirically, SDPG improves stability and performance over RLVR and self-distillation baselines. The code is available at https://github.com/lauyikfung/SDPG.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yifeng Liu",
+   "Shiyuan Zhang",
+   "Yifan Zhang",
+   "Quanquan Gu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04036v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04036v1",
+  "published_iso": "2026-06-02T02:31:13Z",
+  "from_query": [
+   "policy-gradient instance selection"
+  ]
+ },
+ {
+  "title": "On the Robustness of Removal-Based Feature Attributions",
+  "title_norm": "on the robustness of removal based feature attributions",
+  "abstract": "To explain predictions made by complex machine learning models, many feature attribution methods have been developed that assign importance scores to input features. Some recent work challenges the robustness of these methods by showing that they are sensitive to input and model perturbations, while other work addresses this issue by proposing robust attribution methods. However, previous work on attribution robustness has focused primarily on gradient-based feature attributions, whereas the robustness of removal-based attribution methods is not currently well understood. To bridge this gap, we theoretically characterize the robustness properties of removal-based feature attributions. Specifically, we provide a unified analysis of such methods and derive upper bounds for the difference between intact and perturbed attributions, under settings of both input and model perturbations. Our empirical results on synthetic and real-world data validate our theoretical results and demonstrate their practical implications, including the ability to increase attribution robustness by improving the model's Lipschitz regularity.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Chris Lin",
+   "Ian Covert",
+   "Su-In Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2306.07462v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2306.07462v2",
+  "published_iso": "2023-06-12T23:33:13Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Feature Attribution from First Principles",
+  "title_norm": "feature attribution from first principles",
+  "abstract": "Feature attribution methods are a popular approach to explain the behavior of machine learning models. They assign importance scores to each input feature, quantifying their influence on the model's prediction. However, evaluating these methods empirically remains a significant challenge. To bypass this shortcoming, several prior works have proposed axiomatic frameworks that any feature attribution method should satisfy. In this work, we argue that such axioms are often too restrictive, and propose in response a new feature attribution framework, built from the ground up. Rather than imposing axioms, we start by defining attributions for the simplest possible models, i.e., indicator functions, and use these as building blocks for more complex models. We then show that one recovers several existing attribution methods, depending on the choice of atomic attribution. Subsequently, we derive closed-form expressions for attribution of deep ReLU networks, and take a step toward the optimization of evaluation metrics with respect to feature attributions.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Magamed Taimeskhanov",
+   "Damien Garreau"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2505.24729v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2505.24729v1",
+  "published_iso": "2025-05-30T15:53:11Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "A differentiable model of supply-chain shocks",
+  "title_norm": "a differentiable model of supply chain shocks",
+  "abstract": "Modelling how shocks propagate in supply chains is an increasingly important challenge in economics. Its relevance has been highlighted in recent years by events such as Covid-19 and the Russian invasion of Ukraine. Agent-based models (ABMs) are a promising approach for this problem. However, calibrating them is hard. We show empirically that it is possible to achieve speed ups of over 3 orders of magnitude when calibrating ABMs of supply networks by running them on GPUs and using automatic differentiation, compared to non-differentiable baselines. This opens the door to scaling ABMs to model the whole global supply network.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Saad Hamid",
+   "José Moran",
+   "Luca Mungo",
+   "Arnau Quera-Bofarull",
+   "Sebastian Towers"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.05231v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.05231v1",
+  "published_iso": "2025-11-07T13:27:52Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Structural Evaluation Metrics for SVG Generation via Leave-One-Out Analysis",
+  "title_norm": "structural evaluation metrics for svg generation via leave one out analysis",
+  "abstract": "SVG generation is typically evaluated by comparing rendered outputs to reference images, which captures visual similarity but not the structural properties that make SVG editable, decomposable, and reusable. Inspired by the classical jackknife, we introduce element-level leave-one-out (LOO) analysis. The procedure renders the SVG with and without each element, which yields element-level signals for quality assessment and structural analysis. From this single mechanism, we derive (i) per-element quality scores that enable zero-shot artifact detection; (ii) element-concept attribution via LOO footprints crossed with VLM-grounded concept heatmaps; and (iii) four structural metrics: purity, coverage, compactness, and locality, which quantify SVG modularity from complementary angles. These metrics extend SVG evaluation from image similarity to code structure, enabling element-level diagnosis and comparison of how visual concepts are represented, partitioned, and organized within SVG code. Their practical relevance is validated on over 19,000 edits (5 types) across 5 generation systems and 3 complexity tiers.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haonan Zhu",
+   "Adrienne Deganutti",
+   "Elad Hirsch",
+   "Purvanshi Mehta"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.08809v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.08809v2",
+  "published_iso": "2026-04-09T22:50:41Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Hard probes and nuclear PDFs",
+  "title_norm": "hard probes and nuclear pdfs",
+  "abstract": "A mini-review on the status of global analyses of nuclear parton distribution functions is given, focusing on the most relevant constraints for the hard-probes phenomenology in ultra-relativistic heavy-ion collisions.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Petja Paakkinen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2504.21610v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2504.21610v1",
+  "published_iso": "2025-04-30T13:09:09Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "On Formal Feature Attribution and Its Approximation",
+  "title_norm": "on formal feature attribution and its approximation",
+  "abstract": "Recent years have witnessed the widespread use of artificial intelligence (AI) algorithms and machine learning (ML) models. Despite their tremendous success, a number of vital problems like ML model brittleness, their fairness, and the lack of interpretability warrant the need for the active developments in explainable artificial intelligence (XAI) and formal ML model verification. The two major lines of work in XAI include feature selection methods, e.g. Anchors, and feature attribution techniques, e.g. LIME and SHAP. Despite their promise, most of the existing feature selection and attribution approaches are susceptible to a range of critical issues, including explanation unsoundness and out-of-distribution sampling. A recent formal approach to XAI (FXAI) although serving as an alternative to the above and free of these issues suffers from a few other limitations. For instance and besides the scalability limitation, the formal approach is unable to tackle the feature attribution problem. Additionally, a formal explanation despite being formally sound is typically quite large, which hampers its applicability in practical settings. Motivated by the above, this paper proposes a way to apply the apparatus of formal XAI to the case of feature attribution based on formal explanation enumeration. Formal feature attribution (FFA) is argued to be advantageous over the existing methods, both formal and non-formal. Given the practical complexity of the problem, the paper then proposes an efficient technique for approximating exact FFA. Finally, it offers experimental evidence of the effectiveness of the proposed approximate FFA in comparison to the existing feature attribution algorithms not only in terms of feature importance and but also in terms of their relative order.",
+  "year": 2023,
+  "venue": "arXiv",
+  "authors": [
+   "Jinqiang Yu",
+   "Alexey Ignatiev",
+   "Peter J. Stuckey"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2307.03380v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2307.03380v3",
+  "published_iso": "2023-07-07T04:20:36Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "scipy.spatial.transform: Differentiable Framework-Agnostic 3D Transformations in Python",
+  "title_norm": "scipy spatial transform differentiable framework agnostic 3d transformations in ",
+  "abstract": "Three-dimensional rigid-body transforms, i.e. rotations and translations, are central to modern differentiable machine learning pipelines in robotics, vision, and simulation. However, numerically robust and mathematically correct implementations, particularly on SO(3), are error-prone due to issues such as axis conventions, normalizations, composition consistency and subtle errors that only appear in edge cases. SciPy's spatial$.$transform module is a rigorously tested Python implementation. However, it historically only supported NumPy, limiting adoption in GPU-accelerated and autodiff-based workflows. We present a complete overhaul of SciPy's spatial$.$transform functionality that makes it compatible with any array library implementing the Python array API, including JAX, PyTorch, and CuPy. The revised implementation preserves the established SciPy interface while enabling GPU/TPU execution, JIT compilation, vectorized batching, and differentiation via native autodiff of the chosen backend. We demonstrate how this foundation supports differentiable scientific computing through two case studies: (i) scalability of 3D transforms and rotations and (ii) a JAX drone simulation that leverages SciPy's Rotation for accurate integration of rotational dynamics. Our contributions have been merged into SciPy main and will ship in the next release, providing a framework-agnostic, production-grade basis for 3D spatial math in differentiable systems and ML.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Martin Schuck",
+   "Alexander von Rohr",
+   "Angela P. Schoellig"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.18157v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.18157v2",
+  "published_iso": "2025-11-22T18:52:34Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Leave-One-Out Analysis for Nonconvex Robust Matrix Completion with General Thresholding Functions",
+  "title_norm": "leave one out analysis for nonconvex robust matrix completion with general thres",
+  "abstract": "We study the problem of robust matrix completion (RMC), where the partially observed entries of an underlying low-rank matrix is corrupted by sparse noise. Existing analysis of the non-convex methods for this problem either requires the explicit but empirically redundant regularization in the algorithm or requires sample splitting in the analysis. In this paper, we consider a simple yet efficient nonconvex method which alternates between a projected gradient step for the low-rank part and a thresholding step for the sparse noise part. Inspired by leave-one out analysis for low rank matrix completion, it is established that the method can achieve linear convergence for a general class of thresholding functions, including for example soft-thresholding and SCAD. To the best of our knowledge, this is the first leave-one-out analysis on a nonconvex method for RMC. Additionally, when applying our result to low rank matrix completion, it improves the sampling complexity of existing result for the singular value projection method.",
+  "year": 2024,
+  "venue": "arXiv",
+  "authors": [
+   "Tianming Wang",
+   "Ke Wei"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2407.19446v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2407.19446v2",
+  "published_iso": "2024-07-28T09:47:36Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Solver-Hard Is Not Model-Hard: A Hardness-Controlled Diagnostic for LLM Constraint Reasoning",
+  "title_norm": "solver hard is not model hard a hardness controlled diagnostic for llm constrain",
+  "abstract": "LLM constraint reasoners are often evaluated near the random-SAT phase transition, confounding density and solver hardness. We test instance-level transfer while near-matching clause density. At aligned size bins, with near-matched density and matched maximum clause width, we compare proof-hard expander-Tseitin and proof-easy ladder-Tseitin formulas, pigeonhole anchors, and density-mismatched controls. Theory separates their resolution hardness; a solver-specific Glucose mean-conflict proxy differs by up to $51\\times$, and five other solvers preserve the direction. Across three included models (243 instances each; a fourth is excluded for abstention), the near-matched-density accuracy gaps range from $-32$ to $+20$ points, with a pooled gap of $+1.7$ points ($p=0.74$) and a wrong-signed correctness-versus-conflict association ($r=+0.15$). A proof-preserving relabeling lowers accuracy in all five clusters for one model (mean $-93$ points) but not another, exposing model-surface sensitivity. In a preregistered extension, provider-reported completion-token spend does not consistently increase with the proxy after accounting for formula length and censoring. At 16k, the reasoning model spends more on proof-easy matched formulas and exhausts its budget on the solver-easiest UNSAT family; the 32k C1 gap is absent. These scoped dissociations concern verdict accuracy and observed token spend, not certificate solving, exact proof length, or allocation efficiency.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Lucky Verma"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.17047v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.17047v1",
+  "published_iso": "2026-07-19T03:23:22Z",
+  "from_query": [
+   "differentiable hard instance selection"
+  ]
+ },
+ {
+  "title": "Leave-one-out testing for node-level differences in Gaussian graphical models",
+  "title_norm": "leave one out testing for node level differences in gaussian graphical models",
+  "abstract": "We study two-sample equality testing in Gaussian graphical models. Classical likelihood ratio tests on decomposable graphs admit clique-wise factorizations, offering limited localization and unstable finite-sample behaviour. We propose node-level inference via a leave-one-out Bartlett-adjusted test on a fully connected graph. The resulting increments have standard chi-square null limits, enabling calibrated significance for single nodes and fixed-size subsets. Simulations confirm validity, and a case study shows practical utility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Davide Benussi",
+   "Ester Alongi",
+   "Erika Banzato"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.15896v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.15896v1",
+  "published_iso": "2026-01-22T12:23:51Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ },
+ {
+  "title": "Attribution Quality in AI-Generated Content:Benchmarking Style Embeddings and LLM Judges",
+  "title_norm": "attribution quality in ai generated content benchmarking style embeddings and ll",
+  "abstract": "Attributing authorship in the era of large language models (LLMs) is increasingly challenging as machine-generated prose rivals human writing. We benchmark two complementary attribution mechanisms , fixed Style Embeddings and an instruction-tuned LLM judge (GPT-4o) on the Human AI Parallel Corpus, an open dataset of 600 balanced instances spanning six domains (academic, news, fiction, blogs, spoken transcripts, and TV/movie scripts). Each instance contains a human prompt with both a gold continuation and an LLM-generated continuation from either GPT-4o or LLaMA-70B-Instruct. The Style Embedding baseline achieves stronger aggregate accuracy on GPT continuations (82 pct vs. 68 pct). The LLM Judge is slightly better than the Style embeddings on LLaMA continuations (85 pct vs. 81 pct) but the results are not statistically significant. Crucially, the LLM judge significantly outperforms in fiction and academic prose, indicating semantic sensitivity, whereas embeddings dominate in spoken and scripted dialogue, reflecting structural strengths. These complementary patterns highlight attribution as a multidimensional problem requiring hybrid strategies. To support reproducibility we provide code on GitHub and derived data on Hugging Face under the MIT license. This open framework provides a reproducible benchmark for attribution quality assessment in AI-generated content, along with a review of related literature influencing this work.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Misam Abbas"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2510.13898v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2510.13898v1",
+  "published_iso": "2025-10-14T18:54:03Z",
+  "from_query": [
+   "leave-one-out feature attribution"
+  ]
+ }
+]

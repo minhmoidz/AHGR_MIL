@@ -1,0 +1,110 @@
+# Off-topic papers removed from the gap corpus (Phase 0.4 host partition)
+
+These were retrieved by a connector but the host judged them outside the research direction (cross-domain "memory-augmented" false positives, surveys, unrelated fields). They are archived here for transparency but do NOT feed Phase 1 or the deep-read pool.
+
+- **Enabling Privacy-Preserving External Sharing of Electronic Medical Records Through a Tripartite Hybr** (`semanticscholar:f2dbadd02d5af2381ccdb2af6532801608acaf92`)
+  - blockchain EMR exchange — different problem class
+- **Traceable and Delegatable Inner-Product Functional Encryption for Privacy-Preserving Data Sharing in** (`semanticscholar:024d2b4c1c349acaf73522699f929e710580bb2c`)
+  - functional encryption for IoT healthcare sharing — cryptosystems, wrong direction
+- **Formal Privacy Guarantee in Predictive Autoscaling by Differentially Private Federated Training** (`semanticscholar:50490e9b859204a964e6187b65386aa1f08489b4`)
+  - DP federated training for cloud autoscaling — wrong domain
+- **Privacy Preserving Federated Learning for Myocardial Infarction Detection from ECG Signals** (`semanticscholar:fa0797a18d96b8a3447c851192ffd2b426349d0b`)
+  - federated ECG myocardial-infarction detection — different modality, generic FL
+- **Provably Communication-Efficient and Privacy-Preserving Federated Graph Neural Networks** (`semanticscholar:e7234712fdadbee03a04dd42ac5c51e4380c5767`)
+  - federated GNN communication efficiency — wrong domain
+- **Design and Implementation of a Cross-Domain Privacy-Preserving Recommendation System Based on Federa** (`semanticscholar:80f4d51bcb9ed733be0967274c6bf5df6be8021c`)
+  - cross-domain federated recommendation — keyword false positive
+- **PCSE: Privacy-Preserving Collaborative Searchable Encryption for Group Data Sharing in Cloud Computi** (`semanticscholar:6d0a6414a5b0823053cee953f166b7e1cd101f67`)
+  - searchable encryption for cloud group sharing — wrong field
+- **Privacy-preserving data integration and sharing in multi-party IoT environments: An entity embedding** (`semanticscholar:856c0bc17786a4fa5c01dd6b4f3e15a6ba3b8884`)
+  - IoT entity-embedding data integration — wrong field
+- **Privacy-Preserving Federated Embedding Learning for Localized Retrieval-Augmented Generation** (`semanticscholar:4eb4edc7d0bea4216b1004c6605dd4f8850b69ed`)
+  - federated embedding learning for RAG — wrong domain
+- **Privacy-Preserving Prompt Injection Detection for LLMs Using Federated Learning and Embedding-Based ** (`semanticscholar:6efa27c7530b47cb2744f569042e2305f2232140`)
+  - federated prompt-injection detection — wrong domain
+- **A Symmetrically Verifiable Outsourced Decryption Data Sharing Scheme with Privacy-Preserving for VAN** (`semanticscholar:5aea2b848e5f6cb67e5d8a2d65e76aacb1a929dd`)
+  - VANET outsourced decryption — wrong field
+- **Efficient and revocable privacy-preserving medical data sharing scheme with data integrity** (`semanticscholar:1827db308ba9f1b6e00799f94517ebc978eb0530`)
+  - revocable medical data sharing scheme — cryptosystems, wrong direction
+- **A foundation model for clinician-centered drug repurposing** (`openalex:W4402827768`)
+  - drug repurposing foundation model — unrelated
+- **FEDERATED LEARNING FOR PRIVACY-PRESERVING HEALTHCARE DATA SHARING: ENABLING GLOBAL AI COLLABORATION** (`openalex:W4413847375`)
+  - survey of federated learning for healthcare data sharing
+- **Federated learning: Overview, strategies, applications, tools and future directions** (`openalex:W4402666098`)
+  - federated learning survey
+- **Robustness in deep learning models for medical diagnostics: security and adversarial challenges towa** (`openalex:W4404127725`)
+  - adversarial robustness in medical diagnostics — different threat model, review
+- **DDoS attack detection in intelligent transport systems using adaptive neuro-fuzzy inference system** (`openalex:W4411977900`)
+  - DDoS detection in transport systems — wrong field
+- **Pathology Foundation Models** (`openalex:W4406186620`)
+  - pathology foundation models review — pure survey
+- **Artificial intelligence in healthcare and medicine: clinical applications, therapeutic advances, and** (`openalex:W4414413410`)
+  - AI in healthcare review
+- **AI-Driven Optimization of Blockchain Scalability, Security, and Privacy Protection** (`openalex:W4410040324`)
+  - blockchain scalability/security — wrong field
+- **Progress and opportunities of foundation models in bioinformatics** (`openalex:W4403789768`)
+  - foundation models in bioinformatics review
+- **Federated Learning for Medical Image Analysis: Privacy-Preserving Paradigms and Clinical Challenges** (`openalex:W4413291117`)
+  - federated learning for medical imaging review
+- **Adaptive anomaly detection for identifying attacks in cyber-physical systems: A systematic literatur** (`openalex:W4404652934`)
+  - anomaly detection in cyber-physical systems review
+- **Immune digital twins for complex human pathologies: applications, limitations, and challenges** (`openalex:W4404874089`)
+  - immune digital twins — unrelated
+- **Artificial intelligence and machine learning in cybersecurity: a deep dive into state-of-the-art tec** (`openalex:W4409974568`)
+  - AI in cybersecurity review
+- **Fuzzy Logic Concepts, Developments and Implementation** (`openalex:W4403601431`)
+  - fuzzy logic review — unrelated
+- **Interleukin-15-armoured GPC3 CAR T cells for patients with solid cancers** (`openalex:W4404754574`)
+  - CAR-T clinical trial — unrelated
+- **Equivariant Quantum Clustering with Differential Privacy: Parameter-Efficient Privacy-Preserving Ana** (`arxiv:2607.08092v1`)
+  - quantum DP clustering — wrong field
+- **Underdetermined Blind Source Separation via Weighted Simplex Shrinkage Regularization and Quantum De** (`arxiv:2603.25384v1`)
+  - quantum blind source separation for satellite imagery — wrong field
+- **EHR-RAGp: Retrieval-Augmented Prototype-Guided Foundation Model for Electronic Health Records** (`arxiv:2605.12335v1`)
+  - EHR retrieval foundation model — no privacy audit content
+- **Mechanism Design for Privacy-Preserving Information Sharing in Oligopoly Competition** (`arxiv:2606.02348v2`)
+  - oligopoly information-sharing mechanism design — economics
+- **Differentially Private Clustered Federated Learning with Privacy-Preserving Initialization and Norma** (`arxiv:2604.20596v1`)
+  - DP clustered federated learning — generic FL method, wrong setting
+- **Efficient Privacy-Preserving Range Filtered Approximate Nearest Neighbor Search** (`arxiv:2608.16488v1`)
+  - privacy-preserving vector-database ANN search — systems/crypto, wrong direction
+- **The Privacy Price of Tail-Risk Learning: Effective Tail Sample Size in Differentially Private CVaR O** (`arxiv:2605.16219v1`)
+  - DP CVaR tail-risk theory — wrong setting
+- **Federated Deep Learning for Privacy-Preserving Cardiovascular Disease Risk Prediction** (`arxiv:2607.08595v1`)
+  - federated cardiovascular risk prediction — different modality, generic FL
+- **A Multimodal Foundation Model for Longitudinal Patient Representation and Scalable Insight Generatio** (`arxiv:2608.24688v1`)
+  - oncology longitudinal foundation model — no privacy audit content
+- **Sharing The Secret: Distributed Privacy-Preserving Monitoring** (`arxiv:2603.20107v1`)
+  - distributed privacy-preserving runtime monitoring — formal methods
+- **Local Privacy Laws in a Globalized World** (`arxiv:2605.27801v1`)
+  - privacy law survey — not a technical contribution
+- **Learning with Embedded Linear Equality Constraints via Variational Bayesian Inference** (`arxiv:2604.24911v1`)
+  - variational Bayes with linear constraints — unrelated
+- **CaresAI at CT-DEB26: Detecting Dosing Errors In Clinical Trials Using Domain-Specific Transformer Em** (`arxiv:2606.30236v1`)
+  - clinical-trial dosing-error NLP — unrelated
+- **Inference-Aware & Privacy-Preserving Deletion in Databases** (`arxiv:2604.00326v1`)
+  - privacy-preserving deletion in databases — wrong field
+- **Gaussian Differentially Private $e$-values: Construction, Threshold Calibration, and Multiple Testin** (`arxiv:2605.29388v2`)
+  - Gaussian DP e-values theory — unrelated to the audit setting
+- **Mach-Mind-4-Flash Technical Report** (`arxiv:2607.09375v1`)
+  - MoE LLM technical report — unrelated
+- **zkSBOM: Privacy-Preserving SBOM Sharing with Zero-Knowledge Sets** (`arxiv:2605.00076v1`)
+  - zero-knowledge SBOM sharing — wrong field
+- **Towards Differentially Private Reinforcement Learning with General Function Approximation** (`arxiv:2605.07049v1`)
+  - DP reinforcement learning theory — wrong setting
+- **An Open Multi-Center Whole-Body FDG PET/CT Foundation Model for Tumor Segmentation** (`arxiv:2605.21835v1`)
+  - PET/CT tumor segmentation foundation model — different modality, no privacy
+- **Foundation Models for Epileptogenic Zone Identification in Drug-Resistant Epilepsy** (`arxiv:2606.22657v1`)
+  - epilepsy foundation model — different modality, no privacy
+- **Vision-language models for medical report generation and visual question answering: a review** (`openalex:W4404509535`)
+  - medical VLM review
+- **Federated Learning in Smart Healthcare: A Comprehensive Review on Privacy, Security, and Predictive ** (`openalex:W4405701133`)
+  - federated learning smart-healthcare review
+- **Advances in Medical Image Segmentation: A Comprehensive Review of Traditional, Deep Learning and Hyb** (`openalex:W4403456736`)
+  - medical image segmentation review
+- **Federated Learning for IoT: A Survey of Techniques, Challenges, and Applications** (`openalex:W4406697365`)
+  - federated learning IoT survey
+- **A Survey on Privacy and Security in Distributed Cloud Computing: Exploring Federated Learning and Be** (`openalex:W4409356896`)
+  - distributed cloud privacy survey
+- **Large Language Models in Healthcare and Medical Applications: A Review** (`openalex:W4411184968`)
+  - LLMs in healthcare review
